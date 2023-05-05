@@ -21,7 +21,6 @@
 
   <ItemGroup>
     <Folder Include="Items\Command\" />
-    <Folder Include="UserMaster\Queries\" />
   </ItemGroup>
 
 </Project>
