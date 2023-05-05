@@ -10,5 +10,6 @@ namespace DCP.Repository.UserMaster.Queries
     public interface IUserTokensQueries
     {
         UserTokens GetUserSaltbyUserid(long userId);
+
     }
 }
