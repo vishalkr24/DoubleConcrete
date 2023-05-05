@@ -15,8 +15,6 @@ namespace DCP.Repository
         private IDbConnection _connection;
         private IDbTransaction _transaction;
         private ICustomersCommand _customersCommand;
-
-
         private bool _disposed;
         public UnitOfWorkDapper(IConfiguration configuration)
         {

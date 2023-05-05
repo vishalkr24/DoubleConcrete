@@ -1,4 +1,7 @@
-﻿using DCP.Common;
+
+
+using Microsoft.AspNetCore.Authorization;
+using DCP.Common;
 using DCP.Helper;
 using DCP.Models;
 using DCP.Repository.UserMaster.Queries;
@@ -20,7 +23,7 @@ namespace DCP.Controllers
             this._userMasterQueries = _userMasterQueries;
             this._userTokensQueries = _userTokensQueries;
         }
-
+       
         public IActionResult Index()
         {
             return View();
