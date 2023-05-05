@@ -36,6 +36,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DCP.Repository\DCP.Repository.csproj" />
     <ProjectReference Include="..\DCP.ViewModel\DCP.ViewModel.csproj" />
   </ItemGroup>
 
