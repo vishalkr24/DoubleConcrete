@@ -1,5 +1,6 @@
 ﻿using DCP.Repository.UserMaster.Command;
 using DCP.Repository.UserMaster.Queries;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -11,17 +12,15 @@ namespace DCP.Repository
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddRepository(this IServiceCollection services)
+        public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
         {
-
-            services.AddTransient<IUserMasterQueries, UserMasterQueries>();
-            services.AddTransient<IUserTokensQueries, UserTokensQueries>();           
             services.AddTransient<IUnitOfWorkEntityFramework, UnitOfWorkEntityFramework>();
             services.AddTransient<IUnitOfWorkDapper, UnitOfWorkDapper>();
-
-
+            services.AddTransient<IUserMasterQueries, UserMasterQueries>();
+            services.AddTransient<IUserTokensQueries, UserTokensQueries>();
+            services.AddTransient<IUnitOfWorkEntityFramework, UnitOfWorkEntityFramework>();
             return services;
         }
     }
 }
-    
+                                                                        

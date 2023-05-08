@@ -1,4 +1,6 @@
-﻿@{
+﻿@using System.Web
+@model DCP.ViewModel.Authenticate.Request.AuthenticateRequest
+@{
     ViewData["Title"] = "Home Page";
     Layout = "_LayoutDCPLogin";
 }
@@ -12,23 +14,51 @@
                 </div>
                 <div class="col-lg-12">
                     <div class="card-body p-4 p-sm-5">
-                        <form class="form-body">
+
+                        @if (TempData["TokenErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show">
+                                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                <strong>Message!</strong> @TempData["TokenErrorMessage"]
+                            </div>
+                        }
+
+                        @if (TempData["TokenMessage"] != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show">
+                                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                <strong>Message!</strong> @TempData["TokenMessage"]
+                            </div>
+                        }
+
+                        @if (TempData["Reset_Success_Message"] != null)
+                        {
+                            <div class="alert alert-success alert-dismissible fade show">
+                                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                <strong>Message!</strong> @TempData["Reset_Success_Message"]
+                            </div>
+                        }
+
+                        <form class="form-body" id="account" asp-controller="Home" asp-antiforgery="true" asp-action="Authenticate" method="post">
+                       
                             <div class="col-lg-12">
                                 <h4 class="card-title" style="text-align:left; padding-bottom:15px;">Sign In</h4>
                             </div>
+
                             <div class="row g-3">
                                 <div class="col-12">
+                                    <span asp-validation-for="Username" class="text-danger"></span>
                                     <label for="inputEmailAddress" class="form-label">Email Address</label>
                                     <div class="ms-auto position-relative">
-                                        <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-envelope-fill"></i></div>
-                                        <input type="email" class="form-control radius-30 ps-5" id="inputEmailAddress" placeholder="Email Address">
+                                        <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-envelope-fill"></i></div>                                        
+                                        <input asp-for="Username" class="form-control" id="inputEmailAddress" placeholder="User id" />
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <label for="inputChoosePassword" class="form-label">Enter Password</label>
                                     <div class="ms-auto position-relative">
-                                        <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-lock-fill"></i></div>
-                                        <input type="password" class="form-control radius-30 ps-5" id="inputChoosePassword" placeholder="Enter Password">
+                                        <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-lock-fill"></i></div>                                        
+                                        <input type="password" asp-for="Password" class="form-control" id="inputEmailAddress" placeholder="Password" />
                                     </div>
                                 </div>
                                 <div class="col-6">

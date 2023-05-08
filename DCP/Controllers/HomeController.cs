@@ -9,6 +9,7 @@ using DCP.ViewModel.Authenticate.Request;
 using DCP.ViewModel.UserMaster;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using DCP.Repository;
 
 namespace DCP.Controllers
 {
@@ -17,27 +18,29 @@ namespace DCP.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IUserMasterQueries _userMasterQueries;
         private readonly IUserTokensQueries _userTokensQueries;
-        public HomeController(ILogger<HomeController> logger, IUserMasterQueries _userMasterQueries, IUserTokensQueries _userTokensQueries)
+        private readonly IUnitOfWorkEntityFramework _unitOfWorkEntityFramework;
+        
+        public HomeController(ILogger<HomeController> logger, IUserMasterQueries _userMasterQueries, IUserTokensQueries _userTokensQueries, IUnitOfWorkEntityFramework _unitOfWorkEntityFramework)
         {
             _logger = logger;
             this._userMasterQueries = _userMasterQueries;
             this._userTokensQueries = _userTokensQueries;
+            this._unitOfWorkEntityFramework = _unitOfWorkEntityFramework;
         }
        
-        public IActionResult Index()
+        public IActionResult Index()                                                                                        
         {
             return View();
         }
 
-
+                                                                                    
         public IActionResult Authenticate()
         {
             return View();
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        //[ValidateDNTCaptcha(ErrorMessage = "Please enter valid security code", CaptchaGeneratorLanguage = Language.English, CaptchaGeneratorDisplayMode = DisplayMode.ShowDigits)]
+        [ValidateAntiForgeryToken]        
         public IActionResult Authenticate(AuthenticateRequest loginViewModel)
         {
             if (ModelState.IsValid)
