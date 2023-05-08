@@ -9,10 +9,10 @@ namespace DCP.ViewModel.Authenticate.Request
 {
     public class AuthenticateRequest
     {
-        [Required]
+        [Required (ErrorMessage ="Please enter User Id")]
         public string? Username { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Please enter Password")]
         public string? Password { get; set; }
     }
 }
