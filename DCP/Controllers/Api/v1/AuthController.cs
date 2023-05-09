@@ -56,7 +56,7 @@ namespace DCP.Controllers.Api.v1
                             return BadRequest(new BadRequestResponse("Username or password is incorrect"));
                         }
 
-                        var usersalt = _userTokensQueries.GetUserSaltbyUserid(loggedInuserdetails.UserId);
+                        var usersalt = _userTokensQueries.GetUserSaltbyUserid(loggedInuserdetails.Id);
                         if (usersalt == null)
                         {
                             return BadRequest(new BadRequestResponse("Entered Username or Password is Invalid"));
@@ -98,7 +98,7 @@ namespace DCP.Controllers.Api.v1
                 IssuedAt = DateTime.Now,
                 Subject = new ClaimsIdentity(new[]
                 {
-                    new Claim("uid", model.UserId.ToString()),
+                    new Claim("uid", model.Id.ToString()),
                     new Claim("roleId", model.RoleId.ToString()),
                     new Claim("role", model.RoleName),
                 }),
