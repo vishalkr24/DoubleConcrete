@@ -12,7 +12,7 @@ namespace DCP.Entities.UserMaster
     public class UserTokens
     {
         [Key]
-        public int HashId { get; set; }
+        public int Id { get; set; }
         public string PasswordSalt { get; set; }
         public DateTime? CreatedOn { get; set; }
         public DateTime? ModifiedOn { get; set; }
