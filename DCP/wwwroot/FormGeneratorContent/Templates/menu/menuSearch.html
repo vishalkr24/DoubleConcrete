@@ -1,0 +1,26 @@
+﻿
+<div class="container container-cs">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">Packery Search List</div>
+                <div class="panel-body">
+                    <div class="form-group pageActions">
+                        <button class="btn btn-primary" disabled title="Edit Menu" onClick='getFunction("http://192.168.1.141:91/form-generator/public/menuEdit", "menuEdit");'>
+                            <i class="fa fa-edit" aria-hidden="true"></i> <span class="action-name">Edit Menu</span>
+                        </button>
+                        <button class="btn btn-primary" disabled title="Edit Menu" onClick='getFunction("http://192.168.1.141:91/form-generator/public/menuItemEdit", "menuItemEdit");'>
+                            <i class="fa fa-edit" aria-hidden="true"></i> <span class="action-name">Edit Menu Item</span>
+                        </button>
+                        <a class="flat-buttons pageActionsToggleer" onclick="pageActionsToggleer()"><i class="fa fa-chevron-left"></i></a>
+                    </div>
+                    <div class="table-responsive">
+                        <div id="tabulator-menuSearch"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="./assets/tabulator/js/tabulator.js"></script>

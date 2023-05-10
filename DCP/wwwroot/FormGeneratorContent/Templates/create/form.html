@@ -1,0 +1,101 @@
+﻿
+
+            <div class="card  text-left">
+                <div class="card-header">
+                    <span id="menuName">Create Form</span>
+                </div>
+                <div class="card-body">
+
+                    <!--<p id="menuDescription" class="hidden">This is the description of the Create Form page.</p>-->
+
+                    <form accept-charset="UTF-8" class="form" id="tailor-made-form" autocomplete="off">
+                        <input name="_token" type="hidden" value="mvkG5VvJXq24dNllxEZeKN9ZRfzv0kLdz9eM5IVn">
+                     
+                        <div class="row">
+                            <div class="form-group col-lg-3">
+                                <label for="formName">Form Name : </label>
+                                <input class="form-control" required="required" ng-model="formDetail.formName" placeholder="Enter form name" name="formName" type="text" id="formName">
+                            </div>
+                            <div class="form-group col-lg-3">
+                                <label for="application">Select Folder : </label>
+                                <select class="form-control select2" id="dllApplication" ng-model="formDetail.applicationId"
+                                        ng-change="changeAppddl(formDetail.applicationId)" required>
+                                    <option value="0" disabled>
+                                        --Select Folder--
+                                    </option>
+                                    <option ng-repeat="t in applicationList" value="{{t.applicationId}}">
+                                        {{ t.applicationTitle }}
+                                    </option>
+                                </select>
+                                <input type="hidden" name="applicationName" class="form-control">
+                                <div class="mt-2"><a href ng-click="showNewAppDialog()"><i class="fa fa-plus"></i> Add New Folder</a></div>
+                            </div>
+                            <div class="form-group col-lg-3">
+                                <label for="formType">Form Type : </label>
+                                <select class="form-control" required="required" id="formType" name="formType" ng-model="formDetail.formType">
+                                    <option value="0">Personal</option>
+                                    <option value="1">Private</option>
+                                    <option value="2">Public</option>
+                                </select>
+                            </div>
+                            <div class="form-group row groupNameSection col-lg-3 hidden" >
+                                <label for="groupName">Group Name : </label>
+                                <input class="form-control" placeholder="Enter group name" name="groupName" ng-model="formDetail.groupName" type="text" id="groupName">
+                                <label><input name="createDummyGroup" type="checkbox" ng-model="formDetail.isCreateDummyData" value="1"> Create dummy data for group </label>
+                            </div>
+                            
+
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-lg-12">
+                                <h4>Form Fields Configuration:</h4>
+                                <a href="javascript:;" id="add-row" class="btn btn-primary"><i class="fa fa-plus"></i> Add Row</a>
+                                <a href="javascript:;" id="undo" class="btn btn-primary"><i class="fa fa-undo"></i> Undo Edit</a>
+                                <a href="javascript:;" id="redo" class="btn btn-primary"><i class="fa fa-redo"></i> Redo Edit</a>
+                                <a href="javascript:;" id="reset" class="btn btn-danger"><i class="fa fa-eraser"></i> Reset</a>
+                                <a href="javascript:;" id="empty-table" class="btn btn-primary"><i class="fa fa-trash-alt"></i> Empty the table</a>
+
+                                <a href="javascript:;" class="btn btn-primary pull-right" data-toggle="modal" data-target="#tabulatorModal" title="Public Templates"><i class="fa fa-paste"></i> Use a Template</a>
+                            </div>
+                        </div>
+                        <div class="tabulator-section">
+                            <div id="form-table"></div>
+                        </div>
+                            <div class="form-group row mt-3">
+                                <div class="col-sm-12">
+                                    <!--<button class="btn btn-primary" disabled id="preview-form" type="button"><i class="fa fa-eye" aria-hidden="true"></i> Preview</button>-->
+                                    <button class="btn btn-primary" type="submit"><i class="fa fa-save" aria-hidden="true"></i> Save Configuration</button>
+                                </div>
+                            </div>
+                    </form>
+                </div>
+            </div>
+
+
+
+<div id="tabulatorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title">Select any one template</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabulator-section">
+                    <div id="template-form-table"></div>
+                </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal"><i class="fa fa-times-circle" aria-hidden="true"></i> Close</button>
+                    <button type="button" class="btn btn-primary" id="get-tabulator-values" disabled="disabled" ng-click="selectedTemplate()"><i class="fa fa-paste"></i> Select Template</button>
+                    <button type="button" class="btn btn-primary" id="create-new"><i class="fa fa-plus" aria-hidden="true"></i> Create New</button>
+                </div>
+            </div>
+    </div>
+</div>
+
+
+
+
+            <script type="text/javascript" src="./assets/tabulator/js/tabulator.js"></script>

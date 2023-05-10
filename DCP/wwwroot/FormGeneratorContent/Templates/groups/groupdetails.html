@@ -1,0 +1,462 @@
+﻿
+<div class="card card-default">
+    <!--<div class="card-header">
+        <span id="menuName">Group Details</span>
+        <a href="https://geligulu.com/form-generator/public/index.php/tooltipContent/private" data-toggle="modal" data-target="#myModal"><span class="fa fa-question-circle"></span></a>
+        <span class="hidden" id="menuDescription">This is the description of the Private Group Forms. </span>
+        <input type="hidden" name="tabulator" value="tabulator-private">
+        <input type="hidden" name="tabulatorStorage" value="private">
+        <a href="javascript:;" class="btn btn-primary user-form-action anchor-action hidden mb-0" onclick="user_form_actions(0);"><i class="fa fa-wrench"></i></a>
+    </div>-->
+
+    <div class="card-body">
+        <div id="pageActions" class="pageActions">
+            <form class="d-flex w-100 justify-content-between" id="search-form">
+                <div class="form-group mb-0 col-xl-6 row">
+                    <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                    <div class="col-sm-6">
+                        <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched" id="ddlGroupBy" ng-model="tabulatorConfig.groupBy" name="ddlGroupBy" style=""
+                                ng-change="onGroupByChange(tabulatorConfig)">
+                            <option value="" selected="selected">No Grouping</option>
+                            <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                {{f.title}}
+                            </option>
+                        </select>
+                    </div>
+
+
+                </div>
+                <div class="d-flex flex-fill justify-content-end">
+
+                    <div class="form-group">
+                        <button name="group-rows" class="btn btn-primary" ng-disabled="userAction.isAllowEdit" ng-click="RedirectToEdit()"> <span class="show-rating"><i class="fa fa-edit"></i> <span class="action-name">Edit</span></span> <span class="hide-rating"><i class="fa fa-object-ungroup"></i> <span class="action-name">Edit</span></span> </button>
+                        <button name="group-rows" class="btn btn-danger" ng-disabled="userAction.isAllowEdit" id="{{commonDetails.groupId}}" onclick="deleteGroup(this.id,'fromGroupDetails')"> <span class="show-rating"><i class="fa fa-trash"></i> <span class="action-name">Delete</span></span> <span class="hide-rating"><i class="fa fa-object-ungroup"></i> <span class="action-name">Delete</span></span> </button>
+                        <!--<button name="group-rows" class="btn btn-danger" ng-click="RedirectToSubGroup()"> <span class="show-rating"><i class="fa fa-plus-circle"></i> <span class="action-name">Create Subgroup</span></span> <span class="hide-rating"><i class="fa fa-object-ungroup"></i> <span class="action-name">Delete</span></span> </button>-->
+                        <button name="group-rows" class="btn btn-primary" ng-click="AddForms()"> <span class="show-rating"><i class="fa fa-plus"></i> <span class="action-name">Add Form</span></span> <span class="hide-rating"><i class="fa fa-object-ungroup"></i> <span class="action-name">Add Form</span></span> </button>
+                        <a ng-click="saveTabulatorLayout('groupDetails',false)" class="btn btn-success" data-toggle="tooltip" title="Save Layout">
+                            <i class="fa fa-bookmark"></i>
+                            <span class="action-name">Save Layout</span>
+                        </a>
+                        <a class="flat-buttons pageActionsToggleer waves-effect waves-button" onclick="pageActionsToggleer()"><i class="fa fa-chevron-left"></i></a>
+
+
+
+
+
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+
+
+
+        <div class=" clearfix"></div>
+
+        <div class="table-responsive">
+
+            <div class="row">
+                <div class="col-sm-4 text-left">
+                    <label><strong>Name:</strong> <span id="spnGroupTitle">{{commonDetails.groupName}}</span> <a href="#/chatroom/group_chat/{{commonDetails.groupId}}" ng-click="startGroupChat()" title="Start Group Chat"><i class="fa fa-commenting fa-lg" aria-hidden="true"></i></a></label>
+                    <p><strong>Status:</strong> <span id="spnGroupStatus">{{commonDetails.status}}</span> </p>
+                </div>
+                <!--<div class="col-sm-4">
+                    <img id="imgLogo" src="https://geligulu.com/form-generator/public/uploads/users/3f3dbb1e96966/groups/warning-shield.png" class="" width="100" alt="Geligulu">
+                </div>-->
+            </div>
+            <div id="addFormModal">
+
+                <div class="row">
+
+                    <div class="col-sm-12 tabulator-section">
+
+                        <ul class="nav nav-tabs" role="tablist">
+
+                            <li class="nav-item " ng-click="tabClick(0)"><a class="nav-link active" data-toggle="tab" data-target="#divMembers" role="tab">Group Members</a></li>
+
+                            <li class="nav-item" ng-click="tabClick(1)"><a class="nav-link" data-toggle="tab" data-target="#divForms" role="tab">Group Forms</a></li>
+
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="divMembers" role="tabpanel">
+                                <div class="tabulator-section">
+                                    <div id="tabulatorGroupMembers">
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="tab-pane" id="divForms" role="tabpanel">
+                                <div class="tabulator-section">
+                                    <div id="tabulatorGroupForms">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+<div id="addTopicModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="jss3726" ng-include="'bg-svg.html'"></div>
+            <form name="form"
+                  class="needs-validation"
+                  ng-submit="form.$valid && form.$dirty && submitNewTopic()"
+                  novalidate>
+                <div class="modal-header">
+                    <h4 class="modal-title pull-left">Add Topic</h4>
+                    <button type="button"
+                            class="close pull-right"
+                            aria-label="Close"
+                            data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="pad-0">
+                        <div class="card-blue pad-0">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-12 form-group">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">Enter Topic :</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input name="topicTitle"
+                                                   ng-model="topicParam.topicTitle"
+                                                   class="form-control"
+                                                   placeholder="Enter Topic Title"
+                                                   required />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer btn-sp-3px">
+                    <button type="submit"
+                            ng-disabled="form.$invalid"
+                            class="btn btn-primary pull-right">
+                        Save
+                    </button>
+                    <button type="button"
+                            class="btn btn-warning pull-right"
+                            aria-label="Close"
+                            data-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div id="addNewApplication" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="jss3726" ng-include="'bg-svg.html'"></div>
+            <form name="form"
+                  class="needs-validation"
+                  ng-submit="form.$valid && form.$dirty && submitNewApplication()"
+                  novalidate>
+                <div class="modal-header">
+                    <h4 class="modal-title pull-left">Add Topic</h4>
+                    <button type="button"
+                            class="close pull-right"
+                            aria-label="Close"
+                            data-dismiss="modal">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="pad-0">
+                        <div class="card-blue pad-0">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-12 form-group">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">Enter Folder Name :</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input name="topicTitle"
+                                                   ng-model="NewAppParam.applicationTitle"
+                                                   class="form-control"
+                                                   placeholder="Folder Title"
+                                                   required />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer btn-sp-3px">
+                    <button type="submit"
+                            ng-disabled="form.$invalid"
+                            class="btn btn-primary pull-right">
+                        Save
+                    </button>
+                    <button type="button"
+                            class="btn btn-warning pull-right"
+                            aria-label="Close"
+                            data-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<!--// Edit Groups //-->
+<script id="editgroup.html" type="text/ng-template">
+    <div class="" id="editGroups" tabindex="-1" aria-labelledby="newChatsModalLabel" aria-hidden="true">
+        <div class="">
+            <div class="modal-content">
+                <div class="modal-header align-items-center justify-content-between text-center">
+
+                    <!--<i class="fa fa-chevron-left cursor-pointer previous-modal" onclick="angular.element(this).scope().CloseModal(event)"></i>-->
+                   
+    <h6 class="font-weight-bold mb-0">Edit Group</h6>
+                    <button type="button" class="close ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-0">
+
+                    <div class="d-flex align-items-center p-2 pl-3 pr-3">
+                        <div class="position-relative d-flex flex-column ">
+                            <img class="rounded-circle mr-3" width="60" height="60" ng-src="{{selectedgroup}}"
+                                 onerror="angular.element(this).scope().imgError(this)"
+                                 ng-model="groupdata.groupIcon" alt="Group Icon">
+                            <span class="position-absolute addFileIcon cursor-pointer file-attachments">
+                                <input id="uploadImage"" onchange="angular.element(this).scope().Uploadtofolder(event)" name="groupIcon" type="file" accept=".png, .jpg, .jpeg">
+                                <i class="fa fa-camera text-darkPrimary"></i>
+                            </span>
+
+                        </div>
+                        <div class="group-container flex-fill">
+                            <div class="form-group mb-1">
+                                <label>
+                                    Group Name
+                                </label>
+                                <input class="form-control form-control-sm" placeholder="Group Name" ng-model="groupdata.groupName" />
+                            </div>
+                            <div class="form-group mb-0">
+                                <label>
+                                    Status
+                                </label>
+
+                            <select class="form-control sm" ng-model="groupdata.status">
+
+                            <option value="{{f.status}}" ng-repeat="f in statusOption" ng-selected="f.status==groupdata.status">
+
+                                {{f.name}}
+                            </option>
+
+                        </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-xl-12 mt-3 form-inline">
+                        <h6 class="pt-2 font-weight-bold">Members ({{usercount}})   </h6>
+    <button type="button" class="btn btn-primary" ng-click="addmembers(groupdata.GroupId)"><i class="fa fa-plus"></i>Add Member(s)</button>
+                    </div>
+                    <div class="members-list">
+                        <ul class="p-0 mb-0">
+                            <li class="d-flex border-bottom align-items-center p-2 pl-3 pr-3" ng-repeat="edituser in myuserlist">
+                                <input type="hidden" ng-model="edituser.contactUserId" />
+                                <img ng-if="edituser.userIcon!=undefined && edituser.userIcon!=null && edituser.userIcon!=''"
+                                     class="rounded-circle profile mr-3" ng-src="../uploadImages/users/{{edituser.uniqueid}}/profile/{{edituser.userIcon}}"
+                                     onerror="this.src='newAssets/images/user_geligulu.png'" alt="user Image" />
+                                <img ng-if="edituser.userIcon==null"
+                                     class="rounded-circle profile mr-3" src="newAssets/images/user_geligulu.png" alt="user Image" />
+                                <div class="group-container  col-xl-5 pl-0">
+                                    <span class="h6">{{edituser.contactUserName}} </span>
+                                    <!--<select class="form-control form-control-sm selectrole" ng-model="edituser.userRole"
+                                            ng-options="o.userRole as o.userRole for o in rolelist"
+                                            ng-change="changeUserRole(edituser,$event)"></select>-->
+                                    <select class="form-control form-control-sm selectrole" id="dllrole" ng-model="edituser.userRole" ng-change="changeUserRole(edituser)">
+
+                                        <option ng-repeat="t in rolelist" value="{{t.userRole}}">
+                                            {{ t.roleName }}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="action ml-auto">
+                                    <a class="p-2 cursor-pointer" ng-click="CheckApproval(edituser,7,$event)"><i class="fa fa-times"></i></a>
+                                    <!--<a class="p-2 cursor-pointer" ng-click="angular.element(this).scope().updatemembers(edituser,7,this)"><i class="fa fa-times"></i></a>-->
+                                </div>
+                            </li>
+
+
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 justify-content-center">
+
+                    <button type="button" class="btn btn-primary" ng-click="manageGroup(groupdata,2)">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script id="addmember.html" type="text/ng-template">
+
+    <div class="modal-header align-items-center justify-content-between text-center">
+        <!--<i class="fa fa-chevron-left cursor-pointer previous-modal" onclick="angular.element(this).scope().CloseModal(event)"></i>-->
+       
+    <h6 class="font-weight-bold mb-0">Add Members</h6>
+        <button type="button" class="close ml-0" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body p-0">
+
+        <div class="p-2 pl-1 pr-1 showMemberList owl-carousel owl-theme text-center">
+            <div class="position-relative d-flex  align-items-center flex-column p-2" ng-repeat="a_user in groupuserlist">
+                <img ng-if="a_user.userIcon!=undefined && a_user.userIcon!=null && a_user.userIcon!=''"
+                     class="rounded-circle mb-2 width-48" width="48" height="48" ng-src="../uploadImages/users/{{a_user.uniqueid}}/profile/{{a_user.userIcon}}"
+                     onerror="this.src='newAssets/images/user_geligulu.png'" alt="user Image" />
+                <img ng-if="a_user.userIcon==null"
+                     class="rounded-circle mb-2 width-48" width="48" height="48" src="newAssets/images/user_geligulu.png" alt="user Image" />
+                <h6 class="mb-0">
+                    {{a_user.contactUserName}}
+                </h6>
+            </div>
+        </div>
+
+        <div class="input-group col-xl-12">
+            <input type="text" class="form-control border-right-0" placeholder="Search" aria-label=" search"  ng-model="searchuser" aria-describedby="basic-addon2" id="adm">
+            <!--<input type="text" class="form-control border-right-0" placeholder="Search" aria-label="Recipient's username" aria-describedby="basic-addon2"  ng-keyup="filterresult($event,m_list)">-->
+            <div class="input-group-append">
+                <span class="input-group-text bg-white" id="basic-addon2"><i class="fa fa-search fa-lg"></i> </span>
+            </div>
+        </div>
+
+
+        <div class="col-xl-12 mt-3">
+            <h6 class="pt-2 font-weight-bold">{{adduserlist.length}} Contacts</h6>
+        </div>
+        <div class="members-list add-member-list border-top">
+            <ul class="p-0 mb-0"id="m_list">
+                <li class="d-flex border-bottom align-items-center p-2 pl-3 pr-3" ng-repeat="myuser in adduserlist | filter:{contactUserName: searchuser} track by $index">
+                    <input type="checkbox" class="mr-2" data-id="c1" ng-model="myuser.isExist"
+                           data-image="http://localhost:50892/newAssets/images/user_geligulu.png" ng-click="updatemembers(myuser,2,$event)" />
+                    <!--<img class="rounded-circle profile mr-3" src="http://localhost:50892/newAssets/images/user_geligulu.png" alt="Group Image">-->
+                    <img ng-if="myuser.userIcon!=undefined && myuser.userIcon!=null && myuser.userIcon!=''"
+                         class="rounded-circle profile mr-3" ng-src="../uploadImages/users/{{myuser.uniqueid}}/profile/{{myuser.userIcon}}"
+                         onerror="this.src='newAssets/images/user_geligulu.png'" alt="user Image" />
+                    <img ng-if="myuser.userIcon==null"
+                         class="rounded-circle profile mr-3" src="newAssets/images/user_geligulu.png" alt="user Image" />
+                    <div class="group-container">
+                        <span class="h6">{{myuser.contactUserName}}</span>
+                        <!--<select class="form-control form-control-sm selectroles" id="dllroles" ng-model="myuser.userRole">
+
+                            <option ng-repeat="t in rolelist" value="{{t.userRole}}">
+                                {{ t.roleName }}
+                            </option>
+                        </select>-->
+                    </div>
+
+                </li>
+
+
+
+            </ul>
+        </div>
+    </div>
+    <div class="modal-footer border-top-0 justify-content-center">
+
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Save</button>
+    </div>
+
+</script>
+<script type="text/javascript" src="./assets/tabulator/js/tabulator.js"></script>
+<script>
+    var $owl;
+    $(document).ready(function () {
+        //var interval_id = setInterval(function () {
+        //    if ($('.showMemberList').length) {
+        //        $('.showMemberList').mCustomScrollbar({
+        //            axis: "x",
+        //            theme: "dark",
+        //        });
+        //        clearInterval(interval_id);
+        //    }
+        //}, 200);
+
+        $(window).resize(function () {
+            $('.chatGroupModal .members-list').mCustomScrollbar('destroy');
+            $('.chat-user-list, .chatListContainer').mCustomScrollbar({
+                //$('.chat-user-list, .chatListContainer, .chats-list').mCustomScrollbar({
+                theme: "dark",
+            });
+            memberListScroll();
+        });
+        $('.chat-user-list, .chatListContainer').mCustomScrollbar({
+            theme: "dark",
+        });
+        $('.editGroup').on('click', function () {
+            $('.modal').modal('hide');
+            $('#editGroups').modal('show');
+        })
+        $('.addMember').on('click', function () {
+            $('.modal').modal('hide');
+            $('#addMembers').modal('show');
+        })
+
+    })
+
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $(input).closest('.d-flex').find('img').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]); // convert to base64 string
+        }
+    }
+    function memberListScroll() {
+        $('.chatGroupModal .members-list').mCustomScrollbar({
+            theme: "dark",
+            alwaysShowScrollbar: 0
+        });
+
+    }
+
+</script>

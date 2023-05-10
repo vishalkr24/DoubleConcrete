@@ -1,0 +1,122 @@
+﻿<!-- <script src="assets/js/jquery.qrcode.js"></script>
+<script src="assets/js/qrcode.js"></script> -->
+<style>
+    .blueboxqueue {
+        /*background-color: #85ebf0;*/
+        border: 1px solid #85ebf0 !important;
+        padding: 15px !important;
+        /*background: rgba(180, 244, 247, 0.5) !important;*/
+        margin-bottom: 15px;
+    }
+    .queue__room {
+        min-height: 300px;
+    }
+
+
+</style>
+
+<div class="container-fluid ng-scope">
+    <div class="row">
+        <div class="jss3467 main-page">
+            <div class="jss3478">
+                <div class="jss3483">
+                    <div class="jss3477 jss3479"></div>
+                    <div class="jss3477 jss3480"></div>
+                </div>
+                <div class="jss3477 jss3481"></div>
+            </div>
+        </div>
+        <div class="col-lg-12 text-right">
+            <a ui-sref="queueRecords({topicId: topicId})" class="btn btn-danger">Display Screen</a>
+        </div>
+        <div class="col-sm-12">
+            <div class="queue__room row">
+                <div class="queue__wrapper d-flex flex-wrap col-lg-9 justify-content-between">
+                    <div class="queue__item card p-0 flex-fill" ng-repeat="queue in queueFormListDetailsPrimary">
+                        <div class="card-header d-flex justify-content-center align-items-center card-primary">
+                            <h2 class="mb-0 text-white" >{{queue.title}}</h2>
+                        </div>
+                        <div class="card-body">
+                            <!--<p class="big__title">{{queue.title}}</p>-->
+                            <p class="label__txt h3">Current Number</p>
+                            <span class="queueRoom__vals display-4">{{queue.currentposition}}</span>
+                            <p class="label__txt h5">Last Update <span>{{customTime(queue.updated_at)}}</span></p>
+                            <hr class="qRoom__seprator" />
+                            <p class="label__txt h5">Next Number</p>
+                            <span class="queueRoom__vals display-4">{{queue.nextposition}}</span>
+                            <p class="qroom__qr">
+                                <div class="qrQueue"id="qrCode{{queue.formId}}"></div>
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="room__wrapper">
+                    <div class="room__item card text-left" ng-repeat="queue in queueFormListDetailsSecondary" ng-if="queue.listOfServing.length>0">
+                        <div class="card-body">
+                            <h3 class="big__title">{{queue.title}}</h3>
+                            <hr />
+                            <p class="room__value d-flex mb-0 align-items-center pt-5">
+                                <span>Serving</span>
+                                <span class="queueRoom__vals pl-3 h2  flex-fill font-weight-bolder">{{queue.listOfServing}}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div id="myCarousel" class="roomqueue__slider carousel slide carousel-fade" data-ride="carousel" ng-if="advertisementListDetailsUser.length>0">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="{{ad.Id}}" ng-class="{'active':$index==0}" ng-repeat="ad in advertisementListDetailsUser  track by $index"></li>
+              
+                </ol>
+
+                <!-- Wrapper for slides -->
+                <div class="carousel-inner">
+
+                    <div class="carousel-item " ng-class="{'active':$index==0}" ng-repeat="ad in advertisementListDetailsUser  track by $index">
+                        <img src="{{ad.path}}" alt="Ads" class="d-block" height="100">
+                    </div>
+
+
+
+                </div>
+
+                <!--<a class="carousel-control-prev" data-target="#carouselExampleFade" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" data-target="#carouselExampleFade" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>-->
+                <!-- Left and right controls -->
+                <!-- <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+      <span class="fa fa-chevron-left"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="right carousel-control" href="#myCarousel" data-slide="next">
+      <span class="glyphicon glyphicon-chevron-right"></span>
+      <span class="sr-only">Next</span>
+    </a> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script> 
+    setTimeout(function () {
+        console.clear();
+        //alert();
+        let height = $('.jss6.page-content').outerHeight();
+        console.log(height)
+        $('.jss3467.main-page').height(height- 300);
+        console.log($('.jss3467.main-page'))
+    },10000)
+  
+</script>

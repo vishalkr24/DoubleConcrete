@@ -1,0 +1,271 @@
+﻿
+<div class="card panel-default">
+    <!--<div class="card-header">
+        <span id="menuName">Private Group Forms</span>
+        <a ng-click="showTooltipHelpModelPopUp(3)" data-toggle="modal" data-target="#myModal"><span class="fa fa-question-circle"></span></a>
+        <input type="hidden" name="tabulator" value="tabulator-private">
+        <input type="hidden" name="tabulatorStorage" value="private">
+        <a href="javascript:;" class="btn btn-primary user-form-action anchor-action hidden mb-0" onclick="user_form_actions(0);"><i class="fa fa-wrench"></i></a>
+    </div>-->
+    <div class="card-body">
+
+        <div class=" clearfix"></div>
+        <div class="tabulator-section">
+            <div class=" form-inline hidden">
+                <a href="javascript:;" onClick="getFunction('edit_form')" class="btn btn-primary disabled group-actions hidden" title="Edit Form"><i class="fa fa-edit"></i> <span class="action-name">Edit Form</span></a> <a href="javascript:;" onClick="getFunction('delete_form')" class="btn btn-danger disabled group-actions hidden" title="Delete Form"><i class="fa fa-trash"></i> <span class="action-name">Delete Form</span></a> <a href="javascript:;" onClick="getFunction('edit_topic')" class="btn btn-primary hidden disabled" title="Edit Topic"><i class="fa fa-edit"></i> <span class="action-name">Edit Topic</span></a> <a href="javascript:;" onClick="getFunction('delete_topic')" class="btn btn-danger hidden disabled" title="Delete Topic"><i class="fa fa-trash"></i> <span class="action-name">Delete Topic</span></a> <a href="javascript:;" onClick="getFunction('role')" class="btn btn-primary disabled group-actions hidden" title="Add Form Role"><i class="fa fa-user" aria-hidden="true"></i> <span class="action-name">Form Role</span></a> <a href="javascript:;" onClick="getFunction('filter')" class="btn btn-primary disabled group-actions hidden" title="Filter Criteria"><i class="fa fa-filter" aria-hidden="true"></i> <span class="action-name">Filter Criteria</span></a> <a href="javascript:;" onClick="getFunction('summary')" class="btn btn-primary disabled group-actions hidden" title="Summary"><i class="fa fa-th-list"></i> <span class="action-name">Summary</span></a> <a href="javascript:;" onClick="getFunction('clear_records')" class="btn btn-primary disabled group-actions hidden" title="Clear"><i class="fa fa-eraser"></i> <span class="action-name">Clear Records</span></a> <a href="javascript:;" onClick="getFunction('entry_form')" class="btn btn-primary disabled form-actions hidden" title="Entry"><i class="fa fa-plus"></i> <span class="action-name">Entry</span></a> <a href="javascript:;" onClick="getFunction('records_form')" class="btn btn-primary disabled form-actions hidden" title="Records"><i class="fa fa-list-ol" aria-hidden="true"></i> <span class="action-name">Records</span></a>
+            </div>
+
+            <div id="pageActions" class="form-inline pageActions">
+                <form class="d-flex w-100 justify-content-between" id="search-form">
+                    <div class="form-group mb-0 col-xl-6 row">
+                        <label for="staticEmail" class="col-form-label text-left justify-content-start">Default Grouping</label>
+                        <div class="col-sm-6 d-flex justify-content-start">
+                            <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched" id="ddlGroupBy" ng-model="tabulatorConfig.groupBy" name="ddlGroupBy" style=""
+                                    ng-change="onGroupByChange(tabulatorConfig)">
+                                <option value="" selected="selected">No Grouping</option>
+                                <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                    {{f.title}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-fill justify-content-end">
+                        <div class="form-group">
+                            <button ng-click="setDataGroupBy(C, 'applicationTitle')" name="group-rows" class="btn btn-primary applicationTitle"> <span class="show-rating"><i class="fa fa-object-group"></i> <span class="action-name">Group by Folder</span></span> <span class="hide-rating"><i class="fa fa-object-ungroup"></i> <span class="action-name">Remove Application</span></span> </button>
+                            <button ng-click="setDataGroupBy(C,  'groupName')" name="group-rows" class="btn btn-primary groupName"> <span class="show-rating"><i class="fa fa-object-group"></i> <span class="action-name">Group by Group</span></span> <span class="hide-rating"><i class="fa fa-object-ungroup"></i> <span class="action-name">Remove Group</span></span> </button>
+
+
+                            <a class="btn btn-primary"
+                               ng-click="addFormQueueFunc(1)">
+                                <i class="fa fa-plus"></i>
+                                <span class="action-name">Add New Form</span>
+                            </a>
+
+                            <a class="btn btn-primary"
+                               ng-click="addFormQueueFunc(2)" ng-show="specialAccess.showQueue">
+
+                                <i class="fa fa-plus"></i> <span class="action-name">
+                                    Add New Queue
+                                </span>
+                            </a>
+
+
+                            <a ng-click="saveTabulatorLayout('PGF',false)" class="btn btn-success pull-right" data-toggle="tooltip" title="Save Layout">
+                                <i class="fa fa-bookmark"></i>
+                                <span class="action-name">Save Layout</span>
+                            </a>
+
+                            <a class="flat-buttons pageActionsToggleer waves-effect waves-button" onclick="pageActionsToggleer()"><i class="fa fa-chevron-left"></i></a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <table id="privateGroupForm"></table>
+        </div>
+        <div id="menuModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+            <div class="modal-dialog modal-md" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div id="tabs">
+                            <ul class="nav nav-tabs" role="tablist">
+                                <li role="presentation" class="active"><a href="#first" role="tab" data-toggle="tab">Create New Packery Menu</a></li>
+                                <li role="presentation"><a href="#second" role="tab" data-toggle="tab">Add Menuitem in Existing Packery Menu</a></li>
+                            </ul>
+                            <div class="content tab-content">
+                                <div id="first" role="tabpanel" class="tab-pane active row mt-15">
+                                    <form class="col-md-12 form-inline text-center" method="post" action="https://geligulu.com/form-generator/public/index.php/groupPackeryMenu" autocomplete="off">
+                                        <div class="col-sm-12 form-group">
+                                            <input type="text" class="form-control" name="menuName" placeholder="Enter New Menu Name" required="">
+                                            <input type="hidden" name="_token" value="mvkG5VvJXq24dNllxEZeKN9ZRfzv0kLdz9eM5IVn">
+                                            <input type="hidden" name="menu_type" value="new_packery">
+                                            <input type="hidden" name="group_menu_ids" class="group_menu_ids" value="">
+                                            <select name="menuitem_option" class="form-control hidden">
+                                                <option value="form_list">Form list as description</option>
+                                                <option value="member_list">Member list as description</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-primary">Submit</button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div id="second" role="tabpanel" class="tab-pane row mt-15">
+                                    <form class="col-md-12 form-inline text-center" method="post" action="https://geligulu.com/form-generator/public/index.php/groupPackeryMenu" autocomplete="off">
+                                        <div class="col-sm-12 form-group">
+                                            <select class="form-control" name="menuID">
+                                                <option value="">Select</option>
+                                                <option value="578">Main Menu</option>
+                                            </select>
+                                            <select name="menuitem_option" class="form-control hidden">
+                                                <option value="form_list">Form list as description</option>
+                                                <option value="member_list">Member list as description</option>
+                                            </select>
+                                            <input type="hidden" name="menu_type" value="copy_packery">
+                                            <input type="hidden" name="group_menu_ids" class="group_menu_ids" value="">
+                                            <input type="hidden" name="_token" value="mvkG5VvJXq24dNllxEZeKN9ZRfzv0kLdz9eM5IVn">
+                                            <button type="submit" class="btn btn-primary">Submit</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!--<div id="addFormModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title pull-left">Add Form</h4>
+                <button type="button"
+                        class="close pull-right"
+                        aria-label="Close"
+                        data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+
+                    <div class="col-sm-12">
+
+                        <ul class="nav nav-tabs" role="tablist">
+
+                            <li class="nav-item active"><a class="nav-link" data-toggle="tab" data-target="#divQuick" role="tab">Quick Form</a></li>
+
+                            <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divAdvance" role="tab">Advance Form</a></li>
+
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="divQuick" role="tabpanel">
+                                <form class="form-horizontal" id="quickFrm" action="">
+                                    <div class="col-sm-12 form-group">
+                                        <input type="hidden" name="btnType" value="copy_btn" /><input type="hidden" name="copyformId" value="" />
+                                        <div class="col-sm-4"><label class="control-label">Enter Form Name :</label><input type="hidden" name="form_type" value="quick" /></div>
+                                        <div class="col-sm-8"><input type="text" name="form_name" id="frmName" class="form-control"></div>
+                                    </div>
+                                    <div class="col-sm-12 form-group">
+
+                                        <div class="col-sm-4"></div>
+                                        <div class="col-sm-8"><label><input type="checkbox" name="check_value" checked /> Put the Form in \"General Folder\"</label></div>
+                                    </div>
+                                    <div class="col-sm-12 navbar-btn btn-sm text-center">
+
+                                        <button class="btn btn-primary">Create</button> &nbsp;
+                                        <button class="btn btn-warning" data-dismiss="modal">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="tab-pane" id="divAdvance" role="tabpanel">
+
+                                <form class="needs-validation" name="advancedForm" ng-submit="advancedForm.$valid && advancedForm.$dirty && submitAdvanceForm()" novalidate>
+                                    <div class="col-sm-12 form-group">
+                                        <input type="hidden" name="form_type" value="advanced" />
+                                        <div class="col-sm-4">
+                                            <input type="hidden" name="btnType" value="copy_btn" /><input type="hidden" name="copyformId" value="" />
+                                            <label class="control-label">Enter Form Name :</label>
+                                        </div>
+                                        <div class="col-sm-8">
+
+                                            <input type="text" class="form-control" ng-model="topicParamRedirect.formName" name="form_name" id="frmName" required />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 form-group">
+
+                                        <div class="col-sm-4"><label class="control-label">Select Folder :</label></div>
+                                        <div class="col-sm-8">
+                                            <!--<select class="form-control">
+                                                <option value="0">
+                                                    {{ applicationData.applicationTitle }}
+                                                </option>
+
+
+                                            </select>
+
+                                            <select class="form-control" id="dllApplication" ng-model="topicParamRedirect.applicationId"    ng-change="changeAppddl(topicParamRedirect.applicationId)" required>
+                                                <option value="0" selected>
+                                                    --Select Folder--
+                                                </option>
+                                                <option ng-repeat="t in applicationList" value="{{t.applicationId}}">
+                                                    {{ t.applicationTitle }}
+                                                </option>
+                                            </select>
+
+
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 form-group">
+
+                                        <div class="col-sm-4"></div>
+                                        <div class="col-sm-8"><a href="javascript:;"   data-toggle="modal" data-target="#addNewApplication" ng-click="showNewAppDialog()"  ><i class="fa fa-plus"></i> Add Folder</a></div>
+                                    </div>
+                                    <div class="col-sm-12 form-group">
+
+                                        <div class="col-sm-4"><label class="control-label">Select Topic :</label></div>
+                                        <div class="col-sm-8">
+                                            <select class="form-control" id="ddlTopic"
+                                                    ng-model="topicParamRedirect.topicId" required>
+                                                <option value="0">
+                                                    --Select Topic--
+                                                </option>
+                                                <option ng-repeat="t in topicList" value="{{t.topicId}}">
+                                                    {{ t.topicTitle }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 form-group">
+                                        <div class="col-sm-4"></div>
+                                        <div class="col-sm-8">
+                                            <a href="javascript:;" data-toggle="modal" data-target="#addTopicModal" ng-click="showAddTopicDialog()">
+                                                <i class="fa fa-plus"></i> Add New Topic
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-offset-4 col-sm-8 navbar-btn btn-sm">
+                                        <!--<button type="submit" class="btn btn-primary"  ng-disabled="form.$invalid"  >Create</button>&nbsp;
+                                        <button class="btn btn-warning" type="button" aria-label="Close" data-dismiss="modal">Cancel</button>
+
+
+
+                                        <button type="submit"
+                                                ng-disabled="advancedForm.$invalid"
+                                                class="btn btn-primary">
+                                            Create
+                                        </button>
+                                        <button type="button"
+                                                class="btn btn-warning"
+                                                aria-label="Close"
+                                                data-dismiss="modal">
+                                            Cancel
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>-->
+
+
+
+
+
+
+<script type="text/javascript" src="./assets/tabulator/js/tabulator.js"></script>

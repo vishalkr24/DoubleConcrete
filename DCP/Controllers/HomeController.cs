@@ -136,6 +136,31 @@ namespace DCP.Controllers
         }
 
 
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            try
+            {
+                CookieOptions option = new CookieOptions();
+
+                if (Request.Cookies[AllSessionKeys.AuthenticationToken] != null)
+                {
+                    option.Expires = DateTime.Now.AddDays(-1);
+                    Response.Cookies.Append(AllSessionKeys.AuthenticationToken, "", option);
+                }
+
+                HttpContext.Session.Clear();
+                return RedirectToAction("Authenticate", "Home");
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+        }
+
+
+
         public IActionResult Privacy()
         {
             return View();

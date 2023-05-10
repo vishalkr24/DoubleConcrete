@@ -1,0 +1,524 @@
+﻿<script src="newAssets/webixNPM_licensed/kanban_8.3.0_com/codebase/webix/webix.js"></script>
+<script src="newAssets/webixNPM_licensed/kanban_8.3.0_com/codebase/kanban.js"></script>
+<link
+  href="newAssets/webixNPM_licensed/kanban_8.3.0_com/codebase/webix/webix.css"
+  rel="stylesheet"
+/>
+<link href="newAssets/webixNPM_licensed/kanban_8.3.0_com/codebase/kanban.css" rel="stylesheet" />
+<script src="newAssets/webixkanban/common/types.js"></script>
+<link href="newAssets/webixkanban/common/style.css" rel="stylesheet" />
+
+<script src="assets/fullcalendar-scheduler/dist/bootstrap-datetimepicker.js"></script>
+<link
+  href="assets/fullcalendar-scheduler/dist/bootstrap-colorpicker.min.css"
+  rel="stylesheet"
+/>
+<link
+  href="assets/fullcalendar-scheduler/dist/bootstrap-datetimepicker.css"
+  rel="stylesheet"
+/>
+<style>
+  nav[aria-label="breadcrumb"] {
+    position: absolute;
+    top: -40px;
+  }
+
+  .toolbar {
+    background-color: #f8f8f8;
+  }
+
+  .shadow {
+    box-shadow: inset 0 1px 3px #aaa;
+  }
+
+  .webix_message_area {
+    z-index: 1500 !important;
+  }
+
+  .btn-group > .btn-group:not(:first-child) > .btn,
+  .btn-group > .btn:not(:first-child) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    margin-right: 0px;
+  }
+
+  .btn-group > .btn-group:not(:last-child) > .btn,
+  .btn-group > .btn:not(:last-child):not(.dropdown-toggle) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .btn.btn-outline-success {
+    color: #3e246b;
+    border: 1px solid #3e246b;
+    background-color: transparent;
+  }
+
+  .btn.btn-outline-success:hover {
+    background-color: #3e246b !important;
+    color: #fff;
+  }
+
+  .webix_secondary .webix_button {
+    background: #7e3d99;
+    color: #ffffff;
+    border-radius: 4px;
+  }
+
+  .webix_secondary .webix_button:hover {
+    background: rgba(126, 61, 153, 0.85) !important;
+  }
+  /* #kanbanResult{
+        margin:10px;
+    }*/
+  #kanbanResult {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .webix_full_screen.d-flex {
+      flex-direction: column;
+    }
+
+    #kanbanResult {
+      width: 100%;
+    }
+
+    .webix_view div {
+      white-space: nowrap !important;
+      text-overflow: ellipsis !important;
+      overflow: hidden !important;
+    }
+    #pageActions {
+      display: none;
+    }
+    .custom-br {
+        font-size: 14px !important;
+        font-style: italic !important;
+        font-family: Roboto;
+        font-weight: 500;
+        letter-spacing: .2px;
+    }
+    /*.ellipsis {
+        white-space: nowrap !important;
+        text-overflow:ellipsis !important
+    }*/
+  }
+</style>
+<!--<div class="favicon-loader-overlay active" style="">
+    <div class="favicon-loader">
+        <div class="loader-circle"></div>
+        <div class="loader-line-mask">
+            <div class="loader-line"></div>
+        </div>
+    </div>
+</div>-->
+<div class="card card-default">
+    <!--<div class="row">
+        <div class="col-xl-12 table-responsive">
+            <div id="remark-table"></div>
+        </div>
+    </div>-->
+    <div class="row">
+        <div class="content">
+            <div class="breadcrumbUi d-flex flex-wrap">
+                <span class="hidden" id="menuDescription"></span>
+
+                <!--<div class="card-body">-->
+                <div class="col-lg-3 col-md-12 text-md-center text-xl-left mb-2 mb-lg-0">
+                    <div id="fb-rendered-form" class="col-sm-12 col-lg-offset-2 col-lg-8">
+                        <div class="form-group">
+                            <button class="btn btn-primary edit-form pull-right">
+                                Back to Edit Mode
+                            </button>
+                        </div>
+                        <form action="#" class="ng-pristine ng-valid"></form>
+                    </div>
+                    <a ui-sref="userappforms({appId:importFormSettings.applicationId})" style="font-size:14px; font-style:italic"
+                       class="text-muted custom-br">{{importFormSettings.applicationTitle}}></a>
+                    <span class="custom-br" style="font-size:14px; font-style:italic">{{importFormSettings.title}}</span>
+                    <a id="qrCodeNew"
+                       onclick="showQR()"
+                       class="btn btn-primary mb-0 ml-1"
+                       title="QR Code">
+                        <i class="fa fa-qrcode"></i>
+                    </a>
+                </div>
+
+                <div class="col-lg-6 col-md-12 mb-2 mb-lg-0 d-flex align-items justify-content-center">
+                    <ul class="nav nav-pills justify-content-center">
+                        <li class="nav-item ng-scope">
+                            <a class="nav-link active superControls"
+                               ui-sref="records({formId:importFormSettings.formId})">
+                                <!-- Form -->
+                                Data
+                            </a>
+                        </li>
+                        <!--<li class="nav-item"><a class="nav-link  superControls" ui-sref="formEdit({formId: currentFormId})" data-toggle="tab">Edit Form</a></li>
+                                    <li class="nav-item"><a class="nav-link superControls"  ui-sref="formEdit({formId: currentFormId})" data-target="#form-settings" data-toggle="tab">Form Settings</a></li>-->
+                        <li class="nav-item">
+                            <a class="nav-link superControls"
+                               ng-if="(formrole==3||formrole==2 ||importFormSettings.created_by==userDetail.Id)"
+                               ui-sref="formEditAction({formId: currentFormId,tab:0})"
+                               data-toggle="tab">
+                                <!-- Edit -->
+                                Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link superControls"
+                               ng-if="(formrole==3||formrole==2 ||importFormSettings.created_by==userDetail.Id)"
+                               ui-sref="formEditAction({formId: currentFormId,tab:1})"
+                               data-target="#form-settings"
+                               data-toggle="tab">
+                                <!-- Form  -->
+                                Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-12 text-md-center text-xl-right">
+                    <div class="btn-group d-inline-flex"
+                         role="group"
+                         aria-label="Basic example">
+                        <button type="button"
+                                class="btn btn-outline-success mb-0"
+                                ui-sref="records({formId: currentFormId})"
+                                ng-click="clearTab()">
+                            <i class="fa fa-table" aria-hidden="true"> </i>
+                            <span class="action-name">Table View </span>
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-outline-success mb-0"
+                                ui-sref="CalenderRecords({formId:currentFormId})"
+                                ng-show="importFormSettings.currentFormType==1">
+                            <i class="fa fa-calendar" aria-hidden="true"> </i>
+                            <span class="action-name">Calendar</span>
+                        </button>
+                        <button type="button" class="btn btn-success mb-0">
+                            <i class="fa fa-columns" aria-hidden="true"> </i>
+                            <span class="action-name">Kanban Board</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="row" ng-if="!isHomePage && !isDisplayScreen && formrecordPage">
+          <div class="col-xl-12">
+              <nav aria-label="breadcrumb">
+                  <div ncy-breadcrumb ng-if="isLoginPage"></div>
+              </nav>
+          </div>
+      </div> -->
+    <div class="card-header p-0">
+        <input type="hidden" value="0" id="FormTypeStatus" />
+
+        <!--{{importFormSettings.title}}-->
+        <!--<small>
+                ({{(formDetailsDataInfo.applicationTitle==formDetailsDataInfo.title)?'*':formDetailsDataInfo.applicationTitle}},
+                {{(formDetailsDataInfo.topicTitle==formDetailsDataInfo.title)?'*':formDetailsDataInfo.topicTitle}})
+            </small>-->
+        <!--<a ng-click="gotoInformationPage()" ng-show="InformationLink.isAllow!='tru' && formDetailsDataInfo.informationFormID!=0" style="vertical-align: middle;" title="Show information page"><i class="fa fa-question-circle" aria-hidden="true"></i></a>-->
+
+        <input type="hidden" name="tabulator" value="records" />
+
+        <!--<a href="/" class="btn btn-primary pull-left redirectMenuPage" title="Home"><i class="fa fa-home"></i></a>
+            <a href="#/chat/summary" class="btn btn-primary pull-left chatSummary" title="Chat"><i class="fa fa-commenting"></i></a>-->
+        <!-- <a id="qrCodeNew" onclick="showQR()" class="btn btn-primary pull-left" title="QR Code"><i class="fa fa-qrcode"></i></a> -->
+        <!--<a href="javascript:;" class="pull-left hide-page-actions ml-10" title="Hide Page Actions"><i class="fa fa-chevron-left"></i></a>-->
+        <div class="d-flex">
+            <button class="btn-collapsible btn btn-primary mt-2 mb-0">
+                <i class="fa fa-chevron-down fa-lg"></i>
+            </button>
+        </div>
+    </div>
+    <div class="card-body mp-0 pb-0 mp-2">
+        <div id="pageActions" class="">
+            <div class="row">
+                <div class="col text-left d-flex kanban-filter">
+                    <div class="mr-1 d-lg-flex align-items-center mmb-2"   ng-show="(formrole==3||formrole==2 ||importFormSettings.created_by==userDetail.Id)">
+                        <label class="pr-2 mb-0">
+                            Select Column:
+                        </label>
+                        <select style="max-width: 100px;"
+                                class="form-control"
+                                ng-model="fieldName"
+                                ng-change="changeKanbanControl(fieldName)">
+                            <option value="{{f.fieldName}}"
+                                    ng-repeat="f in K_Controllist"
+                                    ng-selected="f.fieldName==fieldName">
+                                {{f.fieldLabel}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group mr-1 mmb-2" ng-if="datebtn=='1'">
+                        <label class="pr-2" for="filter-field">
+                            Select date:
+                        </label>
+                        <div class="input-group">
+                            <input name="start"
+                                   class="form-control"
+                                   id="datecontrol"
+                                   type="text"
+                                   placeholder=""
+                                   value=""
+                                   style="width: 50%;" />
+                        </div>
+                    </div>
+                    <form class="form-inline" id="search-form">
+                        <div class="form-group mr-1">
+                            <label class="pr-2" for="filter-field">
+                                Field:
+                            </label>
+                            <select id="filter-field"
+                                    style="max-width: 100px;"
+                                    class="form-control"
+                                    ng-model="filterBy.fieldByRecord">
+                                <option></option>
+                                <option value="{{f.fieldName}}"
+                                        ng-repeat="f in filterFieldsList">
+                                    {{f.fieldLabel}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group mr-1">
+                            <label for="filter-type" class="pr-2">
+                                Type:
+                            </label>
+                            <select id="filter-type"
+                                    style="max-width: 150px;"
+                                    ng-model="filterBy.filterByType"
+                                    class="form-control">
+                                <option></option>
+                                <option value="=">
+                                    =
+                                </option>
+                                <option value="<">
+                                    &lt;
+                                </option>
+                                <option value="<=">
+                                    &lt;=
+                                </option>
+                                <option value=">">
+                                    &gt;
+                                </option>
+                                <option value=">=">
+                                    &gt;=
+                                </option>
+                                <option value="!=">
+                                    !=
+                                </option>
+                                <option value="like">
+                                    like
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group mr-1">
+                            <label for="filter-value" class="pr-2">
+                                Value:
+                            </label>
+                            <div class="input-group">
+                                <input type="text"
+                                       class="form-control"
+                                       id="filter-value"
+                                       ng-model="filterBy.filterByValue"
+                                       placeholder="Value to filter"
+                                       style="width: 155px;" />
+                                <span class="input-group-append">
+                                    <button class="btn btn-primary"
+                                            ng-click="onFilterFieldByChange()"
+                                            type="button">
+                                        <i class="fa fa-search" aria-hidden="true"> </i> Search
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mr-1">
+                            <button type="button"
+                                    id="filter-clear"
+                                    class="btn btn-primary"
+                                    ng-click="clearFilter()">
+                                <i class="fa fa-eraser" aria-hidden="true"> </i> Clear Filter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-auto text-right btnalign">
+                    <div class="form-group mr-1">
+                        <button type="button"
+                                id="filter-clear"
+                                class="btn btn-primary"
+                                ng-click="getKanbanHistory()">
+                            <i class="fa fa-table" aria-hidden="true"> </i> History
+                        </button>
+                    </div>
+                </div>
+                <!-- <div class="col-auto text-right btnalign"> -->
+                <!--<div class="btn-group d-inline-flex" role="group" aria-label="Basic example" ng-if="Is_Kanban_Status==true && basicCalendar_active==false">
+                        <button type="button" class="btn btn-success" ui-sref="kanban({formId:currentFormId})">
+                            <i class="fa fa-columns" aria-hidden="true">
+                            </i> <span class="action-name">Kanban Board</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-success" ng-click="clearTab()">
+                            <i class="fa fa-table" aria-hidden="true">
+                            </i> <span class="action-name">Table View</span>
+                        </button>
+                    </div>
+                    <div class="btn-group d-inline-flex" role="group" aria-label="Basic example" ng-if="Is_Kanban_Status==false && basicCalendar_active==true">
+                        <button type="button" class="btn btn-outline-success" ui-sref="basiccalendar({formId:currentFormId})">
+                            <i class="fa fa-calendar" aria-hidden="true">
+                            </i> <span class="action-name">Calendar</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-success" ng-click="clearTab()">
+                            <i class="fa fa-table" aria-hidden="true">
+                            </i> <span class="action-name">Table View</span>
+                        </button>
+                    </div>-->
+                <!--<div class="btn-group d-inline-flex" role="group" aria-label="Basic example" ng-if="Is_Kanban_Status==true && basicCalendar_active==true">
+                        <button type="button" class="btn btn-success" ui-sref="kanban({formId:currentFormId})">
+                            <i class="fa fa-columns" aria-hidden="true">
+                            </i> <span class="action-name">Kanban Board</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-success" ui-sref="basiccalendar({formId:currentFormId})">
+                            <i class="fa fa-calendar" aria-hidden="true">
+                            </i> <span class="action-name">Calendar</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-success" ng-click="clearTab()">
+                            <i class="fa fa-table" aria-hidden="true">
+                            </i> <span class="action-name">Table View</span>
+                        </button>
+                    </div>-->
+                <!-- </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+<div class="webix_full_screen d-flex justify-content-between">
+  <button
+    class="btn btn-primary"
+    title="Previous"
+    ng-show="datebtn=='1'"
+    ng-click="getRecordforWeek('lastweek',kDateField)"
+  >
+    <i class="fa fa-chevron-left fa-lg"> </i>
+  </button>
+
+  <div id="kanbanResult"></div>
+
+  <button
+    class="btn btn-primary"
+    title="Next"
+    ng-show="datebtn=='1'"
+    ng-click="getRecordforWeek('nextweek',kDateField)"
+  >
+    <i class="fa fa-chevron-right fa-lg"> </i>
+  </button>
+</div>
+
+<script id="tabulatorModal.html" type="text/ng-template">
+
+    <div id="tabulatorModal">
+
+        <div class="modal-body">
+            <input type="hidden" name="formID" />
+            <input type="hidden" name="modal-one-to-many" value="0" />
+            <input type="hidden" name="tabulator-id" />
+            <input type="hidden" name="modal-field-map" />
+
+            <div class="tabulator-section">
+                <div id="form-table"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+        </div>
+    </div>
+</script>
+<script>
+  $(document).ready(function () {
+    //var interval_id = setInterval(function () {
+    //    if ($('.webix_view').length) {
+    //        $('.webix_accordionitem_label').addClass('ellipsis');
+    //        $('.favicon-loader-overlay.active').removeClass('active');
+    //        colorMe();
+    //        clearInterval(interval_id);
+    //    }
+    //}, 200);
+    //var interval_id2 = setInterval(function () {
+    //    if ($('.webix_accordionitem').length) {
+    //        console.log('ite found');
+    //        colorItem();
+    //        clearInterval(interval_id2);
+    //    }
+    //}, 300);
+
+    var colors = [
+      "#A23A8C",
+      "#AD8EFC",
+      "#2B2F7C",
+      "#DE338B",
+      "#14B2C7",
+      "#E27321",
+    ];
+    var count = 0;
+    function colorMe() {
+      $("body")
+        .find(".webix_accordionitem_header")
+        .each(function () {
+          var index = $("body").find(".webix_accordionitem_header").index(this);
+          var i = (index + count) % colors.length;
+          $(this).css("background-color", colors[i]);
+
+          $(this).find(".webix_accordionitem_label").css("color", "white");
+        });
+      count++;
+    }
+  });
+</script>
+<div
+  id="galleryModal"
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myLargeModalLabel"
+>
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="jss3726" ng-include="'bg-svg.html'"></div>
+      <div class="modal-header">
+        <h4 class="modal-title"></h4>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  $(".btn-collapsible").on("click", function () {
+    $(this).children("i").toggleClass("right");
+    if ($(this).children("i").is(".right")) {
+      $("#pageActions").slideDown();
+    } else {
+      $("#pageActions").slideUp();
+    }
+  });
+</script>

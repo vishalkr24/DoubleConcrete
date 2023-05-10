@@ -50,10 +50,40 @@ a {
 
 /* Header */
 
+/*custome*/
+.logo-bar {
+    width: 20%;
+    float: left;    
+    height: 60px;
+}
+.logo-bar-inner {
+    width: 100%;
+    float: left;
+	display: flex;
+}
+.logo-bar-inner .toggle-icon {
+    width: 10%;
+    float: left;
+    line-height: 50px;
+    margin-right: 10px;
+}
+
+.logo-bar-inner .logo {
+    width: 100%;
+    float: left;
+	min-width: 319px;
+}
+.logo-bar-inner .logo img.logo-icon {
+    width: 100%;
+    height: 55px;
+    padding: 7px 0px 7px;
+}
+/*end*/
+
 .top-header .navbar{
     position: fixed;
     top: 0;
-    left: 260px;
+    left: 0px;
     right: 0;
     background-color: #f7f8fa;
     border-bottom: 1px solid #e2e3e4;
@@ -392,16 +422,16 @@ a {
 /* footer */
 
 .footer {
-    position: absolute;
-    left: 260px;
-    right: 0;
-    bottom: 0;
-    padding: 0.7rem;
-    color: #484444;
-    background-color: #f7f8fa;
-    border-top: 1px solid #e2e3e4;
-    text-align: center;
-    transition: .3s all;
+	position: absolute;
+	left: 260px;
+	right: 0;
+	bottom: -743px;
+	padding: 0.7rem;
+	color: #484444;
+	background-color: #f7f8fa;
+	border-top: 1px solid #e2e3e4;
+	text-align: center;
+	transition: .3s all;
 }
 
 
@@ -409,7 +439,7 @@ a {
 
 .sidebar-wrapper {
     position: fixed;
-    top: 0;
+    top: 60px;
     left: 0;
     width: 260px;
     height: 100%;
@@ -427,7 +457,7 @@ a {
     display: flex;
     align-items: center;
     position: fixed;
-    top: 0;
+    top: 60px;
     bottom: 0;
     padding: 0 15px;
     z-index: 5;
@@ -447,13 +477,13 @@ a {
     margin-left: 10px;
     margin-bottom: 0;
     letter-spacing: 1px;
-    color: #3461ff;
+    color: #2e2d7a;
 }
 
 .toggle-icon {
     font-size: 26px;
     cursor: pointer;
-    color: #3461ff;
+    color: #2e2d7a;
 }
 
 
@@ -470,7 +500,7 @@ a {
 	display: -ms-flexbox;
 	display: flex;
 	padding: 10px;
-	margin-top: 60px;
+	margin-top: 0px;
 	-webkit-box-orient: vertical;
 	-webkit-box-direction: normal;
 	-ms-flex-direction: column;
@@ -555,10 +585,10 @@ a {
 .sidebar-wrapper .metismenu a:active,
 .sidebar-wrapper .metismenu a:focus,
 .sidebar-wrapper .metismenu a:hover {
-	color: #3461ff;
+	color: #2e2d7a;
 	text-decoration: none;
 	background-color: rgb(255 255 255);
-    border-left: 4px solid #3461ff;
+    border-left: 4px solid #2e2d7a;
     box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 8%);
 }
 
@@ -610,7 +640,7 @@ a {
 	}
 	.wrapper.toggled:not(.sidebar-hovered) .sidebar-wrapper .metismenu a {
 		justify-content: center;
-		border-left: 0px solid #3461ff;
+		border-left: 0px solid #2e2d7a;
 	}
 	.wrapper.toggled:not(.sidebar-hovered) .sidebar-wrapper .metismenu .menu-title {
 		display: none
@@ -635,7 +665,7 @@ a {
 
 
 .wrapper.toggled .top-header .navbar {
-	left: 70px
+	left: 0px
 }
 
 .wrapper.toggled .page-content {
@@ -718,7 +748,7 @@ a {
 
 .fm-menu .list-group a:hover {
 	background-color: rgb(52 97 255 / 15%);
-	color: #3461ff;
+	color: #2e2d7a;
 	transition: all .2s ease-out
 }
 
@@ -1641,7 +1671,9 @@ a {
 
 
   @media screen and (max-width:1024px) {
-      
+      .logo-bar{
+      	display: none;
+      }
     
     .sidebar-wrapper {
     
@@ -1804,7 +1836,7 @@ a {
 .top-header .navbar .mobile-toggle-icon,
 .top-header .navbar .search-toggle-icon {
 
-	display: block;
+	display: contents;
 
 }
 

@@ -1,0 +1,225 @@
+﻿<!--<meta name="google-signin-client_id" content="770391506862-0vttnfk2anil09qe9ba7dbijt1lh10t2.apps.googleusercontent.com">-->
+<style type="text/css">
+    .container.container-cs {
+        width: 100%;
+        max-width: 850px !important;
+    }
+
+    section.container-fluid {
+        margin-left: 0px;
+    }
+
+    .container-fluid .card-header.purple-bg {
+        background: #3e246b !important;
+    }
+
+    .container-fluid .card-body {
+        height: auto;
+        /*background: #f7f4ff;*/
+    }
+
+    .container-fluid .card {
+        border: 1px solid #e9e7ee;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        setTimeout(function () {
+            bootbox.hideAll();
+        },500)
+       
+        
+    });
+</script>
+
+<section id="home" class="logPage">
+    <div class="jss3467 log-page">
+        <div class="jss3478">
+            <div class="jss3483">
+                <div class="jss3477 jss3479"></div>
+                <div class="jss3477 jss3480"></div>
+            </div>
+            <div class="jss3477 jss3481"></div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+
+        <div class="wrap">
+
+            <div class="row">
+                <div class="col-xl-4 offset-xl-4 col-md-8 offset-md-2 mt-10">
+                    <div class="card panel-default">
+
+                        <div class="card-header  text-center"><h3 class="mt-2">{{translation.LOGIN}}</h3></div>
+                        <div class="card-body text-left position-relative">
+                            <div class="jss3726" ng-include="'bg-svg.html'">
+                                <!--<svg fill="#cccccc">
+                                    <use xlink:href="./assets/images/svg/deco-med-bg.svg#main">
+                                    </use>
+                                    <g id="main">
+                                        <path id="Rectangle" d="M1280,925c-133.8-192.4-264-288.5-390.5-288.5c-189.8,0-387.2,389.8-606.5,268   C136.8,823.2,42.5,750.6,0,686.5V81c114.5,99.3,229.7,148.9,345.8,148.9c174.1,0,228.2-332.1,454.9-198   C951.8,121.3,1118.6,137.7,1301,81L1280,925z"></path>
+                                    </g>
+                                </svg>-->
+                            </div>
+
+                            <!--<div class="alert alert-danger" ng-show="QRlogout.anonymous">
+                                    Entry updated.. You have been logout. Your temperary user name is : {{QRlogout.tempUserId}}
+                                </div>-->
+                            <form class="form-horizontal needs-validation" novalidate role="form" id="loginForm" name="loginForm">
+                                <div class="col-sm-12">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="form-group row">
+                                                <label class="col-form-label">{{translation.USERNAME_EMAIL_PHONE}}</label>
+
+                                                <input type="text" class="form-control" name="email" ng-model="loginParam.username" required="required" autocomplete="disabled">
+
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-form-label">{{translation.PASSWORD}}</label>
+
+                                                <input type="password" class="form-control" name="password" ng-model="loginParam.password" required="required" autocomplete="disabled">
+
+
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group ">
+                                                <div class="d-flex justify-content-between flex-wrap">
+                                                    <div class="custom-checkbox">
+                                                        <input type="checkbox" id="rememberLogin" ng-model="loginParam.isRememberPassword" name="remember">
+                                                        <label for="rememberLogin"> {{translation.Remember_Me}} </label>
+                                                    </div>
+                                                    <div class="">
+                                                        <a ui-sref="forgotpassword" class="textLightPurple" style="margin-left:10px;">{{translation.Forgot_Your_Password}}?</a>
+                                                    </div>
+                                                </div>                                                                      
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <div class="">
+                                                    <button type="submit" class="btn btn-primary"><i class="fa fa-sign-in-alt" aria-hidden="true"></i> {{translation.Login}}</button>
+                                                    <!--<a ui-sref="forgotpassword" style="margin-left:10px;"><strong>Forgot Your Password?</strong></a>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="section-spacer clearfix">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><div class="spacer-border"></div></td>
+                                                            <td class="spacer-bordertext" style="width: 50%">
+                                                                {{translation.OR_LOGIN_USING}}
+
+
+                                                            </td>
+                                                            <td><div class="spacer-border"></div></td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group row">
+                                                <div class="col-sm-12 text-center">
+                                                    <!--<button type="button" >Facebook</button>-->
+                                                    <button type="button" class="btn btn-primary btn-large" data-ng-click="checkLoginState()">{{translation.Login_with_Facebook}}</button>
+
+
+
+                                                    <!--<fb:login-button id="fb_login" scope="public_profile,email" onlogin="checkLoginState();" class="fb-login-button" data-size="medium" data-show-faces="true" data-auto-logout-link="false" data-use-continue-as="false">
+                                                    </fb:login-button>-->
+                                                    <div id="my-signin2" class="g-signin2" style="margin-left: 5px; display: inline-block;    vertical-align: -5px;" data-onsuccess="onSuccess" ng-click="renderButton()"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>
+
+
+<script src="https://apis.google.com/js/platform.js" async defer></script>
+
+
+
+<!--<script>
+    // This is called with the results from from FB.getLoginStatus().
+
+    function checkLoginState() {
+        alert('Hi')
+        FB.getLoginStatus(function (response) {
+            statusChangeCallback(response);
+        });
+    }
+    function statusChangeCallback(response) {
+        if (response.status === 'connected') {
+            // Logged into your app and Facebook.
+            testAPI();
+        }
+    }
+    function fbLogoutUser() {
+        FB.getLoginStatus(function (response) {
+            if (response && response.status === 'connected') {
+                FB.logout(function (response) {
+                    document.location.reload();
+                });
+            }
+        });
+    }
+    // Here we run a very simple test of the Graph API after login is
+    // successful.  See statusChangeCallback() for when this call is made.
+    function testAPI() {
+
+        FB.api('/me?fields=name,email,gender', function (response) {
+            if (response) {
+                var param = {};
+                param.name = response.name;
+                param.email = response.email;
+                param.GPlus_id = response.id;
+                param.action = 2;
+                if (response.id.length) {
+                    $.ajax({
+                        url: "http://localhost:55106/api/FormAPI/Login",
+                       // url: "http://geligulu.augursapps.com/api/FormAPI",
+                        data: param,
+                        method: "POST",
+                        success: function (data) {
+                            //  data = $.parseJSON(data);
+                            //console.log(data);
+                            if (data) {
+                                localStorage.setItem("detail", JSON.stringify(data));
+                                window.location.reload();
+                            }
+
+                        }
+                    });
+                }
+                //$.ajax({
+                //    url: "{{url('FBLogin')}}",
+                //    data: response,
+                //    success: function (data) {
+                //        data = $.parseJSON(data);
+                //        console.log('dsad_', data);
+                //        if (data.paid) {
+                //            window.location.reload();
+                //        }
+                //    }
+                //});
+            }
+        });
+    }
+</script>-->

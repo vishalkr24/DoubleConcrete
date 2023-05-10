@@ -1,0 +1,316 @@
+﻿<!--<script src="https://js.stripe.com/v3/"></script>-->
+<!--<script type="text/javascript" src="https://js.stripe.com/v2/"></script>-->
+ <style>
+     .update-plan{
+         max-height: calc(100vh - 200px);
+     }
+ </style>
+<div class="card panel-default">
+    <!--<div class="card-header">
+        <span id="menuName">Tasklist</span>
+        <a ng-click="showTooltipHelpModelPopUp(14)" data-toggle="modal" data-target="#myModal"><span class="fa fa-question-circle"></span></a>
+
+    </div>-->
+    <div class="card-body">
+        <div id="pageActions" class="form-inline pageActions">
+            <form class="d-flex w-100 justify-content-between" id="search-form">
+                <div class="form-group mb-0">
+                    <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                    <div class="col-sm-6 text-left">
+                        <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched"
+                                id="ddlGroupBy"
+                                ng-model="tabulatorConfig.groupBy"
+                                name="ddlGroupBy"
+                                ng-change="onGroupByChange(tabulatorConfig)">
+                            <option value="" selected="selected">
+                                No Grouping
+                            </option>
+                            <option value="{{f.field}}"
+                                    ng-repeat="f in filterFieldsList">
+                                {{f.title}}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex flex-fill justify-content-end">
+                    <div class="form-group">
+                        <a ng-click="saveTabulatorLayout('topicList',false)" class="btn btn-success pull-right" data-toggle="tooltip" title="Save Layout">
+                                                    <i class="fa fa-bookmark"></i>
+                                                    <span class="action-name">Save Layout</span>
+                                                </a>
+                                                <a class="flat-buttons pageActionsToggleer float-right" onclick="pageActionsToggleer()"><i class="fa fa-chevron-left"></i></a>
+                        
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="tabulator-section">
+            <div id="tabulator-d"></div>
+        </div>
+    </div>
+    <!--<div>
+
+
+        <button class="googleContactsButton">Get my contacts</button>
+
+    </div>-->
+
+    <div id="menuModal"
+         class="modal fade"
+         tabindex="-1"
+         role="dialog"
+         aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-md" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div id="tabs">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li role="presentation" class="active">
+                                <a href="#first" role="tab" data-toggle="tab">Create New Packery Menu</a>
+                            </li>
+                            <li role="presentation">
+                                <a href="#second" role="tab" data-toggle="tab">Add Menuitem in Existing Packery Menu</a>
+                            </li>
+                        </ul>
+                        <div class="content tab-content">
+                            <div id="first"
+                                 role="tabpanel"
+                                 class="tab-pane active row mt-15">
+                                <form class="col-md-12 form-inline text-center"
+                                      method="post"
+                                      action=""
+                                      autocomplete="off">
+                                    <div class="col-sm-12 form-group">
+                                        <input type="text"
+                                               class="form-control"
+                                               name="menuName"
+                                               placeholder="Enter New Menu Name"
+                                               required="" />
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="" />
+                                        <input type="hidden"
+                                               name="menu_type"
+                                               value="new_packery" />
+                                        <input type="hidden"
+                                               name="group_menu_ids"
+                                               class="group_menu_ids"
+                                               value="" />
+                                        <select name="menuitem_option"
+                                                class="form-control hidden">
+                                            <option value="form_list" selected>
+                                                Form list as
+                                                description
+                                            </option>
+                                            <option value="member_list">
+                                                Member list as
+                                                description
+                                            </option>
+                                        </select>
+                                        <button type="submit"
+                                                class="btn btn-primary">
+                                            Submit
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div id="second"
+                                 role="tabpanel"
+                                 class="tab-pane row mt-15">
+                                <form class="col-md-12 form-inline text-center"
+                                      method="post"
+                                      action=""
+                                      autocomplete="off">
+                                    <div class="col-sm-12 form-group">
+                                        <select class="form-control"
+                                                name="menuID">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <select name="menuitem_option"
+                                                class="form-control hidden">
+                                            <option value="form_list" selected>
+                                                Form list as
+                                                description
+                                            </option>
+                                            <option value="member_list">
+                                                Member list as
+                                                description
+                                            </option>
+                                        </select>
+                                        <input type="hidden"
+                                               name="menu_type"
+                                               value="copy_packery" />
+                                        <input type="hidden"
+                                               name="group_menu_ids"
+                                               class="group_menu_ids"
+                                               value="" />
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="" />
+                                        <button type="submit"
+                                                class="btn btn-primary">
+                                            Submit
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script id="chooseplan.html" type="text/ng-template">
+    <div class="table-responsive update-plan">
+        <table class="table table-bordered table-striped">
+            <thead id="myHeader">
+                <tr>
+                    <th scope="col">Plan</th>
+                    <th scope="col">No of Records/Month</th>
+                    <th scope="col">Price/Month</th>
+                    <th scope="col">No of Records/Year</th>
+                    <th scope="col">Price/Year</th>
+                    <th scope="col">Retention Period</th>
+                    <th scope="col">Retention Type</th>
+                    <th scope="col">Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="row in  allplan">
+                    <td>{{row.SubscriptionTitle}}</td>
+                    <td>{{row.NoOfRecords}}</td>
+                    <td>{{row.PerMonthPrice}}</td>
+                    <td>{{row.NoOfRecordsPerYear}}</td>
+                    <td>{{row.PerYearPrice}}</td>
+                    <td>{{row.RetentionCount}}</td>
+                    <td>{{row.RetentionType}}</td>
+                    <td class="pt-2">
+
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <a class="nav-item nav-link active" id="nav-home-tab"
+                                   data-toggle="tab" data-target="#nav-home" role="tab" aria-controls="nav-home"
+                                   aria-selected="true">PayPal</a>
+                                <!--<a class="nav-item nav-link" id="nav-profile-tab" data-toggle="tab"
+                                   data-target="#nav-profile" role="tab" aria-controls="nav-profile" aria-selected="false">Stripe</a>-->
+                            </div>
+                        </nav>
+                        <div class="tab-content" id="nav-tabContent">
+                            <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                <div class="d-block mt-3">
+                                    <div class="col-auto form-inline pl-0 mb-2">
+                                        <strong class="mr-2">Pay:</strong>
+                                        <div class="radio mr-1">
+                                            <label><input type="radio" ng-model='ptype' ng-value='"Monthly"' name="rdoResult">&nbsp;Monthly</label>
+                                        </div>
+                                        <div class="radio mr-1">
+                                            <label><input type="radio" ng-model='ptype' ng-value='"Yearly"' name="rdoResult">&nbsp;Yearly</label>
+                                        </div>
+                                    </div>
+
+                                    <a class="btn btn-primary btn-sm mb-2" ng-click="choosePlan(row,ptype)"
+                                       data-plan="{{row.Id}}" data-amount="{{row.PricePerMonth}}">
+                                        Pay Using Paypal
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                                <!--<form class="mt-2 w-auto" stripe-form="stripeCallback" name="form">
+                                    <input class="mb-2 form-control-sm" ng-model="number" placeholder="Card Number" payments-format="card"
+                                           payments-validate="card" name="card" />
+                                    <input class="mb-2 form-control-sm" ng-model="expiry" placeholder="Expiration" payments-format="expiry"
+                                           payments-validate="expiry" name="expiry" />
+                                    <input class="mb-2 form-control-sm" ng-model="cvc" placeholder="CVC" payments-format="cvc"
+                                           payments-validate="cvc" name="cvc" />
+                                    <input class="mb-2 form-control-sm" ng-model="amount" placeholder="amount" payments-format="amount"
+                                           payments-validate="amount" name="amount" />
+                                    <div class="d-block">
+                                        <button class="btn btn-sm btn-primary" type="submit">
+                                            Pay using Stripe
+                                        </button>
+                                    </div>
+                                </form>-->
+
+                            </div>
+                        </div>
+
+
+
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+
+
+    </div>
+</script>
+<script type="text/javascript"
+        src="./assets/tabulator/js/tabulator.js"></script>
+<script type="text/javascript">
+    var clientId =
+        "694152800166-p9qkid8opr34mulu473ljorccv6g5b8q.apps.googleusercontent.com";
+    var apiKey = "AIzaSyCQez7xBrhk9bOzeAbSMybuRfn3l2i0e8I";
+    var scopes = "https://www.googleapis.com/auth/contacts.readonly";
+    var redirect_uri = "http://localhost:55106/contactlist";
+
+    $(document).on("click", ".googleContactsButton", function () {
+        gapi.client.setApiKey(apiKey);
+        window.setTimeout(authorize);
+    });
+
+    function authorize() {
+        //  alert('in authorised');
+        gapi.auth.authorize(
+            { client_id: clientId, scope: scopes, immediate: false },
+            handleAuthorization
+        );
+    }
+
+    function handleAuthorization(authorizationResult) {
+        if (authorizationResult && !authorizationResult.error) {
+            alert("in handle" + authorizationResult.access_token);
+
+            $.get(
+                "https://www.google.com/m8/feeds/contacts/default/thin?alt=json&access_token=" +
+                authorizationResult.access_token +
+                "&max-results=500&v=3.0",
+                function (response) {
+                    //process the response here
+                    console.log(response);
+                }
+            );
+        } else {
+            console.log(authorizationResult);
+        }
+    }
+</script>
+<script src="https://apis.google.com/js/client.js"></script>
+
+<!--<div ng-if="form.card.$invalid">
+    Error: invalid card number!
+</div>
+<div ng-if="form.expiry.$invalid">
+    Error: invalid expiration date!
+</div>
+<div ng-if="form.cvc.$invalid">
+    Error: invalid CVC!
+</div>-->
+
+<!-- Angular, stripe -->
+<!--<script type="text/javascript" src="https://js.stripe.com/v2/"></script>-->
+<!-- angular-payments library - you probably want to install it through either bower or npm -->
+<script src="http://cdn.rawgit.com/laurihy/angular-payments/2472bc9befa256780d106a8e53a9dea12b7341ed/lib/angular-payments.js"></script>
+
+<!-- our code -->
+<!--<script src="Scripts/step3.js"></script>-->

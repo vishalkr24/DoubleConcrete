@@ -1,0 +1,52 @@
+﻿
+
+<div class="card card-default">
+
+    <div class="card-body">
+        <div id="pageActions" class="form-inline pageActions">
+            <form class="d-flex w-100 justify-content-between" id="search-form">
+                <div class="form-group mb-0">
+                    <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                    <div class="col-sm-6">
+                        <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched" id="ddlGroupBy" ng-model="tabulatorConfig.groupBy" name="ddlGroupBy" style=""
+                                ng-change="onGroupByChange(tabulatorConfig)">
+                            <option value="" selected="selected">No Grouping</option>
+                            <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                {{f.title}}
+                            </option>
+                        </select>
+
+                    </div>
+
+
+                </div>
+                <div class="d-flex flex-fill justify-content-end">
+                    <div class="form-group mb-0">
+
+                        <a ng-click="saveTabulatorLayout('subscriptiontabulator',false)" class="btn btn-success " data-toggle="tooltip" title="Save Layout">
+                            <i class="fa fa-bookmark"></i>
+                            <span class="action-name">Save Layout</span>
+                        </a>
+                        <a class="flat-buttons pageActionsToggleer" onclick="pageActionsToggleer()"><i class="fa fa-chevron-left"></i></a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+        <div class="form-group">
+            <div class="tabulator-section">
+                <div id="subscriptiontabulator">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="myModal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+       
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="./assets/tabulator/js/tabulator.js"></script>

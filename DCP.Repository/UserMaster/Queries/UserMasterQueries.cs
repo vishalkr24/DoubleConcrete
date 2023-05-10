@@ -5,9 +5,12 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics.Metrics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace DCP.Repository.UserMaster.Queries
 {
@@ -143,14 +146,25 @@ namespace DCP.Repository.UserMaster.Queries
         {
             using (SqlConnection db = new SqlConnection(_configuration.GetConnectionString("DatabaseConnection")))
             {
-                 db.Open();
-                var Parameters = new DynamicParameters();
-                Parameters.Add("@formID", "208484");
-                Parameters.Add("@Columnsname", "*");
-                Parameters.Add("@WhererCondition", "UserName='" + username + "'");
+                string sql = "select u.Id,u.UserName,u.FirstName,u.LastName,u.EmailId,u.PasswordHash,u.MobileNo,u.Status,u.RoleId,R.RoleName from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.RoleId=R.Id where u.UserName=@UserName";
+                var parameters = new DynamicParameters();
+                parameters.Add("@UserName", username);
+                db.Open();
                 CommonUserDetailsViewModel data = new CommonUserDetailsViewModel();
-                data = db.QueryFirstOrDefault<CommonUserDetailsViewModel>("Sp_GetFormTableDataDCP", Parameters, commandTimeout: queryTimeoutInSeconds, commandType: CommandType.StoredProcedure);
+                data=db.QueryFirstOrDefault<CommonUserDetailsViewModel>(sql, parameters);                
                 return data;
+
+
+
+
+                //db.Open();
+                //var Parameters = new DynamicParameters();
+                //Parameters.Add("@formID", "208484");
+                //Parameters.Add("@Columnsname", "*");
+                //Parameters.Add("@WhererCondition", "UserName='" + username + "'");
+                //CommonUserDetailsViewModel data = new CommonUserDetailsViewModel();
+                //data = db.QueryFirstOrDefault<CommonUserDetailsViewModel>("Sp_GetFormTableDataDCP", Parameters, commandTimeout: queryTimeoutInSeconds, commandType: CommandType.StoredProcedure);
+                //return data;
             }
         }
 
