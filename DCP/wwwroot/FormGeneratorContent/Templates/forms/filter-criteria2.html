@@ -1,0 +1,417 @@
+﻿
+<div id="createConfigModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Create New Filter Configuration</h4>
+            </div>
+            <form class="form-horizontal"
+                  id="myMultipleForm"
+                  name="myMultipleForm"
+                  ng-submit="myMultipleForm.$valid && myMultipleForm.$dirty && onSubmitMultiple()" 
+                  novalidate>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label class="control-label col-sm-3" for="configName">Title:</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" name="title" id="title" ng-model="formCriteriaParam.title" placeholder="Enter Title " required>
+
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-3" for="configName">Description :</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" name="description" id="description" ng-model="formCriteriaParam.description" placeholder="Enter Description " required>
+
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-3" for="configName">Current Form Fields :</label>
+                        <div class="col-sm-9">
+                            <select class="form-control" ng-model="formCriteriaParam.currentFormFields">
+                                <option ng-repeat="c in columnList" value="{{c.field}}"> {{c.title}}</option>
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-3" for="configName">Reference Form :</label>
+                        <div class="col-sm-9">
+                            <select class="form-control" ng-model="formCriteriaParam.referenceFormId" ng-change="selectReferenceForm(formCriteriaParam.referenceForm)" size="4">
+                                <option ng-repeat="v in formCriteriaParam.formReferenceList" value="{{v.formId}}"> {{v.title}}</option>
+                            </select>
+                            <!--<input type="text" class="form-control" ng-model="formCriteriaParam.referenceForm" name="ReferenceformName" id="ReferenceformName" placeholder="Enter Reference Form Name" required>-->
+
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-3" for="configName">Reference Form Fields :</label>
+                        <div class="col-sm-9">
+                            <select class="form-control" ng-model="formCriteriaParam.referenceFormFields" ng-change="selectReferenceFormFields(formCriteriaParam.referenceFormFields)" multiple="" size="4">
+                                <option ng-repeat="v in formCriteriaParam.formReferenceFieldsList" value="{{v.fieldName}}"> {{v.fieldLabel}}</option>
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="form-group" ng-if="filterType" ng-repeat="f in filterTypeClouse">
+                        <label class="control-label col-sm-3" for="configName">Filter Clouse : {{f.fieldLabel}}</label>
+                        <div class="col-sm-4">
+                            <select ng-model="f.filterType" class="form-control" ng-change="onFilterChange(f)" >
+                                <option value=""></option>
+                                <option value="=">=</option>
+                                <option value="<">&lt;</option>
+                                <option value="<=">&lt;=</option>
+                                <option value=">">&gt;</option>
+                                <option value=">=">&gt;=</option>
+                                <option value="!=">!=</option>
+                                <option value="before_today">BEFORE TODAY DATE</option>
+                                <option value="after_today">AFTER TODAY DATE</option>
+                                <option value="between_today_and_date">BETWEEN TODAY DATE AND A DATE</option>
+                                <option value="between_date_and_today">BEFORE A DATE AND TODAY DATE</option>
+                            </select>
+
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" ng-if="f.filterType!='before_today' && f.filterType!='after_today' && f.filterType!='between_today_and_date'  && f.filterType!='between_date_and_today'" class="form-control" ng-model="f.filterValue" value="">
+
+                            <input type="date"  ng-if="f.filterType=='before_today' || f.filterType=='after_today' || f.filterType=='between_today_and_date' || f.filterType=='between_date_and_today'" class="form-control" ng-model="f.filterValue" value="">
+
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label class="control-label col-sm-3" for="configName">Function Type :</label>
+                        <div class="col-sm-9">
+                            <select ng-model="formCriteriaParam.referenceFunctionType" class="form-control">
+                       
+                                <option value="Sum">Sum</option>
+                                <option value="Min">Min</option>
+                                <option value="Max">Max</option>
+                                <!--<option value="Count">Count</option>-->
+                            </select>
+
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="button" class="btn btn-warning" data-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container container-cs">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <span id="menuName">{{filerCriteriaFormDetails.formName}} </span>
+                </div>
+                <div class="panel-body">
+                    <div class="col-sm-12">
+
+                        <ul class="nav nav-tabs" role="tablist">
+
+                            <li class="nav-item active" ng-click="clickTab(1)"><a class="nav-link" data-toggle="tab" data-target="#formControl" role="tab">Form Control Criteria </a></li>
+
+                            <li class="nav-item" ng-click="clickTab(2)"><a class="nav-link" data-toggle="tab" data-target="#multipleCriteria" role="tab">Multiple Criteria </a></li>
+
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="formControl" role="tabpanel">
+                                <form class="form-horizontal"
+                                      name="myForm"
+                                      ng-submit="myForm.$valid && myForm.$dirty && onSubmit()"
+                                      novalidate>
+
+                                    <div class="bluebox">
+                                        <h3>Form Control Filter Criteria </h3>
+
+                                        <div class="form-group" ng-repeat="c in columnList">
+                                            <label for="Text Field" class="col-sm-2 control-label">{{c.title}}</label>
+                                            <div class="col-sm-2" ng-if="c.type=='text'" id="{{c.filterQueue=c.filterType + ' '+c.filterValue}}">
+                                                <!--{{c.filterQueue}}-->
+                                                <select ng-model="c.filterType" class="form-control">
+                                                    <option value=""></option>
+                                                    <option value="=">=</option>
+                                                    <option value="!=">!=</option>
+                                                    <option value="like">LIKE</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-sm-4" ng-if="c.type=='text'">
+                                                <input type="text" class="form-control" ng-model="c.filterValue" placeholder="Value" value="">
+                                            </div>
+
+                                            <div class="col-sm-10" ng-if="c.type=='checkbox-group' || c.type=='radio-group'" id="{{c.filterQueue=c.filterType + ' '+c.filterValue}}">
+                                                <label class="checkbox-inline" ng-repeat="v in c.values">
+                                                    <input type="checkbox" ng-model="v.selected" value="{{v.value}}"> {{v.label}}
+                                                </label>
+
+
+                                            </div>
+
+                                            <div class="col-sm-10" ng-if="c.type=='select'" id="{{c.filterQueue=c.filterType + ' '+c.filterValue}}">
+                                                <select class="form-control" ng-model="c.filterValue" name="{{c.field}}" multiple="" size="3">
+                                                    <option ng-repeat="v in c.values" value="{{v.value}}"> {{v.label}}</option>
+                                                </select>
+
+                                            </div>
+                                            <div class="col-sm-10" ng-if="c.type=='autocomplete'" id="{{c.filterQueue=c.filterType + ' '+c.filterValue}}">
+                                                <select class="form-control" ng-model="c.filterValue" name="{{c.field}}" multiple="" size="3">
+                                                    <option ng-repeat="v in c.values" value="{{v.value}}"> {{v.label}}</option>
+                                                </select>
+
+                                            </div>
+
+                                            <div class="col-sm-2" ng-if="c.type=='date'" id="{{c.filterQueue=c.filterType + ' '+c.filterValue}}">
+                                                <select ng-model="c.filterType" class="form-control">
+                                                    <option value=""></option>
+                                                    <option value="=">=</option>
+                                                    <option value="<">&lt;</option>
+                                                    <option value="<=">&lt;=</option>
+                                                    <option value=">">&gt;</option>
+                                                    <option value=">=">&gt;=</option>
+                                                    <option value="!=">!=</option>
+                                                    <option value="between">BETWEEN</option>
+                                                    <option value="before_today">BEFORE TODAY DATE</option>
+                                                    <option value="after_today">AFTER TODAY DATE</option>
+                                                    <option value="between_today_and_date">BETWEEN TODAY DATE AND A DATE</option>
+                                                    <option value="between_date_and_today">BEFORE A DATE AND TODAY DATE</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-sm-4" ng-if="c.type=='date'">
+                                                <input type="date" class="form-control" ng-model="c.filterValue" data-date="" data-date-format="dd-mm-yyyy" placeholder="yyyy-mm-dd" value="">
+                                            </div>
+                                            <div class="col-sm-4" ng-if="c.type=='date'">
+                                                <input type="date" class="form-control" ng-model="c.filterValue2" data-date="" data-date-format="dd-mm-yyyy" placeholder="yyyy-mm-dd" value="">
+                                            </div>
+
+                                            <div class="col-sm-2" ng-if="c.type=='number'" id="{{c.filterQueue=c.filterType + ' '+c.filterValue}}">
+                                                <select ng-model="c.filterType" class="form-control">
+                                                    <option value=""></option>
+                                                    <option value="=">=</option>
+                                                    <option value="<">&lt;</option>
+                                                    <option value="<=">&lt;=</option>
+                                                    <option value=">">&gt;</option>
+                                                    <option value=">=">&gt;=</option>
+                                                    <option value="!=">!=</option>
+                                                    <option value="between">BETWEEN</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-sm-4" ng-if="c.type=='number'">
+                                                <input type="number" class="form-control" ng-model="c.filterValue" placeholder="Value" value="">
+                                            </div>
+                                            <div class="col-sm-4" ng-if="c.type=='number'">
+                                                <input type="number" class="form-control" ng-model="c.filterValue2" placeholder="Second Value" value="">
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-sm-2 control-label">
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <button type="submit" class="btn btn-primary">Save</button>
+                                                &nbsp;<a class="btn btn-primary" ng-click="goBack()"> Exit</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                 
+</form>
+                            </div>
+                            <div class="tab-pane" id="multipleCriteria" role="tabpanel">
+                                <div id="pageActions" class="mb-10">
+                                    <!-- <a class="btn btn-primary" ng-click="createNewFilterCriteria()"><i class="fa fa-plus"></i>&nbsp;&nbsp;Create new</a>
+                                    <a href="javascript:;" class="btn btn-primary" id="save-config-as"><i class="fa fa-save"></i>&nbsp;&nbsp;Save Configuration As</a>
+    </div>-->
+                                    <div class="clearfix"></div>
+
+
+                                    <div class="row">
+                                        <!-- My Saved Configurations -->
+                                        <div id="savedConfigurations" class="bluebox col-sm-2 mr-10">
+
+                                            <div class="list-group">
+                                                <div class="input-group">
+                                                    <input class="form-control" ng-model="filterSearchText" placeholder="Search" />
+                                                    <span class="input-group-addon" ng-click="createNewFilterCriteria()"><i class="glyphicon glyphicon-plus"></i></span>
+
+                                                </div>
+                                                <a href ng-show="filterSearchText.length>0" ng-click="filterSearchText=''">Clear Search</a>
+
+                                                <button class="list-group-item show-config" ng-click="selectedFormCriteria(summary)" ng-class="{'active':currentconfig_id==summary.Id,'disabled':currentconfig_id==summary.Id}" ng-repeat="summary in formCriteriaConfigList | customSearchMultiplefilter: filterSearchText" data-config-name="{{summary.title}}" data-config-id="{{summary.Id}}">
+                                                    <h4 class="list-title-item-heading">
+                                                        {{summary.title}}
+                                                        <small>
+                                                            {{summary.description}}
+                                                        </small>
+                                                        <a class="btn btn-sm btn-danger no-box-shadow delete-config pull-right"
+                                                           ng-click="deleteConfig(summary)"
+                                                           data-config-name="{{summary.title}}" data-config-id="{{summary.Id}}" title="Delete Config"><i class="fa fa-trash"></i></a>
+
+
+                                                        <!--<a class="btn btn-sm btn-success no-box-shadow save-config pull-right" ng-disabled="currentconfig_id!=summary.Id" data-config-id="{{summary.Id}}" ng-click="openConfig(summary)" title="Save Config">
+                <i class="fa fa-save"></i>
+            </a>-->
+
+                                                    </h4>
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="col-sm-9 bluebox">
+
+                                            <form class="form-horizontal"
+                                                  id="myMultipleForm"
+                                                  name="myMultipleForm"
+                                                  ng-submit="myMultipleForm.$valid && myMultipleForm.$dirty && onSubmitMultiple()"
+                                                  novalidate>
+
+
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3" for="configName">Title:</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="text" class="form-control" name="title" id="title" ng-model="formCriteriaParam.title" placeholder="Enter Title " required>
+
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3" for="configName">Description :</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="text" class="form-control" name="description" id="description" ng-model="formCriteriaParam.description" placeholder="Enter Description " required>
+
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3" for="configName">Current Form Fields :</label>
+                                                    <div class="col-sm-9">
+                                                        <select class="form-control" ng-model="formCriteriaParam.currentFormFields">
+                                                            <option ng-repeat="c in columnList" value="{{c.field}}"> {{c.title}}</option>
+                                                        </select>
+
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3" for="configName">Reference Form :</label>
+                                                    <div class="col-sm-9">
+                                                        <!--<input type="text" class="form-control" ng-model="formCriteriaParam.referenceForm" name="ReferenceformNameNew" id="ReferenceformNameNew" placeholder="Enter Reference Form Name" required>-->
+                                                        <select class="form-control" ng-model="formCriteriaParam.referenceFormId" ng-change="selectReferenceForm(formCriteriaParam.referenceFormId)">
+                                                            <option ng-repeat="v in formCriteriaParam.formReferenceList" value="{{v.formId}}"> {{v.title}}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3" for="configName">Reference Form Fields :</label>
+                                                    <div class="col-sm-9">
+                                                        <select class="form-control" ng-model="formCriteriaParam.referenceFormFields" ng-change="selectReferenceFormFields(formCriteriaParam.referenceFormFields)" multiple="" size="4">
+                                                            <option ng-repeat="v in formCriteriaParam.formReferenceFieldsList" value="{{v.fieldName}}"> {{v.fieldLabel}}</option>
+                                                        </select>
+
+                                                    </div>
+                                                </div>
+                                                <div class="form-group" ng-if="filterType" ng-repeat="f in filterTypeClouse">
+                                                    <label class="control-label col-sm-3" for="configName">Filter Clouse : {{f.fieldLabel}}</label>
+                                                    <div class="col-sm-4">
+                                                        <select ng-model="f.filterType" class="form-control" ng-change="onFilterChange(f)">
+                                                            <option value=""></option>
+                                                            <option value="=">=</option>
+                                                            <option value="<">&lt;</option>
+                                                            <option value="<=">&lt;=</option>
+                                                            <option value=">">&gt;</option>
+                                                            <option value=">=">&gt;=</option>
+                                                            <option value="!=">!=</option>
+                                                            <option value="before_today">BEFORE TODAY DATE</option>
+                                                            <option value="after_today">AFTER TODAY DATE</option>
+                                                            <option value="between_today_and_date">BETWEEN TODAY DATE AND A DATE</option>
+                                                            <option value="between_date_and_today">BEFORE A DATE AND TODAY DATE</option>
+                                                        </select>
+
+                                                    </div>
+                                                    <div class="col-sm-5">
+                                                        <input type="text" ng-if="f.filterType!='before_today' && f.filterType!='after_today' && f.filterType!='between_today_and_date'  && f.filterType!='between_date_and_today'" class="form-control" ng-model="f.filterValue" value="">
+
+                                                        <input type="date" ng-if="f.filterType=='before_today' || f.filterType=='after_today' || f.filterType=='between_today_and_date' || f.filterType=='between_date_and_today'" class="form-control" ng-model="f.filterValue" value="">
+
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3" for="configName">Function Type :</label>
+                                                    <div class="col-sm-9">
+                                                        <select ng-model="formCriteriaParam.referenceFunctionType" class="form-control">
+
+                                                            <option value="Sum">Sum</option>
+                                                            <option value="Min">Min</option>
+                                                            <option value="Max">Max</option>
+                                                            <option value="Avg">Avg</option>
+                                                            <!--<option value="Count">Count</option>-->
+                                                        </select>
+
+
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3" for="configName"></label>
+                                                    <div class="col-sm-9">
+
+
+
+                                                        <button type="submit" class="btn btn-primary">
+
+                                                            {{isEdit==true?'Update' : 'Submit'}}
+
+                                                        </button>
+                                                        <!--<button type="button" class="btn btn-warning" data-dismiss="modal">Cancel</button>-->
+                                                    </div>
+                                                </div>
+
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                        </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+</div>
+    </div>
+
+<script>
+    $(function () {
+       bootbox.hideAll();
+    })
+    $(document)
+        .on('click', '.roles-choice-section >.custom-checkbox input#recordAccessSecurityinsert', function () {
+        $this = $(this);
+        console.log('clicked');
+        if ($this.is(':checked')) {
+            console.log('checked');
+            $this.closest('.roles-choice-section').find('.available-roles').slideDown();
+        }
+        else {
+            console.log('un-checked');
+            $this.closest('.roles-choice-section').find('.available-roles').slideUp();
+            //$this.closest('.roles-choice-section').find('.available-roles').slideUp().find('input').removeAttr('checked');
+        }
+    })
+</script>

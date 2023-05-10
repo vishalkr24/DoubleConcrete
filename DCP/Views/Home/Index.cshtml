@@ -36,7 +36,7 @@
                                     <label for="inputChoosePassword" class="form-label">Enter Password</label>
                                     <div class="ms-auto position-relative">
                                         <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-lock-fill"></i></div>                                        
-                                        <input type="password" asp-for="Password" class="form-control" id="inputEmailAddress" placeholder="Password" />
+                                        <input type="password" asp-for="Password" id="Password" class="form-control" id="inputEmailAddress" placeholder="Password" />
                                     </div>
                                 </div>
                                 <div class="col-6">
@@ -64,3 +64,27 @@
         </div>
     </div>
 </div>
+
+<script src="~/js/sha512.min.js"></script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#btnsubmit").click(function () {
+            alert();
+            if ($('#Password').val() != "") {
+                var password = $('#Password').val();
+                var passwordhash = sha512(password);
+                $('#Password').val(passwordhash);
+            }
+            $("#loginform").submit();
+
+        });
+
+        //if ('@ViewBag.NoticeTitle' != '') {
+        //    $('#modal-lg').modal('show');
+        //}
+
+
+    });
+
+</script>

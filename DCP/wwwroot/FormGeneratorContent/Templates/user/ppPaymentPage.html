@@ -1,0 +1,83 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+<style type="text/css">
+    .payment_successful{
+        display:flex;
+        width:100%;
+        height:100%;
+        justify-content:center;
+        align-content:center;
+        
+    }
+    .payment_successful_inner {
+        background: #E9E7EE;
+        border-radius: 4px;
+        text-align:center;
+        box-sizing:border-box;
+        padding:50px;
+        margin-top:100px;
+    }
+    h3 {
+        color:#3E246B;
+        margin:0px 0px 20px 0px;
+    }
+    p{
+        margin-top:20px;
+    }
+    </style>
+    </head>
+<body style="text-align: center;">
+    <div class="payment_successful">
+        <div class="payment_successful_inner">
+            <h3>You have chosen to pay using PayPal Standard Redirect.</h3>
+            <img src="https://geligulu.com/form-generator/public/assets/images/loader1.gif">
+
+            <!-- PayPal payment form for displaying the buy button -->
+
+            <form id="paypal_form" method="post" style="display: none;">
+                <!-- Identify your business so that you can collect the payments. -->
+                <input type="hidden" name="business" value="{{paymentParam.business}}">
+
+                <!-- Specify a Buy Now button. -->
+                <input type="hidden" name="cmd" value="_xclick">
+
+                <!-- Specify details about the item that buyers will purchase. -->
+                <input type="hidden" name="item_name" value="{{paymentParam.item_name}}">
+                <input type="hidden" name="item_number" value="{{paymentParam.item_number}}">
+                <input type="hidden" name="amount" value="{{paymentParam.PAYMENTREQUEST_0_AMT}}">
+                <input type="hidden" name="currency_code" value="{{paymentParam.PAYMENTINFO_0_CURRENCYCODE}}">
+
+                <!-- Specify URLs -->
+
+                <input type="hidden" name="return" value="{{paymentParam.RETURNURL}}">
+                <input type="hidden" name="cancel_return" value="{{paymentParam.CANCELURL}}">
+                <!-- Display the payment button. -->
+                <input type="image" name="submit" border="0" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynow_LG.gif">
+            </form>
+
+
+
+            <p>If you are not automatically redirected, click <a href="javascript:;" onclick="submitForm();">here</a></p>
+        </div>
+    </div>
+</body>
+</html>
+<!--<div class="card card-default">
+    <div class="card-header">
+        <span id="menuName">Payment</span>
+        <a data-toggle="modal" data-target="#myModal">
+            <span class="fa fa-question-circle"></span>
+        </a>
+    </div>
+    <div class="card-body">
+        <div id="output">
+            <div id="pageActions" class="mb-10">
+                <div class="col-sm-12 table-controls">
+                    <h5>Paypal Payment is processing. Please Wait...... Do Not Refresh or Reload Page.</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>-->

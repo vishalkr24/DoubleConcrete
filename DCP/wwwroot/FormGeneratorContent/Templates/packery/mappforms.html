@@ -1,0 +1,171 @@
+﻿<style>
+    .jss3467 {
+        height: auto !important;
+    }
+</style>
+
+<section id="home-page">
+    <div class="container-fluid">
+        <div class="row flex-nowrap">
+            <div class="col-auto pt-3  bg-light leftSideBar">
+
+
+                <h4>{{applicationList.applicationTitle}}</h4>
+                <ul class="nav flex-column nav-pills" id="pills-tab" role="tablist">
+                    <li>{{applicationList.totalforms}} {{translation.Forms}}</li>
+                    <li>{{applicationList.applicationTag}}</li>
+                </ul>
+                <!--<a><i class="fa fa-users fa-lg"></i> Form shared with me</a>-->
+
+                <button ng-click="getCopyFunction('copy-full-application')" class="btn btn-primary" title="Copy Folder"><span class="action-name">{{translation.Copy_these_forms_to_my_personal_folder}}</span></button>
+
+
+            </div>
+            <div class="col leftSidebarContainer">
+                <div class="tabulator-section">
+                    <div id="userappFormTabulator"></div>
+                </div>
+                <div class="tab-content  tabulator-section pt-3" id="pills-tabContent">
+
+                    <!--<div class="tab-pane fade " id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                        <div id="example-table0"></div>
+                    </div>
+                    <div class="tab-pane fade show active" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+
+                        <div class="row">
+                            <div class="col-xl-12 table-responsive">
+                                <div id="appFormTabulator"></div>
+                            </div>
+                        </div>
+
+                    </div>-->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<script type="text/ng-template" id="copyall.html">
+        <div class="jss3726" ng-include="'bg-svg.html'"></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <form class="form-horizontal w-100" id="quickFrm">
+                    <div class="form-group row">
+                        <div class="col-sm-4"><label class="control-label">{{translation.Select_Folder}} :</label></div>
+                        <div class="col-sm-8">
+
+                            <select class="form-control selectapp" data-live-search="true" id="dllApplication" ng-model="formDetail.applicationId"
+                                    required>
+                                <option value="0" disabled>
+                                    --{{translation.Select_Folder}}--
+                                </option>
+                                <option ng-repeat="t in folderList" value="{{t.applicationId}}">
+                                    {{ t.applicationTitle }}
+                                </option>
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-sm-4"></div>
+                        <div class="col-sm-8">
+                            <a href ng-click="addNewFolderForSelected()"><i class="fa fa-plus"></i>{{translation.Add_Folder}}</a>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-sm-offset-4 col-sm-8">
+                            <button class="btn btn-primary" ng-click="copyAllFunc()">{{translation.Save}}</button> &nbsp;
+                            <button class="btn btn-warning" data-dismiss="modal">{{translation.Cancel}}</button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+</script>
+<script type="text/ng-template" id="addNewFolderForSelected.html">
+        <!-- <div class="jss3726" ng-include="'bg-svg.html'"></div> -->
+
+        <form name="form"
+              class="needs-validation"
+              ng-submit="form.$valid && form.$dirty"
+              novalidate>
+
+
+            <div class="pt-4 pb-3">
+                <h3 class="text-center text-darkPrimary pb-3">{{title}}</h3>
+                <div class="form-group row">
+
+                    <div class="col-xl-10 offset-1">
+                        <label class="control-label">{{translation.Enter_Folder_Name}} :</label>
+                        <input name="topicTitle"
+                               ng-model="NewAppParam.applicationTitle"
+                               class="form-control"
+                               placeholder="{{translation.Enter_Folder_Name}}"
+                               required />
+                    </div>
+                    <div class="col-xl-10 offset-1 text-right mt-4">
+                        <button type="button"
+                                class="btn btn-warning mb-0"
+                                aria-label="Close"
+                                data-dismiss="modal">
+                            {{translation.Cancel}}
+                        </button>
+                        <button type="submit"
+                                ng-disabled="form.$invalid" ng-click="submitNew()"
+                                class="btn btn-primary mb-0 mr-0" data-dismiss="modal">
+                            {{translation.Save}}
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </form>
+</script>
+<script type="text/ng-template" id="addNewFolder.html">
+        <!-- <div class="jss3726" ng-include="'bg-svg.html'"></div> -->
+
+        <form name="form"
+              class="needs-validation"
+              ng-submit="form.$valid && form.$dirty"
+              novalidate>
+
+
+            <div class="pt-4 pb-3">
+                <h3 class="text-center text-darkPrimary pb-3">{{title}}</h3>
+                <div class="form-group row">
+
+                    <div class="col-xl-10 offset-1">
+                        <label class="control-label"> {{translation.Enter_Folder_Name}} :</label>
+                        <input name="topicTitle"
+                               ng-model="NewAppParam.applicationTitle"
+                               class="form-control"
+                               placeholder="{{translation.Enter_Folder_Name}}"
+                               required />
+                    </div>
+                    <div class="col-xl-10 offset-1 text-right mt-4">
+                        <button type="button"
+                                class="btn btn-warning mb-0"
+                                aria-label="Close"
+                                data-dismiss="modal">
+                            {{translation.Cancel}}
+                        </button>
+                        <button type="submit"
+                                ng-disabled="form.$invalid" ng-click="submitNewFolder()"
+                                class="btn btn-primary mb-0 mr-0" data-dismiss="modal">
+                            {{translation.Save}}
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </form>
+</script>
+

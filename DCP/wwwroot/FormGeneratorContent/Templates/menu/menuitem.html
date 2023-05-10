@@ -1,0 +1,500 @@
+﻿
+<div class="card card-default">
+    <div class="card-body">
+        <form class="form-horizontal" name="myForm" ng-submit="onSubmit()">
+            <div class="row">
+
+                <div class="col-sm-12">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item active"><a class="nav-link active" data-toggle="tab" data-target="#divBasic" role="tab">Basic </a></li>
+                        <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divAdvance" role="tab">Advance </a></li>
+                        <li class="nav-item"><a class="nav-link" data-toggle="tab" ng-click="changeTabs(3)" data-target="#divDesc" role="tab">Description</a></li>
+                        <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divIcon" role="tab">Icon</a></li>
+                        <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divSlide" role="tab">Slide</a></li>
+                    </ul>
+                    <div class="tab-content text-left">
+                        <div class="tab-pane active" id="divBasic" role="tabpanel">
+                            <div class="form-group row">
+                                <div class="col-lg-12">
+                                    <label for="status" class="col-form-label">
+                                        Menu Name 
+                                    </label>
+                                    <select class="form-control "  name="menuId" ng-model="menuItemDetails.menuId" id="menuId">
+                                        <option value="0">
+                                            --Select--
+                                        </option>
+                                        <option ng-repeat="m in menuList" value="{{m.menuId}}">
+                                            {{m.menuName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label class="control-label">Name :</label>
+                                    <input type="text" name="name" id="name" required class="form-control" ng-model="menuItemDetails.name">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label class="control-label">Short Name</label>
+                                    <input type="text" name="shortname" id="shortname" required ng-model="menuItemDetails.shortname" class="form-control colorpicker-element" placeholder="pick background color">
+                                </div>
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-9">
+                                    <label class="control-label">Link</label>
+                                    <input type="text" name="link" id="link" class="form-control" ng-model="menuItemDetails.link">
+                                </div>
+                                <div class="col-lg-3">
+                                    <button class="btn btn-warning" type="reset">Sub Menu</button>
+                                </div>
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-12">
+                                    <label class="control-label">Background Color</label>
+                                    <input type="text" name="bgcolor" id="bgcolor" class="form-control" ng-model="menuItemDetails.bgcolor">
+                                </div>
+
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label class="control-label">Type: </label>
+                                    <select class="form-control">
+                                        <option value="0">
+                                            --Select--
+                                        </option>
+                                        <option ng-repeat="m in menuTypeList" value="{{m.menuTypeId}}">
+                                            {{m.type}}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label class="control-label">Display Type: </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="displaytype" ng-model="menuItemDetails.displaytype" value="true" id="displaytypeyes">
+                                            <span for="displaytypeyes" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="displaytype" ng-model="menuItemDetails.displaytype" value="false" id="displaytypefalse">
+                                            <span for="displaytypefalse" class="checkmarks"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label class="control-label">Original Size: </label>
+                              
+                                    <select class="form-control">
+                                        <option value="0">
+                                            --Select--
+                                        </option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label class="control-label"> </label>
+                                    <select class="form-control">
+                                        <option value="0">
+                                            --Select--
+                                        </option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label class="control-label">
+                                        Expanded Size:
+                                    </label>
+                                    <select class="form-control">
+                                        <option value="0">
+                                            --Select--
+                                        </option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label class="control-label"> </label>
+                                    <select class="form-control">
+                                        <option value="0">
+                                            --Select--
+                                        </option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+
+                                <div class="col-lg-12">
+                                    <label class="control-label">Full Screen: </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="fullscreen" ng-model="menuItemDetails.fullscreen" value="true" id="fullscreen">
+                                            <span for="displaytypeyes" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="fullscreen" ng-model="menuItemDetails.fullscreen" value="false" id="fullscreen">
+                                            <span for="displaytypefalse" class="checkmarks"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+                        </div>
+                        <div class="tab-pane" id="divAdvance" role="tabpanel">
+                            <div class="form-group row">
+                                <div class="col-lg-12">
+                                    <label for="bgImage" id="lbbgImage" class="col-form-label">Background Image</label>
+                                    <div class="col-md-12 p-0">
+                                        <input id="uploadImage" class="form-control" onchange="PreviewImage();" name="bgImage" type="file" accept=".png, .jpg, .jpeg">
+
+                                    </div>
+                                    <div class="w-100 hidden text-left" id="divImg">
+                                        <img id="uploadPreview" src="" class="img-fluid mt-2 mb-2" alt="menu Icon" />
+                                    </div>
+                                </div>
+                     
+
+                            </div>
+                            <div class="form-group row">
+
+                                <div class="col-lg-12">
+                                    <label class="control-label">Picture with Word : </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="pictureWithWord" ng-model="menuItemDetails.pictureWithWord" value="true" id="pictureWithWordyes">
+                                            <span for="pictureWithWordyes" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="pictureWithWord" ng-model="menuItemDetails.pictureWithWord" value="true" id="pictureWithWordfalse">
+                                            <span for="pictureWithWordfalse" class="checkmarks"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-4">
+                                    <label for="expand" class="col-form-label">
+                                        Original Transparency
+                                    </label>
+                                    <input type="number" name="originalTransparency" id="originalTransparency" class="form-control " ng-model="menuItemDetails.originalTransparency">
+                                </div>
+                                <div class="col-lg-4">
+                                    <label for="mouse over color" class="col-form-label">
+                                        Expansion Transparency
+                                    </label>
+                                    <input type="number" name="expansionTransparency" id="expansionTransparency" class="form-control colorpicker-element" ng-model="menuItemDetails.expansionTransparency">
+                                </div>
+                                <div class="col-lg-4">
+                                    <label for="mouse over color" class="col-form-label">
+                                        Mouseover Transparency
+                                    </label>
+                                    <input type="number" name="mouseoverTransparency" id="mouseoverTransparency" class="form-control colorpicker-element" ng-model="menuItemDetails.mouseoverTransparency">
+                                </div>
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label class="col-form-label">
+                                        Short Name Color
+                                    </label>
+                                    <input type="number" name="shortNameColor" id="shortNameColor" class="form-control" ng-model="menuItemDetails.shortNameColor">
+                                </div>
+                                <div class="col-lg-6">
+                                    <label class="col-form-label">
+                                        Short Name Size
+                                    </label>
+                                    <select class="form-control" id="shortNameSize" name="shortNameSize" ng-model="menuItemDetails.shortNameSize">
+                                     <option value="0">Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20" selected="selected">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option>
+
+                                    </select>
+                                </div>
+
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-12">
+                                    <label class="control-label">Other Text Color</label>
+                                    <input type="text" name="otherTextColor" id="otherTextColor" class="form-control" ng-model="menuItemDetails.otherTextColor">
+                                </div>
+
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-6">
+                                    <label class="control-label">
+                                        Item Border :
+                                    </label>
+                                    <input type="number" name="itemBorder"
+                                           id="itemBorder"
+                                           class="form-control" ng-model="menuItemDetails.itemBorder">
+
+                                </div>
+                                <div class="col-lg-6">
+
+                                    <label class="control-label">
+                                        Item Border :
+                                    </label>
+                                    <input type="number" name="itemBorderColor"
+                                           id="itemBorderColor"
+                                           class="form-control colorpicker-element" ng-model="menuItemDetails.itemBorderColor">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+
+                                <div class="col-lg-12">
+                                    <label class="control-label">Open in New Tab : </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="openNewTab" ng-model="menuItemDetails.openNewTab" value="true" id="openNewTabyes">
+                                            <span for="openNewTabyes" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="openNewTab" ng-model="menuItemDetails.openNewTab" value="false" id="openNewTabfalse">
+                                            <span for="openNewTabfalse" class="checkmarks"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-12">
+                                    <label class="control-label">
+                                        Border Radius
+                                        :
+                                    </label>
+                                    <input type="number" name="borderRadius"
+                                           id="borderRadius"
+                                           class="form-control" ng-model="menuItemDetails.borderRadius">
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="divDesc" role="tabpanel">
+                            <div class="row">
+                                <div class="form-group row">
+
+                                    <label for="menu description" class="col-form-label">Menu Description</label>
+                                    <div class="col-md-12 p-0">
+                                        <textarea id="menuDescriptionMce"></textarea>
+                                    </div>
+                                    <input type="hidden" ng-model="menuItemDetails.description" />
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="divIcon" role="tabpanel">
+                            <div class="form-group row">
+
+                                <div class="col-lg-12">
+
+                                    <select class="form-control" id="itemIconType" name="itemIconType" ng-model="menuItemDetails.itemIconType">
+                                   <option value="1">Icon Only</option><option value="2" selected="selected">Short Name Only</option><option value="3">Icon + Short Name</option><option value="4">Short Name + Icon</option>
+
+                                    </select>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div id="menuIcons" class="list-group" ng-model="menuItemDetails.itemIcon">
+                                        <a href="javascript:;" value="fa-home" class="list-group-item "><i class="fa fa-2x fa-home"></i></a>
+
+                                        <a href="javascript:;" value="fa-user" class="list-group-item "><i class="fa fa-2x fa-user"></i></a>
+                                        <a href="javascript:;" value="fa-users" class="list-group-item "><i class="fa fa-2x fa-users"></i></a>
+
+                                        <a href="javascript:;" value="fa-user-cog" class="list-group-item "><i class="fa fa-2x fa-user-cog"></i></a>
+                                        <a href="javascript:;" value="fa-users-cog" class="list-group-item "><i class="fa fa-2x fa-users-cog"></i></a>
+
+                                        <a href="javascript:;" value="fa-address-book" class="list-group-item "><i class="fa fa-2x fa-address-book"></i></a>
+
+                                        <a href="javascript:;" value="fa-comments" class="list-group-item "><i class="fa fa-2x fa-comments"></i></a>
+
+                                        <a href="javascript:;" value="fa-cog" class="list-group-item "><i class="fa fa-2x fa-cog"></i></a>
+                                        <a href="javascript:;" value="fa-cogs" class="list-group-item "><i class="fa fa-2x fa-cogs"></i></a>
+
+                                        <a href="javascript:;" value="fa-layer-group" class="list-group-item "><i class="fas fa-2x fa-layer-group"></i></a>
+
+                                        <a href="javascript:;" value="fa-table" class="list-group-item "><i class="fa fa-2x fa-table"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                        <div class="tab-pane" id="divSlide" role="tabpanel">
+
+                            <div class="form-group row">
+                                <div class="col-lg-12">
+                                    <label class="control-label">Menu Item Type : </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            Normal
+                                            <input type="radio" name="menuItemType" value="normal"  ng-model="menuItemDetails.menuItemType"  id="menuItemTypeNormal">
+                                            <span for="menuItemTypeNormal" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            Video
+                                            <input type="radio" name="menuItemType" value="Video" ng-model="menuItemDetails.menuItemType"  id="menuItemTypeVideo">
+                                            <span for="menuItemTypeVideo" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            Image
+                                            <input type="radio" name="menuItemType" value="Image" ng-model="menuItemDetails.menuItemType"  id="menuItemTypeImage">
+                                            <span for="menuItemTypeImage" class="checkmarks"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group row" ng-if="menuItemDetails.menuItemType=='normal'">
+
+                            </div>
+                            <div class="form-group row" ng-if="menuItemDetails.menuItemType=='Video'">
+                                <div class="col-lg-12">
+                                    <label class="col-form-label">Upload Video</label>
+                                    <div class="col-md-12 p-0">
+                                        <input id="uploadVideo" class="form-control" onchange="PreviewVideo();" type="file">
+
+                                    </div>
+                                    <div class="w-100 hidden text-left" id="divImg">
+                                        <img id="uploadPreview" src="" class="img-fluid mt-2 mb-2" alt="menu Icon" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <label class="control-label">Video Loop : </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="videoLoop" ng-model="menuItemDetails.videoLoop" value="true" id="videoLooptrue">
+                                            <span for="videoLooptrue" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="videoLoop" ng-model="menuItemDetails.videoLoop" value="false" id="videoLoopfalse">
+                                            <span for="videoLoopfalse" class="checkmarks"></span>
+                                        </label>
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <label class="control-label">Video with Full Screen : </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="videoWithWords" ng-model="menuItemDetails.videoWithWords" value="true" id="videoWithWordstrue">
+                                            <span for="videoWithWordstrue" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="videoWithWords" ng-model="menuItemDetails.videoWithWords" value="false" id="videoWithWordsfalse">
+                                            <span for="videoWithWordsfalse" class="checkmarks"></span>
+                                        </label>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" ng-if="menuItemDetails.menuItemType=='Image'">
+                                <div class="col-lg-12">
+                                    <label for="bgImage" id="lbbgImage" class="col-form-label">Upload Image</label>
+                                    <div class="col-md-12 p-0">
+                                        <input id="uploadImage" class="form-control" onchange="PreviewImage();" name="bgImage" type="file" accept=".png, .jpg, .jpeg">
+
+                                    </div>
+                                    <div class="w-100 hidden text-left" id="divImg">
+                                        <img id="uploadPreview" src="" class="img-fluid mt-2 mb-2" alt="menu Icon" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <label class="control-label">Image  Loop : </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="imageLoop" ng-model="menuItemDetails.imageLoop" value="true" id="imageLooptrue">
+                                            <span for="imageLooptrue" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="imageLoop" ng-model="menuItemDetails.imageLoop" value="false" id="imageLoopfalse">
+                                            <span for="imageLoopfalse" class="checkmarks"></span>
+                                        </label>
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <label class="control-label">Image with Full Screen : </label>
+                                    <div class="form-check-inline">
+                                        <label class="custom_chkbox">
+                                            True
+                                            <input type="radio" name="sliderWithWords" ng-model="menuItemDetails.sliderWithWords" value="true" id="sliderWithWordstrue">
+                                            <span for="sliderWithWordstrue" class="checkmarks"></span>
+                                        </label>
+                                        <label class="custom_chkbox">
+                                            False
+                                            <input type="radio" name="sliderWithWords" ng-model="menuItemDetails.sliderWithWords" value="false" id="sliderWithWordsfalse">
+                                            <span for="sliderWithWordsfalse" class="checkmarks"></span>
+                                        </label>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                                <div class="col-sm-12 navbar-btn btn-sm">
+                                    <button type="submit" id="btnSubmit" class="btn btn-primary"> Save &nbsp;   </button>
+                                    <button class="btn btn-warning" type="reset" ng-click="cancel()">Cancel</button>
+                                </div>
+                        </div>
+                        </div>
+                        </div>
+                    </div>
+        </form>
+    </div>
+</div>
+
+<script src="../../assets/tinymce/tinymce.min.js"></script>

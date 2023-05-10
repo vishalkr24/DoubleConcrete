@@ -1,0 +1,429 @@
+﻿<link href="assets/lightbox/css/lightbox.css" rel="stylesheet" />
+<script src="assets/lightbox/js/lightbox-2.6.min.js"></script>
+<!--<script src="../../Scripts/fullCalender/Scripts/fullcalendar.js"></script>
+<link href="../../Scripts/fullCalender/Styles/fullcalendar.css" rel="stylesheet" />-->
+
+
+
+<script src="assets/fullcalendar/dist/fullcalendar.min.js"></script>
+<link href="assets/fullcalendar/dist/fullcalendar.min.css" rel="stylesheet" />
+<link href="assets/fullcalendar-scheduler/dist/scheduler.min.css" rel="stylesheet" />
+<script src="assets/js/jquery-ui.js"></script>
+
+<link href="assets/css/jquery-ui.css" rel="stylesheet" />
+<link href="assets/css/jquery.jgrowl.min.css" rel="stylesheet" />
+<script src="assets/js/jquery.jgrowl.min.js"></script>
+<script src="assets/js/moment.js"></script>
+
+
+<!--<script src="../../Scripts/fullCalender/Scripts/jquery-1.4.1.min.js"></script>-->
+<style>
+
+    .lightbox {
+        display: none;
+    }
+</style>
+
+
+
+<div class="card card-default">
+    <div class="card-header">
+        <input type="hidden" value="0" id="FormTypeStatus" />
+        {{formDetailsDataInfo.title}}
+        <small>
+            ({{(formDetailsDataInfo.applicationTitle==formDetailsDataInfo.title)?'*':formDetailsDataInfo.applicationTitle}},
+            {{(formDetailsDataInfo.topicTitle==formDetailsDataInfo.title)?'*':formDetailsDataInfo.topicTitle}})
+        </small>
+        <a ng-click="gotoInformationPage()" ng-show="InformationLink.isAllow!='tru' && formDetailsDataInfo.informationFormID!=0" style="vertical-align: middle;" title="Show information page"><i class="fa fa-question-circle" aria-hidden="true"></i></a>
+
+        <input type="hidden" name="tabulator" value="records">
+       
+        <!--<div class="pull-right text-right rightbtn">
+            <a href="/" class="btn btn-primary pull-left redirectMenuPage" title="Home"><i class="fa fa-home"></i></a>
+            <a href="#/chat/summary" class="btn btn-primary pull-left chatSummary" title="Chat"><i class="fa fa-commenting"></i></a>
+            <a id="qrCodeNew" onclick="showQR()" class="btn btn-primary pull-left" title="QR Code"><i class="fa fa-qrcode"></i></a>
+           
+            <a href="javascript:;" class="pull-left hide-page-actions ml-10" title="Hide Page Actions"><i class="fa fa-chevron-left"></i></a>
+        </div>-->
+    </div>
+    <div class="card-body">
+        <div id="pageActions" class="">
+
+         
+            <div class="row">
+               
+
+
+                <div class="col-sm-10">
+                    <div class="table-controls-legend form-inline pageActions">
+                        <div ng-repeat="dataRow in approvalbtns">
+                            <a class="btn btn-primary" ng-click="CheckApproval(dataRow.awbd_button_id,dataRow.awbd_after_click_function_code,dataRow.awbd_after_click_action,dataRow.awbd_remark,dataRow.awbd_remark_text,dataRow.awbd_confirmation,dataRow.awbd_confirmation_text)">
+
+                                <span class="action-name">{{dataRow.awbm_button_text}}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                    <div class="col-sm-2">
+                        <a class="btn btn-primary pull-right" ng-click="getApprovalRemarks()">
+                            <span class="action-name">Remarks</span>
+                        </a>
+                    </div>
+                </div>
+
+          
+            <!--<div class="tabulator-section">
+        <form class="form-inline" id="search-form">
+            <div class="form-group">
+                <label for="filter-field">
+                    Field:
+                </label>
+                <select id="filter-field" class="form-control" ng-model="filterBy.fieldByRecord" ng-change="onFilterFieldByChange()">
+                    <option></option>
+                    <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                        {{f.title}}
+                    </option>
+
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filter-type">
+                    Type:
+                </label>
+                <select id="filter-type" ng-model="filterBy.filterByType" ng-change="onFilterFieldByChange()" class="form-control">
+                    <option></option>
+                    <option value="=">
+                        =
+                    </option>
+                    <option value="<">
+                        &lt;
+                    </option>
+                    <option value="<=">
+                        &lt;=
+                    </option>
+                    <option value=">">
+                        &gt;
+                    </option>
+                    <option value=">=">
+                        &gt;=
+                    </option>
+                    <option value="!=">
+                        !=
+                    </option>
+                    <option value="like">
+                        like
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filter-value">
+                    Value:
+                </label>
+                <input type="text" class="form-control" id="filter-value" ng-model="filterBy.filterByValue" placeholder="Value to filter">
+            </div>
+            <div class="form-group">
+                <button type="button" id="filter-clear" class="btn btn-primary" ng-click="clearFilter()">
+                    <i class="fa fa-eraser" aria-hidden="true">
+                    </i> Clear Filter
+                </button>
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <input type="text" id="keyword" class="form-control" ng-model="pdfParam.formKeyword" placeholder="Search in pdf attachments...">
+                    <span class="">
+                        <button class="btn btn-primary" ng-click="searchPdf('formSearch')" type="submit">
+                            <i class="fa fa-search" aria-hidden="true">
+                            </i> Search
+                        </button>
+                    </span>
+                </div>
+            </div>
+            <div class="form-group ml-10">
+                <label for="filter-field">
+                    Group By:
+                </label>
+                <select id="grouping-field" class="form-control" ng-model="filterBy.groupByRecord" ng-change="onGroupByChange(filterBy)">
+                    <option></option>
+                    <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                        {{f.title}}
+                    </option>
+                </select>
+            </div>
+        </form>
+    </div>-->
+        </div>
+        <div class="tabulator-section">
+
+            <div id="page-tabs" class="ui-tabs ui-corner-all ui-widget ui-widget-content" ng-if="tabList.length>0">
+                <ul class="ui-tabs-nav ui-corner-all ui-helper-reset ui-helper-clearfix ui-widget-header">
+                    <li tabindex="-1" class="ui-tabs-tab ui-corner-top ui-state-default ui-tab" id="tab-{{$index}}"
+                        ng-repeat="l in tabList track by $index" ng-click="selectedTabFilter(l,$index)">
+                        <a data-target="#{{l.value}}" tabindex="-1" class="ui-tabs-anchor">{{l.label}}</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="form-builder-loader">
+                <div class="loader">
+                    <i class="fa fa-spinner fa-pulse fa-fw">
+                    </i>
+                    <div>
+                        Loading Form Tabulator...
+                    </div>
+                </div>
+            </div>
+            <div id="form-records"></div>
+
+
+
+
+        </div>
+    </div>
+</div>
+
+
+<div id="searchModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="jss3726" ng-include="'bg-svg.html'"></div>
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title"></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <div id="search-results" class="list-group">
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="galleryModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="jss3726" ng-include="'bg-svg.html'"></div>
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title"></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+
+
+
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+
+                    Close
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="tabulatorConfigModal" class="modal fade" role="dialog">
+    <div class="jss3726" ng-include="'bg-svg.html'"></div>
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h4 class="modal-title">Tabulator Configurations</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+
+
+
+                <div class="alert-area"></div>
+                <a class="btn btn-sm btn-success" href=""><i class="fa fa-plus"></i> Create New</a>
+                <a href="javascript:;" class="btn btn-sm btn-primary" id="toggle_responsive"></a>
+                <a class="btn btn-primary btn-sm pull-right" href="javascript:;" id="delete_per_cookie"> Default Configuration</a>
+
+
+
+                <!--@if(!empty($tabulatorConfigs))
+                <ul class="list-group mt-10">
+                    @foreach($tabulatorConfigs as $formConfig)
+                    <li class="list-group-item">
+                        {{$formConfig->configName}}
+                        <a class="btn btn-sm btn-danger delete-config pull-right" data-config-name="{{$formConfig->configName}}" data-config-id="{{$formConfig->Id}}"><i class="glyphicon glyphicon-trash"></i></a>
+                        <a class="btn btn-sm btn-primary pull-right" href="{{ URL::to('tabulator-configuration/'.$formConfig->Id.'/edit')}}" style="margin-right: 10px;"><i class="glyphicon glyphicon-pencil"></i></a>
+                        <a class="btn btn-sm btn-success show-config pull-right" data-config-name="{{$formConfig->configName}}" data-config-id="{{$formConfig->Id}}" style="margin-right: 10px;"><i class="glyphicon glyphicon-eye-open"></i></a>
+                    </li>
+                    @endforeach
+                </ul>
+                @else
+                <div class="alert alert-info mt-10" role="alert"> No configuration created yet!</div>
+                @endif-->
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script type="text/ng-template" id="importFormData.html">
+
+    <div class="jss3726" ng-include="'bg-svg.html'"></div>
+
+    <form id="import-csv-form" class="form-horizontal">
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="col-sm-4" for="fileType">File Type:</label>
+                <div class="col-sm-8">
+                    <label class="mr-10"><input type="radio" ng-model="importDataFileParam.fileType" name="fileType" value="csv" checked="checked"> *.csv</label>
+                    <label><input type="radio" name="fileType" ng-model="importDataFileParam.fileType" value="xlsx"> *.xlsx /*.xls</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-4" for="formName">Select CSV file to import:</label>
+                <div class="col-sm-8">
+                    <input type="file" class="form-control" ng-model="importDataFileParam.fileData" name="csvFile" id="csvFile">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <!--<input type="hidden" name="applicationID" value="{{ $formDetails->applicationID }}">
+            <input type="hidden" name="topicID" value="{{ $formDetails->topicID }}">
+            <input type="hidden" name="formID" value="{{ $formDetails->formID }}">
+            <input type="hidden" name="created_by" value="{{ $formDetails->created_by }}">-->
+            <a href class="btn btn-primary" ng-click="importDataFile()">Upload</a>
+            <button type="button" class="btn btn-warning" data-dismiss="modal">Cancel</button>
+        </div>
+
+        <!--{{ csrf_field() }}-->
+    </form>
+
+
+
+</script>
+
+<script type="text/ng-template" id="formImportModal.html">
+    <div class="jss3726" ng-include="'bg-svg.html'"></div>
+    <form id="import-form-fields" class="form-horizontal" autocomplete="off">
+        <div class="modal-body">
+            <!--                            <div class="form-group">
+                                            <label class="col-sm-4" for="fileType">File Type:</label>
+                                            <div class="col-sm-8">
+                                                <label class="mr-10"><input type="radio" name="fileType" value="csv" checked="checked"> *.csv</label>
+                                                <label><input type="radio" name="fileType" value="xlsx"> *.xlsx /*.xls</label>
+                                            </div>
+                                        </div>-->
+            <div class="form-group">
+                <label class="control-label col-sm-4" for="sourceformName">Enter form name to import:</label>
+                <div class="col-sm-8">
+                    <div class="easy-autocomplete eac-description" style="width: 100px;">
+                        <input type="text" class="form-control" name="sourceformName" id="sourceformName" autocomplete="off">
+
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" class="form-control" name="sourceformID" id="sourceformID">
+        </div>
+        <div class="modal-footer">
+            <input type="hidden" name="formID" value="1914">
+            <button type="submit" class="btn btn-primary" ng-click="importDataFromFormSave()">Import</button>
+            <button type="button" class="btn btn-warning" data-dismiss="modal">Cancel</button>
+        </div>
+        <input type="hidden" name="_token" value="4Rfj3s4hRruEjsEU3EnEKgS0lRddPPqiwQQ2eemR">
+    </form>
+
+
+
+</script>
+
+<!-- Confirmation Dialog -->
+<modal title="r_title" visible="showModal">
+    <form id=formReamrk>
+
+        <p>
+            <textarea class="form-control" id="remarktext" rows="3"></textarea>
+        </p>
+    </form>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary"ng-click="GetRemarkValue()">Submit</button>
+    </div>
+</modal>
+
+<!-- End of Confirmation Dialog -->
+<!-- show remark entries -->
+
+<div id="remarkModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="table-responsive">
+
+                <table class="table table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Stage</th>
+                            <th scope="col">Original Status</th>
+                            <th scope="col">Revised Status</th>
+                            <th scope="col">Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in items">
+                            <td>{{$index}}</td>
+                            <td>{{item.awhm_workflow_name}}</td>
+                            <td>{{item.awhd_original_status}}</td>
+                            <td>{{item.awhd_revise_status}}</td>
+                            <td>{{item.awhm_remark}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+            
+           
+        </div>
+    </div>
+</div>
+
+
+<script>
+    //function gotoSubscriptionForm() {
+
+    //   // alert(); alert($('input#foo').val())
+    //    var subscriptionFormId = $('input#hdnfFormId').val();
+    //    var baseUrl = $('#hdnfBaseUrl').val();
+    //    console.log(subscriptionFormId, baseUrl);
+    //    var url =  baseUrl + "#/form/saveEntry/" + subscriptionFormId +"?popup=1";
+    //    //var url = (document.referrer !== "") ? document.referrer : mainService.getBaseUrl() + "#/forms";
+    //    alert(url);
+    //    window.location.href = url;
+    //}
+    $(document).ready(function () {
+
+
+        //setTimeout(function () {
+
+        //    $("body").on('click', 'a#qrCodeNew', function () {
+
+
+        // });
+        //}, 3000);
+
+    });
+
+
+
+</script>
+
+<script type="text/javascript" src="https://oss.sheetjs.com/sheetjs/xlsx.full.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.5/jspdf.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/2.3.2/jspdf.plugin.autotable.js"></script>
+<script src="assets/lightbox/js/lightbox-2.6.min.js"></script>
+<!-- <script src="assets/js/jquery.qrcode.js"></script>
+<script src="assets/js/qrcode.js"></script> -->

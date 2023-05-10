@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale = 1.0, maximum-scale = 1.0, user-scalable=no">
+    <link rel="stylesheet" href="https://geligulu.com/public/node_modules/pdfjs-dist/web/pdf_viewer.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+    <script src="https://geligulu.com/public/node_modules/pdfjs-dist/build/pdf.js"></script>
+    <script src="https://geligulu.com/public/node_modules/pdfjs-dist/web/pdf_viewer.js"></script>
+    <script src="https://geligulu.com/public/node_modules/pdfjs-dist/lib/shared/compatibility.js"></script>
+    <link rel="icon" href="https://geligulu.com/public/assets/images/favicon.png" type="image/x-icon">
+
+    <script>
+
+        function getQueryStringValue(key) {
+            return decodeURIComponent(window.location.search.replace(new RegExp("^(?:.*[&\\?]" + encodeURIComponent(key).replace(/[\.\+\*]/g, "\\$&") + "(?:\\=([^&]*))?)?.*$", "i"), "$1"));
+        }
+    </script>
+    <title>PDF Search</title>
+
+    <style>
+        body {
+            background-color: #808080;
+            margin: 0;
+            padding: 0;
+        }
+
+        #viewerContainer {
+            overflow: auto;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body tabindex="1">
+    <div id="viewerContainer">
+        <div id="viewer" class="pdfViewer">
+        </div>
+        <div>
+            <iframe id="docxViewer"  style="width:100%; height:1000px"></iframe>
+        </div>
+    </div>
+
+    <script>
+        'use strict';
+
+        if (!PDFJS.PDFViewer || !PDFJS.getDocument) {
+            alert('pdfjs-dist library not present');
+        }
+
+        // parseQueryString borrowed from PDF.js
+        function parseQueryString(query) {
+            var parts = query.split('&');
+            var params = {};
+            for (var i = 0, ii = parts.length; i < ii; ++i) {
+                var param = parts[i].split('=');
+                var key = param[0].toLowerCase();
+                var value = param.length > 1 ? param[1] : null;
+                params[decodeURIComponent(key)] = decodeURIComponent(value);
+            }
+
+            return params;
+        }
+
+        // The workerSrc property shall be specified.
+        //
+
+        var pdfLink = getQueryStringValue('url');
+       
+        var keyword = getQueryStringValue('key');
+        console.log(keyword);
+        var documentTypeCheck = getQueryStringValue('docType');
+        console.log(keyword);
+        if (documentTypeCheck == "pdf") {
+        PDFJS.workerSrc = "https://geligulu.com/public/node_modules/pdfjs-dist/build/pdf.worker.js";
+
+        // Some PDFs need external cmaps.
+        //
+        // PDFJS.cMapUrl = '../../node_modules/pdfjs-dist/cmaps/';
+        // PDFJS.cMapPacked = true;
+
+        var DEFAULT_URL = pdfLink;
+        var SEARCH_FOR = keyword;
+
+        var container = document.getElementById('viewerContainer');
+
+        // (Optionally) enable hyperlinks within PDF files.
+        var pdfLinkService = new PDFJS.PDFLinkService();
+
+        var pdfViewer = new PDFJS.PDFViewer({
+            container: container,
+            linkService: pdfLinkService
+        });
+        pdfLinkService.setViewer(pdfViewer);
+
+        // (Optionally) enable find controller.
+        var pdfFindController = new PDFJS.PDFFindController({
+            pdfViewer: pdfViewer
+        });
+        pdfViewer.setFindController(pdfFindController);
+
+        container.addEventListener('pagesinit', function () {
+            // We can use pdfViewer now, e.g. let's change default scale.
+            pdfViewer.currentScaleValue = 'page-width';
+
+            if (SEARCH_FOR) { // We can try search for things
+                pdfFindController.executeCommand('find', {
+                    caseSensitive: false,
+                    findPrevious: undefined,
+                    highlightAll: true,
+                    phraseSearch: true,
+                    query: SEARCH_FOR
+                });
+            }
+        });
+
+        
+            // Loading document.
+            PDFJS.getDocument({ url: DEFAULT_URL }).then(function (pdfDocument) {
+                // Document loaded, specifying document for the viewer and
+                // the (optional) linkService.
+                pdfViewer.setDocument(pdfDocument);
+
+                pdfLinkService.setDocument(pdfDocument, null);
+            }).catch(function (error) {
+                alert(error.message);
+            });
+        }
+        else {
+
+            document.getElementById('docxViewer').src = "https://docs.google.com/gview?url=" + pdfLink;
+            console.log(pdfLink);
+        }
+
+
+
+    </script>
+   
+
+</body>
+
+
+</html>

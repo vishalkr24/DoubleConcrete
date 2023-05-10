@@ -212,11 +212,11 @@ app.UseCookiePolicy();
 app.UseSession();
 app.UseEndpoints(endpoints =>
 {
-    endpoints.MapControllerRoute("areas", "{area:exists}/{controller=Home}/{action=Authenticate}/{id?}");
+    endpoints.MapControllerRoute("areas", "{area:exists}/{controller=Auth}/{action=Authenticate}/{id?}");
 
     endpoints.MapControllerRoute(
          name: "default",
-        pattern: "{controller=Home}/{action=Authenticate}/{id?}");
+        pattern: "{controller=Auth}/{action=Authenticate}/{id?}");
 
     #region HealthChecks
     //// HealthChecks

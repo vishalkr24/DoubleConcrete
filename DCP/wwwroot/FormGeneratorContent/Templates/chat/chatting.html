@@ -1,0 +1,438 @@
+﻿
+<div class="card card-default p-0">
+    <div class="card-header">
+        <span id="menuName">{{roomChatDetails.title}}</span>
+
+    </div>
+  
+    <div class="card-body">
+         <form class="chatboot__form ng-pristine ng-valid  text-left col-xl-6 offset-xl-3" ng-submit="send()">
+            <div class="row">
+                <div class="col-sm-12 form-group">
+                    <label class="col-form-label">Your message:</label>
+                    <div class="keywordSearch__wrapper input-group">
+
+                        <input type="text" class="form-control pl-4" ng-model="searchText" placeholder="Enter keywords to search" ng-change="searchMessages()">
+                        <div class="input-group-append">
+                            <span id="basic-addon1" class="input-group-text bg-primary text-white"><i class="fa fa-search mr-2"></i> Search</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" >
+                  <div class="message__body">
+                        <div class="row">
+                            <div class="col-sm-12">
+
+                                <div class="message__item" id="anchor{{m.Id}}" ng-if="(m.type=='public_chat' || m.type=='user_chat' || m.type=='group_chat' ||  m.type=='form_chat')" ng-repeat="m in roomChatDetails.chatHistory  | filter:{message: searchText} " ng-class="{'reply':m.userId!=user.Id}">
+
+                                    <div class="message__tool" ng-if="m.userId ==user.Id">
+                                        <span class="fa fa-pencil" ng-if="m.message.length>0 && m.type!='chatNotify'" ng-click="editMessage(m)"></span>
+                                        <span class="fa fa-trash" ng-click="deleteMessage(m)"></span>
+                                    </div>
+                                    <div class="message__text">
+                                        <p class="name__date">         {{m.name}} <i>(         {{ ToCustomDateTime(m.timestamp)}})</i></p>
+                                        <span class="chat__messsage" ng-bind-html="m.message">
+                                            <!--{{m.message}}-->
+                                        </span>
+                                        <div class="chat__messsage" ng-if="m.filePath.length>0">
+                                            <a target="_blank" ng-if="!checkIsImage(m.filePath)" href="{{m.filePath}}">{{filterPath(m.filePath)}}</a>
+                                            <a target="_blank" ng-if="checkIsImage(m.filePath)" href="{{m.filePath}}"><img height="130" src="{{m.filePath}}"></a>
+                                        </div>
+                                     
+                                    </div>
+                                </div>
+                             
+                           </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 form-group">
+                    <label  class="col-form-label">Your message:</label>
+                    <div class="typingMsg_box">
+                        <textarea type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched " ng-model="message" placeholder="Type your message" style="" ng-keydown="getkeys($event)"></textarea>
+                    </div> 
+                </div>
+                <div class="col-sm-12 text-right">
+                    <button type="button" class="upload-file-btn  btn btn-outline-primary">
+                        Attachment
+                        <svg class="ml-2" fill="#F7F4FF" width="20" height="20" version="1.1" id="Capa_1" x="0px" y="0px" viewBox="0 0 511.988 511.988" style="enable-background:new 0 0 511.988 511.988;" xml:space="preserve">
+                        <g transform="translate(1 1)">
+                        <path d="M489.305,185.463c-8.354-8.309-21.861-8.272-30.17,0.081L202.687,443.379c-33.271,33.271-87.308,33.271-120.641-0.045
+			                        c-33.308-33.325-33.308-87.362,0.004-120.674L346.089,57.234c20.772-20.771,54.543-20.771,75.375,0.045
+			                        c20.826,20.826,20.826,54.593-0.005,75.425L202.727,351.434c-0.014,0.014-0.026,0.03-0.04,0.044
+			                        c-8.333,8.287-21.8,8.276-30.116-0.04c-8.33-8.33-8.33-21.831,0-30.161l105.58-105.602c8.33-8.332,8.329-21.84-0.003-30.17
+			                        c-8.332-8.33-21.84-8.329-30.17,0.003l-105.579,105.6c-24.991,24.991-24.991,65.507,0.002,90.499
+			                        c24.992,24.992,65.508,24.992,90.501,0c0.029-0.029,0.052-0.06,0.08-0.089l218.646-218.646c37.494-37.494,37.494-98.276,0-135.77
+			                    c-37.499-37.472-98.277-37.472-135.749,0L51.84,292.53C1.906,342.464,1.906,423.509,51.876,473.504
+			                    c50.003,49.977,131.049,49.977,181.022,0.004l256.489-257.875C497.695,207.279,497.658,193.772,489.305,185.463z"></path>
+                            </g>
+                        </svg>
+                        <input type="file" id="fileUpload" multiple accept=".doc,.pdf,.xlsx,.docx,.txt,image/*,capture=camera" onchange="angular.element(this).scope().uploadFileOnly(this)">
+                        <input type="hidden" name="filelink" />
+
+                    </button>
+
+                    <button type="submit" class="send-mesage-btn btn btn btn-outline-primary">
+                        Send
+                        <svg  class="ml-2" fill="#F7F4FF" version="1.1" id="Capa_1" x="0px" y="0px" width="20" height="20" viewBox="0 0 535.5 535.5" style="enable-background:new 0 0 535.5 535.5;" xml:space="preserve">
+                        <g id="send">
+                        <polygon points="0,497.25 535.5,267.75 0,38.25 0,216.75 382.5,267.75 0,318.75"></polygon>
+	                         </g>
+
+                        </svg>
+
+
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="chat-box" id="chatSummaryController" style="display:none;">
+    <div class="chat-closed" ng-click="changeClass();" ng-class="classM"> Chat Now </div>
+    <div class="chat-header hide" ng-click="changeClass();" ng-class="class">  Private Chat ({{roomInvitationDetails.sender}}-{{roomInvitationDetails.receiver}})</div>
+    <div class="chat-content hide" ng-class="class">
+
+        <div id="firechat-wrapper">
+            <div id="firechat" class="full">
+                <div id="firechat-tabs" class="clearfix">
+                    <ul id="firechat-tab-list" class="nav nav-tabs clearfix">
+                        <li data-room-id="-LMgjmtouzeRPy2YI_qf" class="active" style="width: 0px;">
+                            <a class="hidden" href="#-LMgjmtouzeRPy2YI_qf" data-toggle="firechat-tab" title="DAILY_TASK">DAILY_TASK</a>
+                            <div class="firechat-dropdown-header aligncenter clearfix">
+                                <div class="search-wrapper">
+                                    <span class="icon search"></span>
+                                    <input type="text" class="center fivesixth searchChatMessage" ng-change="searchMessages()" ng-model="searchTextP" placeholder="Enter keywords to search">
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <form class="chatboot__form ng-pristine ng-valid" ng-submit="sendPrivateChat()">
+                        <div id="-LMgjmtouzeRPy2YI_qf" data-room-id="-LMgjmtouzeRPy2YI_qf" class="tab-pane active">
+                        </div>
+                        <div id="divMainClone">
+                            <div class="clearfix" id="divClone">
+                                <div id="firechat-messages" class="chat">
+                                    <div id="anchor{{m.Id}}" ng-if="m.message.length>0 && m.type=='user_chat'" ng-repeat="m in roomInvitationDetails.chatHistory | filter:{message: searchTextP} track by $index" class="message message-chatNotify  message-self " data-message-id="-MIJnjfsax5dSJ11Vfm6" data-message-status="Yes" data-user-id="tzd5YATlvkVozExid1ZjsQHHmAC2" data-message-delete="0" data-user-name="L-system" data-class="firechat-message">
+                                        <div class="message message-chatNotify" data-message-id="-MIK1UkrcA4hk6BdZJiE" data-message-status="Yes" data-user-id="HrdG7fK0bHeohjBpGithEINoPDe2" data-message-delete="0" data-user-name="geligulu_com" data-class="firechat-message">
+                                            <div class="clearfix" ng-if="m.userId!=user.Id">
+                                                <label class="fourfifth">
+                                                    <label class="fifth alignleft">
+                                                        <!--<span class="cursorClass delteIcon" ng-click="editMessage(m)">   
+                                                        <img style="width:18px;" src="../../assets/images/pencil.png" />
+                                                        </span>-->
+                                                        <a class="cursorClass delteIcon" ng-click="deleteMessage(m)">
+                                                            <img style="width:18px;" src="assets/images/delete.png" />
+                                                        </a>
+                                                    </label>
+
+                                                    <strong class="name" title="L-system"> {{m.name}} </strong>
+                                                     <em>({{ ToCustomDateTime(m.timestamp)}})</em>:
+                                                </label>
+
+                                                <div class="clearfix message-content" ng-bind-html="m.message">
+                                                    <!--{{m.message}}-->
+                                                   </div>
+                                                <div class="chat__messsage" ng-if="m.filePath.length>0">
+                                                    <a target="_blank" ng-if="!checkIsImage(m.filePath)" href="{{m.filePath}}">{{filterPath(m.filePath)}}</a>
+                                                    <a target="_blank" ng-if="checkIsImage(m.filePath)" href="{{m.filePath}}"><img height="130" src="{{m.filePath}}"></a>
+                                                </div>
+                                            </div>
+
+                                            <div class="clearfix" ng-if="m.userId==user.Id">
+                                                <label class="fourfifth">
+                                                    <label class="alignleft">
+                                                        <strong class="name" title="L-system"> {{m.name}} </strong>
+                                                        <em>({{ ToCustomDateTime(m.timestamp)}})</em>:
+                                                    </label>
+                                                    <label class="fifth alignright">
+                                                        <!--<a href="javascript:;" data-event="firechat-user-chat" ng-click="privateMessageAlert(m)" class="icon user-chat" title="Invite to Private Chat">&nbsp;</a>-->
+                                                        <a href="#!" data-event="firechat-user-mute-toggle" class="icon user-mute" title="Mute User">&nbsp;</a>
+                                                    </label>
+
+                                                </label>
+                                                <div class="clearfix message-content" ng-bind-html="m.message">
+                                                    <!--{{m.message}}-->
+                                                </div>
+                                                <div class="chat__messsage" ng-if="m.filePath.length>0">
+                                                    <a target="_blank" ng-if="!checkIsImage(m.filePath)" href="{{m.filePath}}">{{filterPath(m.filePath)}}</a>
+                                                    <a target="_blank" ng-if="checkIsImage(m.filePath)" href="{{m.filePath}}"><img height="130" src="{{m.filePath}}"></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix form-div">
+                                    <label>Your message:</label>
+                                    <div class="typingMsg_box">
+                                        <textarea type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched " ng-model="emessage" placeholder="Type your message" style="" ng-keydown="getkeys($event)"></textarea>
+                                    </div>
+                                    <div class="col-sm-12 text-right">
+                                        <button type="button" class="upload-file-btn btn btn-first cursorClass">
+                                           <img src="https://www.geligulu.com/form-generator/public/assets/images/attach.png" alt="Attachments" width="18px" />
+
+                                            <input type="file" id="fileUpload" multiple accept=".doc,.pdf,.xlsx,.docx,.txt,image/*,capture=camera" onchange="angular.element(this).scope().uploadFileOnly(this)" />
+                                            <input type="hidden" name="filelink" />
+                                        </button>
+
+                                        <button type="submit" class="send-mesage-btn btn btn-first cursorClass"><img src="assets/images/send.png" alt="Send" width="18" /></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="firechat-footer" class="clearfix"></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/ng-template" id="customModal.html">
+
+    <div class="row">
+
+        <div class="col-sm-12">
+
+            <form class="form-horizontal">
+
+
+                <div class="form-group text-center">
+                    <div class="col col-sm-12">
+
+                        <button class="btn btn-danger" data-dismiss="modal" ng-click="deleteMessageClick(1)">Delete For Me</button> &nbsp;
+                        <button class="btn btn-danger" data-dismiss="modal" ng-click="deleteMessageClick(2)">Delete For Everyone</button> &nbsp;
+                        <button class="btn btn-warning" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</script>
+
+<script type="text/ng-template" id="EditcustomModal.html">
+
+    <div class="row">
+
+        <div class="col-sm-12">
+
+            <form class="form-horizontal">
+
+
+                <div class="form-group text-center">
+                    <div class="col col-sm-12 mb-2">
+                        <textarea class="form-control" ng-model="editMessageData.message"> </textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <button class="btn btn-primary mr-0" data-dismiss="modal" ng-click="editMessageSave()">Update</button> &nbsp;
+                        <button class="btn btn-warning" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</script>
+
+<script type="text/ng-template" id="ShowInvitationAlert.html">
+    <div>
+        <div class="prompt" style="top: 201.765px; left: 122.864px; width: 563.25px;">
+            <div class="prompt-body clearfix">
+                <div class="aligncenter clearfix">
+                    <h5>{{roomInvitationDetails.sender}}</h5>
+                    <p>invited you to join</p>
+                    <h5>Private Chat</h5>
+                    <p class="clearfix">
+                        <button type="button" id="btnAccept" data-dismiss="modal" class="float-buttons wv-btn wv-first" ng-click="acceptRejectInvitation(roomInvitationDetails,1)">Accept</button>
+                        <button data-dismiss="modal" type="button" class="float-buttons wv-btn wv-second" ng-click="acceptRejectInvitation(roomInvitationDetails,2)">Decline</button>
+                    </p>
+                </div>
+            </div>
+            <div class="prompt-footer"></div>
+        </div>
+    </div>
+</script>
+
+<script>
+    $(document).on("click", "#btnAccept", function () {
+        $("#chatSummaryController").css("display", "block");
+    });
+</script>
+
+<style>
+    .btn-first {
+        background: #fff;
+        color: #8a8a8a;
+        padding: 6px 15px;
+        font-size: 16px;
+        font-weight: normal;
+        border: 1px solid #ddd;
+        -webkit-box-shadow: #B4B5B5 1px 1px 2px !important;
+        box-shadow: #B4B5B5 1px 1px 2px !important;
+    }
+
+        .btn-first:hover, .btn-first:focus {
+            background: #ddd;
+            color: #000;
+            border: 1px solid #ddd;
+        }
+
+    .chatboot__form {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 5px 0 0 0;
+    }
+
+    .upload-file-btn {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .upload-file-btn input {
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            left: 0;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+    .keywordSearch__wrapper {
+        position: relative;
+        padding: 0 7px;
+    }
+
+        .keywordSearch__wrapper .btn {
+            position: absolute;
+            top: 0;
+            left: 7px;
+            background: none !important;
+            border: none !important;
+            -webkit-box-shadow: 0 0 !important;
+            box-shadow: 0 0 !important;
+            color: #888;
+            outline: none !important;
+            height: 38px;
+            padding: 0 14px;
+            margin: 0;
+        }
+
+        .keywordSearch__wrapper input {
+            width: 100%;
+            padding-left: 40px;
+            border-radius: 30px;
+        }
+
+            .keywordSearch__wrapper input:focus {
+                border-color: #ddd;
+            }
+
+    .message__tool {
+        position: absolute;
+        /*opacity: 0;*/
+        -webkit-transition: all 0.3s ease 0s;
+        -o-transition: all 0.3s ease 0s;
+        transition: all 0.3s ease 0s;
+        top: 0;
+        z-index: 1;
+        left: 0;
+    }
+
+        .message__tool .fa {
+            cursor: pointer;
+            padding: 7px 5px;
+        }
+
+            .message__tool .fa:hover {
+                color: #3399f3;
+            }
+
+            .message__tool .fa.fa-trash:hover {
+                color: #e01717;
+                opacity: 0.75;
+            }
+
+    .message__text table {
+        color: #3399f3;
+        float: right;
+    }
+
+    .message__text .name__date {
+        margin-bottom: 4px;
+        font-weight: bold;
+    }
+
+    .message__item {
+        background: #f9f9f9;
+        position: relative;
+        border-bottom: 1px solid #dddddd;
+        clear: both;
+        padding: 1px 7px 3px;
+        text-align: right;
+    }
+
+        /*.message__item:hover .message__tool {
+                opacity: 1;
+            }*/
+
+        .message__item.reply table {
+            text-align: left;
+            float: left;
+        }
+
+        .message__item.reply .message__tool {
+            left: auto;
+            right: 7px;
+        }
+
+        .message__item:nth-child(even) {
+            background: #fff;
+        }
+
+    .typingMsg_box {
+        padding: 0 7px;
+    }
+
+        .typingMsg_box .form-control {
+            max-width: 100%;
+            min-width: 100%;
+        }
+
+    span.chat__messsage {
+        color: #888;
+        clear: both;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .send-mesage-btn {
+        margin-right: 7px;
+    }
+
+    .message__body {
+        max-height: 300px;
+        overflow: auto;
+        border-top: 1px solid #ddd;
+    }
+
+        .message__body .row {
+            margin: 0;
+        }
+
+    .message__body .row .col-sm-12 {
+                padding: 0;
+            }
+
+    .delteIcon {
+        cursor: pointer;
+    }
+</style>
+
+
+

@@ -1,0 +1,93 @@
+﻿
+
+<!--<section class="sidebar-strip" id="sidebarStrip">
+    <div class="side-nav">
+        <ul>
+            <li ng-repeat="smenu in allFormsList" title="{{smenu.title}}">
+                <a ng-if="smenu.currentFormType==0" ui-sref="records({formId:{{smenu.formId}}})">
+
+                    <i class="" ng-class="getCSSClass(smenu)" aria-hidden="true"></i>
+                </a>
+                <a ng-disabled="smenu.created_by!=userDetail.Id" ng-if="smenu.currentFormType==1" ui-sref="CalenderRecords({formId:{{smenu.formId}}})">
+                    <i class="fa fa-calendar fa-1x" aria-hidden="true"></i>
+                </a>
+
+                <a ng-if="smenu.currentFormType==2 && !smenu.isUserMaster && !smenu.isUserScreen" ui-sref="queueRecords({topicId:{{smenu.topicId}}})">
+                    <i ng-class="getCSSClass(smenu)" aria-hidden="true"></i>
+                </a>
+                <a ng-if="smenu.currentFormType==2 && smenu.isUserMaster" ui-sref="userHistory({topicId:{{smenu.topicId}}})">
+                    <i ng-class="getCSSClass(smenu)" aria-hidden="true"></i>
+                </a>
+                <a ng-if="smenu.currentFormType==2 && smenu.isUserScreen" ui-sref="userScreen({topicId:{{smenu.topicId}}})">
+                    <i ng-class="getCSSClass(smenu)" aria-hidden="true"></i>
+                </a>
+
+            </li>
+      
+            <li>
+                <a ui-sref="chatSummary">
+                    <i class="fa fa-users" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a ui-sref="chatSummary">
+                    <i class="fa fa-picture-o" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a ui-sref="chatSummary">
+                    <i class="fa fa-stop" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>-->
+    <div class="card card-default">
+        <div class="card-header">
+            <div class="row  align-items-center">
+                <div class="col-xs-12 col-sm-6">           
+                    <i class="fa fa-users fa-1x" aria-hidden="true"></i> User Master
+                    <input type="hidden" name="tabulator" value="records">
+                </div>
+                <div class="col-xs-12 col-sm-6 text-right">
+                    <a ui-sref="newUser" class="btn btn-primary btn-sm mb-0"><i class="fa fa-plus-circle fa-1x" aria-hidden="true"></i>  New User</a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="pageActions" class="form-inline pageActions">
+                <form class="d-flex w-100 justify-content-between" id="search-form">
+                    <div class="form-group mb-0">
+                        <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                        <div class="col-sm-6">
+                            <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched" id="ddlGroupBy" ng-model="tabulatorConfig.groupBy" name="ddlGroupBy" style=""
+                                    ng-change="onGroupByChange(tabulatorConfig)">
+                                <option value="" selected="selected">No Grouping</option>
+                                <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                    {{f.title}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-fill justify-content-end">
+                        <div class="form-group mb-0">
+                      
+                            <a ng-click="saveTabulatorLayout('AlluserHistory',false)" class="btn btn-success" data-toggle="tooltip" title="Save Layout">
+                                <i class="fa fa-bookmark"></i>
+                                <span class="action-name">Save Layout</span>
+                            </a>
+                            <a class="flat-buttons pageActionsToggleer" onclick="pageActionsToggleer()"><i class="fa fa-chevron-left"></i></a>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="">
+                <div class="tabulator-section">
+                    <div id="user-history"></div>
+                </div>
+
+            </div>
+        </div>
+
+            </div>

@@ -1,0 +1,311 @@
+﻿<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: sans-serif;
+    }
+
+    /* ---- grid ---- */
+
+    .grid {
+        background: #DDD;
+        max-width: 1200px;
+    }
+
+        /* clear fix */
+        .grid:after {
+            content: '';
+            display: block;
+            clear: both;
+        }
+
+    /* ---- .grid-item ---- */
+
+    .grid-item {
+        float: left;
+        width: 100px;
+        height: 100px;
+        background: #C09;
+        border: 2px solid hsla(0, 0%, 0%, 0.5);
+    }
+
+        .grid-item:hover {
+            background: #C90;
+            cursor: pointer;
+        }
+
+    .grid-item--width2 {
+        width: 200px;
+    }
+
+    .grid-item--height2 {
+        height: 200px;
+    }
+
+    .grid-item--large {
+        width: 300px;
+        height: 300px;
+        background: #0C9;
+    }
+</style>
+<script src="newAssets/packery/draggabilly.pkgd.min.js"></script>
+<script src="newAssets/packery/packery.pkgd.min.js"></script>
+<h2>{{menuSettings.menuName}}</h2>
+
+<p>Click item to toggle size or drag drop to reposition</p>
+<div class="card card-default">
+    <div class="card-body pt-0">
+        <div class="table-controls">
+            <div id="pageActions" class="">
+
+
+                <div class="row">
+                    <div class="col-md-12 text-left">
+                        <a class="btn btn-primary">
+                            <i class="fa fa-arrows-alt" aria-hidden="true">
+                            </i> <span class="action-name">Rearrange</span>
+                        </a>
+                        <a class="btn btn-primary">
+                            <i class="fa fa-save" aria-hidden="true"></i>
+                            <span class="action-name">Save View</span>
+                        </a>
+                        <a class="btn btn-primary">
+                            <i class="fa fa-history" aria-hidden="true"></i>
+                            <span class="action-name">History</span>
+                        </a>
+                        <a class="btn btn-primary" aria-hidden="true">
+                            <i class="fa fa-search"></i>
+                            <span class="action-name">Search</span>
+                        </a>
+                        <a class="btn btn-primary" ng-click="createMenu(1)">
+                            <i class="fa fa-plus" aria-hidden="true">
+                            </i> <span class="action-name">Create Menu</span>
+                        </a>
+
+                        <script id="createMenu.html" type="text/ng-template">
+                            <div class="row" ng-controller="CreateMenuDialogController">
+                                <div class="col-xl-10 offset-xl-1">
+
+                                    <ul class="nav nav-tabs" role="tablist">
+                                        <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divExisting" ng-click="mType(1)" role="tab">Copy from existing menu</a></li>
+                                        <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divSystem" ng-click="mType(2)" role="tab">Copy from system menu</a></li>
+                                        <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divBlank" ng-click="mType(3)" role="tab">Create blank menu</a></li>
+                                        <li class="nav-item"><a class="nav-link" data-toggle="tab" data-target="#divMarketplace" ng-click="mType(4)" role="tab">Copy from Market Place</a></li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div class="tab-pane active" id="divExisting" role="tabpanel">
+                                            <input type="hidden" ng-model="menuDetail.createMenuType" ng-init="menuDetail.createMenuType=1"/>
+                                            <form class="needs-validation w-100 mb-3" name="existingForm" ng-submit="existingForm.$valid && existingForm.$dirty" novalidate>
+                                                <div class="form-group row">
+                                                </div>  
+                                                <div class="form-group row">
+
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">Enter Menu Name :</label>
+
+                                                        <input type="text" class="form-control" ng-model="menuDetail.menuName" name="menuName" id="menuName" required />
+                                                    </div>
+                                                <div class="col-sm-4">
+                                                        <label class="control-label">Select Menu</label>
+                                                        <select class="form-control selectmenu" data-live-search="true" id="dllApplication" ng-model="menuDetail.menuId"
+                                                                required>
+                                                            <option value="0" disabled>
+                                                                --Select Folder--
+                                                            </option>
+                                                            <option ng-repeat="t in menuList" value="{{t.menuId}}">
+                                                                {{ t.menuName }}
+                                                            </option>
+                                                        </select>
+
+                                                    </div>
+                                                 <div class="col-sm-4">
+                                                        
+                                                        <button type="submit"
+                                                                ng-disabled="advancedForm.$invalid"
+                                                                class="btn btn-primary mb-0 mr-0" ng-click="createnewmenu(1)">
+                                                            Create Menu
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <div class="tab-pane" id="divSystem" role="tabpanel">
+                                            <form class="needs-validation w-100 mb-3" name="existingForm" ng-submit="existingForm.$valid && existingForm.$dirty" novalidate>
+                                                <div class="form-group row">
+                                                </div>
+                                                <div class="form-group row">
+
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">Enter Menu Name :</label>
+
+                                                        <input type="text" class="form-control" ng-model="menuDetail.menuName" name="menuName" id="menuName" required />
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">Select Menu</label>
+                                                        <select class="form-control selectmenu" data-live-search="true" id="dllApplication" ng-model="menuDetail.menuId"
+                                                                required>
+                                                            <option value="0" disabled>
+                                                                --Select Folder--
+                                                            </option>
+                                                            <option ng-repeat="t in menuList" value="{{t.menuId}}">
+                                                                {{ t.menuName }}
+                                                            </option>
+                                                        </select>
+
+                                                    </div>
+                                                    <div class="col-sm-4">
+
+                                                        <button type="submit"
+                                                                ng-disabled="advancedForm.$invalid"
+                                                                class="btn btn-primary mb-0 mr-0" ng-click="createnewmenu(2)">
+                                                            Create Menu
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="tab-pane" id="divBlank" role="tabpanel">
+                                            <form class="needs-validation w-100 mb-3" name="existingForm" ng-submit="existingForm.$valid && existingForm.$dirty" novalidate>
+                                                <div class="form-group row">
+                                                </div>
+                                                <div class="form-group row">
+
+                                                    <div class="col-sm-8">
+                                                        <label class="control-label">Enter Menu Name :</label>
+
+                                                        <input type="text" class="form-control" ng-model="menuDetail.menuName" name="menuName" id="menuName" required />
+                                                    </div>
+                                                    
+                                                    <div class="col-sm-4">
+
+                                                        <button type="submit"
+                                                                ng-disabled="advancedForm.$invalid"
+                                                                class="btn btn-primary mb-0 mr-0" ng-click="createnewmenu(3)">
+                                                            Create Menu
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="tab-pane" id="divMarketplace" role="tabpanel">
+                                            <form class="needs-validation w-100 mb-3" name="existingForm" ng-submit="existingForm.$valid && existingForm.$dirty" novalidate>
+                                                <div class="form-group row">
+                                                </div>
+                                                <div class="form-group row">
+
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">Enter Menu Name :</label>
+
+                                                        <input type="text" class="form-control" ng-model="menuDetail.menuName" name="menuName" id="menuName" required />
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">Select Menu</label>
+                                                        <select class="form-control selectmenu" data-live-search="true" id="dllApplication" ng-model="menuDetail.menuId"
+                                                                required>
+                                                            <option value="0" disabled>
+                                                                --Select Folder--
+                                                            </option>
+                                                            <option ng-repeat="t in menuList" value="{{t.menuId}}">
+                                                                {{ t.menuName }}
+                                                            </option>
+                                                        </select>
+
+                                                    </div>
+                                                    <div class="col-sm-4">
+
+                                                        <button type="submit"
+                                                                ng-disabled="advancedForm.$invalid"
+                                                                class="btn btn-primary mb-0 mr-0" ng-click="createnewmenu(4)">
+                                                            Create Menu
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </script>
+
+
+                        <a class="btn btn-primary" ui-sref="updateMenu({menuId:menuSettings.menuId})" href="">
+                            <i class="fa fa-edit" aria-hidden="true">
+                            </i> <span class="action-name">Edit Menu</span>
+                        </a>
+
+                        <a class="btn btn-danger text-white" ng-click="deleteMenu()">
+                            <i class="fa fa-trash" aria-hidden="true">
+                            </i> <span class="action-name">Delete Menu</span>
+                        </a>
+                        <a class="btn btn-danger text-white">
+                            <i class="fa fa-plus-circle" aria-hidden="true">
+                            </i> <span class="action-name">Add menu item</span>
+                        </a>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-sort" aria-hidden="true"></i> Original <span class="caret"></span></button>
+                            <ul id="sort-by-button-group" class="dropdown-menu">
+                                <li><a href="javascript:;" data-sort-value="original-order">Original</a></li>
+                                <li><a href="javascript:;" data-sort-value="name">Name</a></li>
+                                <li><a href="javascript:;" data-sort-value="symbol">Short Name</a></li>
+                                <li><a href="javascript:;" data-sort-value="type">Type</a></li>
+                                <li><a href="javascript:;" data-sort-value="linkCheck">Link</a></li>
+                            </ul>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-filter" aria-hidden="true"></i> None <span class="caret"></span></button>
+                            <ul id="filter-button-group" class="dropdown-menu">
+                                <li><a href="javascript:;" data-sort-value="*">None</a></li>
+                                <li><a href="javascript:;" data-sort-value=".Contact">Contact</a></li>
+                                <li><a href="javascript:;" data-sort-value=".Group">Group</a></li>
+                                <li><a href="javascript:;" data-sort-value=".Application">Folder</a></li>
+                                <li><a href="javascript:;" data-sort-value=".Form">Form</a></li>
+                                <li><a href="javascript:;" data-sort-value=".ChatRoom">ChatRoom</a></li>
+                                <li><a href="javascript:;" data-sort-value=".System">System</a></li>
+                                <li><a href="javascript:;" data-sort-value=".Queue">Queue</a></li>
+                                <li><a href="javascript:;" data-sort-value=".Summary">Summary</a></li>
+                                <li><a href="javascript:;" data-sort-value=".Others">Others</a></li>
+                                <li><a href="javascript:;" data-sort-value=".News Website">News Website</a></li>
+                                <li><a href="javascript:;" data-sort-value=".website">Website</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+
+
+
+
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--height2"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2 grid-item--height2"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--height2"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--height2"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2 grid-item--height2"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--height2"></div>
+            <div class="grid-item"></div>
+        </div>
+    </div>
+
+</div>
+
+

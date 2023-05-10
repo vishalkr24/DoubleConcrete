@@ -1,0 +1,771 @@
+﻿<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.2.0/js/fontawesome.min.js" type="text/javascript"></script>
+
+<style>
+    .grids {
+        display: flex;
+        flex-wrap: wrap;
+        background-color: #e4e4e4;
+    }
+
+
+    .grid-item {
+        border: 0px solid transparent;
+        width: 200px;
+        padding: 10px;
+        overflow: hidden;
+        position: relative;
+        /*background: #888;*/
+        margin-right: 15px;
+        border-radius: 3px;
+    }
+
+        .grid-item .gi-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            word-break: break-all;
+        }
+
+        .grid-item .gi-name {
+            /*font-size: 16px;*/
+        }
+
+    .fa-stack > i {
+        color: transparent;
+    }
+
+    .grid-item p {
+        margin-bottom: 5px;
+        font-size: 16px;
+        letter-spacing: .2px;
+    }
+
+    .undrtabs-topactions .wv-btn {
+        margin-left: 2px;
+    }
+
+    .gi-hr {
+        margin: 10px 0 15px;
+        display: block;
+        line-height: 1;
+        background-color: #fff;
+    }
+
+    .color-1 {
+        background-color: #479796;
+    }
+
+    .color-2 {
+        background-color: #ffba13;
+    }
+
+    .color-3 {
+        background-color: #5b8ba2;
+    }
+
+    .toggler-item {
+        margin-bottom: 11px
+    }
+
+    .toggler-wrapr {
+        margin-bottom: 15px;
+    }
+
+    form.form-inline {
+        display: block;
+    }
+
+    /*form .form-group {
+        display: flex;
+    }*/
+
+    .form-horizontal .custom-radio label.radio-inline::after, .form-horizontal .custom-radio label.radio-inline::before {
+        -webkit-transform: translateY(10px);
+        -moz-transform: translateY(10px);
+        transform: translateY(10px);
+    }
+</style>
+
+<!--<section class="sidebar">
+    <div class="side-nav">
+        <ul>
+            <li>
+                <a href="">
+                    <i class="fa fa-ticket" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="">
+                    <i class="fa fa-users" aria-hidden="true"></i>
+
+
+                </a>
+            </li>
+            <li>
+                <a href="">
+                    <i class="fa fa-picture-o" aria-hidden="true"></i>
+                </a>
+            </li>
+            <li>
+                <a href="">
+                    <i class="fa fa-stop" aria-hidden="true"></i>
+
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</section>-->
+<section class="mt-2">
+   
+
+    <div class="row">
+            <div class="col-xl-12">
+                <div class="tabulator-section">
+                    <ul class="nav nav-pills" id="pills-tab" role="tablist">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" data-target="#queue-summary" ng-click="openQueueSummary()" role="tab" data-toggle="tab" aria-expanded="true">Queue Summary</a>
+                        </li>
+                        <li class="nav-item" ng-repeat="queue in queueFormListDetails " ng-click="openQueue(queue)" ng-hide="queue.recordAccessSecurityParse.own.delete==false
+                                && queue.recordAccessSecurityParse.own.view==false && queue.recordAccessSecurityParse.own.edit==false && queue.FormRoles.role==0" ng-class="{'disabled':(queue.recordAccessSecurityParse.own.delete==false
+                                && queue.recordAccessSecurityParse.own.view==false && queue.recordAccessSecurityParse.own.edit==false && queue.FormRoles.role==0)}">
+                            <a class="nav-link" data-target="#{{queue.formId}}" role="tab" data-toggle="tab" aria-expanded="true" ng-hide="queue.recordAccessSecurityParse.own.delete==false
+                                && queue.recordAccessSecurityParse.own.view==false && queue.recordAccessSecurityParse.own.edit==false && queue.FormRoles.role==0" ng-class="{'disabled':(queue.recordAccessSecurityParse.own.delete==false
+                                && queue.recordAccessSecurityParse.own.view==false && queue.recordAccessSecurityParse.own.edit==false && queue.FormRoles.role==0)}">{{queue.title}}</a>
+
+                        </li>
+                        <li class="nav-item" ng-repeat="queue in queueFormListDetails " ng-show="queue.recordAccessSecurityParse.own.delete==false
+                                && queue.recordAccessSecurityParse.own.view==false && queue.recordAccessSecurityParse.own.edit==false && queue.FormRoles.role==0" ng-class="{'ui-state-disabled':(queue.recordAccessSecurityParse.own.delete==false
+                                && queue.recordAccessSecurityParse.own.view==false && queue.recordAccessSecurityParse.own.edit==false && queue.FormRoles.role==0)}">
+                            <a class="nav-link" data-target="#{{queue.formId}}" role="tab" data-toggle="tab" aria-expanded="true" ng-class="{'disabled':(queue.recordAccessSecurityParse.own.delete==false
+                                && queue.recordAccessSecurityParse.own.view==false && queue.recordAccessSecurityParse.own.edit==false && queue.FormRoles.role==0)}">{{queue.title}}</a>
+
+
+                        </li>
+
+
+
+                    </ul>
+                    <div class="tab-content borderprimary" id="pills-tabContent">
+
+                        <div id="queue-summary" role="tabpanel" class="tab-pane fade show active" data-queue-id="{{topicId}}">
+                            <div class="page-header">
+                                <div class="undrtabs-topactions d-flex justify-content-between align-items-center">
+                                    <span class="h5 headerTitle"><i class="fa fa-ticket" aria-hidden="true"></i>Queue Summary </span>
+                                    <div ng-if="queueFormListDetails.length>0">
+                                        <a ui-sref="userScreen({topicId: topicId})" ng-if="isSuperUserCreatedBy || isUser" class="btn btn-danger pull-right">Display Screen</a>
+                                        <a ui-sref="queueHistory({topicId: topicId})" ng-if="isSuperUserCreatedBy" class="btn btn-primary pull-right">Queue History</a>
+                                        <!--<a ui-sref="userHistory({topicId: topicId})" ng-if="isSuperUserCreatedBy" class="btn btn-primary pull-right">User Master </a>-->
+                                        <a id="btn-fullscreen" class="btn btn-primary pull-right" ng-click="toggleFullScreen($event)"><i class="fa fa-arrows-alt"></i>&nbsp;Full Screen</a> &nbsp;&nbsp;
+                                        <!--<a ng-if="isSuperUserCreatedBy" class="btn btn-primary pull-right" data-toggle="modal" data-target="#packeryItemModal"><i class="fa fa-cogs"></i>&nbsp;Menu item Settings</a>&nbsp;&nbsp;-->
+                                        <a class="btn btn-primary pull-right refresh-summary" ng-click="refreshQueueFunc(1)"><i class="fa fa-refresh"></i>&nbsp;Refresh</a>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="grids  position-relative" id="parent" style="min-height: 205px;">
+                                <div class="grid-item {{queue.customClass}}" ng-repeat="queue in queueFormListDetails ">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p class="gi-title">
+                                            {{queue.title}}
+                                        </p>
+                                        <a class="btn position-relative" ui-sref="saveFormEntryData({formId: queue.formId})"
+                                           title="Insert Record" ng-if="queue.FormRoles.role==0">
+                                            <!--<i class="fa fa-square fa-stack-2x"></i>-->
+                                            <i class="fa fa-plus text-white"></i>
+                                            <!--<span class="fa-stack fa-md">
+                                                </span>-->
+                                        </a>
+                                    </div>
+                                    <!--<hr class="gi-hr"  ng-if="queue.CallingStatusListTemp.length>0" />-->
+                                    <!--<p ng-if="queue.CallingStatusListTemp.length>0">
+                                        <span class="gi-name ">Calling Numbers:</span>
+                                        <span class="gi-val" ng-repeat="c in queue.CallingStatusListTemp">
+                                            {{c.length>1?c:''}}
+                                        </span>
+                                    </p>-->
+                                    <hr class="gi-hr" />
+                                    <p class="waitingTktWrapper">
+                                        <span class="gi-name waitingTktName dspHead">Waiting Tickets:</span>
+                                        <span class="gi-val">{{queue.queueDetailBox.waitingrecords}}</span>
+                                    </p>
+                                    <p>
+                                        <span class="gi-name dspHead">Current Position:</span>
+                                        <span class="gi-val tktFont">{{queue.queueDetailBox.currentposition}}</span>
+                                    </p>
+                                    <p class="lastPosWrapper">
+                                        <span class="gi-name lastPosName dspHead">Last Position:</span>
+                                        <span class="gi-val tktFont">{{queue.queueDetailBox.lastposition}}</span>
+                                    </p>
+                                    <p ng-if="queue.FormRoles.role!=1 && queue.MyTicketListTemp.length>0">
+                                        <span class="gi-name dspHead">My Tickets:</span>
+                                        <span class="gi-val" ng-repeat="c in queue.MyTicketListTemp ">
+                                            {{c.length>1?c:''}}
+                                        </span>
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div id="{{queue.formId}}" class="tab-pane fade" ng-repeat="queue in queueFormListDetails ">
+                            <div class="tab-data">
+                                <div class="btn-section d-flex justify-content-between align-items-center">
+                                    <!--<span class="page-title float-left">{{queue.title}}</span>-->
+                                    <span class="h5 headerTitle"><i class="fa fa-ticket" aria-hidden="true"></i>{{queue.title}} </span>
+                                    <span class="float-right">
+                                        <button class="btn btn-primary" ng-click="refreshQueueFunc(2)"><i class="fa fa-refresh" aria-hidden="true"></i> Refresh</button>
+                                        <button class="btn btn-primary" ng-if="isSuperUserCreatedBy" ng-click="createNewSession()"><i class="fa fa-play" aria-hidden="true"></i> Start new session</button>
+                                        <a class="btn btn-primary" ui-sref="saveFormEntryData({formId: currentFormId})"><i class="fa fa-plus-circle" aria-hidden="true"></i> Entry</a>
+                                        <a ui-sref="queueHistory({topicId: topicId})" ng-if="isSuperUserCreatedBy" class="btn btn-primary pull-right">Queue History</a>
+                                    </span>
+                                </div>
+                                <div class="formsection">
+                                    <div class="row">
+                                        <div class="col-xl-7 col-lg-7 col-md-12">
+                                            <div class="row">
+                                                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 pd-r-0">
+                                                    <div class="card card-primary">
+                                                        <div class="card-body queueShow">
+                                                            <h5 class="card-title">Current number</h5>
+                                                            <h2>{{currentQueue.queueDetailBox.currentposition}}</h2>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 pd-r-0">
+                                                    <div class="card card-purple">
+                                                        <div class="card-body queueShow">
+                                                            <h5 class="card-title">Last position</h5>
+                                                            <h2>{{currentQueue.queueDetailBox.lastposition!=""?currentQueue.queueDetailBox.lastposition:'---'}}</h2>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4">
+                                                    <div class="card card-info">
+                                                        <div class="card-body queueShow">
+                                                            <h5 class="card-title">Ticket number</h5>
+                                                            <h2>
+                                                                {{currentQueue.queueDetailBox.currentposition}}
+
+                                                            </h2>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="col-xl-5 col-lg-5 col-md-12" ng-if="queue.FormRoles.role==3 || queue.FormRoles.role==2">
+                                            <form class="form-section">
+                                                <div class="form-group row">
+                                                    <label class="col-lg-4 col-md-2" for="exampleInputEmail1">Ticket number</label>
+                                                    <div class="col-lg-6 col-md-6">
+                                                        <p class="form-control-static token-text" ng-if="currentQueue.queueDetailBox.waitingrecords==0" id="">No Ticket</p>
+                                                        <p class="form-control-static token-text" ng-if="currentQueue.queueDetailBox.waitingrecords>0" id="">{{currentQueue.queueDetailBox.currentposition}}</p>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="form-group row" ng-if="currentQueue.queueDetailBox.waitingrecords>0">
+                                                    <label class="col-lg-4 col-md-2" for="{{serverControls.label}}">{{serverControls.label}}</label>
+                                                    <div class="col-lg-6 col-md-6">
+                                                        <div class="form-check-inline" ng-if="serverControls.type!='text'" ng-repeat="v in serverControls.values ">
+                                                            <label class="form-check-label" for="{{serverControls.name}}">
+                                                                <input class="form-check-input" type="radio" name="{{serverControls.name}}" ng-model="serverControls.serverData" value="{{v.value}}">
+                                                                {{v.label}}
+                                                            </label>
+
+                                                        </div>
+                                                        <input type="text" ng-if="serverControls.type=='text'" id="{{serverControls.label}}" ng-model="serverControls.serverData" class="form-control" name="{{serverControls.name}}" value="" placeholder="{{serverControls.placeholder}}">
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="form-group" ng-if="currentQueue.queueDetailBox.waitingrecords>0">
+                                                    <!--<label for="inputStatus" class="col-sm-3 control-label">Update Status</label>-->
+                                                    <div class="form-check-inline" ng-repeat="s in currentQueueStatus.values ">
+                                                        <label class="form-check-label" for="{{currentQueueStatus.name}}">
+                                                            <input class="form-check-input" type="radio" ng-change="updateCurrentQueueStatus()" id="{{currentQueueStatus.name}}" name="{{currentQueueStatus.name}}" ng-model="currentQueueData.status"
+                                                                   value="{{s.value}}">
+                                                            {{s.label}}
+                                                        </label>
+                                                    </div>
+
+                                                </div>
+
+
+
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pageActions" ng-show="queue.FormRoles.role==3  || queue.FormRoles.role==2">
+                                    <div class="d-flex">
+                                        <div class="form-group mb-0 d-flex">
+                                        <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                                        <div class="col-sm-6">
+                                            <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched" id="ddlGroupBy" ng-model="tabulatorConfig.groupBy" name="ddlGroupBy" style=""
+                                                    ng-change="onGroupByChange(tabulatorConfig)">
+                                                <option value="" selected="selected">No Grouping</option>
+                                                <option value="{{f.field}}" ng-repeat="f in filterFieldsList track by $index">
+                                                    {{f.title}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                        <div class="d-flex flex-fill justify-content-end">
+                                        <div class="form-group mb-0">
+                                            <a ng-click="saveTabulatorLayout('AllQueueRecords' + queue.formId,false)" class="btn btn-success mb-0" data-toggle="tooltip" title="Save Layout">
+                                                <i class="fa fa-bookmark"></i>
+                                                <span class="action-name">Save Layout</span>
+                                            </a>
+                                            <a class="flat-buttons pageActionsToggleer waves-effect waves-button mb-0" onclick="pageActionsToggleer()"><i class="fa fa-chevron-left"></i></a>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    <div id="form-records-{{queue.formId}}" ></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+  
+</section>
+
+<div id="packeryItemModal" class="modal fade bd-example-modal-md" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Summary Items Settings</h4>
+            </div>
+            <form class="form-horizontal" style="margin: 0;" ng-submit="submitQueueSettingModal($event)">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-sm-6">
+                            <label for="headingSize" class="control-label">Heading Font Size</label>
+                            <input type="number" class="form-control headingSize" value="14">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label for="ticketSize" class="control-label">Ticket Font Size</label>
+                            <input type="number" class="form-control ticketSize" name="" value="14">
+                        </div>
+                    </div>
+                    <div class="toggler-wrapr">
+                        <div class="custom-checkbox">
+                            <input type="checkbox" name="waitingTickets" id="waitingTickets" checked class="wrapperToggler">
+                            <label for="waitingTickets">Waiting Tickets</label>
+                        </div>
+                        <input type="text" class="form-control toggler-item waitingTicketsText" name="" placeholder="Heading Text" value="Waiting Tickets">
+                    </div>
+                    <div class="toggler-wrapr">
+                        <div class="custom-checkbox">
+                            <input type="checkbox" name="lastPosition" id="lastPosition" checked class="wrapperToggler">
+                            <label for="lastPosition">Last Position</label>
+                        </div>
+                        <input type="text" class="form-control toggler-item lastPositionText" name="" placeholder="Heading Text" value="Last Position">
+                    </div>
+                    <div class="toggler-wrapr">
+                        <div class="custom-checkbox">
+                            <input type="checkbox" name="displayHeading" id="displayHeading" checked class="wrapperToggler">
+                            <label for="displayHeading">Display Headings</label>
+                        </div>
+                        <div class="checkbox custom-radio toggler-item">
+                            <input type="radio" name="headingAlign" value="left" id="left-heading" class="roles-field headingAlign" checked>
+                            <label for="left-heading"> Left</label> &nbsp;&nbsp;
+                            <input type="radio" name="headingAlign" value="top" id="top-heading" class="roles-field headingAlign">
+                            <label for="top-heading"> Top</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/ng-template" id="queueRoomList.html">
+    <div class="row">
+        <div class="col-sm-12">
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Available Rooms :</label>
+                    <div class="col-sm-6">
+                        <select class="form-control" name="primaryFormId" id="primaryFormId" ng-model="selectedRoomFormId">
+                            <option value="0">-- Select Queue Rooms--</option>
+                            <option ng-repeat="f in listRoom " value="{{f.formId}}">
+                                {{f.title}}
+                            </option>
+
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-offset-4 col-sm-8">
+
+                        <button class="btn btn-primary" ng-click="roomServe(selectedRoomFormId)">Serve Room</button> &nbsp;
+                        <button class="btn btn-warning" data-dismiss="modal" ng-click="cancelUpdate()">Cancel</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</script>
+
+
+<script type="text/ng-template" id="fixTimeSlot.html">
+    <div class="row">
+        <div class="col-sm-12">
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <input id="checkbox" type="checkbox" ng-model="fixTime.isRequestDateTime" />
+                    <label class="control-label" for="checkbox">Request For Date and Time</label>
+                </div>
+                <div class="form-group">
+                    <label class="control-labe">Fix Date :</label>
+                    <input type="text" id="requestforFixDate" class="form-control" ng-model="fixTime.requestforFixDate" />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Fix Time :</label>
+                    <input type="text" id="requestforFixtime" class="form-control" ng-model="fixTime.requestforFixtime" />
+                </div>
+                <div class="form-group text-right mb-0">
+                    <button class="btn btn-warning" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" ng-click="roomFixTime(fixTime)">Set</button> &nbsp;
+                    
+                </div>
+            </form>
+
+        </div>
+    </div>
+</script>
+
+
+<script type="text/ng-template" id="createNewSession.html">
+
+    <div class="modal-body">
+        <div class="bootbox-body">
+            <form id="queue-start-session" class="form-inline text-center">
+                <input type="hidden" class="form-control" name="queue_id" value="2261">
+                <input type="hidden" class="form-control" name="session_name_field" value="text_1580275998210">
+                <input type="hidden" class="form-control" name="session_status_field" value="radioGroup_1580275992654">
+                <label class="control-label">Session Name: </label>
+                <input type="text" class="form-control ml-10" name="newSession" ng-model="currentQueue.newSessionName" placeholder="Enter new session name">
+                <button type="button" class="btn btn-primary ml-10" ng-click="createNewSessionConfirm()" data-dismiss="modal">Confirm</button>
+            </form>
+        </div>
+    </div>
+
+</script>
+
+
+<script type="text/ng-template" id="updateStatusQueueModelPopup.html">
+    <form class="form-horizontal queueUpdateForm-1862" style="margin: 0;" role="form">
+
+        <input type="hidden" name="formId" value="1862">
+        <input type="hidden" name="id">
+        <div class="form-group row">
+            <label class="col-xl-3 control-label">Ticket Number</label>
+            <div class="col-xl-9">
+                <p class="form-control-static token-text">{{selectedRowQueue.currentTicket}}</p>
+                <input type="hidden" class="token-number" name="" value="">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label for="inputStatus" class="col-xl-3 control-label">Update Status</label>
+            <div class="col-xl-9">
+                <label class="radio-inline" ng-repeat="s in currentQueueStatus.values ">
+                    <input type="radio" class="pop-queue-record" name="{{currentQueueStatus.name}}" ng-model="selectedRowQueue.selectedstatus"
+                            value="{{s.value}}"> {{s.label}}
+                </label>
+
+            </div>
+        </div>
+        <input type="hidden" name="_token" value="qYoUgCQf3Yn8EcVrppOXUGgvOe4fmtB9dVRbBVRn">
+   
+        <div class="col-xl-12 text-right">
+            <button type="button" class="btn btn-warning" ng-click="cancelUpdateStatus()" data-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary" ng-click="confirmUpdateStatus()">Confirm</button>
+        </div>
+    </form>
+</script>
+
+<script src="assets/js/bootstrap-datetimepicker.js"></script>
+<link rel="stylesheet" href="assets/css/bootstrap-datetimepicker.css" />
+
+<script>
+    $(document)
+        .on('change', '#waitingTickets,#displayHeading,#lastPosition', function () {
+            if ($(this).is(':checked')) {
+                $(this).closest('.toggler-wrapr').find('.toggler-item').slideDown();
+            }
+            else {
+                $(this).closest('.toggler-wrapr').find('.toggler-item').slideUp();
+            }
+        })
+</script>
+<!--<div class="mb-2 mt-2">
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#queueName">
+        Queue modal
+    </button>
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deleteQueue">
+        Delete QueueModal
+    </button>
+</div>-->
+
+<!-- Queue List -->
+<!--<div class="queueVerticalList mb-2 mt-2">
+    <div class="row mb-2">
+        <div class="col-md-4">
+            <figure>
+                <img src="./uploadImages/users/kbac9jku/form/20396/52472/pexels-fauxels-3183197.jpg" class="img-fluid queue-banner" />
+            </figure>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <address class="text-muted">
+                <strong class="text-dark">Client A, Inc.</strong><br>
+                Suite 4008, 40/F Hong Kong Plaza,<br>
+                188 Connaught Road West, Hong Kong<br>
+            </address>
+
+            <div class="queueList d-flex text-center">
+                <div class="queueItem card">
+                  
+                        <div class="card-body d-flex flex-column text-lightPurple">
+                            <h4 class="text-darkPrimary font-weight-bold">Queue Name</h4>
+                            <div class="flex-fill  flex-column d-flex justify-content-center align-items-center">
+                                <p class="mb-0 text-darkPrimary">Current Number</p>
+                                <h3 class="display-4">A66</h3>
+                                <p class="mb-0 text-darkPrimary">Calling time</p>
+                                <span class="text-darkPrimary">hh:mm</span>
+                            </div>
+                            <div class="flex-column flex-fill ml-2 mr-2">
+                                <hr />
+                            </div>
+                            <div class="flex-fill flex-column d-flex justify-content-center align-items-center">
+                                <p class="mb-0 text-darkPrimary">Your Number</p>
+                                <h3 class="display-4">A82</h3>
+                            </div>
+
+                            <button class="btn btn-outline-primary btn-block btn-lg">Delete Ticket</button>
+
+                        </div>
+                  
+                </div>
+                <div class="queueItem card">
+                 
+                        <div class="card-body d-flex flex-column text-lightPurple">
+                            <h4 class="text-darkPrimary font-weight-bold">Queue Name</h4>
+                            <div class="flex-fill flex-column d-flex justify-content-center align-items-center">
+                                <p class="mb-0 text-darkPrimary h5">2020-10-27</p>
+                                <h3 class="display-4">A82</h3>
+                            </div>
+                            <button class="btn btn-outline-primary btn-block btn-lg">Delete Ticket</button>
+                        </div>
+                    
+                </div>
+
+                <div class="queueItem card">
+       
+                    <div class="card-body d-flex flex-column text-lightPurple">
+                        <h4 class="text-darkPrimary font-weight-bold">Queue Name</h4>
+                        <div class="flex-fill  flex-column d-flex justify-content-center align-items-center">
+                            <p class="mb-0 text-darkPrimary">Current Number</p>
+                            <h3 class="display-4">A66</h3>
+                            <p class="mb-0 text-darkPrimary">Calling time</p>
+                            <span class="text-darkPrimary">hh:mm</span>
+                        </div>
+                        <div class="flex-column flex-fill ml-2 mr-2">
+                            <hr />
+                        </div>
+                        <div class="flex-fill flex-column d-flex justify-content-center align-items-center">
+                            <p class="mb-0 text-darkPrimary">Your Number</p>
+                            <h3 class="display-4">A82</h3>
+                        </div>
+                        <button class="btn btn-outline-primary btn-block btn-lg">Delete Ticket</button>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>-->
+
+<!-- Queue Service -->
+
+<!--<div class="queue-service mt-5">
+    <div class="row mb-2">
+        <div class="col-md-4">
+            <div id="carouselExampleInterval" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-interval="10000">
+                        <img src="./uploadImages/users/kbac9jku/form/20396/52472/pexels-fauxels-3183197.jpg" class="d-block w-100" alt="Image 1">
+                    </div>
+                    <div class="carousel-item" data-interval="2000">
+                        <img src="./uploadImages/users/kbac9jku/form/20396/52472/pexels-markus-spiske-1089440.jpg" class="d-block w-100" alt="Image 2">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./uploadImages/users/kbac9jku/form/20396/52472/pexels-josh-sorenson-1714208.jpg" class="d-block w-100" alt="Image 2">
+                    </div>
+                </div>
+                <a class="carousel-control-prev" href="#carouselExampleInterval" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#carouselExampleInterval" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-2">
+        <div class="col-md-4">
+            <h4 class="text-darkPrimary">Find Service</h4>
+            <div class="form-group mb-1">
+                <input class="form-control" type="text" placeholder="Search name">
+            </div>
+            <div class="form-group mb-2">
+                <select class="form-control">
+                    <option value="0">Clinic</option>
+                    <option value="1">Clinic 1</option>
+                    <option value="2">Clinic 2</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-4">
+            <div class="card mb-3">
+                <div class="row no-gutters">
+                    <div class="col-md-4">
+                        <img src="./uploadImages/users/kbac9jku/form/20396/52472/pexels-fauxels-3183197.jpg" class="card-img" alt="..." />
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body text-left">
+                            <h5 class="card-title text-dark position-static font-weight-bold mb-2">Clinic A</h5>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                            <button class="btn btn-outline-primary">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="card mb-3">
+                <div class="row no-gutters">
+                    <div class="col-md-4">
+                        <img src="./uploadImages/users/kbac9jku/form/20396/52472/pexels-fauxels-3183197.jpg" class="card-img" alt="..." />
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body text-left">
+                            <h5 class="card-title text-dark position-static font-weight-bold mb-2">Clinic A</h5>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                            <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                            <button class="btn btn-outline-primary">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>-->
+
+
+
+<!-- Queue Modal -->
+<div class="modal fade queue-modal" id="queueName" tabindex="-1" aria-labelledby="queueNameModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Queue Name</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex form-group">
+                    <div class="flex-fill w-50 flex-column d-flex justify-content-center align-items-center">
+                        <p class="mb-0">Current Number</p>
+                        <h3 class="display-4">A66</h3>
+                        <p class="mb-0">Current Number</p>
+                    </div>
+                    <div class="flex-column column-1 ml-2 mr-2">
+                    </div>
+                    <div class="flex-fill w-50 flex-column d-flex justify-content-center align-items-center">
+                        <p class="mb-0">Next Number</p>
+                        <h3 class="display-4">A133</h3>
+                        <!--<p>Current Number</p>-->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Type of Services</label>
+                    <select class="form-control">
+                        <option value="0"></option>
+                        <option value="1">Select list 1</option>
+                        <option value="2">Select list 2</option>
+                        <option value="3">Select list 3</option>
+                        <option value="4">Select list 4</option>
+                        <option value="5">Select list 5</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="fixDateTime">
+                        <label class="form-check-label" for="fixDateTime">
+                            Request fix date and time
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Remarks</label>
+                    <textarea class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete queue Modal -->
+<div class="modal fade queue-modal" id="deleteQueue" tabindex="-1" aria-labelledby="deleteQueueModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Are you sure you want to delete this queue ?</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex form-group">
+                    <div class="flex-fill w-50 flex-column d-flex justify-content-center align-items-center">
+                        <h5>Queue name here</h5>
+                        <h4 class="display-4">A133</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Delete Queue</button>
+            </div>
+        </div>
+    </div>
+</div>

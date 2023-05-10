@@ -41,8 +41,8 @@ namespace DCP.Repository.UserMaster.Queries
                 db.Open();
                 var Parameters = new DynamicParameters();
                 Parameters.Add("@formID", "208487");
-                Parameters.Add("@Columnsname", "*");
-                Parameters.Add("@WhererCondition", "UserId='" + userId + "'");
+                Parameters.Add("@Columnsname", " top 1 *");
+                Parameters.Add("@WhererCondition", "User_Id='" + userId + "' order by created_at desc");
                 UserTokens data = new UserTokens();
                 data = db.QueryFirstOrDefault<UserTokens>("Sp_GetFormTableDataDCP", Parameters, commandTimeout: queryTimeoutInSeconds, commandType: CommandType.StoredProcedure);
                 return data;

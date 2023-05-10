@@ -1,0 +1,1102 @@
+﻿<style>
+    .jss3467 {
+        height: auto !important;
+    }
+
+    /* .grid {
+    padding: 1px 20px 20px 20px;
+  } */
+
+    .gutter-sizer {
+        width: 2%;
+    }
+
+    .grid:after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+    .grid-item {
+        float: left;
+        width: 168px;
+        height: 164px;
+        background: #27eacb;
+        background-size: 100% 100%;
+        border: 0px !important;
+        box-sizing: content-box;
+    }
+
+    .grid :hover .grid-item,
+    .grid :hover .grid-item-content,
+    .grid :hover .grid-item-content--large,
+    .grid :hover .row {
+        cursor: move;
+    }
+
+    .grid-item-content {
+        overflow: hidden !important;
+        -webkit-transition: width 0.4s, height 0.4s;
+        transition: width 0.4s, height 0.4s;
+    }
+
+    .grid-item-content--large {
+        -webkit-transition: width 0.4s, height 0.4s;
+        transition: width 0.4s, height 0.4s;
+    }
+
+    .grid-item-content h5 {
+        font-size: 18px;
+    }
+
+    .grid-item--width2 {
+        background: #ad8efc;
+    }
+
+    .grid-item--height2 {
+        background: #fe8484;
+    }
+
+    .grid-item--width3 {
+        background: #038cbf;
+    }
+
+    .grid-item--height3 {
+        background: #7e3d9a;
+    }
+
+    /* both item and item content change size */
+    /* both item and item content change size */
+    .grid-item.is-expanded,
+    .grid-item.is-expanded .grid-item-content {
+        width: 372px;
+        height: 300px;
+        overflow: inherit;
+    }
+
+    .grid-item.is-expanded {
+        z-index: 2;
+    }
+
+    .grid-item.is-expanded .grid-item-content {
+        background: #0c9;
+    }
+
+    .grid-item.is-dragging,
+    .grid-item.is-positioning-post-drag {
+        background: #c90;
+        z-index: 2;
+    }
+
+    .grid-item--large {
+        overflow: auto !important;
+        width: 372px;
+        height: 300px;
+        background: #0c9;
+    }
+
+    .grid-item--large h5 {
+        font-size: 24px;
+    }
+
+    .packery-drop-placeholder {
+        outline: 3px dashed hsla(0, 0%, 0%, 0.5);
+        outline-offset: -2px;
+        -webkit-transition: -webkit-transform 0.2s;
+        transition: transform 0.2s;
+    }
+
+    a.btn.btn-sm.active.btn-success {
+        background: #3e246b;
+        border-color: #3e246b;
+    }
+
+    a.btn.btn-outline-success.btn-sm.active {
+        background-color: #3e246b00;
+        border-color: #3e246b;
+        color: #3e246b;
+    }
+
+    @media only screen and (max-width: 768px) {
+        #home-page .row.flex-nowrap.packery-dash .leftSideBar #packerySidebar {
+            display: none;
+            height: calc(100vh - 120px);
+            max-height: calc(100vh - 120px) !important;
+        }
+    }
+
+    @media only screen and (min-width: 769px) {
+        #home-page .row.flex-nowrap.packery-dash .leftSideBar #packerySidebar {
+            display: block !important;
+        }
+    }
+</style>
+<script src="newAssets/packery/packery.pkgd.min.js"></script>
+<script src="newAssets/packery/draggabilly.pkgd.min.js"></script>
+<script src="newAssets/packery/isotope.pkgd.min.js"></script>
+<section id="home-page">
+    <div class="container-fluid">
+        <div class="row flex-nowrap packery-dash">
+            <div class="col-auto pt-3 bg-light leftSideBar">
+                <div class="d-flex create-form">
+                    <button class="btn btn-primary btn-lg btn-block text-left" ng-click="createaform(1)">
+                        <!-- <i class="fa fa-book mr-2 mmd-none"></i> -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 mmd-none" width="18" height="18"
+                            viewBox="0 0 55.82 55.82">
+                            <path id="ic_library_books_24px"
+                                d="M7.582,13.164H2V52.238A5.6,5.6,0,0,0,7.582,57.82H46.656V52.238H7.582ZM52.238,2H18.746a5.6,5.6,0,0,0-5.582,5.582V41.074a5.6,5.6,0,0,0,5.582,5.582H52.238a5.6,5.6,0,0,0,5.582-5.582V7.582A5.6,5.6,0,0,0,52.238,2ZM49.447,27.119H21.537V21.537h27.91ZM38.283,38.283H21.537V32.7H38.283ZM49.447,15.955H21.537V10.373h27.91Z"
+                                transform="translate(-2 -2)" fill="#fff"></path>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mr-3 msm-none" width="24" height="24"
+                            viewBox="0 0 55.82 55.82">
+                            <path id="ic_library_books_24px"
+                                d="M7.582,13.164H2V52.238A5.6,5.6,0,0,0,7.582,57.82H46.656V52.238H7.582ZM52.238,2H18.746a5.6,5.6,0,0,0-5.582,5.582V41.074a5.6,5.6,0,0,0,5.582,5.582H52.238a5.6,5.6,0,0,0,5.582-5.582V7.582A5.6,5.6,0,0,0,52.238,2ZM49.447,27.119H21.537V21.537h27.91ZM38.283,38.283H21.537V32.7H38.283ZM49.447,15.955H21.537V10.373h27.91Z"
+                                transform="translate(-2 -2)" fill="#fff"></path>
+                        </svg>
+                        Create a form
+                    </button>
+                    <button class="btn btn-primary btn-lg text-left packery-menu">
+                        <!-- <i class="fa fa-bars fa-lg"></i> -->
+                        <svg width="18" height="18" version="1.1" id="Capa_1" xmlns="https://www.w3.org/2000/svg"
+                            xmlns:xlink="https://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 384 384"
+                            style="enable-background: new 0 0 384 384;" xml:space="preserve" class="menu-color">
+                            <g>
+                                <rect x="0" y="277.333" width="384" height="42.667" fill="#fff"></rect>
+                                <rect x="0" y="170.667" width="384" height="42.667" fill="#fff"></rect>
+                                <rect x="0" y="64" width="384" height="42.667" fill="#fff"></rect>
+                            </g>
+                        </svg>
+                        <!-- <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 55.82 55.82"
+            >
+              <path
+                id="ic_library_books_24px"
+                d="M7.582,13.164H2V52.238A5.6,5.6,0,0,0,7.582,57.82H46.656V52.238H7.582ZM52.238,2H18.746a5.6,5.6,0,0,0-5.582,5.582V41.074a5.6,5.6,0,0,0,5.582,5.582H52.238a5.6,5.6,0,0,0,5.582-5.582V7.582A5.6,5.6,0,0,0,52.238,2ZM49.447,27.119H21.537V21.537h27.91ZM38.283,38.283H21.537V32.7H38.283ZM49.447,15.955H21.537V10.373h27.91Z"
+                transform="translate(-2 -2)"
+                fill="#fff"
+              ></path>
+            </svg> -->
+                    </button>
+                </div>
+                <div class="accordion" id="packerySidebar">
+                    <div class="card text-left bg-none mb-0">
+                        <div class="card-header p-0 mb-2 border-bottom-0" id="headingOne">
+                            <!-- <a
+                class="nav-link font-weight-bold text-darkPrimary cursor-pointer dropdown-toggle"
+                data-toggle="collapse"
+                data-target="#collapseOne"
+                aria-expanded="false"
+                aria-controls="collapseOne"
+              >
+                <i class="fa fa-folder fa-lg"></i> Folders
+              </a> -->
+                            <a class="nav-link font-weight-bold text-darkPrimary cursor-pointer dropdown-toggle"
+                                type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-folder fa-lg"></i> Folders
+                            </a>
+
+                            <div class="dropdown-menu">
+                                <ul class="nav flex-column nav-pills action-form-list">
+                                    <li class="nav-item p-0" ng-repeat="foldertag in folderTags">
+                                        <a class="nav-link cursor-pointer" ng-click="folderSection(foldertag)"
+                                            >{{foldertag}}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card text-left bg-none mb-0">
+                        <div class="card-header p-0 mb-2 border-bottom-0" id="headingTwo">
+                            <a class="nav-link font-weight-bold text-darkPrimary cursor-pointer dropdown-toggle"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-file-text fa-lg"></i> My
+                                Personal Form
+                            </a>
+                            <div class="dropdown-menu">
+                                <ul class="nav flex-column nav-pills action-form-list">
+                                    <li class="nav-item p-0" ng-repeat="pformtag in personalformtag">
+                                        <a class="nav-link cursor-pointer" data-toggle="pill"
+                                            ng-click="changeTab(2, pformtag)" data-target="#pills-profile" role="tab"
+                                            aria-controls="pills-profile" aria-selected="false">{{pformtag}}
+                                        </a>
+
+                                        <!-- <a class="nav-link cursor-pointer"
+                  
+                  ng-if="pformtag.personalfoldertags != '#Category'"
+                      >{{pformtag.personalfoldertags}}
+                  </a> -->
+                                    </li>
+                                </ul>
+                                <!-- <div class="list-group" ng-repeat="pformtag in personalformtag">
+                  <a
+                    href="#"
+                    class="list-group-item list-group-item-action"
+                    ng-click=""
+                    >{{pformtag.personalfoldertags}}</a
+                  >
+                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card text-left bg-none mb-0">
+                        <div class="card-header p-0 mb-2 border-bottom-0" id="headingThree">
+                            <a class="nav-link font-weight-bold text-darkPrimary cursor-pointer dropdown-toggle"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-users fa-lg"></i> Form Shared
+                                with me
+                            </a>
+
+                            <div class="dropdown-menu">
+                                <ul class="nav flex-column nav-pills action-form-list">
+                                    <li class="nav-item p-0" ng-repeat="other in otherformtag">
+                                        <a class="nav-link cursor-pointer" data-toggle="pill"
+                                            ng-click="changeTab(1,other)" data-target="#pills-contact" role="tab"
+                                            aria-controls="pills-contact" aria-selected="false">{{other}}</a>
+                                    </li>
+                                </ul>
+                                <!-- <div class="list-group" ng-repeat="other in otherformtag">
+                    <a
+                      href="#"
+                      class="list-group-item list-group-item-action"
+                      ng-click=""
+                      >{{other.sharedfoldertags}}</a
+                    >
+                  </div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card text-left bg-none mb-0">
+                        <div class="card-header p-0 mb-2 border-bottom-0" id="headingFour">
+                            <a class="nav-link font-weight-bold text-darkPrimary cursor-pointer dropdown-toggle"
+                                type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-globe fa-lg"></i> Market Place
+                            </a>
+                            <div class="dropdown-menu">
+                                <ul class="nav flex-column nav-pills action-form-list">
+                                    <li class="nav-item p-0" ng-repeat="marketplaceTag in marketplacefoldertag">
+                                        <a class="nav-link cursor-pointer"
+                                           ng-click="changeListTab(4,marketplaceTag,'MP_List')"
+                                           data-toggle="pill" data-target="#pills-Mlist" role="tab"
+                                           aria-controls="pills-Mlist"
+                                           aria-selected="false">{{marketplaceTag}}</a>
+                                    </li>
+                                </ul>
+                                <!--ng-click="getMarketplace(marketplaceTag)"-->
+                                <!-- <div class="list-group" ng-repeat="m in marketplacefoldertag">
+      <a
+        href="#"
+        class="list-group-item list-group-item-action"
+        ng-click=""
+        >{{m.marketplaceTags}}</a
+      >
+    </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col leftSidebarContainer mt-3">
+                <div class="tab-content tabulator-section" id="pills-tabContent">
+                    <div class="tab-pane fade" id="pills-apps" role="tabpanel" aria-labelledby="pills-apps-tab">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4 class="text-darkPrimary">Folders(grid)</h4>
+                            </div>
+
+                            <div class="col-md-6 text-lg-right">
+                                <div class="btn-group packery-btn-view-group" role="group" aria-label="Basic example">
+                                    <!--<button type="button" class="btn btn-outline-success btn-sm">
+                        <i class="fa fa-bars"></i> List view
+                    </button>-->
+                                    <button type="button" class="btn btn-outline-success btn-outline-success btn-sm"
+                                        ng-click="changeListTab(3,Selectedfoldertag,'Folders_List')">
+                                        <i class="fa fa-bars"></i> List view
+                                    </button>
+                                    <button type="button" class="btn btn-success btn-sm">
+                                        <i class="fa fa-th"></i> Grid view
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--<div class="favicon-loader-overlay active">
+            <div class="favicon-loader">
+                <div class="loader-circle"></div>
+                <div class="loader-line-mask">
+                    <div class="loader-line"></div>
+                </div>
+            </div>
+        </div>-->
+                        <div class="grid packery">
+                            <!--<div class="test" >-->
+                            <!--<div class="grid-item  d-flex flex-column p-3  m-1 text-white" ng-repeat="dataRow in applicationList">-->
+                            <div class="grid-item d-flex flex-column p-3 text-white justify-content-between"
+                                ng-repeat="dataRow in applicationList" data-item-id="{{dataRow.applicationId}}">
+                                <div class="grid-item-content">
+                                    <i class="fa fa-folder-o fa-2x fl hide" ng-if="dataRow.totalforms>1">
+                                    </i>
+                                    <i class="fa fa-file-text fa-2x fl hide" ng-if="dataRow.totalforms<=1">
+                                    </i>
+
+                                    <h5 class="mt-1 mb-1">
+                                        {{dataRow.applicationTitle}}
+                                    </h5>
+                                    <p class="title text-dark mb-1">
+                                        {{dataRow.totalforms}} form(s)
+                                    </p>
+                                    <p class="font-weight-bold text-dark mb-1">
+                                        {{dataRow.applicationTag=='null'?'':dataRow.applicationTag}}
+                                    </p>
+                                    <div class="d-flex flex-wrap">
+                                        <span class="badge badge-green">{{dataRow.publicTemplate}}</span>
+                                        <span class="badge badge-orange">{{dataRow.statusname}}</span>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-6 text-left" id="eyeclick">
+                                        <a href="#">
+                                            <i class="fa fa-eye fa-lg text-darkPrimary">
+                                            </i>
+                                        </a>
+                                    </div>
+                                    <!--<div class="col-lg-6 text-right" ng-if="(dataRow.applicationRole==3||dataRow.applicationRole==2 ||dataRow.created_by==userDetail.Id)">
+                        <a ui-sref="editApplication({appId:dataRow.applicationId})">
+                            <i class="fa fa-pencil fa-lg text-darkPrimary">
+                            </i>
+                        </a>
+                    </div>-->
+                                </div>
+                                <!--</div>-->
+                            </div>
+                            <!--</div>-->
+                            <!--<div class="grid-item grid-item--height2">
+
+                    </div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2 grid-item--height2"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--height2"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--height2"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2 grid-item--height2"></div>
+            <div class="grid-item"></div>
+            <div class="grid-item grid-item--width2"></div>
+            <div class="grid-item grid-item--height2"></div>
+            <div class="grid-item"></div>-->
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-list" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4 class="text-darkPrimary">Folders (list)</h4>
+                            </div>
+
+                            <div class="col-md-6 text-lg-right">
+                                <div class="btn-group packery-btn-view-group" role="group" aria-label="Basic example">
+                                    <!--<button type="button" class="btn btn-outline-success btn-sm">
+                        <i class="fa fa-bars"></i> List view
+                    </button>-->
+                                    <button type="button" class="btn btn-success btn-sm">
+                                        <i class="fa fa-bars"></i> List view
+                                    </button>
+                                    <button type="button" class="btn btn-outline-success btn-sm"
+                                        ng-click="getApplications(Selectedfoldertag,'Folders_Grid')">
+                                        <i class="fa fa-th"></i> Grid view
+                                    </button>
+                                    <!--<button type="button" class="btn btn-outline-success btn-sm">
+                        <i class="fa fa-th"></i> Grid view
+                    </button>-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-0 col-xl-6 row">
+                            <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                            <div class="col-sm-6 text-left mp-0">
+                                <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched"
+                                    id="ddlGroupBy" ng-model="tabulatorConfig.groupByTabThree" name="ddlGroupBy"
+                                    ng-change="onGroupByChange(tabulatorConfig,Selectedfoldertag)">
+                                    <option value="" selected="selected">No Grouping</option>
+                                    <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                        {{f.title}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12 table-responsive">
+                                <div id="example-table3"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-marketplace" role="tabpanel"
+                        aria-labelledby="pills-marketplace-tab">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4 class="text-darkPrimary">
+                                    Market Place(grid)
+                                </h4>
+                            </div>
+                            <div class="col-md-6 text-lg-right">
+                                <div class="btn-group packery-btn-view-group" role="group" aria-label="Basic example">
+                                    <a class="btn btn-outline-success btn-sm"
+                                        ng-click="changeListTab(4,MSelectedfoldertag,'MP_List')"
+                                        data-target="#pills-Mlist">
+                                        <i class="fa fa-bars"></i> List view
+                                    </a>
+                                    <!--<button type="button" class="btn btn-success btn-sm">
+                                        <i class="fa fa-th"></i> Grid view
+                                    </button>-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--<div class="favicon-loader-overlay active">
+            <div class="favicon-loader">
+                <div class="loader-circle"></div>
+                <div class="loader-line-mask">
+                    <div class="loader-line"></div>
+                </div>
+            </div>
+        </div>-->
+                        <div class="mgrid packery">
+                            <div class="grid-item d-flex flex-column p-3 text-white justify-content-between"
+                                ng-repeat="dataRow in MapplicationList" data-item-id="{{dataRow.applicationId}}">
+                                <div class="grid-item-content">
+                                    <i class="fa fa-folder-o fa-2x fl hide" ng-if="dataRow.totalforms>1">
+                                    </i>
+                                    <i class="fa fa-file-text fa-2x fl hide" ng-if="dataRow.totalforms<=1">
+                                    </i>
+                                    <h5 class="mt-1 mb-1">
+                                        {{dataRow.applicationTitle}}
+                                    </h5>
+                                    <p class="title text-dark mb-1">
+                                        {{dataRow.totalforms}} form(s)
+                                    </p>
+                                    <p class="font-weight-bold text-dark mb-1">
+                                        {{dataRow.applicationTag}}
+                                    </p>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6 text-left" id="eyeclick">
+                                        <a class="cursor-pointer">
+                                            <i class="fa fa-eye fa-lg text-darkPrimary">
+                                            </i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pills-Mlist" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4 class="text-darkPrimary">
+                                    Market place(List)
+                                </h4>
+                            </div>
+
+                            <!--<div class="col-md-6 text-lg-right">
+                                <div class="btn-group packery-btn-view-group" role="group" aria-label="Basic example">
+                                   
+                                    <a class="btn btn-success btn-sm" data-target="#pills-Mlist">
+                                        <i class="fa fa-bars"></i> List view
+                                    </a>
+                                    <a class="btn btn-outline-success btn-sm"
+                                        ng-click="getMarketplace(MSelectedfoldertag,'MP_Grid')"
+                                        data-target="#pills-marketplace">Grid view</a>
+                                    
+                                </div>
+                            </div>-->
+                        </div>
+                        <div class="form-group mb-0 col-xl-6 row">
+                            <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                            <div class="col-sm-6 text-left mp-0">
+                                <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched"
+                                    id="ddlGroupBy" ng-model="tabulatorConfig.groupByTabFour" name="ddlGroupBy"
+                                    ng-change="onGroupByChange(tabulatorConfig,MSelectedfoldertag)">
+                                    <option value="" selected="selected">No Grouping</option>
+                                    <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                        {{f.title}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12 table-responsive">
+                                <div id="example-table4"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" ng-class="tabname == 'Personal' ? ' show active': ''" id="pills-profile"
+                         role="tabpanel" aria-labelledby="pills-profile-tab">
+                        
+                        <h4 class="text-darkPrimary">
+                            Personal forms
+                        </h4>
+                        <div class="form-group mb-0 col-xl-6">
+                            <div class="row">
+                                <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                                <div class="col-sm-6 text-left mp-0">
+                                    <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched"
+                                            id="ddlGroupBy" ng-model="tabulatorConfig.groupByTabOne" name="ddlGroupBy"
+                                            ng-change="onGroupByChange(tabulatorConfig)">
+                                        <option value="" selected="selected">No Grouping</option>
+                                        <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                            {{f.title}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12 table-responsive">
+                                <div id="example-table2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" ng-class="tabname == 'Shared' ? ' show active': ''" id="pills-contact"
+                         role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <h4 class="text-darkPrimary">
+                            Shared Forms
+                        </h4>
+                        <div class="form-group mb-0 col-xl-6 row">
+                            <label for="staticEmail" class="col-form-label text-left">Default Grouping</label>
+                            <div class="col-sm-6 text-left mp-0">
+                                <select class="form-control ng-pristine ng-valid ng-empty ng-touched ng-untouched"
+                                        id="ddlGroupBy" ng-model="tabulatorConfig.groupByTabTwo" name="ddlGroupBy"
+                                        ng-change="onGroupByChange(tabulatorConfig)">
+                                    <option value="" selected="selected">No Grouping</option>
+                                    <option value="{{f.field}}" ng-repeat="f in filterFieldsList">
+                                        {{f.title}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12 table-responsive">
+                                <div id="example-table1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script type="text/ng-template" id="topicupdate.html">
+    <div class="content">
+                <div class="jss3726" ng-include="'bg-svg.html'"></div>
+                <div class="modal-header">
+                    <h4 class="modal-title">Topic Settings</h4>
+                    <!--<button type="button" class="close" data-dismiss="modal">
+                        &times;
+                    </button>-->
+                </div>
+                <div class="modal-body">
+                    <form
+                        id="formProperties"
+                        action="#"
+                        enctype="multipart/form-data"
+                        onsubmit="return false;"
+                        class="form-horizontal"
+                    >
+                        <div class="form-group">
+                            <label class="control-label" for="topicname"
+                                >Title:</label
+                            >
+                            <div class="col-sm-12 p-0">
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="topicname"
+                                    id="topicname"
+                                    placeholder="Enter topic name"
+                                    ng-model="topicdetail.topicTitle"
+                                />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label" for="formDescription"
+                                >Description:</label
+                            >
+                            <div class="col-sm-12 p-0">
+                                <textarea
+                                    class="form-control"
+                                    rows="10"
+                                    cols="50"
+                                    id="formDescription"
+                                    ng-model="topicdetail.topicDescription"
+                                ></textarea>
+                            </div>
+                        </div>
+                        <!--<div class="form-group">
+                            <label class="control-label" for="Max_records"
+                                >Max Records:</label
+                            >
+                            <div class="col-sm-12 p-0">
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    name="Max_records"
+                                    id="Max_records"
+                                    ng-model="topicdetail.max_records"
+                                    placeholder="Allow max records"
+                                />
+                            </div>
+                        </div>-->
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" id="updateID" value="0" />
+                    <input type="hidden" id="imgFilename" value="" />
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        ng-click="updateTopic()"
+                    >
+                        Done
+                    </button>
+                </div>
+            </div>
+</script>
+<script id="planDetails.html" type="text/ng-template">
+    <button type="button" class="close update-close ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+    <div ng-if="!plandet.TopicId">
+    <p class="text-warning">No subscription found</p>
+    </div>
+    <div class="table-responsive" ng-if="plandet.TopicId">
+        <table class="table">
+            <!--<thead id="myHeader">
+                <tr>
+				    <th scope="col">Max Records</th>
+				    <th scope="col">Bonus Records</th>
+				    <th scope="col">Max Attachment Size</th>
+				    <th scope="col">Expiry Date</th>
+				    <th scope="col">Last Payment Date</th>
+				    <th scope="col">Next Payment Date</th>
+				</tr>
+            </thead>-->
+            <tbody>
+                <tr>
+                    <td class="font-weight-bold">Max Records</td>
+                    <td>{{plandet.MaxNoRecords}}</td>
+
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Bonus Records</td>
+                    <td>{{plandet.BonusRecords}}</td>
+                </tr>
+     <tr>
+                    <td class="font-weight-bold">Records Created</td>
+                    <td>{{plandet.TotalRecordsCreated}}</td>
+                </tr>
+                 <tr>
+                    <td class="font-weight-bold">Totoal Available Records</td>
+                    <td>{{plandet.TotalAvailableRecords}}</td>
+
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Max Attachment Size</td>
+                    <td>{{plandet.MaxSozeOfAttachment}}</td>
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Expiry Date</td>
+                    <td>{{ plandet.ExpiryDate | date: 'yyyy-MM-dd hh:mm' }}</td>
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Last Payment Date</td>
+                    <td>{{ plandet.LastPaymentDate | date: 'yyyy-MM-dd hh:mm' }}</td>
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Next Payment Date</td>
+                    <td>{{ plandet.NextPaymentDate | date: 'yyyy-MM-dd hh:mm' }}</td>
+                </tr>
+            </tbody>
+
+        </table>
+    <button class="btn btn-primary" ng-click="upgradePlan(plandet.TopicId)">Upgrade Plan</button>
+     </div>
+</script>
+<script id="chooseplan.html" type="text/ng-template">
+    <div class="table-responsive update-plan">
+        <table class="table table-bordered table-striped">
+            <thead id="myHeader">
+                <tr>
+                    <th scope="col">Plan</th>
+                    <th scope="col">No of Records/Month</th>
+                    <th scope="col">Price/Month</th>
+                    <th scope="col">No of Records/Year</th>
+                    <th scope="col">Price/Year</th>
+                    <th scope="col">Retention Period</th>
+                    <th scope="col">Retention Type</th>
+                    <th scope="col">Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="row in  allplan">
+                    <td>{{row.SubscriptionTitle}}</td>
+                    <td>{{row.NoOfRecords}}</td>
+                    <td>{{row.PerMonthPrice}}</td>
+                    <td>{{row.NoOfRecordsPerYear}}</td>
+                    <td>{{row.PerYearPrice}}</td>
+                    <td>{{row.RetentionCount}}</td>
+                    <td>{{row.RetentionType}}</td>
+                    <td class="pt-2">
+
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <a class="nav-item nav-link active" id="nav-home-tab"
+                                   data-toggle="tab" data-target="#nav-home" role="tab" aria-controls="nav-home"
+                                   aria-selected="true">PayPal</a>
+                                <!--<a class="nav-item nav-link" id="nav-profile-tab" data-toggle="tab"
+                                   data-target="#nav-profile" role="tab" aria-controls="nav-profile" aria-selected="false">Stripe</a>-->
+                            </div>
+                        </nav>
+                        <div class="tab-content" id="nav-tabContent">
+                            <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                <div class="d-block mt-3">
+                                    <div class="col-auto form-inline pl-0 mb-2">
+                                        <strong class="mr-2">Pay:</strong>
+                                        <div class="radio mr-1">
+                                            <label><input type="radio" ng-model='ptype' ng-value='"Monthly"' name="rdoResult">&nbsp;Monthly</label>
+                                        </div>
+                                        <div class="radio mr-1">
+                                            <label><input type="radio" ng-model='ptype' ng-value='"Yearly"' name="rdoResult">&nbsp;Yearly</label>
+                                        </div>
+                                    </div>
+
+                                    <a class="btn btn-primary btn-sm mb-2" ng-click="choosePlan(row,ptype)"
+                                       data-plan="{{row.Id}}" data-amount="{{row.PricePerMonth}}">
+                                        Pay Using Paypal
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                                <!--<form class="mt-2 w-auto" stripe-form="stripeCallback" name="form">
+                                    <input class="mb-2 form-control-sm" ng-model="number" placeholder="Card Number" payments-format="card"
+                                           payments-validate="card" name="card" />
+                                    <input class="mb-2 form-control-sm" ng-model="expiry" placeholder="Expiration" payments-format="expiry"
+                                           payments-validate="expiry" name="expiry" />
+                                    <input class="mb-2 form-control-sm" ng-model="cvc" placeholder="CVC" payments-format="cvc"
+                                           payments-validate="cvc" name="cvc" />
+                                    <input class="mb-2 form-control-sm" ng-model="amount" placeholder="amount" payments-format="amount"
+                                           payments-validate="amount" name="amount" />
+                                    <div class="d-block">
+                                        <button class="btn btn-sm btn-primary" type="submit">
+                                            Pay using Stripe
+                                        </button>
+                                    </div>
+                                </form>-->
+
+                            </div>
+                        </div>
+
+
+
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+
+
+    </div>
+</script>
+<script>
+
+    $(document).ready(function () {
+        $(".dropdown-menu").mCustomScrollbar();
+        $(".packery-menu").on("click", function () {
+            $("#packerySidebar").slideToggle();
+        });
+        setTimeout(() => {
+            $("#packerySidebar")
+                .children(".card")
+                .find("ul")
+                .find("a.nav-link")
+                .on("click", function (e) {
+                    let $this = $(this),
+                        $active = $this
+                            .closest(".card")
+                            .siblings(".card")
+                            .find("ul")
+                            .find(".nav-link.active");
+                    //console.log($active, $this)
+                    $active.removeClass("active");
+                    $active.attr("aria-selected", false);
+                    $this.closest('.dropdown-menu.show').removeClass('show');
+                    if ($(window).width() <= 768) {
+                        $("#packerySidebar").slideUp();
+                    }
+
+                });
+        }, 3000)
+
+
+    })
+    //$('.packery-btn-view-group').find('.btn').on('click', function (e) {
+    //    $(this).dblclick();
+    //    e.stopPropagation();
+    //    var data = $(this).data('target');
+    //    $(data).siblings().removeClass('show');
+    //    $(data).siblings().removeClass('active');
+    //    $(data).addClass('show active');
+    //    $(this).removeClass('btn-outline-success').addClass('btn-success');
+    //    $(this).siblings().removeClass('btn-success').addClass('btn-outline-success');
+    //})
+    //$('.packery-btn-view-group').find('.btn').on('click', function (e) {
+    //    var $this = $(this);
+    //    setTimeout(function () {
+    //        $(this).removeClass('active');
+    //        $this.removeClass('btn-outline-success').addClass('btn-success');
+    //        $this.siblings().removeClass('btn-success')
+    //        $this.siblings().removeClass('btn-success').addClass('btn-outline-success');
+    //    }, 500)
+
+    //})
+
+    //$('.packery-btn-view-group').find('.btn').on('click', function (e) {
+    //    $(this).removeClass('btn-outline-success').addClass('btn-success');
+    //    $(this).siblings().removeClass('btn-success').addClass('btn-outline-success');
+    //})
+    // $('ul li a[data-target="#pills-apps"]').tab("show");
+</script>
+
+<!--<script>
+    $(document).ready(function () {
+
+        var interval_id = setInterval(function () {
+            if ($(".grid-item").length) {
+                colorMe();
+                clearInterval(interval_id);
+            }
+        }, 200);
+
+        Packery.prototype.getShiftPositions = function (attrName) {
+            //console.log(attrName,'attrName')
+            attrName = attrName || "id";
+            var _this = this;
+            return this.items.map(function (item) {
+                return {
+                    attr: item.element.getAttribute(attrName),
+                    x: item.rect.x / _this.packer.width,
+                };
+            });
+        };
+
+        Packery.prototype.initShiftLayout = function (positions, attr) {
+            if (!positions) {
+                // if no initial positions, run packery layout
+                this.layout();
+                $(".favicon-loader-overlay.active").removeClass("active");
+                return;
+            }
+            // parse string to JSON
+            if (typeof positions == "string") {
+                try {
+                    positions = JSON.parse(positions);
+                    // console.log(positions, 'JSON parse')
+                    $(".favicon-loader-overlay.active").removeClass("active");
+                } catch (error) {
+                    console.error("JSON parse error: " + error);
+                    this.layout();
+                    return;
+                }
+            }
+
+            attr = attr || "id"; // default to id attribute
+            this._resetLayout();
+            // set item order and horizontal position from saved positions
+            this.items = positions.map(function (itemPosition) {
+                console.log(itemPosition, "itemPosition");
+                var selector = "[" + attr + '="' + itemPosition.attr + '"]';
+                var itemElem = this.element.querySelector(selector);
+                var item = this.getItem(itemElem);
+                item.rect.x = itemPosition.x * this.packer.width;
+                return item;
+            }, this);
+            this.shiftLayout();
+            //this.layout();
+        };
+
+        setTimeout(function () {
+            $('.packery-menu').on('click', function(){
+                $('.action-form-list').slideToggle();
+            });
+
+            $(".grid").packery("destroy");
+            var $grid = $(".grid").packery({
+                itemSelector: ".grid-item",
+                gutter: 0,
+                columnWidth: 100,
+                percentPosition: false,
+                transitionDuration: "0.02s",
+                initLayout: false, // disable initial layout
+
+                //percentPosition: true
+            });
+
+      
+
+            //console.log($grid, 'grid')
+            //$grid.on('click', '.grid-item a', function (event) {
+            //    return false;
+            //});
+            //$grid.on('click', '.grid-item', function (event) {
+            //    return false;
+            //});
+
+
+            $(".grid-item").draggable({
+                stop: function (event, ui) {
+                    $(event.originalEvent.target).one("click", function (e) {
+                        e.stopImmediatePropagation();
+                    });
+                },
+                start: function (event, ui) {
+                    $(event.originalEvent.target).one("click", function (e) {
+                        e.stopImmediatePropagation();
+                    });
+                },
+                drag: function (event, ui) {
+                    $(event.originalEvent.target).one("click", function (e) {
+                        e.stopImmediatePropagation();
+                    });
+                },
+            });
+            //.click(function () {
+            //    if ($(this).is('.ui-draggable-dragging')) {
+            //        return false;
+            //    }
+            // click action here
+            //});
+            $grid.on("click", ".grid-item", function (event) {
+                // change size of item by toggling large class
+                var $item = $(event.currentTarget);
+
+                // console.log(event.target, "click");
+
+                if (
+                    event.target.className == "fa fa-eye fa-lg text-darkPrimary"
+                ) {
+                    $item.siblings().find(".fl").addClass("hide");
+                    $item.siblings().find(".fl").removeClass("show");
+                    $item.siblings().removeClass("grid-item--large");
+
+                    $(event.currentTarget).toggleClass("grid-item--large");
+                    if ($item.hasClass("grid-item--large")) {
+                        $item.find(".fl").removeClass("hide");
+                        $item.find(".fl").addClass("show");
+                    } else {
+                        $item.find(".fl").removeClass("show");
+                        $item.find(".fl").addClass("hide");
+                    }
+                    $grid.packery("layout");
+                } else {
+                    if (event.type === "click") {
+                        //alert();
+                        window.location.href =
+                            "#/userappforms/" + $item.attr("data-item-id");
+                    }
+                }
+            });
+
+
+            //$grid.on('click', '.grid-item', function (event) {
+            //    var $item = $(event.currentTarget);
+            //    var isExpanded = $item.hasClass('grid-item--large');
+
+            //    $item.siblings().removeClass('grid-item--large');
+            //    $item.toggleClass('grid-item--large');
+            //    if (isExpanded) {
+            //        // if shrinking, shiftLayout
+            //        $item.find('.fl').removeClass('show');
+            //        $item.find('.fl').addClass('hide');
+            //        $grid.packery('shiftLayout');
+
+            //    } else {
+            //        // if expanding, fit it
+            //        $item.find('.fl').removeClass('hide');
+            //        $item.find('.fl').addClass('show');
+
+            //        $grid.packery('fit', event.currentTarget);
+            //    }
+            //    //$grid.packery();
+            //});
+
+            //$grid.on('click', '.grid-item', function (event) {
+            //    var $item = $(event.currentTarget);
+
+            //    var isExpanded = $item.hasClass('is-expanded');
+            //    $item.toggleClass('is-expanded');
+            //    if (isExpanded) {
+            //        // if shrinking, shiftLayout width: 360px;height: 240px;
+            //        //$item.css({ "background": pink, "width": '560px', "height": '440px'});
+            //        $grid.packery('shiftLayout');
+            //    } else {
+            //        // if expanding, fit it
+            //        $grid.packery('fit', event.currentTarget);
+            //    }
+            //});
+
+            // get saved dragged positions
+
+            var initPositions = localStorage.getItem("dragPositions");
+            // init layout with saved positions
+            $grid.packery("initShiftLayout", initPositions, "data-item-id");
+
+            // make all grid-items draggable
+            $grid.find(".grid-item").each(function (i, gridItem) {
+                var draggie = new Draggabilly(gridItem);
+
+                // bind drag events to Packery
+                $grid.packery("bindDraggabillyEvents", draggie);
+            });
+            $grid.on("dragItemPositioned", function (e) {
+                // save drag positions
+
+                var positions = $grid.packery(
+                    "getShiftPositions",
+                    "data-item-id"
+                );
+                console.log(e, $grid, positions, "drag");
+                localStorage.setItem(
+                    "dragPositions",
+                    JSON.stringify(positions)
+                );
+            });
+        }, 3000);
+
+        var classnm = [
+            "",
+            "grid-item--width2",
+            "grid-item--height2",
+            "grid-item--width3",
+            "grid-item--height3",
+        ];
+        var count = 0;
+        function colorMe() {
+            $(".grid-item").each(function () {
+                var index = $("body").find(".grid-item").index(this);
+                var i = (index + count) % classnm.length;
+                $(this).addClass(classnm[i]);
+            });
+            count++;
+        }
+
+    });
+</script>-->
