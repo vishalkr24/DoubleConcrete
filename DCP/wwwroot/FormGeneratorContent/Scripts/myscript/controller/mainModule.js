@@ -1,4 +1,4 @@
-﻿var FormGeneratorApp = angular.module('FormGeneratorApp', ["ui.router", "facebook", "ngCookies", "ngBootbox", "ngResource", 'toaster', 'ngAnimate', 'ngSanitize', 'ui.bootstrap', 'ui.router.state', 'ncy-angular-breadcrumb', 'angular-select2', 'angular.filter', 'angularPayments']);
+﻿var FormGeneratorApp = angular.module('FormGeneratorApp', ["ui.router", "facebook", "ngCookies", "ngBootbox", "ngResource", 'toaster', 'ngAnimate', 'ngSanitize', 'ui.bootstrap', 'ui.router.state', 'ncy-angular-breadcrumb', 'angular-select2', 'angular.filter']);
 
 FormGeneratorApp.run(function ($rootScope, $templateCache, notifierService, $q, $ngBootbox, $timeout, $location, toaster, $filter, $transitions, $state, $breadcrumb, mainService, signalR) {
     $rootScope.isPreviewPage = false;
