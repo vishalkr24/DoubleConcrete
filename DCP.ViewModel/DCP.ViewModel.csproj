@@ -6,4 +6,40 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="iTextSharp" Version="5.5.13.3" />
+    <PackageReference Include="Microsoft.Office.Interop.Word" Version="15.0.4797.1004" />
+    <PackageReference Include="Quartz" Version="3.6.2" />
+    <PackageReference Include="Spire.XLS" Version="13.4.0" />
+    <PackageReference Include="Syncfusion.DocIO.Net.Core" Version="21.2.4" />
+    <PackageReference Include="Syncfusion.Pdf.Net.Core" Version="21.2.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="itextsharp">
+      <HintPath>Dto_dlls\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word">
+      <HintPath>Dto_dlls\Microsoft.Office.Interop.Word.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz">
+      <HintPath>Dto_dlls\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.XLS">
+      <HintPath>Dto_dlls\Spire.XLS.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.DocIO.Base">
+      <HintPath>Dto_dlls\Syncfusion.DocIO.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.DocToPDFConverter.Base">
+      <HintPath>Dto_dlls\Syncfusion.DocToPdfConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.OfficeChart.Base">
+      <HintPath>Dto_dlls\Syncfusion.OfficeChart.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Pdf.Base">
+      <HintPath>Dto_dlls\Syncfusion.Pdf.Base.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>
