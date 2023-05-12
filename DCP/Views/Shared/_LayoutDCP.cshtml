@@ -1,4 +1,12 @@
-﻿﻿
+﻿@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration﻿
+
+@{
+    var baseUrl = @Configuration.GetSection("AppSettings")["baseURL"];
+    var webapibaseurl = Configuration.GetSection("AppSettings")["webapibaseurl"];
+    string token = DateTime.Now.ToString("ddMMyyyyHHmmssffffff");
+}
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -72,11 +80,17 @@
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/c3/0.4.11/c3.min.js"></script>
 
+
     <script>
+        var ASSET_URL = "@baseUrl", BASE_URL = "@baseUrl";
+        var API_URL = "@webapibaseurl";
+    </script>
+
+    @*<script>
         var ASSET_URL = "/", BASE_URL = "/";
         // var ASSET_URL = "/testdev/", BASE_URL = "/testdev/";
         //  var ASSET_URL = "/formgenerator/", BASE_URL = "/formgenerator/";
-    </script>
+    </script>*@
     <script type="text/javascript">
         var bannerImagePath = "",
             bannerUploadUrl = "",

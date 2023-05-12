@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\Api\v1\FormAPIController.cs" />
+    <Compile Remove="Controllers\FormAPIController.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="wwwroot\assets\flags\1x1\ad.svg" />
     <None Include="wwwroot\assets\flags\1x1\ae.svg" />
     <None Include="wwwroot\assets\flags\1x1\af.svg" />

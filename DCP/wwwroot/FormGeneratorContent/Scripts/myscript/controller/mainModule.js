@@ -369,6 +369,7 @@ FormGeneratorApp.run(function ($rootScope, $templateCache, notifierService, $q, 
 FormGeneratorApp.controller('IndexController', function ($scope, $http, $timeout, $state, DataService, Facebook, $ngBootbox, $location, $window, $rootScope, mainService, CookiesPersistenceService, notifierService, signalR, translationService) {
     var breadCrumb;
     //Functions
+    debugger;
     if (localStorage.getItem("globalLang") == null || localStorage.getItem("globalLang") =="") {
         localStorage.setItem('globalLang', '2');
     }

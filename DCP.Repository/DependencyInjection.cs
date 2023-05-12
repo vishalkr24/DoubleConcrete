@@ -1,4 +1,5 @@
-﻿using DCP.Repository.UserMaster.Command;
+﻿using DCP.Repository.FormGenerator;
+using DCP.Repository.UserMaster.Command;
 using DCP.Repository.UserMaster.Queries;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,6 +20,7 @@ namespace DCP.Repository
             services.AddTransient<IUserMasterQueries, UserMasterQueries>();
             services.AddTransient<IUserTokensQueries, UserTokensQueries>();
             services.AddTransient<IUnitOfWorkEntityFramework, UnitOfWorkEntityFramework>();
+            services.AddTransient<IFormData, FormData>();
             return services;
         }
     }
