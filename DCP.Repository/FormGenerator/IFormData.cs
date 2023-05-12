@@ -17,15 +17,15 @@ namespace DCP.Repository.FormGenerator
         Task<int> DeleteAsync(int id);
         Task<int> GetDataWithParaMeterAsync(object entity);
 
-        //Task<AddUpdateDelete<IEnumerable<TabulatorConfigurationsDTO>>> manageTabulatorConfig(TabulatorConfigurationsDTO data);
-        //Task<AddUpdateDelete<GetFormRecordListResponseModel>> GetFormRecordList(GenerateDynamicFormData data);
-        //Task<AddUpdateDelete<GenerateDynamicFormData>> GeneratedFormData(Form_DataTable data);
-        //Task<AddUpdateDelete<List<FormTable>>> ManageForm(FormTable data);
-        //Task<AddUpdateDelete<List<Languages>>> ManageLanguages(Languages data);
-        //Task<AddUpdateDelete<GenerateDynamicFormData>> EditEventData(Form_DataTable data);
-        //Task<AddUpdateDelete<IEnumerable<FormCalenderReferrenceTable>>> ManageCalenderReferrence(FormCalenderReferrenceTable data);
-        //Task<IEnumerable<FormCalenderReferrenceTable>> getEventDetails(FormCalenderReferrenceTable data);
-        //Task<IEnumerable<calenderSettingsFormDetails>> getCalenderSettingsFormData(calenderSettingsFormDetails data);
+        Task<AddUpdateDelete<IEnumerable<TabulatorConfigurationsDTO>>> manageTabulatorConfig(TabulatorConfigurationsDTO data);
+        Task<AddUpdateDelete<GetFormRecordListResponseModel>> GetFormRecordList(GenerateDynamicFormData data);
+        Task<AddUpdateDelete<GenerateDynamicFormData>> GeneratedFormData(Form_DataTable data);
+        Task<AddUpdateDelete<List<FormTable>>> ManageForm(FormTable data);
+        Task<AddUpdateDelete<List<Languages>>> ManageLanguages(Languages data);
+        Task<AddUpdateDelete<GenerateDynamicFormData>> EditEventData(Form_DataTable data);
+        Task<AddUpdateDelete<IEnumerable<FormCalenderReferrenceTable>>> ManageCalenderReferrence(FormCalenderReferrenceTable data);
+        Task<IEnumerable<FormCalenderReferrenceTable>> getEventDetails(FormCalenderReferrenceTable data);
+        Task<IEnumerable<calenderSettingsFormDetails>> getCalenderSettingsFormData(calenderSettingsFormDetails data);
 
     }
 }

@@ -1,4 +1,10 @@
-﻿(function () {
+﻿function uuidv4() {
+    return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c =>
+        (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
+    );
+}
+
+(function () {
     'use strict';
     FormGeneratorApp.config(function ($breadcrumbProvider) {
         $breadcrumbProvider.setOptions({
@@ -9,7 +15,7 @@
     });
    
     FormGeneratorApp.config(['$stateProvider', '$locationProvider', '$urlRouterProvider', '$qProvider', 'FacebookProvider', function ($stateProvider, $locationProvider, $urlRouterProvider, $qProvider, FacebookProvider) {
-
+        debugger;
         ///window.Stripe.setPublishableKey('pk_test_51IvKRmSAu68sur3N3pT3TuS5qyymcZv8r31IybzJfAgIt8KDv1878L8y9c2DZsmsyzSBSLbHotFv8F4OXCMOXe3300xFGKvDa5');
         //facebook API Key to connect Login/SignUp
         FacebookProvider.init("652884638798019");
@@ -23,7 +29,7 @@
             onEnter: function ($window) { $window.document.title = "Form Builder-Login"; },
             views: {
                 'content': {
-                    templateUrl: 'Templates/auth/login.html',
+                    templateUrl: 'FormGeneratorContent/Templates/auth/login.html',
                     controller: 'loginController'
                 }
             }
@@ -31,7 +37,7 @@
             url: '/logout',
             views: {
                 'content': {
-                    templateUrl: 'Templates/auth/logout.html',
+                    templateUrl: 'FormGeneratorContent/Templates/auth/logout.html',
                     controller: 'logoutController'
                 }
             },
@@ -44,7 +50,7 @@
             onEnter: function ($window) { $window.document.title = "Form Builder-Register"; },
             views: {
                 'content': {
-                    templateUrl: 'Templates/auth/register.html',
+                    templateUrl: 'FormGeneratorContent/Templates/auth/register.html',
                     controller: 'registerController'
                 }
             },
@@ -56,7 +62,7 @@
             onEnter: function ($window) { $window.document.title = "Form Builder-Forget Password"; },
             views: {
                 'content': {
-                    templateUrl: 'Templates/auth/forgot_password.html',
+                    templateUrl: 'FormGeneratorContent/Templates/auth/forgot_password.html',
                     controller: 'forgetController'
                 }
             }
@@ -70,7 +76,7 @@
                 onEnter: function ($window) { $window.document.title = "Form Builder-Reset Password"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/auth/resetPassword.html',
+                        templateUrl: 'FormGeneratorContent/Templates/auth/resetPassword.html',
                         controller: 'forgetController'
                     }
                 }
@@ -89,7 +95,7 @@
                     'content': {
                         //templateUrl: 'Templates/Index.html',
                         //controller: 'MainDashboardController'
-                        templateUrl: 'Templates/packery/packeryDashboard.html',
+                        templateUrl: 'FormGeneratorContent/Templates/packery/packeryDashboard.html',
                         controller: 'packeryDashboardController'                        
                     }
                 },
@@ -105,7 +111,7 @@
 
                 views: {
                     'content': {
-                        templateUrl: 'Templates/packery/packeryDashboard.html',
+                        templateUrl: 'FormGeneratorContent/Templates/packery/packeryDashboard.html',
                         controller: 'packeryDashboardController'
                     }
                 },
@@ -119,7 +125,7 @@
                 onEnter: function ($window) { $window.document.title = "Folder"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/application/editApplication.html',
+                        templateUrl: 'FormGeneratorContent/Templates/application/editApplication.html',
                         controller: 'EditApplicationController'
                     }
                 },
@@ -140,7 +146,7 @@
                 onEnter: function ($window) { $window.document.title = "Create"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/application/createApplication.html',
+                        templateUrl: 'FormGeneratorContent/Templates/application/createApplication.html',
                         controller: 'CreateApplicationController'
                     }
                 },
@@ -155,7 +161,7 @@
                 abstract: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/application/applicationList.html',
+                        templateUrl: 'FormGeneratorContent/Templates/application/applicationList.html',
                         controller: 'ApplicationListController'
                     }
                 },
@@ -176,7 +182,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/forms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/forms.html',
                         controller: 'FormGeneratorController'
                     }
                 },
@@ -190,7 +196,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/settings/form-setting.html',
+                        templateUrl: 'FormGeneratorContent/Templates/settings/form-setting.html',
                         controller: 'BasicFormSettingController'
                     }
                 },
@@ -205,7 +211,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/settings/form-setting.html',
+                        templateUrl: 'FormGeneratorContent/Templates/settings/form-setting.html',
                         controller: 'BasicFormSettingController'
                     }
                 },
@@ -221,7 +227,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/forms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/forms.html',
                         controller: 'FormGeneratorController'
                     }
                 },
@@ -235,7 +241,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/forms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/forms.html',
                         controller: 'FormGeneratorController'
                     }
                 }
@@ -250,7 +256,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/forms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/forms.html',
                         controller: 'FormGeneratorController'
                     }
                 },
@@ -265,7 +271,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/forms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/forms.html',
                         controller: 'FormGeneratorController'
                     }
                 },
@@ -281,7 +287,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/queue.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/queue.html',
                         controller: 'QueueGeneratorController'
                     }
                 },
@@ -295,7 +301,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/queue.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/queue.html',
                         controller: 'QueueGeneratorController'
                     }
                 }
@@ -310,7 +316,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/queue.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/queue.html',
                         controller: 'QueueGeneratorController'
                     }
                 },
@@ -326,7 +332,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/previewForm.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/previewForm.html',
                         controller: 'PreviewFormController'
                     }
                 },
@@ -339,7 +345,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/previewForm.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/previewForm.html',
                         controller: 'PreviewFormController'
                     }
                 },
@@ -352,7 +358,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPage.html',
                         controller: 'FormEntryController'
                     }
                 },
@@ -390,7 +396,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPage.html',
                         controller: 'FormEntryController'
                     }
                 },
@@ -405,7 +411,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPage.html',
                         controller: 'FormEntryController'
                     }
                 },
@@ -419,7 +425,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPage.html',
                         controller: 'FormEntryController'
                     }
                 },
@@ -432,7 +438,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPage.html',
                         controller: 'FormEntryController'
                     }
                 },
@@ -448,7 +454,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPageCalender.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPageCalender.html',
                         controller: 'FormEntryCalenderController'
                     }
                 },
@@ -464,7 +470,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPageCalender.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPageCalender.html',
                         controller: 'FormEntryCalenderController'
                     }
                 },
@@ -480,7 +486,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formEntryPageCalender.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formEntryPageCalender.html',
                         controller: 'FormEntryCalenderController'
                     }
                 },
@@ -496,7 +502,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formRecords.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formRecords.html',
                         controller: 'FormRecordsController'
                     }
                 },
@@ -510,7 +516,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formRecords.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formRecords.html',
                         controller: 'FormRecordsController'
                     }
                 },
@@ -524,7 +530,7 @@
                 cache: false,
                 views: {
                     'content': {                      
-                        templateUrl: 'Templates/formgenerator/demoCalenderRecordsTemp.html',      
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/demoCalenderRecordsTemp.html',      
                           controller: 'NewDemoCalenderRecordsControllerTemp'
                         //controller: 'DemoCalenderRecordsControllerTemp'
                     }
@@ -539,7 +545,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/demoCalenderRecordsTemp.html',                 
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/demoCalenderRecordsTemp.html',                 
                         controller: 'NewDemoCalenderRecordsControllerTemp'
                     }
                 },
@@ -555,7 +561,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/queueRecords.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/queueRecords.html',
                         controller: 'queueRecordsController'
                     }
                 },
@@ -569,7 +575,7 @@
                 onEnter: function ($window) { $window.document.title = "Group Creation"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/groups/groupcreate.html',
+                        templateUrl: 'FormGeneratorContent/Templates/groups/groupcreate.html',
                         controller: 'CreateGroupController'
                     }
                 },
@@ -582,7 +588,7 @@
                 onEnter: function ($window) { $window.document.title = "Update Group"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/groups/groupcreate.html',
+                        templateUrl: 'FormGeneratorContent/Templates/groups/groupcreate.html',
                         controller: 'CreateGroupController'
                     }
                 },
@@ -604,7 +610,7 @@
                 onEnter: function ($window) { $window.document.title = "Create Sub-group"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/groups/groupcreate.html',
+                        templateUrl: 'FormGeneratorContent/Templates/groups/groupcreate.html',
                         controller: 'CreateGroupController'
                     }
                 },
@@ -617,7 +623,7 @@
                 onEnter: function ($window) { $window.document.title = "Groups"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/groups/grouplist.html',
+                        templateUrl: 'FormGeneratorContent/Templates/groups/grouplist.html',
                         controller: 'GroupListController'
                     }
                 },
@@ -634,7 +640,7 @@
                 onEnter: function ($window) { $window.document.title = "Group Details"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/groups/groupdetails.html',
+                        templateUrl: 'FormGeneratorContent/Templates/groups/groupdetails.html',
                         controller: 'GroupDetailsController'
                     }
                 },
@@ -648,7 +654,7 @@
                 onEnter: function ($window) { $window.document.title = "Assign Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/groups/assignFormsToGroup.html',
+                        templateUrl: 'FormGeneratorContent/Templates/groups/assignFormsToGroup.html',
                         controller: 'AssignGroupFormsController'
                     }
                 },
@@ -670,7 +676,7 @@
                 onEnter: function ($window) { $window.document.title = "Contacts"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/contactlist.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/contactlist.html',
                         controller: 'ContactListController'
                     }
                 },
@@ -690,7 +696,7 @@
                 onEnter: function ($window) { $window.document.title = "Create"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/createcontact.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/createcontact.html',
                         controller: 'CreateContactApplicationController'
                     }
                 },
@@ -704,7 +710,7 @@
                 onEnter: function ($window) { $window.document.title = "My Profile"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/userprofile.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/userprofile.html',
                         controller: 'userProfileUpdateController'
                     }
                 },
@@ -717,7 +723,7 @@
                 onEnter: function ($window) { $window.document.title = "Order History"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/orderHistory.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/orderHistory.html',
                         controller: 'orderHistoryController'
                     }
                 },
@@ -737,7 +743,7 @@
                 onEnter: function ($window) { $window.document.title = "Plans"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/plan.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/plan.html',
                         controller: 'userPlanController'
                     }
                 },
@@ -750,7 +756,7 @@
                 onEnter: function ($window) { $window.document.title = "Subscription History"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/subscription/subscriptionHistory.html',
+                        templateUrl: 'FormGeneratorContent/Templates/subscription/subscriptionHistory.html',
                         controller: 'subscriptionHistoryController'
                     }
                 },
@@ -770,7 +776,7 @@
                 onEnter: function ($window) { $window.document.title = "Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/forms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/forms.html',
                         controller: 'userformsController'
                     }
                 },
@@ -790,7 +796,7 @@
                 onEnter: function ($window) { $window.document.title = "Github"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/settings/github.html',
+                        templateUrl: 'FormGeneratorContent/Templates/settings/github.html',
                         controller: 'githubApplicationController'
                     }
                 },
@@ -802,7 +808,7 @@
                 onEnter: function ($window) { $window.document.title = "Global"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/settings/global.html',
+                        templateUrl: 'FormGeneratorContent/Templates/settings/global.html',
                         controller: 'globalController'
                     }
                 },
@@ -815,7 +821,7 @@
                 onEnter: function ($window) { $window.document.title = "Menus"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/menu/menus.html',
+                        templateUrl: 'FormGeneratorContent/Templates/menu/menus.html',
                         controller: 'menusController'
                     }
                 },
@@ -828,7 +834,7 @@
                 onEnter: function ($window) { $window.document.title = "MenusItem"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/menu/menuitem.html',
+                        templateUrl: 'FormGeneratorContent/Templates/menu/menuitem.html',
                         controller: 'MenuItemController'
                     }
                 },
@@ -841,7 +847,7 @@
                 onEnter: function ($window) { $window.document.title = "Search"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/menu/menuSearch.html',
+                        templateUrl: 'FormGeneratorContent/Templates/menu/menuSearch.html',
                         controller: 'menuSearchApplicationController'
                     }
                 },
@@ -853,7 +859,7 @@
                 onEnter: function ($window) { $window.document.title = "Create Menu"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/menu/createmenu.html',
+                        templateUrl: 'FormGeneratorContent/Templates/menu/createmenu.html',
                         controller: 'menuController'
                     }
                 },
@@ -867,7 +873,7 @@
                 onEnter: function ($window) { $window.document.title = "Update Menu"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/menu/createmenu.html',
+                        templateUrl: 'FormGeneratorContent/Templates/menu/createmenu.html',
                         controller: 'menuController'
                     }
                 },
@@ -881,7 +887,7 @@
                 onEnter: function ($window) { $window.document.title = "Personal Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/forms/personal.html',
+                        templateUrl: 'FormGeneratorContent/Templates/forms/personal.html',
                         controller: 'personalFormsController'
                     }
                 },
@@ -900,7 +906,7 @@
                 onEnter: function ($window) { $window.document.title = "Private Group Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/forms/private.html',
+                        templateUrl: 'FormGeneratorContent/Templates/forms/private.html',
                         controller: 'privateFormsController'
                     }
                 },
@@ -919,7 +925,7 @@
                 onEnter: function ($window) { $window.document.title = "Subscribed Public Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/forms/subscribed.html',
+                        templateUrl: 'FormGeneratorContent/Templates/forms/subscribed.html',
                         controller: 'subscribedFormsController'
                     }
                 },
@@ -938,7 +944,7 @@
                 onEnter: function ($window) { $window.document.title = "Public Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/forms/public.html',
+                        templateUrl: 'FormGeneratorContent/Templates/forms/public.html',
                         controller: 'publicFormsController'
                     }
                 },
@@ -958,7 +964,7 @@
                 onEnter: function ($window) { $window.document.title = "Create"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/create/form.html',
+                        templateUrl: 'FormGeneratorContent/Templates/create/form.html',
                         controller: 'createFormController'
                     }
                 },
@@ -971,7 +977,7 @@
                 onEnter: function ($window) { $window.document.title = "Queues"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/create/queues.html',
+                        templateUrl: 'FormGeneratorContent/Templates/create/queues.html',
                         controller: 'createQueuesController'
                     }
                 },
@@ -983,7 +989,7 @@
                 onEnter: function ($window) { $window.document.title = "Calendar"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/create/calendar.html',
+                        templateUrl: 'FormGeneratorContent/Templates/create/calendar.html',
                         controller: 'createCalendarController'
                     }
                 },
@@ -997,7 +1003,7 @@
                 views: {
                     'content': {
                        
-                        templateUrl: 'Templates/formgenerator/basicCalendar.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/basicCalendar.html',
                         controller: 'calendarbasicController'
                     }
                 },
@@ -1010,7 +1016,7 @@
                 onEnter: function ($window) { $window.document.title = "Filter Criteria"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/forms/filter-criteria.html',
+                        templateUrl: 'FormGeneratorContent/Templates/forms/filter-criteria.html',
                         controller: 'MergefilterCriteriaController'                      
                     }
                 },
@@ -1024,7 +1030,7 @@
                 onEnter: function ($window) { $window.document.title = "Record Access Rights"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/forms/record-access-rights.html',
+                        templateUrl: 'FormGeneratorContent/Templates/forms/record-access-rights.html',
                         controller: 'recordAccessRightController'
                     }
                 },
@@ -1038,7 +1044,7 @@
                 onEnter: function ($window) { $window.document.title = "Quick Actions"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/quick-edit.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/quick-edit.html',
                         controller: 'quickEditController'
                     }
                 },
@@ -1051,7 +1057,7 @@
                 onEnter: function ($window) { $window.document.title = "Summary"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/summary.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/summary.html',
                         controller: 'summaryController'
                     }
                 },
@@ -1064,7 +1070,7 @@
                 onEnter: function ($window) { $window.document.title = "Payment Process"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/paymentStatus.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/paymentStatus.html',
                         controller: 'paymentController'
                     }
                 },
@@ -1076,7 +1082,7 @@
                 onEnter: function ($window) { $window.document.title = "Payment Process"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/paymentPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/paymentPage.html',
                         controller: 'paymentCheckoutController'
                     }
                 },
@@ -1088,7 +1094,7 @@
                 onEnter: function ($window) { $window.document.title = "Payment Status"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/paymentPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/paymentPage.html',
                         controller: 'paymentResultController'
                     }
                 },
@@ -1100,7 +1106,7 @@
                 onEnter: function ($window) { $window.document.title = "Payment Process"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/ppPaymentPage.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/ppPaymentPage.html',
                         controller: 'PPpaymentController'
                     }
                 },
@@ -1112,7 +1118,7 @@
                 onEnter: function ($window) { $window.document.title = "Paypal Payment Status"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/paypalPaymentStatus.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/paypalPaymentStatus.html',
                         controller: 'paypalpaymentResultController'
                     }
                 },
@@ -1125,7 +1131,7 @@
                 onEnter: function ($window) { $window.document.title = "Form Roles"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/formRoles.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/formRoles.html',
                         controller: 'formRolesController'
                     }
                 },
@@ -1139,7 +1145,7 @@
                 onEnter: function ($window) { $window.document.title = "Roles"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/applicationRoles.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/applicationRoles.html',
                         controller: 'applicationRolesController'
                     }
                 },
@@ -1153,7 +1159,7 @@
                 onEnter: function ($window) { $window.document.title = "Chat"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/chat/chatSummary.html',
+                        templateUrl: 'FormGeneratorContent/Templates/chat/chatSummary.html',
                         controller: 'chatSummaryController'
                     }
                 },
@@ -1172,7 +1178,7 @@
                 onEnter: function ($window) { $window.document.title = "User Chat"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/chat/chatting.html',
+                        templateUrl: 'FormGeneratorContent/Templates/chat/chatting.html',
                         controller: 'userChatController'
                     }
                 },
@@ -1186,7 +1192,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/queueHistory.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/queueHistory.html',
                         controller: 'queueHistoryController'
                     }
                 },
@@ -1206,7 +1212,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/userMasterHistory.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/userMasterHistory.html',
                         controller: 'userHistoryController'
                     }
                 },
@@ -1225,7 +1231,7 @@
                 onEnter: function ($window) { $window.document.title = "New User"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/newUserRegister.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/newUserRegister.html',
                         controller: 'newUserRegisterController'
                     }
                 },
@@ -1238,7 +1244,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/queue/userQueueScreen.html',
+                        templateUrl: 'FormGeneratorContent/Templates/queue/userQueueScreen.html',
                         controller: 'userQueueScreenController'
                     }
                 },
@@ -1260,7 +1266,7 @@
                 onEnter: function ($window) { $window.document.title = "Tasklist"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Approval/tasklist.html',
+                        templateUrl: 'FormGeneratorContent/Templates/Approval/tasklist.html',
                         controller: 'TaskListController'
                     }
                 },
@@ -1280,7 +1286,7 @@
                 onEnter: function ($window) { $window.document.title = "Approval Task"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Approval/approvalRecords.html',
+                        templateUrl: 'FormGeneratorContent/Templates/Approval/approvalRecords.html',
                         controller: 'FormApprovalRecordsController'
                     }
                 },
@@ -1293,7 +1299,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Approval/approvalRecords.html',
+                        templateUrl: 'FormGeneratorContent/Templates/Approval/approvalRecords.html',
                         controller: 'FormApprovalRecordsController'
                     }
                 },
@@ -1307,7 +1313,7 @@
                 onEnter: function ($window) { $window.document.title = "Approval History"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Approval/approvalhistory.html',
+                        templateUrl: 'FormGeneratorContent/Templates/Approval/approvalhistory.html',
                         controller: 'ApprovalHistoryController'
                     }
                 },
@@ -1328,7 +1334,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Approval/formEntryPageofApproval.html',
+                        templateUrl: 'FormGeneratorContent/Templates/Approval/formEntryPageofApproval.html',
                         controller: 'EntryDetailController'
                     }
                 },
@@ -1343,7 +1349,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Approval/formEntryPageofApproval.html',
+                        templateUrl: 'FormGeneratorContent/Templates/Approval/formEntryPageofApproval.html',
                         controller: 'EntryDetailController'
                     }
                 },
@@ -1357,7 +1363,7 @@
                 onEnter: function ($window) { $window.document.title = "Calendar"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/calendar.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/calendar.html',
                         controller: 'userCalendarAllDetailsController'
                     }
                 },
@@ -1377,7 +1383,7 @@
                 onEnter: function ($window) { $window.document.title = "Queue"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/user/queue.html',
+                        templateUrl: 'FormGeneratorContent/Templates/user/queue.html',
                         controller: 'userQueueAllDetailsController'
                     }
                 },
@@ -1397,7 +1403,7 @@
                 onEnter: function ($window) { $window.document.title = "Approval Config"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Approval/approvalconfig.html',
+                        templateUrl: 'FormGeneratorContent/Templates/Approval/approvalconfig.html',
                         controller: 'ApprovalConfigController'
                     }
                 },
@@ -1417,7 +1423,7 @@
                 url: '/publicqueue',
                 views: {
                     'content': {
-                        templateUrl: 'Templates/publicqueue/publicqueue.html',
+                        templateUrl: 'FormGeneratorContent/Templates/publicqueue/publicqueue.html',
                         controller: 'publicQueueController'
                     }
                 },
@@ -1430,7 +1436,7 @@
                 url: '/publicqueuelist',
                 views: {
                     'content': {
-                        templateUrl: 'Templates/publicqueue/publicqueue-list.html',
+                        templateUrl: 'FormGeneratorContent/Templates/publicqueue/publicqueue-list.html',
                         controller: 'publicQueueListController'
                     }
                 },
@@ -1445,7 +1451,7 @@
                 onEnter: function ($window) { $window.document.title = "Template Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/forms/templateform.html',
+                        templateUrl: 'FormGeneratorContent/Templates/forms/templateform.html',
                         controller: 'templateFormsController'
                     }
                 },
@@ -1464,7 +1470,7 @@
                 onEnter: function ($window) { $window.document.title = "pivot"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/pivotsummary.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/pivotsummary.html',
                         controller: 'pivotSummaryController'
                     }
                 },
@@ -1477,7 +1483,7 @@
                 onEnter: function ($window) { $window.document.title = "pivotTable"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/pivotTableSummery.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/pivotTableSummery.html',
                         controller: 'pivotTableDataSummaryController'
                     }
                 },
@@ -1490,7 +1496,7 @@
                 onEnter: function ($window) { $window.document.title = "GoogleMap"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/formgenerator/GoogleMapLocation.html',
+                        templateUrl: 'FormGeneratorContent/Templates/formgenerator/GoogleMapLocation.html',
                         controller: 'GoogleMapController'
                     }
                 },
@@ -1503,7 +1509,7 @@
                 onEnter: function ($window) { $window.document.title = "Kanban"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/kanban/kanbanView.html',
+                        templateUrl: 'FormGeneratorContent/Templates/kanban/kanbanView.html',
                         controller: 'kanbanController'
                     }
                 },
@@ -1516,7 +1522,7 @@
                 onEnter: function ($window) { $window.document.title = "Calendar Resources"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/kanban/calendarKanban.html',
+                        templateUrl: 'FormGeneratorContent/Templates/kanban/calendarKanban.html',
                         controller: 'CalendarkanbanController'
                     }
                 },
@@ -1534,7 +1540,7 @@
                 onEnter: function ($window) { $window.document.title = "Folder"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/packery/packery.html',
+                        templateUrl: 'FormGeneratorContent/Templates/packery/packery.html',
                         controller: 'PackeryController'
                     }
                 },
@@ -1547,7 +1553,7 @@
                 onEnter: function ($window) { $window.document.title = "Marketplace"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/packery/Marketplace.html',
+                        templateUrl: 'FormGeneratorContent/Templates/packery/Marketplace.html',
                         controller: 'packeryMarketplaceController'
                     }
                 },
@@ -1559,7 +1565,7 @@
                 onEnter: function ($window) { $window.document.title = "Folder Items"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/packery/userappforms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/packery/userappforms.html',
                         controller: 'userAppformsController'
                     }
                 },
@@ -1578,7 +1584,7 @@
                 onEnter: function ($window) { $window.document.title = "Marketplace"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/packery/mappforms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/packery/mappforms.html',
                         controller: 'mAppformsController'
                     }
                 },
@@ -1597,7 +1603,7 @@
                 onEnter: function ($window) { $window.document.title = "Folder Forms"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/packery/applicationforms.html',
+                        templateUrl: 'FormGeneratorContent/Templates/packery/applicationforms.html',
                         controller: 'applicationformController'
                     }
                 },
@@ -1616,7 +1622,7 @@
                 onEnter: function ($window) { $window.document.title = "Chat"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/chat/userchat.html',
+                        templateUrl: 'FormGeneratorContent/Templates/chat/userchat.html',
                         controller: 'wChatController'
                     }
                 },
@@ -1629,7 +1635,7 @@
                 onEnter: function ($window) { $window.document.title = "Chat Room"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/chat/chatroom.html',
+                        templateUrl: 'FormGeneratorContent/Templates/chat/chatroom.html',
                         controller: 'ChatRoomController'
                     }
                 },
@@ -1643,7 +1649,7 @@
                 cache: false,
                 views: {
                     'content': {
-                        templateUrl: 'Templates/topics/topiclist.html',
+                        templateUrl: 'FormGeneratorContent/Templates/topics/topiclist.html',
                         controller: 'topicController'
                     }
                 }
@@ -1664,7 +1670,7 @@
                 onEnter: function ($window) { $window.document.title = "printInvoice"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/printPages/printInvoice.html',
+                        templateUrl: 'FormGeneratorContent/Templates/printPages/printInvoice.html',
                         controller: 'printController'
                     }
                 },

@@ -7,16 +7,30 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="FormGenerator\DynamicCtrl.cs" />
+    <Compile Remove="FormGenerator\FormGeneratorRepository.cs" />
+    <Compile Remove="FormGenerator\FormGeneratorSharedRepository.cs" />
+    <Compile Remove="FormGenerator\GeneralHelper.cs" />
+    <Compile Remove="FormGenerator\IFormGeneratorRepository.cs" />
+    <Compile Remove="FormGenerator\IFormGeneratorSharedRepository.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Dapper" Version="2.0.123" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.5" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="7.0.0" />
-    <PackageReference Include="System.Data.SqlClient" Version="4.8.1" />
+    <PackageReference Include="RestSharp" Version="110.2.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.5" />
+    <PackageReference Include="System.Resources.ResourceManager" Version="4.3.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\DCP.Common\DCP.Common.csproj" />
     <ProjectReference Include="..\DCP.Entites\DCP.Entities.csproj" />
     <ProjectReference Include="..\DCP.ViewModel\DCP.ViewModel.csproj" />
+    <ProjectReference Include="..\FormGeneratorBLL\FormGeneratorBLL.csproj" />
+    <ProjectReference Include="..\FormGeneratorDTOs\FormGeneratorDTOs.csproj" />
   </ItemGroup>
 
   <ItemGroup>

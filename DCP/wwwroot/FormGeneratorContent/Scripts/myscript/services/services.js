@@ -4,24 +4,13 @@
     FormGeneratorApp.service('mainService', [
         '$http', '$q', '$resource', function ($http, $q, $resource) {
             var mainService, defer, jsonParam
+            debugger;
             defer = $q.defer();
             return mainService = {
-                
-                endpoint: 'http://localhost:62218/api/FormAPI',
-                baseUrl: 'http://localhost:62218/',
-             //endpoint: 'https://forms.geligulu.com:90/api/FormAPI',
-             // baseUrl: 'https://forms.geligulu.com:90/',   
-              // endpoint: 'https://formsgenerator-test.azurewebsites.net/api/FormAPI',
-             //endpoint: 'https://forms.geligulu.com:90/api/FormAPI',
-             // baseUrl: 'https://forms.geligulu.com:90/',   
-               //endpoint: 'https://formsgenerator-test.azurewebsites.net/api/FormAPI',
-              //baseUrl: 'https://formsgenerator-test.azurewebsites.net/',
-              // endpoint: 'http://localhost:50892/api/FormAPI',
-              //baseUrl: 'http://localhost:50892/',
-        // endpoint: 'http://geliform.geligulu.com/testdev/api/FormAPI',
-          //    baseUrl: 'http://geliform.geligulu.com/testdev/',
-                //endpoint: 'http://geliform.geligulu.com/formgenerator/api/FormAPI',
-                //baseUrl: 'http://geliform.geligulu.com/formgenerator/',
+               
+                apiurl: API_URL + 'api/FormAPI',
+                endpoint: BASE_URL + 'FormAPI',
+             
                 loginDetails: function () {
                     var userDetail = {};
                     if (localStorage.getItem("detail") != null && localStorage.getItem("detail") != "")
