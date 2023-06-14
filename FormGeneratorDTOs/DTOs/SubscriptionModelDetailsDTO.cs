@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-  public  class SubscriptionModelDetailsDTO : CommonClass
+    public class SubscriptionModelDetailsDTO : CommonClass
     {
         public int Id { get; set; }
         public string SubscriptionTitle { get; set; }
@@ -15,7 +11,7 @@ namespace FormGeneratorDTOs.DTOs
         public decimal PerYearPrice { get; set; }
         public int RetentionCount { get; set; }
         public string RetentionType { get; set; }
-        public int UserId       { get; set; }
+        public int UserId { get; set; }
     }
 }
 

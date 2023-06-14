@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -207,18 +206,19 @@ namespace FormGeneratorDTOs.DTOs
         public string groupIcon { get; set; }
         public string customForms { get; set; }
         public string customFormIds { get; set; }
-        
+        public object Ref_formsData { get; set; }
+
     }
 
-    public  class subscriptionData: CommonClass
+    public class subscriptionData : CommonClass
     {
         public int formId { get; set; }
         public int userId { get; set; }
 
         public string columnToCheck { get; set; }
         public string fieldName { get; set; }
-        
-        
+
+
 
 
     }

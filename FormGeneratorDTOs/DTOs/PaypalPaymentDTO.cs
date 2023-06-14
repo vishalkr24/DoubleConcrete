@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public  class PaypalPaymentDTO
+    public class PaypalPaymentDTO
     {
         public string PayerID { get; set; }
         public string guid { get; set; }
@@ -20,7 +18,8 @@ namespace FormGeneratorDTOs.DTOs
 
     }
 
-    public class RedirectUrls {
+    public class RedirectUrls
+    {
         public string cancel_url { get; set; }
         public string return_url { get; set; }
     }
@@ -50,15 +49,17 @@ namespace FormGeneratorDTOs.DTOs
         public Details details { get; set; }
     }
 
-    public class Details {
+    public class Details
+    {
 
         public string tax { get; set; }
         public string shipping { get; set; }
         public string subtotal { get; set; }
     }
 
-    public class ItemList {
-        public List <Item> items { get; set; }
+    public class ItemList
+    {
+        public List<Item> items { get; set; }
     }
 
     public class Item

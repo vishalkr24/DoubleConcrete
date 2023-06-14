@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-    public class EditDeleteValidity: CommonClass
+    public class EditDeleteValidity : CommonClass
     {
         public int availableMinute { get; set; }
         public int formId { get; set; }

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -80,7 +79,7 @@ namespace FormGeneratorDTOs.DTOs
         public string seperatedResEntryIDs { get; set; }
         public string seperatedResColValues { get; set; }
         public string seperatedColorValues { get; set; }
-        
+
 
         #endregion
 
@@ -96,7 +95,23 @@ namespace FormGeneratorDTOs.DTOs
         public List<activityColumns> actColumns { get; set; }
         public string resourceId { get; set; }
 
+        public static implicit operator DynamicDropdownNew(List<DynamicDropdownNew> v)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static implicit operator List<object>(DynamicDropdownNew v)
+        {
+            throw new NotImplementedException();
+        }
+
         #endregion
+    }
+
+    public class HeaderFilterDropdown
+    {
+        public string value { get; set; }
+        public string label { get; set; }
     }
 
     public class resourceColumns
@@ -182,7 +197,7 @@ namespace FormGeneratorDTOs.DTOs
         public string compare_value_with_control { get; set; }
         public string compare_operation { get; set; }
 
-        public  List<DynamicDropdownNew> values { get; set; }
+        public List<DynamicDropdownNew> values { get; set; }
 
 
 

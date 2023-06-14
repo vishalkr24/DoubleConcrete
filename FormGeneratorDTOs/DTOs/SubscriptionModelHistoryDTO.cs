@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class SubscriptionModelHistoryDTO: CommonClass
+    public class SubscriptionModelHistoryDTO : CommonClass
     {
         public int Id { get; set; }
         public string CompanyCode { get; set; }

@@ -7,7 +7,7 @@ namespace FormGeneratorDTOs.DTOs
     {
     }
 
-   public class CommonClass
+    public class CommonClass
     {
         public int action { get; set; }
         public int created_by { get; set; }
@@ -29,9 +29,6 @@ namespace FormGeneratorDTOs.DTOs
         public List<FilterDTO> filters { get; set; }
         public List<SortDTO> sorters { get; set; }
         public string query { get; set; }
-        public string UserType { get; set; }
-        public string UserId { get; set; }
-
 
 
     }

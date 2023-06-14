@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public  class QueueFormDetailsDTO : CommonClass
+    public class QueueFormDetailsDTO : CommonClass
     {
         public int formId { get; set; }
         public bool isPrimaryForm { get; set; }
@@ -27,7 +26,7 @@ namespace FormGeneratorDTOs.DTOs
 
         public QueueListDTO queueDetailBox { get; set; }
         public List<QueueListDTO> QueueList { get; set; }
-    
+
     }
 
     public class QueueListDTO
@@ -76,7 +75,7 @@ namespace FormGeneratorDTOs.DTOs
 
         public string listOfServing { get; set; }
 
-        public int  created_by { get; set; }
+        public int created_by { get; set; }
 
         public int Id { get; set; }
         public int userId { get; set; }

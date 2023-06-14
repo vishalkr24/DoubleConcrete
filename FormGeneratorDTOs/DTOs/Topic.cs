@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-  public  class TopicTable : CommonClass
+    public class TopicTable : CommonClass
     {
         public int topicId { get; set; }
         public int applicationId { get; set; }

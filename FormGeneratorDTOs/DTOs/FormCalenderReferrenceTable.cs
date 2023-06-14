@@ -1,14 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class FormCalenderReferrenceTable : CommonClass
+    public class FormCalenderReferrenceTable : CommonClass
     {
         public int Id { get; set; }
         public int parentID { get; set; }
         public int formId { get; set; }
+        public string start { get; set; }
+        public string end { get; set; }
         public string customFormIds { get; set; }
         public string customForms { get; set; }
         public string formGroupKey { get; set; }
@@ -27,6 +27,7 @@ namespace FormGeneratorDTOs.DTOs
         public string activityFormTable { get; set; }
         public string activityTitle { get; set; }
         public string formfieldDataListTemp { get; set; }
-        public List<IDictionary<string, object>> formDataList { get; set; } 
+        public string title { get; set; }
+        public List<IDictionary<string, object>> formDataList { get; set; }
     }
 }

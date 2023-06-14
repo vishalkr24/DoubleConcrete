@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class Room_History : CommonClass
+    public class Room_History : CommonClass
     {
         public string title { get; set; }
         public string groupIcon { get; set; }
@@ -30,7 +29,9 @@ namespace FormGeneratorDTOs.DTOs
 
         public int totalunread { get; set; }
 
+#pragma warning disable CS0108 // 'Room_History.sorters' hides inherited member 'CommonClass.sorters'. Use the new keyword if hiding was intended.
         public List<SortDTO> sorters { get; set; }
+#pragma warning restore CS0108 // 'Room_History.sorters' hides inherited member 'CommonClass.sorters'. Use the new keyword if hiding was intended.
         public int isInvitationA_R { get; set; }
         public string statusType { get; set; }
 

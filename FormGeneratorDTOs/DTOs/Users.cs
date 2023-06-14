@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-   public class Users : CommonClass
+    public class Users : CommonClass
     {
         public int Id { get; set; }
         public string firebase_uid { get; set; }

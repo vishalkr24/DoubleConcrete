@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
     public class User_Contact : CommonClass
     {
@@ -10,7 +6,7 @@ namespace FormGeneratorDTOs.DTOs
         public int userId { get; set; }
         public int contactUserId { get; set; }
         public string contactUserName { get; set; }
-        
+
         public string contactTag { get; set; }
 
         public string chatted { get; set; }

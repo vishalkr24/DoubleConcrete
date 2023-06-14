@@ -1,32 +1,57 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="bin\**" />
+    <Compile Remove="obj\**" />
+    <EmbeddedResource Remove="bin\**" />
+    <EmbeddedResource Remove="obj\**" />
+    <None Remove="bin\**" />
+    <None Remove="obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Spire.XLS" Version="13.2.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DCP.Utility\DCP.Utility.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="itextsharp">
-      <HintPath>..\DCP.ViewModel\Dto_dlls\itextsharp.dll</HintPath>
+      <HintPath>Dto_dlls\itextsharp.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Office.Interop.Word">
-      <HintPath>..\DCP.ViewModel\Dto_dlls\Microsoft.Office.Interop.Word.dll</HintPath>
+      <HintPath>Dto_dlls\Microsoft.Office.Interop.Word.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz">
+      <HintPath>Dto_dlls\Quartz.dll</HintPath>
     </Reference>
     <Reference Include="Spire.XLS">
-      <HintPath>..\DCP.ViewModel\Dto_dlls\Spire.XLS.dll</HintPath>
+      <HintPath>..\..\DCP\DCP.ViewModel\Dto_dlls\Spire.XLS.dll</HintPath>
     </Reference>
     <Reference Include="Syncfusion.DocIO.Base">
-      <HintPath>..\DCP.ViewModel\Dto_dlls\Syncfusion.DocIO.Base.dll</HintPath>
+      <HintPath>Dto_dlls\Syncfusion.DocIO.Base.dll</HintPath>
     </Reference>
     <Reference Include="Syncfusion.DocToPDFConverter.Base">
-      <HintPath>..\DCP.ViewModel\Dto_dlls\Syncfusion.DocToPdfConverter.Base.dll</HintPath>
+      <HintPath>Dto_dlls\Syncfusion.DocToPdfConverter.Base.dll</HintPath>
     </Reference>
     <Reference Include="Syncfusion.OfficeChart.Base">
-      <HintPath>..\DCP.ViewModel\Dto_dlls\Syncfusion.OfficeChart.Base.dll</HintPath>
+      <HintPath>Dto_dlls\Syncfusion.OfficeChart.Base.dll</HintPath>
     </Reference>
     <Reference Include="Syncfusion.Pdf.Base">
-      <HintPath>..\DCP.ViewModel\Dto_dlls\Syncfusion.Pdf.Base.dll</HintPath>
+      <HintPath>Dto_dlls\Syncfusion.Pdf.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Configuration.dll</HintPath>
     </Reference>
   </ItemGroup>
 

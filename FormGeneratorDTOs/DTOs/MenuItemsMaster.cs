@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public class MenuItemsMaster: CommonClass
+    public class MenuItemsMaster : CommonClass
     {
         public int menuItemId { get; set; }
         public int menuId { get; set; }

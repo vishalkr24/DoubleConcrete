@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-  public  class Application_Roles : CommonClass
+    public class Application_Roles : CommonClass
     {
         public int applicationId { get; set; }
 

@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-  public class CallingTicketNotificationDTO : CommonClass
+    public class CallingTicketNotificationDTO : CommonClass
     {
         public int formId { get; set; }
         public int topicId { get; set; }

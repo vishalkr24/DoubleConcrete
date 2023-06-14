@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-   public class Form_LinksTable : CommonClass
+    public class Form_LinksTable : CommonClass
     {
         public int applicationId { get; set; }
         public int formId { get; set; }

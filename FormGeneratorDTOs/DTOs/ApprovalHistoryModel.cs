@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -64,7 +62,7 @@ namespace FormGeneratorDTOs.DTOs
         public string stsk_updatedby { get; set; }
         public DateTime? stsk_updatedate { get; set; }
         public int tasklistid { get; set; }
-        public string  senderName { get; set; }
+        public string senderName { get; set; }
 
         public string approvalValidation { get; set; }
 

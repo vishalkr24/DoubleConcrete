@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class Packery_Data : CommonClass
+    public class Packery_Data : CommonClass
     {
         public int packeryId { get; set; }
         public string item_name { get; set; }

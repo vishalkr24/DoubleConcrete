@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
- public class PlanTable : CommonClass
+    public class PlanTable : CommonClass
     {
         public int userId { get; set; }
         public int Id { get; set; }

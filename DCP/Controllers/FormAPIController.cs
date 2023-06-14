@@ -1,34 +1,37 @@
-﻿using DCP.Helper;
-using DCP.Repository.FormGenerator;
-using DCP.ViewModel.Form;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using FormGeneratorDTOs.DTOs;
+using DCP.Security;
+using DCP.Service.IRepository;
+using DCP.Utility.Common;
 using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Linq;
 using System.Text.Json;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Security;
 
 namespace DCP.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
+    [MyAuthorize(Roles = "ADMIN")]
     public class FormAPIController : Controller
     {
-
-
-        private readonly IFormData formAPIRepository;
-       
+        private readonly IFormAPIRepository formAPIRepository;
+        private readonly IAdminService adminService;
 
         // GET: FormAPI
-        public FormAPIController(IFormData formAPIRepository)
+        public FormAPIController(IFormAPIRepository formAPIRepository,IAdminService adminService)
         {
             this.formAPIRepository = formAPIRepository;
+            this.adminService = adminService;
         }
 
-
-
         [HttpPost]
-        public async Task<ActionResult> ManageLanguages(Languages data)
-        {
-            return Json((await formAPIRepository.ManageLanguages(data)).Data);
+        public async Task<ActionResult> ManageLanguages(Languages data) {
+            return Json( (await formAPIRepository.ManageLanguages(data)).Data);
         }
 
         [HttpPost]
@@ -45,95 +48,101 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GeneratedFormData(Form_DataTable data)
         {
+            if (data.formId== 208484)
+            {
+                
+            }
+            
+            
             return Json((await formAPIRepository.GeneratedFormData(data)).Data);
         }
+        
+        
+        [HttpPost]
+        public async Task<ActionResult> AdminGeneratedFormData(Form_DataTable data)
+        {
+            if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
+            {
+                if (data.action == (int)FormAction.Save)
+                {
+                    data.formGroupKey=Guid.NewGuid().ToString();
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
 
+                    if (postDataPairList.Any(x => x.name == "USER_PASSWORD"))
+                    {
+                        var password = postDataPairList.Where(x => x.name == "USER_PASSWORD").FirstOrDefault().value;
+                        var encryptPassword = Aes256CbcEncrypter.Encrypt(password);
+                        var index = postDataPairList.FindIndex(x => x.name == "USER_PASSWORD");
+                        postDataPairList[index] = new NameValuePairClass() { name = "USER_PASSWORD", value = encryptPassword };
+                        data.formfieldDataListTemp = JsonConvert.SerializeObject(postDataPairList);
+                    }
 
-        //[HttpPost]
-        //public async Task<ActionResult> AdminGeneratedFormData(Form_DataTable data)
-        //{
-        //    if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
-        //    {
-        //        if (data.action == (int)FormAction.Save)
-        //        {
-        //            data.formGroupKey = Guid.NewGuid().ToString();
-        //            var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+                    if (postDataPairList.Any(x => x.name == "USER_NAME"))
+                    {
+                        var user_name = postDataPairList.Where(x => x.name == "USER_NAME").FirstOrDefault().value;
 
-        //            if (postDataPairList.Any(x => x.name == "USER_PASSWORD"))
-        //            {
-        //                var password = postDataPairList.Where(x => x.name == "USER_PASSWORD").FirstOrDefault().value;
-        //                var encryptPassword = Aes256CbcEncrypter.Encrypt(password);
-        //                var index = postDataPairList.FindIndex(x => x.name == "USER_PASSWORD");
-        //                postDataPairList[index] = new NameValuePairClass() { name = "USER_PASSWORD", value = encryptPassword };
-        //                data.formfieldDataListTemp = JsonConvert.SerializeObject(postDataPairList);
-        //            }
+                        var user = await adminService.GetUser(user_name);
 
-        //            if (postDataPairList.Any(x => x.name == "USER_NAME"))
-        //            {
-        //                var user_name = postDataPairList.Where(x => x.name == "USER_NAME").FirstOrDefault().value;
+                        if (user.Status)
+                        {
+                            return Json(new GenerateDynamicFormData() { res = 0, Message = "user name already exist" });
+                        }
+                    }
 
-        //                var user = await adminService.GetUser(user_name);
+                    if (postDataPairList.Any(x => x.name == "USER_EMAIL"))
+                    {
+                        var user_email = postDataPairList.Where(x => x.name == "USER_EMAIL").FirstOrDefault().value;
 
-        //                if (user.Status)
-        //                {
-        //                    return Json(new GenerateDynamicFormData() { res = 0, Message = "user name already exist" });
-        //                }
-        //            }
+                        var user = await adminService.GetUserByEmail(user_email);
 
-        //            if (postDataPairList.Any(x => x.name == "USER_EMAIL"))
-        //            {
-        //                var user_email = postDataPairList.Where(x => x.name == "USER_EMAIL").FirstOrDefault().value;
+                        if (user.Status)
+                        {
+                            return Json(new GenerateDynamicFormData() { res = 0, Message = "user email already exist" });
+                        }
+                    }
+                    if (postDataPairList.Any(x => x.name == "USER_PHONE"))
+                    {
+                        var user_phone = postDataPairList.Where(x => x.name == "USER_PHONE").FirstOrDefault().value;
 
-        //                var user = await adminService.GetUserByEmail(user_email);
+                        if (!string.IsNullOrEmpty(user_phone))
+                        {
+                            var user = await adminService.GetUserByPhone(user_phone);
 
-        //                if (user.Status)
-        //                {
-        //                    return Json(new GenerateDynamicFormData() { res = 0, Message = "user email already exist" });
-        //                }
-        //            }
-        //            if (postDataPairList.Any(x => x.name == "USER_PHONE"))
-        //            {
-        //                var user_phone = postDataPairList.Where(x => x.name == "USER_PHONE").FirstOrDefault().value;
+                            if (user.Status)
+                            {
+                                return Json(new GenerateDynamicFormData() { res = 0, Message = "user phone already exist" });
+                            }
+                        }
+                    }
+                }
+                if (data.action == (int)FormAction.Update)
+                {
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
 
-        //                if (!string.IsNullOrEmpty(user_phone))
-        //                {
-        //                    var user = await adminService.GetUserByPhone(user_phone);
+                    if (postDataPairList.Any(x => x.name == "USER_PHONE"))
+                    {
+                        var user_phone = postDataPairList.Where(x => x.name == "USER_PHONE").FirstOrDefault().value;
+                        var user_name = postDataPairList.Where(x => x.name == "USER_NAME").FirstOrDefault().value;
 
-        //                    if (user.Status)
-        //                    {
-        //                        return Json(new GenerateDynamicFormData() { res = 0, Message = "user phone already exist" });
-        //                    }
-        //                }
-        //            }
-        //        }
-        //        if (data.action == (int)FormAction.Update)
-        //        {
-        //            var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+                        if (!string.IsNullOrEmpty(user_phone))
+                        {
+                            var user = (await adminService.GetUser(user_name)).Data as IDictionary<string,object>;
+                            if (user["USER_PHONE"]?.ToString() != user_phone)
+                            {
+                                var user_phone_result = await adminService.GetUserByPhone(user_phone);
 
-        //            if (postDataPairList.Any(x => x.name == "USER_PHONE"))
-        //            {
-        //                var user_phone = postDataPairList.Where(x => x.name == "USER_PHONE").FirstOrDefault().value;
-        //                var user_name = postDataPairList.Where(x => x.name == "USER_NAME").FirstOrDefault().value;
+                                if (user_phone_result.Status)
+                                {
+                                    return Json(new GenerateDynamicFormData() { res = 0, Message = "user phone already exist" });
+                                }
+                            }
+                        }
+                    }
+                }
 
-        //                if (!string.IsNullOrEmpty(user_phone))
-        //                {
-        //                    var user = (await adminService.GetUser(user_name)).Data as IDictionary<string, object>;
-        //                    if (user["USER_PHONE"]?.ToString() != user_phone)
-        //                    {
-        //                        var user_phone_result = await adminService.GetUserByPhone(user_phone);
-
-        //                        if (user_phone_result.Status)
-        //                        {
-        //                            return Json(new GenerateDynamicFormData() { res = 0, Message = "user phone already exist" });
-        //                        }
-        //                    }
-        //                }
-        //            }
-        //        }
-
-        //    }
-        //    return Json((await formAPIRepository.GeneratedFormData(data)).Data);
-        //}
+            }
+            return Json((await formAPIRepository.GeneratedFormData(data)).Data);
+        }
 
         [HttpPost]
         public async Task<ActionResult> manageTabulatorConfig(TabulatorConfigurationsDTO data)
@@ -153,13 +162,10 @@ namespace DCP.Controllers
                 return false;
             }
         }
-
-        public class NameValuePairClass
-        {
-            public string name { get; set; }
-            public string value { get; set; }
-        }
     }
-    
-
+    public class NameValuePairClass
+    {
+        public string name { get; set; }
+        public string value { get; set; }
+    }
 }

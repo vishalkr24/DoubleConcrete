@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -19,7 +17,7 @@ namespace FormGeneratorDTOs.DTOs
         public string seperatedResEntryIDs { get; set; }
         public string seperatedResColValues { get; set; }
         public string seperatedColorValues { get; set; }
-        
+
 
         public bool isEventUpdatable { get; set; }
         public int currentFormType { get; set; }
@@ -105,7 +103,7 @@ namespace FormGeneratorDTOs.DTOs
         public string resourceSearchTextData { get; set; }
         public string resourceSearchTextJoin { get; set; }
         public string resourceSearchTextWhereClouse { get; set; }
-        public string Query { get; set; }
+        //public string Query { get; set; }
 
     }
 
@@ -182,6 +180,7 @@ namespace FormGeneratorDTOs.DTOs
 
         public FormTable formDetails { get; set; }
         public List<IDictionary<string, object>> formDataListNew { get; set; }
+        public List<IDictionary<string, object>> formSummeryDataList { get; set; }
         public IEnumerable<Form_FieldsTable> formFieldsList { get; set; }
     }
 

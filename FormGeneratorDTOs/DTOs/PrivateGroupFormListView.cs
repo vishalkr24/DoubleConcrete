@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-   public class PrivateGroupFormListView : CommonClass
+    public class PrivateGroupFormListView : CommonClass
     {
 
         //public int action { get; set; }
@@ -20,12 +16,12 @@ namespace FormGeneratorDTOs.DTOs
         public string formTag { get; set; }
         public int status { get; set; }
         public string statusText { get; set; }
-        
+
         public string groupName { get; set; }
-        public string  lastActivityDate { get; set; }
-        public int  totalRecords { get; set; }
+        public string lastActivityDate { get; set; }
+        public int totalRecords { get; set; }
         public string userName { get; set; }
-        public int  applicationId { get; set; }
+        public int applicationId { get; set; }
 
         public int topicId { get; set; }
 
