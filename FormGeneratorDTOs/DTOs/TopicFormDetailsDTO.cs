@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class TopicFormDetailsDTO : CommonClass
+    public class TopicFormDetailsDTO : CommonClass
     {
         public int Id { get; set; }
         public int TopicId { get; set; }
@@ -46,21 +44,20 @@ namespace FormGeneratorDTOs.DTOs
 
     }
 
-    public class GenerateDynamicFormData  :  CommonClass
+    public class GenerateDynamicFormData : CommonClass
     {
-        public int currentFormType { get; set; } 
+        public int currentFormType { get; set; }
 
 
         public string formtag { get; set; }
         public int Id { get; set; }
-        public string ID { get; set; }
-      
+
         public string formTableName { get; set; }
         public string formTableColumnName { get; set; }
 
         public string formTableColumnNameList { get; set; }
         public string formTableColumnData { get; set; }
-        public string Query { get; set; }
+       // public string Query { get; set; }
 
         public int formId { get; set; }
 
@@ -73,7 +70,7 @@ namespace FormGeneratorDTOs.DTOs
 
 
         public int totalRecords { get; set; }
-    
+
 
         public int totalRecordsByTopic { get; set; }
 
@@ -90,7 +87,9 @@ namespace FormGeneratorDTOs.DTOs
         /*form record filter*/
         public FilterDTO filter { get; set; }
 
+#pragma warning disable CS0108 // 'GenerateDynamicFormData.sorters' hides inherited member 'CommonClass.sorters'. Use the new keyword if hiding was intended.
         public List<SortDTO> sorters { get; set; }
+#pragma warning restore CS0108 // 'GenerateDynamicFormData.sorters' hides inherited member 'CommonClass.sorters'. Use the new keyword if hiding was intended.
         public int taskid { get; set; }
         public string ApprovalStatus { get; set; }
         public string kanbanorder { get; set; }
@@ -105,6 +104,7 @@ namespace FormGeneratorDTOs.DTOs
         public string resourceSearchTextData { get; set; }
         public string resourceSearchTextJoin { get; set; }
         public string resourceSearchTextWhereClouse { get; set; }
+        public string language { get; set; }
     }
 
 

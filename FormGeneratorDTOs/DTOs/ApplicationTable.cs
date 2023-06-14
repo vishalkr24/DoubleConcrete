@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
     public class ApplicationTable : CommonClass
     {
-        
+
         public int applicationId { get; set; }
         public int userId { get; set; }
         public string uid { get; set; }
@@ -38,7 +36,7 @@ namespace FormGeneratorDTOs.DTOs
         public string recordIDs { get; set; }
 
         public int topicId { get; set; }
-   
+
         public string textToSearh { get; set; }
 
         public List<pdfFiles> urlList { get; set; }
@@ -55,7 +53,8 @@ namespace FormGeneratorDTOs.DTOs
 
     }
 
-    public class pdfFiles {
+    public class pdfFiles
+    {
         public string fileUrl { get; set; }
 
     }

@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-  public class FilterDTO
+    public class FilterDTO
     {
         public string field { get; set; }
         public string type { get; set; }
@@ -14,7 +9,7 @@ namespace FormGeneratorDTOs.DTOs
     public class SortDTO
     {
         public string field { get; set; }
-        public string dir { get; set; }    
+        public string dir { get; set; }
     }
 
 }

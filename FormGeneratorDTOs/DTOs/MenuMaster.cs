@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -31,7 +29,7 @@ namespace FormGeneratorDTOs.DTOs
 
         public bool market_place { get; set; }
 
-        public string market_placeText   { get; set; }
+        public string market_placeText { get; set; }
         public string first_level_menuText { get; set; }
 
         public bool first_level_menu { get; set; }

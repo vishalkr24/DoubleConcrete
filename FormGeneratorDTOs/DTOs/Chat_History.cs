@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class Chat_History : CommonClass
+    public class Chat_History : CommonClass
     {
         public string Id { get; set; }
         public int userId { get; set; }
@@ -13,7 +12,7 @@ namespace FormGeneratorDTOs.DTOs
         public string message { get; set; }
         public bool readStatus { get; set; }
         public DateTime? timestamp { get; set; }
-        public string filePath { get; set; }     
+        public string filePath { get; set; }
         public bool IsClientDeleted { get; set; }
         public string name { get; set; }
         public string searchText { get; set; }

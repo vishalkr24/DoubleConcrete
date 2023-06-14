@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -42,6 +40,13 @@ namespace FormGeneratorDTOs.DTOs
     {
         public FieldsJSON[] FieldsJSONList { get; set; }
     }
+
+    public class TableData
+    {
+        public string name { get; set; }
+        public string value { get; set; }
+    }
+
     public class FieldsJSON
     {
 
@@ -85,7 +90,7 @@ namespace FormGeneratorDTOs.DTOs
 
         public List<DynamicDropdownNew> values { get; set; }
 
-
+        public bool? multiple { get; set; }
     }
 
 }

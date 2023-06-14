@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public  class assignFormListView:CommonClass
+    public class assignFormListView : CommonClass
     {
-        
+
         public int userId { get; set; }
 
         public string creatorName { get; set; }
@@ -24,7 +22,7 @@ namespace FormGeneratorDTOs.DTOs
         public int topicID { get; set; }
         public int formId { get; set; }
         public string slug { get; set; }
-        
+
         public int groupId { get; set; }
 
 

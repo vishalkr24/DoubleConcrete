@@ -1,14 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public  class GenerateInvoiceDTOParam : CommonClass
+    public class GenerateInvoiceDTOParam : CommonClass
     {
         public int Id { get; set; }
         public string list { get; set; }
-    
+
         public string paymentPeriodList { get; set; }
         public string paymentPeriod { get; set; }
         public List<GenerateInvoiceDTO> listOfRecords { get; set; }
@@ -22,7 +20,7 @@ namespace FormGeneratorDTOs.DTOs
         public bool replaceExistingRecord { get; set; }
 
     }
-    public class GenerateInvoiceDTO 
+    public class GenerateInvoiceDTO
     {
         public int Id { get; set; }
         public string name { get; set; }

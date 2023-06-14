@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Net;
 using System.Net.Mail;
-using System.Threading.Tasks;
-using System.Configuration;
+using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -17,8 +13,8 @@ namespace FormGeneratorDTOs.DTOs
             string to = obj.recieverId.ToString(); //To address    
             string from = "info@geligulu.com"; //From address    
             MailMessage message = new MailMessage(from, to);
-            string app_url = "";//ConfigurationManager.AppSettings["baseURL"];
-            string link = app_url+ "#/resetPassword?name=" + obj.name+ "&data=" + obj.hass.ToString();
+            string app_url = obj.baseUrl;
+            string link = app_url + "#/resetPassword?name=" + obj.name + "&data=" + obj.hass.ToString();
             //string mailbody = "<html><head></head><body><b/><p>Reset your password using the link below. </p><br/><p>Link : </p><a href='"+link+"' target='_blank'>Click here</></body></html>";
             string mailbody = @"<html>
 
@@ -101,7 +97,7 @@ namespace FormGeneratorDTOs.DTOs
          <p>
             Click Link below <br />
 
-            <a class='link' href=" + link + @" target='_blank'>"+link+@"
+            <a class='link' href=" + link + @" target='_blank'>" + link + @"
                  
             </a>
          </p>
@@ -152,16 +148,18 @@ namespace FormGeneratorDTOs.DTOs
 
     }
 
-    public class forgetPasswordParams:CommonClass
+    public class forgetPasswordParams : CommonClass
     {
 
         public string reqType { get; set; }
-        
+
         public string recieverId { get; set; }
         public string newPassword { get; set; }
         public string isIdExists { get; set; }
         public string hass { get; set; }
         public string name { get; set; }
+
+        public string baseUrl { get; set; }
 
 
 

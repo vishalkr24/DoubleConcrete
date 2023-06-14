@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
     public class WhatsAppMsg
     {
@@ -17,7 +13,7 @@ namespace FormGeneratorDTOs.DTOs
         public int groupID { get; set; }
         public string phoneNumber { get; set; }
         public string numberlist { get; set; }
-        public string sender{ get; set; }
+        public string sender { get; set; }
         public int whatsapp { get; set; }
         public int crudNotify { get; set; }
         public string record_id { get; set; }

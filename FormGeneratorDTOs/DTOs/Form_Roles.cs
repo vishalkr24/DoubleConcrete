@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FormGeneratorDTOs.DTOs
+﻿namespace FormGeneratorDTOs.DTOs
 {
-   public class Form_Roles : CommonClass
+    public class Form_Roles : CommonClass
     {
         public int formId { get; set; }
         public int userId { get; set; }
@@ -18,6 +14,6 @@ namespace FormGeneratorDTOs.DTOs
 
         public int groupId { get; set; }
 
-       
+
     }
 }

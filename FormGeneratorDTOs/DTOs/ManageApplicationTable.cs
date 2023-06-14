@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class ManageApplicationTable : CommonClass
+    public class ManageApplicationTable : CommonClass
     {
         public string applicationTitle { get; set; }
         public string applicationTag { get; set; }
@@ -25,7 +23,7 @@ namespace FormGeneratorDTOs.DTOs
         public int otherformid { get; set; }
         public int scheduler_referrence_formId { get; set; }
 
-        public string FormTableName  { get; set; }
+        public string FormTableName { get; set; }
         public int currentFormType { get; set; }
         public int currentFormTypeFormId { get; set; }
 
@@ -51,5 +49,6 @@ namespace FormGeneratorDTOs.DTOs
         public List<ManageApplicationTable> formTableList { get; set; }
 
         public string formIds { get; set; }
+        public string DeleteTopic { get; set; }
     }
 }

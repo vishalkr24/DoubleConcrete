@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public  class fullCalender
+    public class fullCalender
     {
         public Guid EventID { get { return new Guid(); } }
         public string EventName { get; set; }

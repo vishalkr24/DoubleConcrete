@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public  class FormDataToOne
+    public class FormDataToOne
     {
         public string fieldDataText { get; set; }
         public string fieldDataMultimedia { get; set; }

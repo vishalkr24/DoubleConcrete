@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
-  public  class Form_Data_OnetomanyTempDTO : CommonClass
+    public class Form_Data_OnetomanyTempDTO : CommonClass
     {
         public int AutoId { get; set; }
         public string created_byname { get; set; }

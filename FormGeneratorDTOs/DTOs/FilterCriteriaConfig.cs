@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace FormGeneratorDTOs.DTOs
 {
- public class FilterCriteriaConfig : CommonClass
+    public class FilterCriteriaConfig : CommonClass
     {
         public int Id { get; set; }
         public int formId { get; set; }

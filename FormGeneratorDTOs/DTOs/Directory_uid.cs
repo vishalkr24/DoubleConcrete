@@ -1,23 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.IO;
-using iTextSharp;
-using Microsoft;
+﻿using iTextSharp.text.pdf;
+using iTextSharp.text.pdf.parser;
 using Spire.Xls;
-
-using System.Text.RegularExpressions;
-
-
-using Syncfusion.DocToPDFConverter;
 using Syncfusion.DocIO;
 using Syncfusion.DocIO.DLS;
-using Syncfusion.OfficeChart;
-
-using Syncfusion.Pdf;
-using iTextSharp.text.pdf.parser;
-using iTextSharp.text.pdf;
+using Syncfusion.DocToPDFConverter;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace FormGeneratorDTOs.DTOs
 {
@@ -168,7 +159,9 @@ namespace FormGeneratorDTOs.DTOs
 
         public List<MatchedPdfs> getMatchedPDFs(string targetUrl, string baseUrl, string textToSearch = null, string searchType = null, string applicationId = null, string frmId = null, string fileType = null)
         {
+#pragma warning disable CS0219 // The variable 'pdfFiles' is assigned but its value is never used
             string[] pdfFiles;
+#pragma warning restore CS0219 // The variable 'pdfFiles' is assigned but its value is never used
 
             List<listParam> List = new List<listParam>();
 
@@ -219,7 +212,8 @@ namespace FormGeneratorDTOs.DTOs
                         string[] fileList;
                         if (searchType == DownloadAttachments)
                             fileList = Directory.GetFiles(formSubPath);// all tyeps of files in application folders
-                        else {
+                        else
+                        {
                             fileList = Directory.GetFiles(formSubPath, "*." + fileType.ToString());
                             var fileList2 = Directory.GetFiles(formSubPath, "*.*", SearchOption.AllDirectories).Where(s => s.EndsWith(".docx") || s.EndsWith(".xlsx") || s.EndsWith(".pdf")).ToArray();
                             fileList = fileList2;
@@ -513,7 +507,7 @@ namespace FormGeneratorDTOs.DTOs
         public string fileFields { get; set; }
         public string entryTable { get; set; }
 
-        public  List<pdfDetail>filteredFiles { get; set; }
+        public List<pdfDetail> filteredFiles { get; set; }
 
     }
 

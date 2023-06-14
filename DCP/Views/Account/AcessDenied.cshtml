@@ -1,0 +1,11 @@
+﻿
+@{
+    ViewBag.Title = "AcessDenied";
+    Layout = null;
+}
+<script src="~/Scripts/jquery-3.4.1.js"></script>
+<h2>AcessDenied</h2>
+
+<form id="mySignOutForm" name="mySignOutForm" method="post" action="@Url.Action("Logout","Account")">
+    <a class="dropdown-item" href="javascript:void(0)" onclick="$('#mySignOutForm').submit()">Sign out</a>
+</form>

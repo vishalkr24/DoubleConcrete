@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "angular.js@1.8.3",
+      "destination": "Content/angular.js/"
+    },
+    {
+      "library": "angular-messages@1.8.3",
+      "destination": "Content/angular-messages/"
+    },
+    {
+      "library": "angular-resource@1.8.3",
+      "destination": "Content/angular-resource/"
+    },
+    {
+      "library": "moment.js@2.29.4",
+      "destination": "Content/moment.js/"
+    },
+    {
+      "library": "tabulator@5.4.4",
+      "destination": "Content/tabulator/"
+    },
+    {
+      "library": "angular-ui-router@1.0.30",
+      "destination": "Content/angular-ui-router/"
+    },
+    {
+      "library": "angular-breadcrumb@0.5.0",
+      "destination": "Content/angular-breadcrumb/",
+      "files": [
+        "angular-breadcrumb.min.js"
+      ]
+    },
+    {
+      "library": "angular-cookies@1.8.3",
+      "destination": "Content/angular-cookies/",
+      "files": [
+        "angular-cookies.min.js"
+      ]
+    },
+    {
+      "library": "jquery.blockUI@2.70",
+      "destination": "Scripts/jquery.blockUI/"
+    },
+    {
+      "library": "underscore.js@1.13.6",
+      "destination": "Content/underscore.js/"
+    },
+    {
+      "library": "angular-filter@0.5.17",
+      "destination": "Content/angular-filter/"
+    },
+    {
+      "library": "jqueryui@1.13.2",
+      "destination": "Content/jqueryui/"
+    }
+  ]
+}

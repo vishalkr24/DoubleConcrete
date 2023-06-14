@@ -1,175 +1,62 @@
-
-
-using Microsoft.AspNetCore.Authorization;
-using DCP.Common;
-using DCP.Helper;
-using DCP.Models;
-using DCP.Repository.UserMaster.Queries;
-using DCP.ViewModel.Authenticate.Request;
-using DCP.ViewModel.UserMaster;
-using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
-using DCP.Repository;
+﻿using DocumentFormat.OpenXml.EMMA;
+using Microsoft.Owin.Security.Cookies;
+using Microsoft.Owin.Security;
+using DCP.Security;
+using DCP.Service.Repository;
+using DCP.Utility.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
+using System.Web;
+using System.Web.Mvc;
+using DCP.Service.IRepository;
+using DocumentFormat.OpenXml.Office2021.DocumentTasks;
+using System.Threading.Tasks;
 
 namespace DCP.Controllers
 {
+    [MyAuthorize(Roles = "ADMIN")]
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-        private readonly IUserMasterQueries _userMasterQueries;
-        private readonly IUserTokensQueries _userTokensQueries;
-        private readonly IUnitOfWorkEntityFramework _unitOfWorkEntityFramework;
+        private readonly IAdminService adminService;
         
-        public HomeController(ILogger<HomeController> logger, IUserMasterQueries _userMasterQueries, IUserTokensQueries _userTokensQueries, IUnitOfWorkEntityFramework _unitOfWorkEntityFramework)
-        {
-            _logger = logger;
-            this._userMasterQueries = _userMasterQueries;
-            this._userTokensQueries = _userTokensQueries;
-            this._unitOfWorkEntityFramework = _unitOfWorkEntityFramework;
-        }
 
-        public IActionResult Home()
+        public HomeController(IAdminService adminService)
         {
-            return View();
+            this.adminService = adminService;
         }
-        public IActionResult Index()                                                                                        
+        public async Task<ActionResult> Index()
         {
-            return View();
-        }
+            var loginresult = await adminService.GetUser(User.Identity.Name);
 
-                                                                                    
-        public IActionResult Authenticate()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]        
-        public IActionResult Authenticate(AuthenticateRequest loginViewModel)
-        {
-            try
+            if (loginresult.Status)
             {
+                var loguser = loginresult.Data as IDictionary<string,object>;
 
-                if (ModelState.IsValid)
-                {
-                    if (!_userMasterQueries.CheckUserExists(loginViewModel.Username))
-                    {
-                        ModelState.AddModelError("", "Entered Username or Password is Invalid");
-                    }
-                    else
-                    {
-                        var loggedInuserdetails = _userMasterQueries.GetCommonUserDetailsbyUserName(loginViewModel.Username);
+                var userPic = !string.IsNullOrEmpty(loguser["Profile_picture"]?.ToString()) ? loguser["Profile_picture"]?.ToString() : AppSettings.default_image;
 
-                        if (loggedInuserdetails == null)
-                        {
-                            ModelState.AddModelError("", "Entered Username or Password is Invalid");
-                            return View();
-                        }
-
-                        var usersalt = _userTokensQueries.GetUserSaltbyUserid(loggedInuserdetails.Id);
-                        if (usersalt == null)
-                        {
-                            ModelState.AddModelError("", "Entered Username or Password is Invalid");
-                            return View();
-                        }
-
-
-
-                        if (loggedInuserdetails.Status == false)
-                        {
-                            ModelState.AddModelError("", "Your Account is InActive Contact Administrator");
-                            return View();
-                        }
-
-                        var generatedhash = HashHelper.CreateHashSHA512(loginViewModel.Password, usersalt.PasswordSalt);
-
-                        if (string.Equals(loggedInuserdetails.PasswordHash, generatedhash, StringComparison.Ordinal))
-                        {
-                            SetAuthenticationCookie();
-                            SetApplicationSession(loggedInuserdetails);
-
-                            switch (loggedInuserdetails.RoleId)
-                            {
-                                case 1:
-                                    
-                                    return RedirectToAction("Home", "Home");
-                                case 2:
-                                    return RedirectToAction("Home", " Home");
-                            }
-
-                        }
-                        else
-                        {
-                            ModelState.AddModelError("", "Entered Id or Password is Invalid");
-                        }
-
-                        return View();
-                    }
-                }
-
+                User.AddUpdateClaim("Profile_picture", userPic);
                 return View();
             }
-            catch(Exception ex)
+            else
             {
-                return View();
+               return RedirectToAction("Login", "Account");
             }
         }
 
-        private void SetAuthenticationCookie()
+        public ActionResult About()
         {
-            string strAuthToken = Guid.NewGuid().ToString();
-            HttpContext.Session.SetString(AllSessionKeys.AuthenticationToken, strAuthToken);
-            Response.Cookies.Append(AllSessionKeys.AuthenticationToken, strAuthToken);
-        }
+            ViewBag.Message = "Your application description page.";
 
-        private void SetApplicationSession(CommonUserDetailsViewModel commonUser)
-        {
-            HttpContext.Session.SetInt32(AllSessionKeys.RoleId, commonUser.RoleId);
-            HttpContext.Session.SetString(AllSessionKeys.UserId, Convert.ToString(commonUser.Id));
-            HttpContext.Session.SetString(AllSessionKeys.UserName, Convert.ToString(commonUser.UserName));
-            HttpContext.Session.SetString(AllSessionKeys.RoleName, Convert.ToString(commonUser.RoleName));
-            if (commonUser.FirstName != null)
-                HttpContext.Session.SetString(AllSessionKeys.FirstName, Convert.ToString(commonUser.FirstName));
-
-            HttpContext.Session.SetString(AllSessionKeys.EmailId, Convert.ToString(commonUser.EmailId));
-            HttpContext.Session.SetString(AllSessionKeys.MobileNo, Convert.ToString(commonUser.MobileNo));
-        }
-
-
-        [HttpPost]
-        public IActionResult Logout()
-        {
-            try
-            {
-                CookieOptions option = new CookieOptions();
-
-                if (Request.Cookies[AllSessionKeys.AuthenticationToken] != null)
-                {
-                    option.Expires = DateTime.Now.AddDays(-1);
-                    Response.Cookies.Append(AllSessionKeys.AuthenticationToken, "", option);
-                }
-
-                HttpContext.Session.Clear();
-                return RedirectToAction("Authenticate", "Home");
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-
-        }
-
-
-
-        public IActionResult Privacy()
-        {
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public ActionResult Contact()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            ViewBag.Message = "Your contact page.";
+
+            return View();
         }
     }
 }

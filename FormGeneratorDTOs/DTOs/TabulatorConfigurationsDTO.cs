@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-   public class TabulatorConfigurationsDTO 
+    public class TabulatorConfigurationsDTO
     {
         public int action { get; set; }
 

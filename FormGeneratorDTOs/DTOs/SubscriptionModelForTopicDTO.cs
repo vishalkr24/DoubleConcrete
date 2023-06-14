@@ -1,10 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FormGeneratorDTOs.DTOs
 {
-    public class SubscriptionModelForTopicDTO :  CommonClass
+    public class SubscriptionModelForTopicDTO : CommonClass
     {
         public int Id { get; set; }
         public int MaxNoRecords { get; set; }
