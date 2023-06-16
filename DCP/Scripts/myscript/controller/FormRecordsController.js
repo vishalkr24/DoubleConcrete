@@ -4163,7 +4163,7 @@
                 });
         };
         function bindtabulatorOnly(type, data) {
-            
+            debugger;
             var details = JSON.parse(localStorage.getItem("detail"));
             var languageIdForm = localStorage.getItem("globalLangForm");
             var languageId = localStorage.getItem("globalLang");
@@ -4222,7 +4222,9 @@
 
             }
             else {
+                console.log($scope.formDatafields,"hhjhjhj");
                 headers = bindTColumnHeader($scope.formDatafields, true, true);
+
             }
 
             headers = removeColumns($scope.currentFormId, headers);

@@ -20,14 +20,14 @@ namespace DCP.Service.Repository
 {
     public class FormAPIRepository : IFormAPIRepository
     {
-        
+
         private readonly RestClient _client;
         private readonly string _url = ConfigurationManager.AppSettings["webapibaseurl"];
 
         public FormAPIRepository()
         {
             _client = new RestClient(_url);
-          
+
         }
 
         public async Task<AddUpdateDelete<IEnumerable<TabulatorConfigurationsDTO>>> manageTabulatorConfig(TabulatorConfigurationsDTO data)
@@ -88,7 +88,7 @@ namespace DCP.Service.Repository
             }
             catch (Exception ex)
             {
-                return new AddUpdateDelete<GetFormRecordListResponseModel>() { Status = false, Message =ex.Message };
+                return new AddUpdateDelete<GetFormRecordListResponseModel>() { Status = false, Message = ex.Message };
             }
         }
 
@@ -199,9 +199,9 @@ namespace DCP.Service.Repository
                     var result = JsonConvert.DeserializeObject<List<FormTable>>(response.Content);
                     if (result != null)
                     {
-                        if(data.formId== 208495)
+                        if (data.formId == 208491 && data.action==7)
                         {
-                            result[0].formContentHTMLTemp ="";
+                            result[0].formContentHTMLTemp =await CreateContractFormAsync(result[0].formContentHTMLTemp);
                         }
 
                         return new AddUpdateDelete<List<FormTable>>() { Status = true, Data = result };
@@ -218,7 +218,7 @@ namespace DCP.Service.Repository
             }
             catch (Exception ex)
             {
-                return new AddUpdateDelete<List<FormTable>>() { Status = false, Data = new List<FormTable>(),Message=ex.Message };
+                return new AddUpdateDelete<List<FormTable>>() { Status = false, Data = new List<FormTable>(), Message = ex.Message };
             }
         }
 
@@ -309,5 +309,131 @@ namespace DCP.Service.Repository
                 return new List<calenderSettingsFormDetails>();
             }
         }
+
+
+
+
+        private async Task<string> CreateContractFormAsync(string htmldata)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append("<main class='DCPPagecontent'>");
+            sb.Append("<div class='page-breadcrumb d-none d-sm-flex align-items-center mb-3'>");
+            sb.Append("		<div class='ms-auto'>");
+            sb.Append("			<div class='btn-group'>");
+            sb.Append("				<button type = 'button' class='btn btn-info'>Copy Contract</button>");
+            sb.Append("			</div>");
+            
+            sb.Append("			<div class='btn-group'>");
+            sb.Append("				<button type = 'button' class='btn btn-info'>Save</button>");
+            sb.Append("			</div>");
+
+            sb.Append("			<div class='btn-group'>");
+            sb.Append("				<button type = 'button' class='btn btn-primary'>Submit</button>");
+            sb.Append("			</div>");
+
+            sb.Append("		</div>                                                                                                                                                                                                                                                             ");
+            sb.Append("	</div>			                                                                                                                                                                                                                                                       ");
+            sb.Append("                                                                                                                                                                                                                                                                        ");
+            sb.Append("	<div class='row'>                                                                                                                                                                                                                                                      ");
+            sb.Append("	<div class='col col-lg-12 tabcont'>                                                                                                                                                                                                                                    ");
+            sb.Append("		<h6 class='mb-0 text-uppercase'>Primary Nav Tabs</h6>                                                                                                                                                                                                              ");
+            sb.Append("		<hr>                                                                                                                                                                                                                                                               ");
+            sb.Append("			<div class='card'>                                                                                                                                                                                                                                             ");
+            sb.Append("						<div class='card-body'>                                                                                                                                                                                                                            ");
+            sb.Append("							<ul class='nav nav-tabs nav-primary' role='tablist'>                                                                                                                                                                                           ");
+            sb.Append("								<li class='nav-item' role='presentation'>                                                                                                                                                                                                  ");
+            sb.Append("									<a class='nav-link active' data-bs-toggle='tab' href='#Basic_info' role='tab' aria-selected='true'>                                                                                                                                   ");
+            sb.Append("										<div class='d-flex align-items-center'>                                                                                                                                                                                            ");
+            //sb.Append("											<div class='tab-icon'><i class='bx bx-home font-18 me-1'></i>                                                                                                                                                                  ");
+            //sb.Append("											</div>                                                                                                                                                                                                                         ");
+            sb.Append("											<div class='tab-title'>Basic info</div>                                                                                                                                                                                              ");
+            sb.Append("										</div>                                                                                                                                                                                                                             ");
+            sb.Append("									</a>                                                                                                                                                                                                                                   ");
+            sb.Append("								</li>                                                                                                                                                                                                                                      ");
+            sb.Append("								<li class='nav-item' role='presentation'>                                                                                                                                                                                                  ");
+            sb.Append("									<a class='nav-link' data-bs-toggle='tab' href='#Quotation' role='tab' aria-selected='false' tabindex='-1'>                                                                                                                        ");
+            sb.Append("										<div class='d-flex align-items-center'>                                                                                                                                                                                            ");
+            //sb.Append("											<div class='tab-icon'><i class='bx bx-user-pin font-18 me-1'></i>                                                                                                                                                              ");
+            //sb.Append("											</div>                                                                                                                                                                                                                         ");
+            sb.Append("											<div class='tab-title'>Quotation</div>                                                                                                                                                                                           ");
+            sb.Append("										</div>                                                                                                                                                                                                                             ");
+            sb.Append("									</a>                                                                                                                                                                                                                                   ");
+            sb.Append("								</li>                                                                                                                                                                                                                                      ");
+            sb.Append("								<li class='nav-item' role='presentation'>                                                                                                                                                                                                  ");
+            sb.Append("									<a class='nav-link' data-bs-toggle='tab' href='#Tnc' role='tab' aria-selected='false' tabindex='-1'>                                                                                                                        ");
+            sb.Append("										<div class='d-flex align-items-center'>                                                                                                                                                                                            ");
+            //sb.Append("											<div class='tab-icon'><i class='bx bx-microphone font-18 me-1'></i>                                                                                                                                                            ");
+            //sb.Append("											</div>                                                                                                                                                                                                                         ");
+            sb.Append("											<div class='tab-title'>Terms and condition</div>                                                                                                                                                                               ");
+            sb.Append("										</div>                                                                                                                                                                                                                             ");
+            sb.Append("									</a>                                                                                                                                                                                                                                   ");
+            sb.Append("								</li>                                                                                                                                                                                                                                      ");
+            sb.Append("								<li class='nav-item' role='presentation'>                                                                                                                                                                                                  ");
+            sb.Append("									<a class='nav-link' data-bs-toggle='tab' href='#Material' role='tab' aria-selected='false' tabindex='-1'>                                                                                                                              ");
+            sb.Append("										<div class='d-flex align-items-center'>                                                                                                                                                                                            ");
+            //sb.Append("											<div class='tab-icon'><i class='bx bx-microphone font-18 me-1'></i>                                                                                                                                                            ");
+           // sb.Append("											</div>                                                                                                                                                                                                                         ");
+            sb.Append("											<div class='tab-title'>Material</div>                                                                                                                                                                                          ");
+            sb.Append("										</div>                                                                                                                                                                                                                             ");
+            sb.Append("									</a>                                                                                                                                                                                                                                   ");
+            sb.Append("								</li>                                                                                                                                                                                                                                      ");
+            sb.Append("							</ul>                                                                                                                                                                                                                                          ");
+            sb.Append("							<div class='tab-content py-3'>                                                                                                                                                                                                                 ");
+            //Basic Info tab
+            sb.Append("<div class='tab-pane fade active show' id='Basic_info' role='tabpanel'>                                                                                                                                                                                                 ");
+            sb.Append(htmldata);
+            sb.Append("</div>");
+            //Quotation tab
+            sb.Append("<div class='tab-pane fade' id='Quotation' role='tabpanel'>");
+            int FormId = 208500, Action = 7;//4;
+            string fromQuo = await GetFormHTmlBYFormId(FormId, Action);
+            sb.Append(fromQuo);
+            sb.Append("</div>");
+            //Terms and confition tab
+            sb.Append("<div class='tab-pane fade' id='Tnc' role='tabpanel'>");
+            FormId = 208503; Action = 4;
+            string fromTNC = await GetFormHTmlBYFormId(FormId, Action);
+            sb.Append(fromTNC);
+            sb.Append("</div>");
+            //Material tab
+            sb.Append("<div class='tab-pane fade' id='Material' role='tabpanel'>");
+            sb.Append("<p>Etsy mixtape wayfarers, ethical wes anderson tofu before they sold out mcsweeney's organic lomo retro fanny pack lo-fi farm-to-table readymade. Messenger bag gentrify pitchfork tattooed craft beer, iphone skateboard locavore carles etsy salvia banksy hoodie helvetica. DIY synth PBR banksy irony. Leggings gentrify squid 8-bit cred pitchfork. Williamsburg banh mi whatever gluten-free, carles pitchfork biodiesel fixie etsy retro mlkshk vice blog. Scenester cred you probably haven't heard of them, vinyl craft beer blog stumptown.Pitchfork sustainable tofu synth chambray yr.</p>");
+            sb.Append("</div>");
+
+
+            sb.Append("</div>");
+            sb.Append("</div>");
+            sb.Append("</div>");
+            sb.Append("</div>");
+            sb.Append("</div>");
+            sb.Append("</main>");
+            return htmldata = sb.ToString();
+        }
+
+        
+
+
+
+        private async Task<string> GetFormHTmlBYFormId(int formId ,int action)
+        {
+            string htmlCont = "";
+            FormTable data= new FormTable();
+            data.formId= formId;
+            data.action = action;
+            var request = new RestRequest("api/FormAPI/ManageForm", Method.Post) { RequestFormat = DataFormat.Json };
+            request.AddBody(data);
+            request.AddHeader("content-type", "application/json");
+            var response = await _client.ExecuteAsync(request);
+            var result1 = JsonConvert.DeserializeObject<List<FormTable>>(response.Content);
+            if (result1 != null)
+            {
+                htmlCont= result1[0].formContentHTMLTemp;
+            }
+            return htmlCont;
+
+        }
+
+
+
     }
 }

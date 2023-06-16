@@ -60,7 +60,7 @@ namespace DCP.Service.Repository
                         return new AddUpdateDelete<IDictionary<string, object>>() { Status = false, Message = "Invalid Email or Password" };
                     }
 
-                    if (user["Status"].ToString()== "true" || user["Status"].ToString() == "1")
+                    if (user["Status"].ToString()== "true" || user["Status"].ToString() == "Active")
                     {
                         if (string.IsNullOrEmpty(user["RoleId"]?.ToString()))
                         {

@@ -419,8 +419,25 @@
   color: #fff;
 }
 
+.tabcont {
+    padding: 12px 17px 10px;
+}
+
+.DCPPagecontent {
+    padding: 10px;
+}
+
+.btn-info{
+    color:white;
+}
+
+.btn-info:hover {
+    color: white;
+}
+
+
 .banner-section .breadcrumb .breadcrumb-item:before {
-  color: #fff;
+    color: #fff;
 }
 
 .banner-section #demos h5 {
