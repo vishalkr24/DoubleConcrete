@@ -204,47 +204,6 @@ namespace DCP.Service.Repository
                     var result = JsonConvert.DeserializeObject<List<FormTable>>(response.Content);
                     if (result != null)
                     {
-
-                        //if (data.formId == 208491 && data.action==7)
-                        //{
-                        //    result[0].formContentHTMLTemp =await CreateContractFormAsync(result[0].formContentHTMLTemp);
-                        //}
-
-
-                        if (data.formId == 208484 && data.action == 6)
-                        {
-                            var fromdata = result[0].FormDataToOneListDynamic[0];
-
-
-
-                            Dictionary<string, object> dict = new Dictionary<string, object>();
-
-                            foreach (var dataitem in fromdata)
-                            {
-                                if(dataitem.Key== "Password_Hash")
-                                {
-                                    var value= Aes256CbcEncrypter.Decrypt(dataitem.Value.ToString());
-                                    dict.Add(dataitem.Key, value);
-                                }
-                                else
-                                {
-                                    dict.Add(dataitem.Key, dataitem.Value);
-                                }
-                            }
-
-                            result[0].FormDataToOneListDynamic[0] = dict;
-
-                        }
-
-                            
-
-
-
-                        if (data.formId == 208491 && data.action == 7)
-                        {
-                            result[0].formContentHTMLTemp = await CreateContractFormAsync(result[0].formContentHTMLTemp);
-                        }
-
                         return new AddUpdateDelete<List<FormTable>>() { Status = true, Data = result };
                     }
                     else
