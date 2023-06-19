@@ -563,6 +563,74 @@
                     });
                     return deferred.promise;
                 },
+                manageFormMultiTab: function (col, params) {
+                    var deferred = $q.defer();
+                    $http({
+                        cache: false,
+                        url: this.endpoint + "/" + col,
+                        method: "POST",
+                        data: params, //Data sent to server
+                        headers: { "Content-Type": "application/json" },
+                        dataType: "json"
+                    }).then(function (data) {
+                        // Simulated slow fetch from an HTTP server
+                        deferred.resolve(data);
+                    }, function (e) {
+                        deferred.reject(e);
+                    });
+                    return deferred.promise;
+                }, manageDraggableForm: function (col, params) {
+                    var deferred = $q.defer();
+                    $http({
+                        cache: false,
+                        url: this.endpoint + "/" + col,
+                        method: "POST",
+                        data: params, //Data sent to server
+                        headers: { "Content-Type": "application/json" },
+                        dataType: "json"
+                    }).then(function (data) {
+                        // Simulated slow fetch from an HTTP server
+                        deferred.resolve(data);
+                    }, function (e) {
+                        deferred.reject(e);
+                    });
+                    return deferred.promise;
+                },
+                ManageTicketForm: function (col, params) {
+                    var deferred = $q.defer();
+                    $http({
+                        cache: false,
+                        url: this.endpoint + "/" + col,
+                        method: "POST",
+                        data: params, //Data sent to server
+                        headers: { "Content-Type": "application/json" },
+                        dataType: "json"
+                    }).then(function (data) {
+                        // Simulated slow fetch from an HTTP server
+                        deferred.resolve(data);
+                    }, function (e) {
+                        deferred.reject(e);
+                    });
+                    return deferred.promise;
+                }, manageDraggableForm: function (col, params) {
+                    var deferred = $q.defer();
+                    $http({
+                        cache: false,
+                        url: this.endpoint + "/" + col,
+                        method: "POST",
+                        data: params, //Data sent to server
+                        headers: { "Content-Type": "application/json" },
+                        dataType: "json"
+                    }).then(function (data) {
+                        // Simulated slow fetch from an HTTP server
+                        deferred.resolve(data);
+                    }, function (e) {
+                        deferred.reject(e);
+                    });
+                    return deferred.promise;
+                },
+
+
                 manageSubscription: function (col, params) {
                     var deferred = $q.defer();
                     $http({

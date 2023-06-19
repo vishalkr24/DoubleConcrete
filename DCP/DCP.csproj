@@ -3050,14 +3050,10 @@
     <Content Include="Content\moment.js\moment-with-locales.min.js" />
     <Content Include="Content\moment.js\moment.js" />
     <Content Include="Content\moment.js\moment.min.js" />
-    <Content Include="Scripts\myscript\commonFunctions - Copy.js" />
-    <Content Include="Scripts\myscript\commonFunctions-16032021.js" />
     <Content Include="Scripts\myscript\commonFunctions.js" />
     <Content Include="Scripts\myscript\commonFunctions_04082021backup.js" />
     <Content Include="Scripts\myscript\controller\adminController.js" />
     <Content Include="Scripts\myscript\controller\allController.js" />
-    <Content Include="Scripts\myscript\controller\allControllerBKP2022.js" />
-    <Content Include="Scripts\myscript\controller\allController_bk.js" />
     <Content Include="Scripts\myscript\controller\ApplicationListController.js" />
     <Content Include="Scripts\myscript\controller\approvalController.js" />
     <Content Include="Scripts\myscript\controller\calendarController.js" />
@@ -3066,6 +3062,7 @@
     <Content Include="Scripts\myscript\controller\CreateGroupController.js" />
     <Content Include="Scripts\myscript\controller\DemoCalenderRecordsController.js" />
     <Content Include="Scripts\myscript\controller\EditApplicationController.js" />
+    <Content Include="Scripts\myscript\controller\MultiTabFormEntryController.js" />
     <Content Include="Scripts\myscript\controller\FormEntryController.js" />
     <Content Include="Scripts\myscript\controller\FormEntryEmbedController.js" />
     <Content Include="Scripts\myscript\controller\FormGeneratorController.js" />
@@ -3077,11 +3074,11 @@
     <Content Include="Scripts\myscript\controller\PreviewFormController.js" />
     <Content Include="Scripts\myscript\controller\QueueGeneratorController.js" />
     <Content Include="Scripts\myscript\controller\quickEditController.js" />
+    <Content Include="Scripts\myscript\controller\TicketEntryController.js" />
     <Content Include="Scripts\myscript\directives\directives.js" />
     <Content Include="Scripts\myscript\globalScript.js" />
     <Content Include="Scripts\myscript\routes\allRoutes.js" />
     <Content Include="Scripts\myscript\routes\allRoutesEmbed.js" />
-    <Content Include="Scripts\myscript\routes\allRoutesOld.js" />
     <Content Include="Scripts\myscript\services\services.js" />
     <Content Include="Scripts\ngBootbox.min.js" />
     <Content Include="Scripts\scripts.js" />
@@ -3108,8 +3105,10 @@
     <Content Include="Templates\formgenerator\ConfigrationPopup.html" />
     <Content Include="Templates\formgenerator\democalenderRecords.html" />
     <Content Include="Templates\formgenerator\democalenderRecordsTemp.html" />
+    <Content Include="Templates\TicketTemplate\TicketRecords.html" />
+    <Content Include="Templates\TicketTemplate\TicketEntry.html" />
+    <Content Include="Templates\formgenerator\MultitabformEntryPage.html" />
     <Content Include="Templates\formgenerator\formEntryPage.html" />
-    <Content Include="Templates\formgenerator\formEntryPage1.html" />
     <Content Include="Templates\formgenerator\formEntryPageCalender.html" />
     <Content Include="Templates\formgenerator\formEntryPageold.html" />
     <Content Include="Templates\formgenerator\formRecords.html" />
