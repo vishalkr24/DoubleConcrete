@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
+using Newtonsoft.Json.Linq;
 
 namespace DCP.Controllers
 {
@@ -39,6 +40,21 @@ namespace DCP.Controllers
         {
             return Json((await formAPIRepository.ManageForm(data)).Data);
         }
+
+        [HttpPost]
+        public async Task<ActionResult> ManageFormMultitab(FormTable data)
+        {
+            return Json((await formAPIRepository.ManageForm(data)).Data);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> ManageTicketForm(FormTable data)
+        {
+            return Json((await formAPIRepository.ManageForm(data)).Data);
+        }
+
+
         [HttpPost]
         public async Task<ActionResult> GetFormRecordList(GenerateDynamicFormData data)
         {
@@ -50,7 +66,22 @@ namespace DCP.Controllers
         {
             if (data.formId== 208484)
             {
-                
+               
+                var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
+
+                foreach(var item in formFieldsDataFrom)
+                {
+                    var name=item.name;
+                    if(name== "Password_Hash")
+                    {
+                        item.value = Aes256CbcEncrypter.Encrypt(item.value);
+                    }
+                }
+
+                var ObjData = JsonConvert.SerializeObject(formFieldsDataFrom);
+
+                data.formfieldDataListTemp=ObjData;
+
             }
             
             
