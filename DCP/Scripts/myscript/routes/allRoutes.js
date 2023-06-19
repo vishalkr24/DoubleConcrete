@@ -1829,5 +1829,33 @@
                     parent: 'home'
                 }
             })
+            .state('contractentry', {
+                url: '/contract/entry/:formId?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/contract/contract_entry.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('contractedit', {
+                url: '/contract/edit/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/contract/contract_entry.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
     }]);
 }(FormGeneratorApp));

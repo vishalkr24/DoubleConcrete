@@ -46,8 +46,8 @@ namespace DCP.Service.Repository
             {
 
 
-                string sqlQuery = $@"select u.Id,u.UserName,u.FirstName,u.LastName,u.EmailId,u.PasswordHash,u.MobileNo,u.Status,u.RoleId,R.RoleName,u.Profile_picture 
-                                    from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.RoleId=R.Id where u.UserName='{email}'";
+                string sqlQuery = $@"select u.*,R.Role_Name
+                                    from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.Role_Id=R.Id where u.User_Name='{email}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -55,14 +55,14 @@ namespace DCP.Service.Repository
                     var user = result.FirstOrDefault();
 
                     var pass = Aes256CbcEncrypter.Encrypt(password.ToString());
-                    if (string.IsNullOrEmpty(user["PasswordHash"]?.ToString()) || Aes256CbcEncrypter.Decrypt(user["PasswordHash"].ToString()) != password)
+                    if (string.IsNullOrEmpty(user["Password_Hash"]?.ToString()) || Aes256CbcEncrypter.Decrypt(user["Password_Hash"].ToString()) != password)
                     {
                         return new AddUpdateDelete<IDictionary<string, object>>() { Status = false, Message = "Invalid Email or Password" };
                     }
 
                     if (user["Status"].ToString()== "true" || user["Status"].ToString() == "Active")
                     {
-                        if (string.IsNullOrEmpty(user["RoleId"]?.ToString()))
+                        if (string.IsNullOrEmpty(user["Role_Id"]?.ToString()))
                         {
                             return new AddUpdateDelete<IDictionary<string, object>>() { Status = false, Message = "Access denied!!" };
                         }
@@ -70,7 +70,7 @@ namespace DCP.Service.Repository
                         {
                             return new AddUpdateDelete<IDictionary<string, object>>() { Status = true, Message = "Success", Data = user };
                         }
-                        if (user["RoleName"].ToString().ToUpper() == "ADMIN")
+                        if (user["Role_Name"].ToString().ToUpper() == "ADMIN")
                         {
                             return new AddUpdateDelete<IDictionary<string, object>>() { Status = true, Message = "Success", Data = user };
                         }

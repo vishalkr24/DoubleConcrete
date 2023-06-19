@@ -240,7 +240,7 @@
                                         <span class="action-name">{{translation.Execute}}</span>
                                     </a>
                                     <a data-action="entry" class="btn btn-primary mb-2 mb-lg-0"
-                                       ui-sref="saveFormEntryData({formId: currentFormId})"
+                                       ng-click="gosaveForm(currentFormId)"
                                        ng-show="allowAddDelete==true && formDetailsDataInfo.currentFormType!=1 && !isInvoiceForm"
                                        ng-if="!isTransactionForm">
                                         <i class="fa fa-plus"></i>

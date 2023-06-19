@@ -13,6 +13,8 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
+using DCP.DTO.Common;
+using Swashbuckle.Swagger;
 
 namespace DCP.Controllers
 {
@@ -59,95 +61,50 @@ namespace DCP.Controllers
         
         
         [HttpPost]
-        public async Task<ActionResult> AdminGeneratedFormData(Form_DataTable data)
+        public async Task<ActionResult> ContractFormEntry(Form_DataTable data)
         {
             if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
             {
                 if (data.action == (int)FormAction.Save)
                 {
-                    data.formGroupKey=Guid.NewGuid().ToString();
+                    data.formGroupKey = Guid.NewGuid().ToString();
                     var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
 
-                    if (postDataPairList.Any(x => x.name == "USER_PASSWORD"))
-                    {
-                        var password = postDataPairList.Where(x => x.name == "USER_PASSWORD").FirstOrDefault().value;
-                        var encryptPassword = Aes256CbcEncrypter.Encrypt(password);
-                        var index = postDataPairList.FindIndex(x => x.name == "USER_PASSWORD");
-                        postDataPairList[index] = new NameValuePairClass() { name = "USER_PASSWORD", value = encryptPassword };
-                        data.formfieldDataListTemp = JsonConvert.SerializeObject(postDataPairList);
-                    }
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    string orderno = "";
+                    int orderId = 0;
+                    if (result.res == 1) {
+                        orderId = result.Id;
+                        orderno = "CR" + orderId.ToString().PadLeft(5, '0');
+                        var updateOrderNoResult = await adminService.updateContractref(orderno, result.Id);
 
-                    if (postDataPairList.Any(x => x.name == "USER_NAME"))
-                    {
-                        var user_name = postDataPairList.Where(x => x.name == "USER_NAME").FirstOrDefault().value;
-
-                        var user = await adminService.GetUser(user_name);
-
-                        if (user.Status)
+                        if (updateOrderNoResult.Status)
                         {
-                            return Json(new GenerateDynamicFormData() { res = 0, Message = "user name already exist" });
-                        }
-                    }
-
-                    if (postDataPairList.Any(x => x.name == "USER_EMAIL"))
-                    {
-                        var user_email = postDataPairList.Where(x => x.name == "USER_EMAIL").FirstOrDefault().value;
-
-                        var user = await adminService.GetUserByEmail(user_email);
-
-                        if (user.Status)
-                        {
-                            return Json(new GenerateDynamicFormData() { res = 0, Message = "user email already exist" });
-                        }
-                    }
-                    if (postDataPairList.Any(x => x.name == "USER_PHONE"))
-                    {
-                        var user_phone = postDataPairList.Where(x => x.name == "USER_PHONE").FirstOrDefault().value;
-
-                        if (!string.IsNullOrEmpty(user_phone))
-                        {
-                            var user = await adminService.GetUserByPhone(user_phone);
-
-                            if (user.Status)
-                            {
-                                return Json(new GenerateDynamicFormData() { res = 0, Message = "user phone already exist" });
-                            }
+                            return Json(result);
                         }
                     }
                 }
                 if (data.action == (int)FormAction.Update)
                 {
-                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+                   
 
-                    if (postDataPairList.Any(x => x.name == "USER_PHONE"))
-                    {
-                        var user_phone = postDataPairList.Where(x => x.name == "USER_PHONE").FirstOrDefault().value;
-                        var user_name = postDataPairList.Where(x => x.name == "USER_NAME").FirstOrDefault().value;
-
-                        if (!string.IsNullOrEmpty(user_phone))
-                        {
-                            var user = (await adminService.GetUser(user_name)).Data as IDictionary<string,object>;
-                            if (user["USER_PHONE"]?.ToString() != user_phone)
-                            {
-                                var user_phone_result = await adminService.GetUserByPhone(user_phone);
-
-                                if (user_phone_result.Status)
-                                {
-                                    return Json(new GenerateDynamicFormData() { res = 0, Message = "user phone already exist" });
-                                }
-                            }
-                        }
-                    }
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    return Json(result);
                 }
-
             }
-            return Json((await formAPIRepository.GeneratedFormData(data)).Data);
+            return Json(null);
         }
 
         [HttpPost]
         public async Task<ActionResult> manageTabulatorConfig(TabulatorConfigurationsDTO data)
         {
             return Json((await formAPIRepository.manageTabulatorConfig(data)).Data);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> getReferralFormFieldsAndData(Form_DataTable data)
+        {
+            return Json(await formAPIRepository.getReferralFormFieldsAndData(data));
         }
 
         private static bool IsJson(string str)

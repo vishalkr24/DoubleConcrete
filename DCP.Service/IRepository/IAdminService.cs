@@ -29,5 +29,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllCounsellorActivity(int year, int month);
 
         #endregion
+
+        Task<AddUpdateDelete> updateContractref(string contractRef, int id);
     }
 }

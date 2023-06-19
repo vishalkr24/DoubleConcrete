@@ -15364,6 +15364,29 @@ function addNewColumns(formid, columns) {
             });
         }
             break;
+
+        case 208491: {
+            columns = columns.filter(x => x.title != "Edit");
+           columns.unshift({
+               title: "Edit", formatter: function (cell, formatter) {
+                   return `<a href='#/contract/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
+                }, download: false, width: 100, field: "profileView", headerSort: false
+            });
+
+            var arrowEdit = function (cell, formatterParams) {
+
+                if (cell._cell.row.type == "row") {
+                    cellFormatterBackgroundColor(cell);
+                    return '<img src="fg-assets/images/settings.png" width="20">';
+                    //return "<i class='fa fa-pencil fa-lg'></i>"
+                    //return "<img src='assets/images/pencil.png' width='20'>";
+                } else {
+                    return "";
+                }
+
+            };
+        }
+            break;
     }
     
 
@@ -15444,13 +15467,118 @@ function NewformEntryfunctionality(formid, isEdit) {
             }
         }
     }
+
+    if (formid == 208491) {
+
+        $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation').attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom(208500, 'Tabulator_Contract_Quotation')")
+
+        var term_el = $('.border-Terms_Condition')[0];
+        $('#Contract_Ref').attr("readonly", true);
+        $('#Contract_Ref').attr("disabled", true);
+
+        $('ul#pills-tab1 a').each(function (index, el) {
+            let data_traget = $(el).attr("data-target");
+            $(el).removeAttr("data-target");
+            $(el).removeAttr("data-toggle");
+            $(el).attr("data-bs-target", data_traget);
+            $(el).attr("data-bs-toggle", "pill");
+
+        });
+        //Basic info
+        $($('ul#pills-tab1 li')[0]).find("a").html("Basic info");
+        var element = $('ul#pills-tab1 li')[1];
+        let new_element = element.cloneNode(true);
+        let new_element2 = element.cloneNode(true);
+        $(new_element).find("a").attr("id", "pills-home-tab-1-3");
+        $(new_element).find("a").attr("data-bs-target", "#pills-home-1-3");
+        $(new_element).find("a").html("Terms&Condition");
+        $('ul#pills-tab1').append(new_element);
+
+
+        $(new_element2).find("a").attr("id", "pills-home-tab-1-4");
+        $(new_element2).find("a").attr("data-bs-target", "#pills-home-1-4");
+        $(new_element2).find("a").html("Materials");
+        $('ul#pills-tab1').append(new_element2);
+
+
+        const newTabContent = document.createElement("div");
+        newTabContent.classList.add("tab-pane","fade");
+        newTabContent.id = "pills-home-1-3";
+
+        const newTabContent2 = document.createElement("div");
+        newTabContent2.classList.add("tab-pane", "fade");
+        newTabContent2.id = "pills-home-1-4";
+
+
+        var clone_term_el = $(term_el).clone();
+        clone_term_el.find("div[id^=mceu_]").remove();
+        var cloneScript = clone_term_el.find("script").clone();
+        clone_term_el.find("script").remove();
+        clone_term_el.find("input[name='Terms_Condition']").remove();
+        //console.log(cloneScript.text());
+        term_el.remove();
+        tinymce.remove();
+
+        $('#pills-tabContent').append(newTabContent);
+        $('#pills-tabContent').append(newTabContent2);
+        $("#" + newTabContent.id).append(clone_term_el);
+
+
+
+        var s = document.createElement('script');
+        s.type = 'text/javascript';
+        var code = cloneScript.text();
+        try {
+            s.appendChild(document.createTextNode(code));
+            document.body.appendChild(s);
+        } catch (e) {
+            s.text = code;
+            document.body.appendChild(s);
+        }
+
+        $('div[id^=mceu_]').show();
+
+    }
+
+    if (formid == 208500) {
+        $('.border-Contract_Id').hide();
+        $('#Contract_Id').val(getParameterByName('refValue'));
+
+
+    }
+}
+function getParameterByName(name, url = window.location.href) {
+    name = name.replace(/[\[\]]/g, '\\$&');
+    var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+        results = regex.exec(url);
+    if (!results) return null;
+    if (!results[2]) return '';
+    return decodeURIComponent(results[2].replace(/\+/g, ' '));
 }
 
 
 function GetGeneratedFormDataUrl(formid, isEdit) {
 
-    if (formid == 2238) {
-        return "AdminGeneratedFormData";
+    if (formid == 208491) {
+        return "ContractFormEntry";
     }
     return "GeneratedFormData";
 }
+
+function AfterSubmitSuccess(formid, isEdit,response,$state) {
+
+    if (formid == 208491) {
+
+        if (isEdit) {
+            location.reload();
+        } else {
+            $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup:"1" });
+        }
+
+    } else {
+
+        location.reload();
+    }
+
+}
+

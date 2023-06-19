@@ -978,7 +978,6 @@
         };
 
         function loadFormHtml() {
-            debugger;
             var formGroupKey = $stateParams.formGroupKey;
             var formId = $stateParams.formId;
             $scope.rowId = $stateParams.Id;
@@ -1939,7 +1938,7 @@
 
                                     if (isSubscriptionVarified) {
                                         $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
-                                        console.log($scope.htmlContentData,"g");
+                                        //console.log($scope.htmlContentData,"g");
                                         var temp = [];
                                         temp.push({});
 
@@ -4829,6 +4828,7 @@
         $scope.entryPage = function (formId, isEdit, formGroupKey, fieldName, isTab, isLocally, tabularId, extraParam) {
             var reference_form = "2196";
             var params = windowParams();
+            debugger;
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
             var isEdit = isEdit;
@@ -4845,7 +4845,7 @@
                     if (isEdit)
                         newWindow = window.open(baseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=2" + extraParam, 'example', params, true);
                     else
-                        newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+                        newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
                 } else {
                     var url = "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=3";
                     newWindow = window.open(baseUrl + url, 'example', params, true);
@@ -6992,7 +6992,9 @@
                                             window.history.back();
                                         }
                                         else {
-                                            location.reload();
+
+                                            AfterSubmitSuccess($scope.currentFormId, $scope.isEdit, exists, $state);
+                                            //location.reload();
                                         }
 
                                     }, 1000);
