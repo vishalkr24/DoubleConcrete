@@ -623,7 +623,7 @@
                 </div>
                 <div class="dropdown dropdown-user-setting">
                     <a class="dropdown-toggle dropdown-toggle-nocaret" href="#" data-bs-toggle="dropdown">
-                        <div class="user-setting d-flex align-items-center gap-3">                           
+                        <div class="user-setting d-flex align-items-center gap-3">
                             <img src="~/Content/assets/images/avatars/avatar-1.png" class="user-img" alt="" />
                             <div class="d-none d-sm-block">
                                 <p class="user-name mb-0">@User.Identity.Name</p>
@@ -633,46 +633,46 @@
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         @*<li>
-                            <a class="dropdown-item" href="pages-user-profile.html">
-                                <div class="d-flex align-items-center">
-                                    <div class=""><i class="bi bi-person-fill"></i></div>
-                                    <div class="ms-3"><span>Profile</span></div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="#">
-                                <div class="d-flex align-items-center">
-                                    <div class=""><i class="bi bi-gear-fill"></i></div>
-                                    <div class="ms-3"><span>Setting</span></div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="index2.html">
-                                <div class="d-flex align-items-center">
-                                    <div class=""><i class="bi bi-speedometer"></i></div>
-                                    <div class="ms-3"><span>Dashboard</span></div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="#">
-                                <div class="d-flex align-items-center">
-                                    <div class=""><i class="bi bi-piggy-bank-fill"></i></div>
-                                    <div class="ms-3"><span>Earnings</span></div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="#">
-                                <div class="d-flex align-items-center">
-                                    <div class=""><i class="bi bi-cloud-arrow-down-fill"></i></div>
-                                    <div class="ms-3"><span>Downloads</span></div>
-                                </div>
-                            </a>
-                        </li>
-                        <li><hr class="dropdown-divider"></li>*@
+                                <a class="dropdown-item" href="pages-user-profile.html">
+                                    <div class="d-flex align-items-center">
+                                        <div class=""><i class="bi bi-person-fill"></i></div>
+                                        <div class="ms-3"><span>Profile</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class=""><i class="bi bi-gear-fill"></i></div>
+                                        <div class="ms-3"><span>Setting</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="index2.html">
+                                    <div class="d-flex align-items-center">
+                                        <div class=""><i class="bi bi-speedometer"></i></div>
+                                        <div class="ms-3"><span>Dashboard</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class=""><i class="bi bi-piggy-bank-fill"></i></div>
+                                        <div class="ms-3"><span>Earnings</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class=""><i class="bi bi-cloud-arrow-down-fill"></i></div>
+                                        <div class="ms-3"><span>Downloads</span></div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>*@
                         <li>
                             <form id="LogoutForm" method="post" action="/Account/Logout">
                                 <a class="dropdown-item" href="javascript:void(0);" oncontextmenu="return false;" onclick="document.getElementById('LogoutForm').submit();">
@@ -757,12 +757,24 @@
 
                 </li>
 
+                <li id="MachineMaster">
+                    <a href="/#/form/records/208496">
+                        <div class="parent-icon">
+                            @*<i class="bi bi-currency-dollar"></i>*@
+                            @*<i class="bi bi-file-earmark-text-fill"></i>*@
+                            <i class="lni lni-delivery"></i>
+                        </div>
+                        <div class="menu-title">Pump type master</div>
+                    </a>
+
+                </li>
+
                 <li class="">
                     <a href="javascript:;" class="has-arrow" aria-expanded="false">
                         <div class="parent-icon">
                             <i class="bi bi-droplet-fill"></i>
                         </div>
-                        <div class="menu-title">Template Masters</div>  
+                        <div class="menu-title">Template Masters</div>
                     </a>
                     <ul class="mm-collapse" style="height: 2px;">
                         <li>
@@ -814,7 +826,7 @@
     <script src="~/Content/assets/plugins/vectormap/jquery-jvectormap-world-mill-en.js"></script>
     <script src="~/Content/assets/js/pace.min.js"></script>
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD0Se9E-JSIw1_QOfwDUuVAmYQSsNfJO98"></script>
-
+    <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
     @*<script src="~/Content/assets/plugins/chartjs/js/Chart.min.js"></script>
         <script src="~/Content/assets/plugins/chartjs/js/Chart.extension.js"></script>
         <script src="~/Content/assets/plugins/apexcharts-bundle/js/apexcharts.min.js"></script>*@
@@ -847,8 +859,7 @@
     <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
 
     <script src="~/Scripts/myscript/controller/ContractEntryController.js"></script>
-
-    <script src="~/Scripts/myscript/controller/MultiTabFormEntryController.js?token=@token"></script>
+    
     <script src="~/Scripts/myscript/controller/TicketEntryController.js?token=@token"></script>
 
     <script src="~/Scripts/myscript/routes/allRoutes.js?token=@token"></script>
@@ -863,7 +874,7 @@
     <script src="~/fg-assets/sweetalert2/sweetalert2.min.js"></script>
     <!-- END formgenerator plugin -->
     <script src="~/Content/assets/js/demo.js"></script>
-    <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
+
     <!-- JS Plugins Init. -->
     <script>
         (function () {
@@ -951,7 +962,7 @@
 
 
     <script>
-                                                                                            //new PerfectScrollbar(".best-product")
+                                                                                                //new PerfectScrollbar(".best-product")
     </script>
 
 
