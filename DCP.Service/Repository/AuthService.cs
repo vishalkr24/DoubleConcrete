@@ -47,7 +47,7 @@ namespace DCP.Service.Repository
 
 
                 string sqlQuery = $@"select u.*,R.Role_Name
-                                    from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.Role_Id=R.Id where u.User_Name='{email}'";
+                                    from  UsersMaster_1938  u inner join RoleMaster_1940 R on  u.Role_Id=R.Id where u.User_Name='{email}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -605,7 +605,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select UserName,Status from UsersMaster_1915 where UserName='{UserName}'";
+                string sqlQuery = $@"select UserName,Status from UsersMaster_1938 where UserName='{UserName}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -640,7 +640,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select u.Id,u.UserName,u.FirstName,u.LastName,u.EmailId,u.PasswordHash,u.MobileNo,u.Status,u.RoleId,R.RoleName from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.RoleId=R.Id where u.UserName='{UserName}'";
+                string sqlQuery = $@"select u.Id,u.UserName,u.FirstName,u.LastName,u.EmailId,u.PasswordHash,u.MobileNo,u.Status,u.RoleId,R.RoleName from  UsersMaster_1938  u inner join RoleMaster_1940 R on  u.RoleId=R.Id where u.UserName='{UserName}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)

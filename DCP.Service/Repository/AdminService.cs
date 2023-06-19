@@ -736,7 +736,7 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlQuery = $@"select u.*,R.Role_Name 
-                                    from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.Role_Id=R.Id where u.User_Name=N'{userName}'";
+                                    from  UsersMaster_1938  u inner join RoleMaster_1940 R on  u.Role_Id=R.Id where u.User_Name=N'{userName}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
