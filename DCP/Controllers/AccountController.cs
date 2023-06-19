@@ -52,14 +52,14 @@ namespace DCP.Controllers
 
                 var userPic = !string.IsNullOrEmpty(user["Profile_picture"]?.ToString()) ? user["Profile_picture"]?.ToString() : AppSettings.default_image;
                 var claims=new ClaimsIdentity(new[] {
-                                                    new Claim(ClaimTypes.NameIdentifier,user["UserName"].ToString()),
-                                                    new Claim(ClaimTypes.Name,user["UserName"].ToString()),
-                                                    new Claim(ClaimTypes.Email, user["EmailId"].ToString()),
+                                                    new Claim(ClaimTypes.NameIdentifier,user["User_Name"].ToString()),
+                                                    new Claim(ClaimTypes.Name,user["User_Name"].ToString()),
+                                                    new Claim(ClaimTypes.Email, user["Email_Id"].ToString()),
                                                     new Claim(ClaimTypes.Sid, user["Id"].ToString()),
-                                                    new Claim(ClaimTypes.Role, user["RoleName"].ToString()),
+                                                    new Claim(ClaimTypes.Role, user["Role_Name"].ToString()),
                                                     new Claim("PROFILE_PIC",userPic),
-                                                    new Claim("Firstname",user["FirstName"].ToString()),
-                                                    new Claim("LastName",user["LastName"].ToString()),
+                                                    new Claim("Firstname",user["First_Name"].ToString()),
+                                                    new Claim("LastName",user["Last_Name"].ToString()),
                                                     //new Claim("formGroupKey",user["formGroupKey"]?.ToString()??""),
                                                     }, CookieAuthenticationDefaults.AuthenticationType);
                 HttpContext.GetOwinContext().Authentication.SignIn(new AuthenticationProperties { IsPersistent = true }, claims);

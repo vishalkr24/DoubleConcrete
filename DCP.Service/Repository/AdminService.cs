@@ -735,8 +735,8 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select u.Id,u.UserName,u.FirstName,u.LastName,u.EmailId,u.PasswordHash,u.MobileNo,u.Status,u.RoleId,R.RoleName,u.Profile_picture 
-                                    from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.RoleId=R.Id where u.UserName=N'{userName}'";
+                string sqlQuery = $@"select u.*,R.Role_Name 
+                                    from  UsersMaster_1915  u inner join RoleMaster_1916 R on  u.Role_Id=R.Id where u.User_Name=N'{userName}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -795,6 +795,29 @@ namespace DCP.Service.Repository
                 if (result.Count() > 0)
                 {
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data = result.FirstOrDefault() };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> updateContractref(string contractRef,int id)
+        {
+            try
+            {
+                string sqlQuery = $@"update Contract_1922 set Contract_Ref='{contractRef}' where Id={id}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result> 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                 }
                 else
                 {

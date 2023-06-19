@@ -5365,7 +5365,17 @@
             translationService.getTranslation($scope, $scope.selectedLanguage);
             //$scope.ApplyMultilingualText();
         };
-        
+
+
+
+        $scope.gosaveForm = function(formId){
+
+            if (formId == "208491") {
+                $state.go("contractentry", { formId: formId })
+            } else {
+                $state.go("saveFormEntryData", { formId: formId })
+            }
+        }
 
         $scope.init();
 

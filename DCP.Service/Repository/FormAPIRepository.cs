@@ -205,6 +205,12 @@ namespace DCP.Service.Repository
                     if (result != null)
                     {
 
+                        //if (data.formId == 208491 && data.action==7)
+                        //{
+                        //    result[0].formContentHTMLTemp =await CreateContractFormAsync(result[0].formContentHTMLTemp);
+                        //}
+
+
                         if (data.formId == 208484 && data.action == 6)
                         {
                             var fromdata = result[0].FormDataToOneListDynamic[0];
@@ -275,6 +281,7 @@ namespace DCP.Service.Repository
                         {
                             result[0].formContentHTMLTemp = await CreateContractFormAsync(result[0].formContentHTMLTemp);
                         }
+
 
                         return new AddUpdateDelete<List<FormTable>>() { Status = true, Data = result };
                     }
@@ -581,6 +588,32 @@ namespace DCP.Service.Repository
         }
 
 
-
+        public async Task<formDataHeadersList> getReferralFormFieldsAndData(Form_DataTable data)
+        {
+            try
+            {
+                var request = new RestRequest("api/FormAPI/getReferralFormFieldsAndData", Method.Post) { RequestFormat = DataFormat.Json };
+                request.AddBody(data);
+                request.AddHeader("content-type", "application/json");
+                var response = await _client.ExecuteAsync(request);
+                if (response.Content != null)
+                {
+                    var result = JsonConvert.DeserializeObject<formDataHeadersList>(response.Content);
+                    if (result != null)
+                    {
+                        return result;
+                    }
+                }
+                else
+                {
+                    return null;
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
     }
 }

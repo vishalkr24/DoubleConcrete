@@ -23,5 +23,6 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<IEnumerable<FormCalenderReferrenceTable>>> ManageCalenderReferrence(FormCalenderReferrenceTable data);
         Task<IEnumerable<FormCalenderReferrenceTable>> getEventDetails(FormCalenderReferrenceTable data);
         Task<IEnumerable<calenderSettingsFormDetails>> getCalenderSettingsFormData(calenderSettingsFormDetails data);
+        Task<formDataHeadersList> getReferralFormFieldsAndData(Form_DataTable data);
     }
 }

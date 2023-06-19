@@ -185,9 +185,20 @@
 </head>
 
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
-
+    <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <script type="text/ng-template" id="tabulatorConfigurationsModelPopup.html">
         <div class="jss3726" ng-include="'bg-svg.html'"></div>
+
+        <div class="favicon-loader-overlay active" ng-show="IND_loading">
+            <div class="favicon-loader">
+                <div class="loader-circle"></div>
+                <div class="loader-line-mask">
+                    <div class="loader-line"></div>
+                </div>
+            </div>
+        </div>
+
+
         <div class="card-white" ng-controller="tabulatorConfigurationsController">
             <form name="myForm"
                   ng-submit="saveConfig()"
@@ -834,8 +845,12 @@
     <script src="~/Scripts/myscript/controller/adminController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
+
+    <script src="~/Scripts/myscript/controller/ContractEntryController.js"></script>
+
     <script src="~/Scripts/myscript/controller/MultiTabFormEntryController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/TicketEntryController.js?token=@token"></script>
+
     <script src="~/Scripts/myscript/routes/allRoutes.js?token=@token"></script>
     <script src="~/Scripts/myscript/services/services.js?token=@token"></script>
     <script src="~/Scripts/myscript/directives/directives.js?token=@token"></script>
@@ -857,15 +872,15 @@
 
                 // INITIALIZATION OF NAVBAR VERTICAL ASIDE
                 // =======================================================
-                new HSSideNav('.js-navbar-vertical-aside').init()
+                //new HSSideNav('.js-navbar-vertical-aside').init()
 
                 // INITIALIZATION OF BOOTSTRAP DROPDOWN
                 // =======================================================
-                HSBsDropdown.init()
+                //HSBsDropdown.init()
 
                 // INITIALIZATION OF SELECT
                 // =======================================================
-                HSCore.components.HSTomSelect.init('.js-select')
+                //HSCore.components.HSTomSelect.init('.js-select')
             }
         })()</script>
 
