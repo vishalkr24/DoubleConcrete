@@ -415,6 +415,20 @@
                     label: 'Entry',
                     parent: 'records'
                 }
+            }).state('saveMultiTabrecord', {
+                onEnter: function ($window) { $window.document.title = "Form Entry"; },
+                url: '/form/saveMultiTabEntry/:formId?popup&check&start&svalue&end&tvalue',
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/formgenerator/MultitabformEntryPage.html?token=' + uuid,
+                        controller: 'MultiTabFormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Entry',
+                    parent: 'records'
+                }
             }).state('showInformation', {
                 onEnter: function ($window) { $window.document.title = "Information"; },
                 url: '/form/show/:formId?popup&check',
@@ -507,7 +521,38 @@
                     parent: 'forms'
 
                 }
-            }).state('calenderToggle', {
+            }).state('Ticketrecords', {
+                url: '/form/TicketRecords/:formId?check',
+                onEnter: function ($window) { $window.document.title = "TicketRecords"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TicketTemplate/TicketRecords.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
+            .state('saveTicket', {
+                onEnter: function ($window) { $window.document.title = "Save ticket"; },
+                url: '/form/saveTicketEntry/:formId?popup&check&start&svalue&end&tvalue',
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TicketTemplate/TicketEntry.html?token=' + uuid,
+                        controller: 'TicketEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Entry',
+                    parent: 'records'
+                }
+            })
+            .state('calenderToggle', {
                 url: '/form/records/:formId/:toggle/',
                 cache: false,
                 views: {

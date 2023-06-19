@@ -17,6 +17,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<GetFormRecordListResponseModel>> GetFormRecordList(GenerateDynamicFormData data);
         Task<AddUpdateDelete<GenerateDynamicFormData>> GeneratedFormData(Form_DataTable data);
         Task<AddUpdateDelete<List<FormTable>>> ManageForm(FormTable data);
+        Task<AddUpdateDelete<List<FormTable>>> ManageMultitabForm(FormTable data);
         Task<AddUpdateDelete<List<Languages>>> ManageLanguages(Languages data);
         Task<AddUpdateDelete<GenerateDynamicFormData>> EditEventData(Form_DataTable data);
         Task<AddUpdateDelete<IEnumerable<FormCalenderReferrenceTable>>> ManageCalenderReferrence(FormCalenderReferrenceTable data);
