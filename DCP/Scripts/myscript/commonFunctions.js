@@ -15468,6 +15468,19 @@ function NewformEntryfunctionality(formid, isEdit) {
         }
     }
 
+    if (formid == 208501) {
+        $('ul#pills-tab1 a').each(function (index, el) {
+            let data_traget = $(el).attr("data-target");
+            $(el).removeAttr("data-target");
+            $(el).removeAttr("data-toggle");
+            $(el).attr("data-bs-target", data_traget);
+            $(el).attr("data-bs-toggle", "pill");
+
+        });
+    }
+
+
+
     if (formid == 208491) {
 
         $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation').attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom(208500, 'Tabulator_Contract_Quotation')")
