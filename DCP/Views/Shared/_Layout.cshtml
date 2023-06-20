@@ -263,6 +263,16 @@
             </form>
         </div>
     </script>
+    <script type="text/ng-template" id="bg-svg.html">
+        <svg fill="#cccccc">
+            @*
+                <use xlink:href="./assets/images/svg/deco-med-bg.svg#main">
+                </use>*@
+            <g id="main">
+                <path id="Rectangle" d="M1280,925c-133.8-192.4-264-288.5-390.5-288.5c-189.8,0-387.2,389.8-606.5,268   C136.8,823.2,42.5,750.6,0,686.5V81c114.5,99.3,229.7,148.9,345.8,148.9c174.1,0,228.2-332.1,454.9-198   C951.8,121.3,1118.6,137.7,1301,81L1280,925z"></path>
+            </g>
+        </svg>
+    </script>
     <!--start wrapper-->
     <div class="wrapper">
         <!--start top header-->
@@ -873,9 +883,13 @@
     <link href="~/fg-assets/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
     <script src="~/fg-assets/sweetalert2/sweetalert2.min.js"></script>
     <!-- END formgenerator plugin -->
-    <script src="~/Content/assets/js/demo.js"></script>
 
-    <!-- JS Plugins Init. -->
+
+
+
+    @*<script src="~/Content/assets/js/demo.js"></script>*@
+    <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
+
     <script>
         (function () {
             window.onload = function () {
