@@ -4163,7 +4163,7 @@
                 });
         };
         function bindtabulatorOnly(type, data) {
-            debugger;
+            //debugger;
             var details = JSON.parse(localStorage.getItem("detail"));
             var languageIdForm = localStorage.getItem("globalLangForm");
             var languageId = localStorage.getItem("globalLang");
@@ -5372,7 +5372,14 @@
 
             if (formId == "208491") {
                 $state.go("contractentry", { formId: formId })
-            } else {
+            }
+            else if (formId == "208501") {
+                $state.go("itemtemplatesentry", { formId: formId })
+            }
+            else if (formId == "208495") {
+                $state.go("ticketadd", { formId: formId })
+            }
+            else {
                 $state.go("saveFormEntryData", { formId: formId })
             }
         }

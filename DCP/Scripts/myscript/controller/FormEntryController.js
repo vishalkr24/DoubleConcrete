@@ -2,6 +2,8 @@
     'use strict';
     FormGeneratorApp.controller('FormEntryController', function ($scope, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
 
+       
+
         function showFooter(type) {
             if (!DataService.isEmpty(type.column_calculation))
                 return type.column_calculation;
@@ -4433,6 +4435,9 @@
                         if (!DataService.isEmpty(window["tabulators"]))
                             window["tabulators"][param.tabularId].setData($scope.allReferrenceData.formDataListNew);
                         setTabulatorCalc(param.tabularId);
+
+                        groupbyTabulator($scope.currentFormId, param.tabularId);
+
                     }, 500);
                     $rootScope.$emit("HideLoading");
                 }, function (err) {

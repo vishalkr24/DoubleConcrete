@@ -1902,5 +1902,62 @@
                     parent: 'home'
                 }
             })
+            .state('itemtemplatesentry', {
+                url: '/itemtemplates/entry/:formId?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/contract/itemtemplates_entry.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('itemtemplatesedit', {
+                url: '/itemtemplates/edit/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/contract/itemtemplates_entry.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('ticketadd', {
+                url: '/ticket/entry/:formId?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TicketTemplate/TicketEntry.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('ticketedit', {
+                url: '/ticket/edit/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TicketTemplate/TicketEntry.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
     }]);
 }(FormGeneratorApp));

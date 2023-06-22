@@ -53,10 +53,7 @@ namespace DCP
             container.RegisterType<IFormAPIRepository, FormAPIRepository>();
             container.RegisterType<IAuthService, AuthService>();
             container.RegisterType<ISqlFunction, SqlFunction>();           
-            container.RegisterType<IUserIdentity, UserIdentity>();            
-            container.RegisterType<IForumService, ForumService>();
-            container.RegisterType<IArticleService, ArticleService>();
-            container.RegisterType<ILevel2TestService, Level2TestService>();            
+            container.RegisterType<IUserIdentity, UserIdentity>();           
             container.RegisterType<IAdminService, AdminService>();
            
 

@@ -90,11 +90,11 @@ namespace DCP.Controllers.API.v1
             return await authService.GetUser(userName);
         }
 
-        [HttpPost]
-        public async Task<AddUpdateDelete> ForgotPassword(ForgotPasswordViewModel model)
-        {
-            return await authService.forgotPassword(model.Email);
-        }
+        //[HttpPost]
+        //public async Task<AddUpdateDelete> ForgotPassword(ForgotPasswordViewModel model)
+        //{
+        //    return await authService.forgotPassword(model.Email);
+        //}
 
     }
 }

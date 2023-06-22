@@ -206,19 +206,13 @@
   <ItemGroup>
     <Compile Include="IRepository\IAdminService.cs" />
     <Compile Include="IRepository\IFormAPIRepository.cs" />
-    <Compile Include="IRepository\ILevel2TestService.cs" />
-    <Compile Include="IRepository\IArticleService.cs" />
     <Compile Include="IRepository\IAuthService.cs" />
-    <Compile Include="IRepository\IForumService.cs" />
     <Compile Include="IRepository\ISqlFunction.cs" />
     <Compile Include="IRepository\IUserIdentity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\AdminService.cs" />
-    <Compile Include="Repository\Level2TestService.cs" />
-    <Compile Include="Repository\ArticleService.cs" />
     <Compile Include="Repository\AuthService.cs" />
     <Compile Include="Repository\FormAPIRepository.cs" />
-    <Compile Include="Repository\ForumService.cs" />
     <Compile Include="Repository\SqlFunction.cs" />
     <Compile Include="Repository\UserIdentity.cs" />
   </ItemGroup>

@@ -180,25 +180,30 @@
         .form-group {
             margin-bottom: 1rem
         }
+        .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+            background: #ffffff;
+            color: #0075BC;
+            border-bottom: 2px solid #0075BC
+        }
+
     </style>
 
 </head>
 
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
-    <script type="text/ng-template" id="tabulatorConfigurationsModelPopup.html">
-        <div class="jss3726" ng-include="'bg-svg.html'"></div>
-
-        <div class="favicon-loader-overlay active" ng-show="IND_loading">
-            <div class="favicon-loader">
-                <div class="loader-circle"></div>
-                <div class="loader-line-mask">
-                    <div class="loader-line"></div>
-                </div>
+    <div class="favicon-loader-overlay active" ng-show="IND_loading">
+        <div class="favicon-loader">
+            <div class="loader-circle"></div>
+            <div class="loader-line-mask">
+                <div class="loader-line"></div>
             </div>
         </div>
+    </div>
 
 
+    <script type="text/ng-template" id="tabulatorConfigurationsModelPopup.html">
+        <div class="jss3726" ng-include="'bg-svg.html'"></div>
         <div class="card-white" ng-controller="tabulatorConfigurationsController">
             <form name="myForm"
                   ng-submit="saveConfig()"
@@ -265,13 +270,10 @@
     </script>
     <script type="text/ng-template" id="bg-svg.html">
         <svg fill="#cccccc">
-            @*
-                <use xlink:href="./assets/images/svg/deco-med-bg.svg#main">
-                </use>*@
-            <g id="main">
-                <path id="Rectangle" d="M1280,925c-133.8-192.4-264-288.5-390.5-288.5c-189.8,0-387.2,389.8-606.5,268   C136.8,823.2,42.5,750.6,0,686.5V81c114.5,99.3,229.7,148.9,345.8,148.9c174.1,0,228.2-332.1,454.9-198   C951.8,121.3,1118.6,137.7,1301,81L1280,925z"></path>
-            </g>
-        </svg>
+        <g id="main">
+            <path id="Rectangle" d="M1280,925c-133.8-192.4-264-288.5-390.5-288.5c-189.8,0-387.2,389.8-606.5,268   C136.8,823.2,42.5,750.6,0,686.5V81c114.5,99.3,229.7,148.9,345.8,148.9c174.1,0,228.2-332.1,454.9-198   C951.8,121.3,1118.6,137.7,1301,81L1280,925z"></path>
+        </g>
+    </svg>
     </script>
     <!--start wrapper-->
     <div class="wrapper">
@@ -905,8 +907,8 @@
     <script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
 
-    <script src="~/Scripts/myscript/controller/ContractEntryController.js"></script>
-    
+    <script src="~/Scripts/myscript/controller/ContractEntryController.js?token=@token"></script>
+
     <script src="~/Scripts/myscript/controller/TicketEntryController.js?token=@token"></script>
 
     <script src="~/Scripts/myscript/routes/allRoutes.js?token=@token"></script>
@@ -920,10 +922,6 @@
     <link href="~/fg-assets/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
     <script src="~/fg-assets/sweetalert2/sweetalert2.min.js"></script>
     <!-- END formgenerator plugin -->
-
-
-
-
     @*<script src="~/Content/assets/js/demo.js"></script>*@
     <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
 
@@ -1013,7 +1011,7 @@
 
 
     <script>
-                                                                                                //new PerfectScrollbar(".best-product")
+                                                                                                    //new PerfectScrollbar(".best-product")
     </script>
 
 

@@ -10,7 +10,6 @@ FormGeneratorApp.run(function ($rootScope, $templateCache, notifierService, $q, 
     var canceller = $q.defer();
 
 
-
     $rootScope.$on("ShowLoading", function (event, message, progress) {
         $rootScope.IND_loading = true;
         $rootScope.IND_loadingMessage = message;

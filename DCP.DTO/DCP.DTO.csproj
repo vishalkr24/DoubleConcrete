@@ -43,39 +43,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Article\ArticleFilterViewModel.cs" />
-    <Compile Include="AuthViewModel\AdminUpdateCLLRAccountViewModel.cs" />
-    <Compile Include="AuthViewModel\ForumViewModel.cs" />
-    <Compile Include="AuthViewModel\CounsellorSignupViewModel.cs" />
     <Compile Include="AuthViewModel\EmailSignUpViewModel.cs" />
     <Compile Include="AuthViewModel\ExternalEmailLogiViewModel.cs" />
-    <Compile Include="AuthViewModel\ArticleViewModel.cs" />
     <Compile Include="AuthViewModel\MoodiesViewModel.cs" />
     <Compile Include="AuthViewModel\UserClaimViewModel.cs" />
     <Compile Include="AuthViewModel\UserToken.cs" />
-    <Compile Include="CalendarEvent\CreateSesssionEventViewModel.cs" />
-    <Compile Include="CalendarEvent\EventCreateViewModel.cs" />
     <Compile Include="Common\AddUpdateDelete.cs" />
     <Compile Include="Common\AppMessage.cs" />
-    <Compile Include="Common\FilterViewModel.cs" />
-    <Compile Include="Counselling\CounsellingFeedbackViewModel.cs" />
-    <Compile Include="EmotionTrack\EDashboardRequestViewModel.cs" />
-    <Compile Include="EmotionTrack\MoodiesMatchViewModel.cs" />
-    <Compile Include="EmotionTrack\MoodiesUserEventViewModel.cs" />
-    <Compile Include="EmotionTrack\UserDailyEmotionTrackerViewModel.cs" />
-    <Compile Include="EmotionTrack\UserLevel2TestViewModel.cs" />
-    <Compile Include="FormAPI\CounsellorUploadFileViewModel.cs" />
+    <Compile Include="Contract\ContractItemTemplModel.cs" />
     <Compile Include="FormAPI\GetFormRecordListResponseModel.cs" />
-    <Compile Include="Notification\NotificationMasterViewModel.cs" />
-    <Compile Include="Payment\OfflinePaymentViewModel.cs" />
-    <Compile Include="Payment\OrderRequestViewModel.cs" />
-    <Compile Include="Payment\PaymentTrackerViewModel.cs" />
-    <Compile Include="Payment\UserBalanceViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ZoomModel\CreateZoomUserMeetingViewModel.cs" />
-    <Compile Include="ZoomModel\ResponseRootMeetings.cs" />
-    <Compile Include="ZoomModel\ZoomSettings.cs" />
-    <Compile Include="ZoomModel\ZoomUserViewModel.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

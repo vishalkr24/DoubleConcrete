@@ -17,7 +17,6 @@ using FormGeneratorDTOs.DTOs;
 using System.Net.Http.Headers;
 using AutoMapper.Configuration.Annotations;
 using System.Web.Mvc;
-using DCP.DTO.ZoomModel;
 
 namespace DCP.Service.Repository
 {
@@ -460,21 +459,21 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> forgotPassword(string email)
-        {
+        //public async Task<AddUpdateDelete> forgotPassword(string email)
+        //{
 
-            var userResult = await GetUserByEmail(email);
-            if (userResult.Status)
-            {
-                var user = userResult.Data as IDictionary<string, object>;
-                var result = await resetpasswordLink(user["USER_NAME"].ToString(), email);
-                return result;
-            }
-            else
-            {
-                return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
-            }
-        }
+        //    var userResult = await GetUserByEmail(email);
+        //    if (userResult.Status)
+        //    {
+        //        var user = userResult.Data as IDictionary<string, object>;
+        //        var result = await resetpasswordLink(user["USER_NAME"].ToString(), email);
+        //        return result;
+        //    }
+        //    else
+        //    {
+        //        return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+        //    }
+        //}
 
         private async Task<AddUpdateDelete> GetUserByRole(string userName, string role)
         {
@@ -536,69 +535,69 @@ namespace DCP.Service.Repository
 
             return new AddUpdateDelete() { Status = false, Message = "Access denied!!" };
         }
-        private async Task<AddUpdateDelete> sendActivationLink(string UserName, string Email, FormRole Role)
-        {
-            var userToken = new UserToken()
-            {
-                USER_EMAIL = Email,
-                USER_NAME = UserName,
-                TOKEN = Guid.NewGuid().ToString(),
-                TOKEN_TIME = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-                IS_ACTIVE = "YES"
-            };
-            var userTokeDic = userToken.ToDictionary();
+        //private async Task<AddUpdateDelete> sendActivationLink(string UserName, string Email, FormRole Role)
+        //{
+        //    var userToken = new UserToken()
+        //    {
+        //        USER_EMAIL = Email,
+        //        USER_NAME = UserName,
+        //        TOKEN = Guid.NewGuid().ToString(),
+        //        TOKEN_TIME = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+        //        IS_ACTIVE = "YES"
+        //    };
+        //    var userTokeDic = userToken.ToDictionary();
 
-            Form_DataTable request = new Form_DataTable();
-            request.formId = (int)FormSetting.USER_TOKEN_FORM;
-            request.action = (int)FormAction.Save;
-            request.formGroupKey = Guid.NewGuid().ToString();
-            request.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(userTokeDic);
+        //    Form_DataTable request = new Form_DataTable();
+        //    request.formId = (int)FormSetting.USER_TOKEN_FORM;
+        //    request.action = (int)FormAction.Save;
+        //    request.formGroupKey = Guid.NewGuid().ToString();
+        //    request.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(userTokeDic);
 
-            var result = (await formAPIRepository.GeneratedFormData(request)).Data;
+        //    var result = (await formAPIRepository.GeneratedFormData(request)).Data;
 
-            if (result.res == 1)
-            {
-                var result2 = SendActivationLink.sendlink(userToken, Role);
-                if (result2.Status)
-                {
-                    return new AddUpdateDelete() { Status = true, Message = "User Activation Link send!" };
-                }
-                return new AddUpdateDelete() { Status = false, Message = result2.Message };
-            }
-            return new AddUpdateDelete() { Status = false, Message = "User Activation Link not generate!" };
-        }
+        //    if (result.res == 1)
+        //    {
+        //        var result2 = SendActivationLink.sendlink(userToken, Role);
+        //        if (result2.Status)
+        //        {
+        //            return new AddUpdateDelete() { Status = true, Message = "User Activation Link send!" };
+        //        }
+        //        return new AddUpdateDelete() { Status = false, Message = result2.Message };
+        //    }
+        //    return new AddUpdateDelete() { Status = false, Message = "User Activation Link not generate!" };
+        //}
 
-        private async Task<AddUpdateDelete> resetpasswordLink(string UserName, string Email)
-        {
-            var userToken = new UserToken()
-            {
-                USER_EMAIL = Email,
-                USER_NAME = UserName,
-                TOKEN = Guid.NewGuid().ToString(),
-                TOKEN_TIME = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-                IS_ACTIVE = "YES"
-            };
-            var userTokeDic = userToken.ToDictionary();
+        //private async Task<AddUpdateDelete> resetpasswordLink(string UserName, string Email)
+        //{
+        //    var userToken = new UserToken()
+        //    {
+        //        USER_EMAIL = Email,
+        //        USER_NAME = UserName,
+        //        TOKEN = Guid.NewGuid().ToString(),
+        //        TOKEN_TIME = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+        //        IS_ACTIVE = "YES"
+        //    };
+        //    var userTokeDic = userToken.ToDictionary();
 
-            Form_DataTable request = new Form_DataTable();
-            request.formId = (int)FormSetting.USER_TOKEN_FORM;
-            request.action = (int)FormAction.Save;
-            request.formGroupKey = Guid.NewGuid().ToString();
-            request.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(userTokeDic);
+        //    Form_DataTable request = new Form_DataTable();
+        //    request.formId = (int)FormSetting.USER_TOKEN_FORM;
+        //    request.action = (int)FormAction.Save;
+        //    request.formGroupKey = Guid.NewGuid().ToString();
+        //    request.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(userTokeDic);
 
-            var result = (await formAPIRepository.GeneratedFormData(request)).Data;
+        //    var result = (await formAPIRepository.GeneratedFormData(request)).Data;
 
-            if (result.res == 1)
-            {
-                var result2 = SendActivationLink.sendlinkForResetPassword(userToken);
-                if (result2.Status)
-                {
-                    return new AddUpdateDelete() { Status = true, Message = "Password reset Link send!" };
-                }
-                return new AddUpdateDelete() { Status = false, Message = result2.Message };
-            }
-            return new AddUpdateDelete() { Status = false, Message = "Password Link not generate!" };
-        }
+        //    if (result.res == 1)
+        //    {
+        //        var result2 = SendActivationLink.sendlinkForResetPassword(userToken);
+        //        if (result2.Status)
+        //        {
+        //            return new AddUpdateDelete() { Status = true, Message = "Password reset Link send!" };
+        //        }
+        //        return new AddUpdateDelete() { Status = false, Message = result2.Message };
+        //    }
+        //    return new AddUpdateDelete() { Status = false, Message = "Password Link not generate!" };
+        //}
 
        
         public async Task<AddUpdateDelete> CheckUserExists(string UserName)

@@ -45,6 +45,12 @@ namespace DCP.Controllers
         {
             return Json((await formAPIRepository.ManageForm(data)).Data);
         }
+        
+        [HttpPost]
+        public async Task<ActionResult> ManageOneToManyReferrence(OneToManyFormReferrenceDTO data)
+        {
+            return Json((await formAPIRepository.ManageOneToManyReferrence(data)).Data);
+        }
 
         [HttpPost]
         public async Task<ActionResult> ManageFormMultitab(FormTable data)
@@ -122,6 +128,39 @@ namespace DCP.Controllers
                 {
                    
 
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    return Json(result);
+                }
+            }
+            return Json(null);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> TicketFormEntry(Form_DataTable data)
+        {
+            if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
+            {
+                if (data.action == (int)FormAction.Save)
+                {
+                    data.formGroupKey = Guid.NewGuid().ToString();
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    string orderno = "";
+                    int orderId = 0;
+                    if (result.res == 1)
+                    {
+                        orderId = result.Id;
+                        orderno = "T" + orderId.ToString().PadLeft(5, '0');
+                        var updateOrderNoResult = await adminService.updateTicketNo(orderno, result.Id);
+                        if (updateOrderNoResult.Status)
+                        {
+                            return Json(result);
+                        }
+                    }
+                }
+                if (data.action == (int)FormAction.Update)
+                {
                     var result = (await formAPIRepository.GeneratedFormData(data)).Data;
                     return Json(result);
                 }
