@@ -293,13 +293,11 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdminController.cs" />
-    <Compile Include="Controllers\API\v1\ArticleController.cs" />
     <Compile Include="Controllers\API\v1\AuthenticateController.cs" />
-    <Compile Include="Controllers\API\v1\ForumController.cs" />
-    <Compile Include="Controllers\API\v1\Level2TestController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\FormAPIController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\TemplateController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -326,6 +324,7 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Templates\bg-svg.html" />
     <Content Include="Content\angular-breadcrumb\angular-breadcrumb.min.js" />
     <Content Include="Content\angular-cookies\angular-cookies.min.js" />
     <Content Include="Content\angular-filter\angular-filter.js" />
@@ -3097,6 +3096,9 @@
     <Content Include="Templates\admin\transaction.html" />
     <Content Include="Templates\breadcrumbs.html" />
     <Content Include="Templates\contract\contract_entry.html" />
+    <Content Include="Templates\contract\itemsList.html" />
+    <Content Include="Templates\contract\itemtemplates_entry.html" />
+    <Content Include="Templates\contract\Quotation_templdate_list.html" />
     <Content Include="Templates\dashboard\dashboard.html" />
     <Content Include="Templates\error\error-500.html" />
     <Content Include="Templates\error\notfound.html" />
@@ -3156,6 +3158,7 @@
     <Content Include="Views\Admin\GeneratePaySlip.cshtml" />
     <Content Include="service_account.json" />
     <Content Include="Views\Shared\_LayoutAnonymous.cshtml" />
+    <Content Include="Views\Template\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

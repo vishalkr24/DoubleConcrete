@@ -1,0 +1,136 @@
+﻿<div class="modal fade" id="tbltemplateModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Quotation Template</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+      
+                <table class="table w-100 table-bordered">
+                    <thead style="background: #E6F7FF; ">
+                        <tr>
+                            <th></th>
+                            <th>Template name</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-if="QuatationList.length==0">
+                            <td colspan="3" class="text-center">NO DATA</td>
+                        </tr>
+                        <tr ng-repeat="item in QuatationList">
+                            <td>
+                                <button class="btn btn-outline-primary" ng-click="BindQuotationItemList(item.Id)" data-bs-target="#tblItemModel" data-bs-toggle="modal">View</button>
+                                <button class="btn btn-outline-primary" ng-click="AddQuotationtemp(item.Id)">Add</button>
+                            </td>
+                            <td>
+                                {{item.Template_Name}}
+                            </td>
+                            <td>
+                                {{item.Template_Description}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!--<div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>-->
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tblItemModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Item List</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <table class="table w-100 table-bordered">
+                    <thead style="background: #E6F7FF; ">
+                        <tr>
+                            <th>WORK ITEM GROUP</th>
+                            <th>ITEM NUMBER</th>
+                            <th>ITEM DESCRIPTION</th>
+                            <th>PRICE</th>
+                            <th>DISCOUNT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-if="QuatationItemsList.length==0">
+                            <td colspan="5" class="text-center">NO DATA</td>
+                        </tr>
+                        <tr ng-repeat="item in QuatationItemsList">
+                            <td>
+                                {{item.Work_Item_Group}}
+                            </td>
+                            <td>
+                                {{item.Item_Number}}
+                            </td>
+                            <td>
+                                {{item.Item_Description}}
+                            </td>
+                            <td>
+                                {{item.Price}}
+                            </td>
+                            <td>
+                                {{item.Discount}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!--<div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>-->
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tblTermsConditionModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="tblTermsConditionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tblTermsConditionModalLabel">Item List</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <table class="table w-100 table-bordered">
+                    <thead style="background: #E6F7FF; ">
+                        <tr>
+                            <th></th>
+                            <th>Name</th>
+                            <th>Terms&Conditions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-if="TermsConditionList.length==0">
+                            <td colspan="3" class="text-center">NO DATA</td>
+                        </tr>
+                        <tr ng-repeat="item in TermsConditionList">
+                            <td>
+                                <button ng-click="addTermConditionTemp(item.Id)" class="btn btn-outline-primary">Add</button>
+                            </td>
+                            <td>
+                                {{item.Template_Name}}
+                            </td>
+                            <td ng-bind-html="item.Terms_And_Condition_Temp_Safe">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!--<div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>-->
+        </div>
+    </div>
+</div>

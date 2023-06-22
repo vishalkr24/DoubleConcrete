@@ -1,0 +1,133 @@
+﻿@{
+    var baseUrl = System.Web.Configuration.WebConfigurationManager.AppSettings["baseURL"].ToString();
+    var webapibaseurl = System.Web.Configuration.WebConfigurationManager.AppSettings["webapibaseurl"].ToString();
+    string token = DateTime.Now.ToString("ddMMyyyyHHmmssffffff");
+}
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+<base href="@baseUrl" />
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+<link href="~/Content/assets/css/bootstrap.min.css" rel="stylesheet" />
+<link href="fg-newAssets/css/style.css" rel="stylesheet" />
+<link href="~/Content/assets/css/style.css" rel="stylesheet" />
+<link href="fg-assets/css/app.css" rel="stylesheet" />
+<link href="fg-assets/tabulator/css/tabulator_site.min.css" rel="stylesheet" />
+<link href="Content/myStyle.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/3.0.0/toaster.min.css" rel="stylesheet" />
+<style>
+    .form-inline {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-flow: row wrap;
+        flex-flow: row wrap;
+        -ms-flex-align: center;
+        align-items: center;
+    }
+
+        .form-inline .form-group {
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex: 0 0 auto;
+            flex: 0 0 auto;
+            -ms-flex-flow: row wrap;
+            flex-flow: row wrap;
+            -ms-flex-align: center;
+            align-items: center;
+            margin-bottom: 0
+        }
+
+    .form-group {
+        padding: 0px 20px !important;
+    }
+
+    .form-inline label {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-align: center;
+        align-items: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        margin-bottom: 0;
+    }
+
+    .form-inline .form-control {
+        display: inline-block;
+        width: auto;
+        vertical-align: middle;
+    }
+
+    .form-group {
+        margin-bottom: 1rem
+    }
+
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        background: #ffffff;
+        color: #0075BC;
+        border-bottom: 2px solid #0075BC
+    }
+
+    .page-header {
+        display: none
+    }
+
+    .tabulator-col {
+        height: auto !important;
+    }
+</style>
+<script>
+        var ASSET_URL = "@baseUrl", BASE_URL = "@baseUrl";
+        var API_URL = "@webapibaseurl";
+</script>
+
+<div ng-app="FormGeneratorApp" ng-controller="IndexController">
+
+    <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
+    <div class="favicon-loader-overlay active" ng-show="IND_loading">
+        <div class="favicon-loader">
+            <div class="loader-circle"></div>
+            <div class="loader-line-mask">
+                <div class="loader-line"></div>
+            </div>
+        </div>
+    </div>
+    <script type="text/ng-template" id="bg-svg.html">
+        <svg fill="#cccccc">
+            <g id="main">
+                <path id="Rectangle" d="M1280,925c-133.8-192.4-264-288.5-390.5-288.5c-189.8,0-387.2,389.8-606.5,268   C136.8,823.2,42.5,750.6,0,686.5V81c114.5,99.3,229.7,148.9,345.8,148.9c174.1,0,228.2-332.1,454.9-198   C951.8,121.3,1118.6,137.7,1301,81L1280,925z"></path>
+            </g>
+        </svg>
+    </script>
+    <div ui-view="content">
+
+    </div>
+</div>
+<script src="~/Content/assets/js/jquery.min.js"></script>
+<script src="~/Scripts/jquery.blockUI/jquery.blockUI.min.js"></script>
+<script src="~/fg-assets/js/moment.js"></script>
+<script src="~/fg-assets/js/waves.js"></script>
+<script src="~/Content/underscore.js/underscore.min.js"></script>
+<script src="~/Scripts/myscript/globalScript.js"></script>
+<script src="~/Scripts/scripts.js"></script>
+<script src="~/fg-assets/tabulator/js/tabulator.js"></script>
+<script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
+<script src="~/Content/assets/bootbox/bootbox.min.js"></script>
+<script type="text/javascript" src="~/Content/angular.js/angular.min.js"></script>
+<script src="~/Content/angular-messages/angular-messages.js"></script>
+<script src="~/Content/angular-resource/angular-resource.min.js"></script>
+<script src="~/Content/angular-filter/angular-filter.min.js"></script>
+<script src="~/Scripts/ngBootbox.min.js"></script>
+<script src="~/Content/angular-ui-router/angular-ui-router.js"></script>
+<script src="~/Scripts/ui-bootstrap-tpls.min.js"></script>
+<script src="~/Content/angular-breadcrumb/angular-breadcrumb.min.js"></script>
+<script src="~/Content/angular-cookies/angular-cookies.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/3.0.0/toaster.min.js"></script>
+<script src="~/Scripts/ngBootbox.min.js"></script>
+<script src="~/Scripts/myscript/controller/mainModule.js"></script>
+<script src="~/Scripts/myscript/routes/allRoutes.js"></script>
+<script src="~/Scripts/myscript/services/services.js"></script>
+<script src="~/Scripts/myscript/directives/directives.js"></script>
+<script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
+<script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
+<script src="~/Scripts/myscript/commonFunctions.js?token=@token"></script>

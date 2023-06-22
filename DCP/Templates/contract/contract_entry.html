@@ -219,7 +219,7 @@
     <!-- End Row -->
 </div>
 
-<div class="card card-default">
+<div class="card card-default" id="contract_div">
     <div class="card-body">
         <div class="row">
             <div ng-repeat="m_nm in macros">
@@ -253,14 +253,19 @@
                             <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
                         </div>
                     </div>
-
-                    <div ng-controller="ContractEntryController" ng-bind-html="htmlContentData | to_trustedControl"></div>
-
+                    <div ng-controller="ContractEntryController">
+                        <div ng-bind-html="htmlContentData | to_trustedControl"></div>
+                        <ng-include src="'Templates/contract/Quotation_templdate_list.html?v=5'"></ng-include>
+                    </div>
+                 
                 </form>
             </div>
         </div>
     </div>
 </div>
+
+
+
 
 
 

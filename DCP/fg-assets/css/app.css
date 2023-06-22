@@ -639,7 +639,7 @@ table.event-detail {
     }
 
 .modal-dialog {
-    width: 680px;
+   /* width: 680px;*/
     margin: 30px auto;
 }
 

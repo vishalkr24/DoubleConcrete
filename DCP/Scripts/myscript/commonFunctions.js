@@ -15332,59 +15332,31 @@ function removeColumns(formid,columns) {
 function addNewColumns(formid, columns) {
     formid = parseInt(formid);
     switch (formid) {
-        case 2240: {
-            columns.unshift({
-                title: "View Profile", formatter: function (cell, formatter) {
-                    return `<a href='#/admin/gerneral-user/${formid}/${cell.getRow().getData().Id}' class="btn btn-primary text-light">View</a>`
-                }, download: false, width: 80, field: "profileView", headerSort: false
-            });
-        }
-        break;
-        case 2242: {
-            columns.unshift({
-                title: "View Profile", formatter: function (cell, formatter) {
-                    return `<a href='#/admin/counsellor/${formid}/${cell.getRow().getData().Id}' class="btn btn-primary text-light">View</a>`
-                }, download: false, width: 80, field: "profileView", headerSort: false
-            });
-        }
-            break;
-        case 2246: {
-            columns.unshift({
-                title: "Action", formatter: function (cell, formatter) {
-                    return `<a href='#/admin/forum/${cell.getRow().getData().Id}' class="btn btn-primary text-light"><i class="bi-info-circle"></i></a>`
-                }, download: false, width: 100, field: "profileView", headerSort: false
-            });
-        }
-            break;
-        case 2244: {
-            columns.unshift({
-                title: "Action", formatter: function (cell, formatter) {
-                    return `<a href='#/admin/article/${cell.getRow().getData().Id}' class="btn btn-primary text-light"><i class="bi-info-circle"></i></a>`
-                }, download: false, width: 100, field: "profileView", headerSort: false
-            });
-        }
-            break;
-
         case 208491: {
             columns = columns.filter(x => x.title != "Edit");
            columns.unshift({
                title: "Edit", formatter: function (cell, formatter) {
                    return `<a href='#/contract/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
-                }, download: false, width: 100, field: "profileView", headerSort: false
+               }, download: false, width: 100, field: "Edit", headerSort: false
             });
-
-            var arrowEdit = function (cell, formatterParams) {
-
-                if (cell._cell.row.type == "row") {
-                    cellFormatterBackgroundColor(cell);
-                    return '<img src="fg-assets/images/settings.png" width="20">';
-                    //return "<i class='fa fa-pencil fa-lg'></i>"
-                    //return "<img src='assets/images/pencil.png' width='20'>";
-                } else {
-                    return "";
-                }
-
-            };
+        }
+            break;
+        case 208501: {
+            columns = columns.filter(x => x.title != "Edit");
+            columns.unshift({
+                title: "Edit", formatter: function (cell, formatter) {
+                    return `<a href='#/itemtemplates/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
+                }, download: false, width: 100, field: "Edit", headerSort: false
+            });
+        }
+            break;
+        case 208495: {
+            columns = columns.filter(x => x.title != "Edit");
+            columns.unshift({
+                title: "Edit", formatter: function (cell, formatter) {
+                    return `<a href='#/ticket/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
+                }, download: false, width: 100, field: "Edit", headerSort: false
+            });
         }
             break;
     }
@@ -15407,96 +15379,66 @@ function removeActionButtion(formid) {
 
 function NewformEntryfunctionality(formid, isEdit) {
 
-    if (formid == 2246) {
 
-        if (isEdit) {
-            $('#FRM_USER_ID').attr('disabled', true);
-        }
-        else {
-            $('label[for="FRM_USER_ID"]').hide();
-            $('#FRM_USER_ID').hide();
-            $('#FRM_USER_ID').val($('#logusername').val());
-        }
-    }
-
-    if (formid == 2244) {
-
-        if (isEdit) {
-            //$('#FRM_USER_ID').attr('disabled', true);
-        }
-        else {
-            $('div.border-AR_ADMIN_COMMENT').hide();
-            $('div.border-IS_ADMIN_APPROVED').hide();
-            $('div.border-AR_APPROVED_DATE').hide();
-            $('div.border-IS_RECOMMENDED').hide();
-            $('div.border-CLLR_ID').hide();
-            $('#AR_APPROVED_DATE').val(moment().format("YYYY-MM-DD HH:mm:ss"));
-        }
-    }
-
-    if (formid == 2238) {
-
-        if (isEdit) {
-            $('div.border-USER_PASSWORD').hide();
-            $('div.border-USER_UID').hide();
-            $('div.border-PROFILE_STATUS').hide();
-            $('div.border-ZOOM_USER_ID').hide();
-            //$('div.border-IS_EMAIL_VERIFIED').hide();
-            //$('div.border-IS_PHONE_VERIFIED').hide();
-            $('input#USER_NAME').attr("readonly",true);
-            $('input#USER_EMAIL').attr("readonly",true);
-            $('input#USER_SOURCE').attr("readonly",true);
-            $('select#USER_ROLE').attr("readonly", true);
-            if ($('a.breadcrumb-link').length > 1) {
-                var ele = $('a.breadcrumb-link')[1]
-                $(ele).attr("href", "#/admin/admin-users");
-                $(ele).html("ADMIN USERS");
-            }
-        }
-        else {
-            $('div.border-PROFILE_STATUS').hide();
-            $('div.border-ZOOM_USER_ID').hide();
-            $('div.border-USER_UID').hide();
-            $("#USER_ROLE option:contains('ADMIN')").prop('selected', true);
-            $("#USER_ROLE").attr("readonly", true);
-            $('input#USER_SOURCE').val('web').attr("readonly", true);
-            if ($('a.breadcrumb-link').length > 1) {
-                var ele = $('a.breadcrumb-link')[1]
-                $(ele).attr("href", "#/admin/admin-users");
-                $(ele).html("ADMIN USERS");
-            }
+    if (isEdit) {
+        $('[id^="btnAddRecord_tabulator"]').addClass("ms-2");
+        if ($('ul#pills-tab1 a').length > 0) {
+            $('ul#pills-tab1 a').each(function (index, el) {
+                let data_traget = $(el).attr("data-target");
+                $(el).removeAttr("data-target");
+                $(el).removeAttr("data-toggle");
+                $(el).attr("data-bs-target", data_traget);
+                $(el).attr("data-bs-toggle", "pill");
+            });
         }
     }
 
     if (formid == 208501) {
-        $('ul#pills-tab1 a').each(function (index, el) {
-            let data_traget = $(el).attr("data-target");
-            $(el).removeAttr("data-target");
-            $(el).removeAttr("data-toggle");
-            $(el).attr("data-bs-target", data_traget);
-            $(el).attr("data-bs-toggle", "pill");
+        if(isEdit){
+            let addRecordEle = $('#btnAddRecord_tabulator_Contact_Template_Items');
+            addRecordEle.attr("data-bs-toggle", "modal");
+            addRecordEle.attr("data-bs-target", "#tblItemListModal");
+            addRecordEle.attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom(208502,'Contact_Template_Items')");
+        }
+    }
+
+    if (formid == 208495) {
+        $('[data-bs-toggle="pill"]').click(function (e) {
+            //e.preventDefault();
+            //debugger;
+            //var loadurl = BASE_URL+"Template/Index/"+ $(this).attr('href')
+            //var targ = $(this).attr('data-bs-target')
+            //$.get(loadurl, function (data) {
+            //    $(targ).html(data)
+            //});
+            //$(this).tab('show')
+
+            var iframes = document.querySelectorAll("iframe");
+            for (var i = 0; i < iframes.length; i++) {
+                resizeIFrameToFitContent(iframes[i]);
+            }
 
         });
+
+        $('#Ticket_No').attr("readonly", true);
+        $('#Ticket_No').attr("disabled", true);
     }
 
 
 
     if (formid == 208491) {
+        
+        let addRecordEle = $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation');
+        addRecordEle.attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom()");
+        addRecordEle.attr("data-bs-toggle","modal");
+        addRecordEle.attr("data-bs-target","#tbltemplateModal");
 
-        $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation').attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom(208500, 'Tabulator_Contract_Quotation')")
 
         var term_el = $('.border-Terms_Condition')[0];
         $('#Contract_Ref').attr("readonly", true);
         $('#Contract_Ref').attr("disabled", true);
+        
 
-        $('ul#pills-tab1 a').each(function (index, el) {
-            let data_traget = $(el).attr("data-target");
-            $(el).removeAttr("data-target");
-            $(el).removeAttr("data-toggle");
-            $(el).attr("data-bs-target", data_traget);
-            $(el).attr("data-bs-toggle", "pill");
-
-        });
         //Basic info
         $($('ul#pills-tab1 li')[0]).find("a").html("Basic info");
         var element = $('ul#pills-tab1 li')[1];
@@ -15534,6 +15476,7 @@ function NewformEntryfunctionality(formid, isEdit) {
 
         $('#pills-tabContent').append(newTabContent);
         $('#pills-tabContent').append(newTabContent2);
+        $("#" + newTabContent.id).append(`<div class="form-group"><button type="button" data-bs-target="#tblTermsConditionModal" data-bs-toggle="modal" onclick="angular.element(this).scope().showTermsTemplist()" class="btn btn-outline-primary">Select from template</button></div>`);
         $("#" + newTabContent.id).append(clone_term_el);
 
 
@@ -15551,14 +15494,94 @@ function NewformEntryfunctionality(formid, isEdit) {
 
         $('div[id^=mceu_]').show();
 
+
+        //window["tabulators"]['formGeneratorTabulatorTabulator_Contract_Quotation'].groupBy = "Work_Item_Group";
+
     }
 
     if (formid == 208500) {
         $('.border-Contract_Id').hide();
         $('#Contract_Id').val(getParameterByName('refValue'));
+    }
+
+    if (formid == 208502) {
+        $('.border-Quotation_Temp_Id').hide();
+        $('#Quotation_Temp_Id').val(getParameterByName('refValue'));
+    }
+
+
+    if (formid == 208504) {
+
+        tinymce.remove();
+        tinymce.init({
+            selector: '#Terms_And_Condition_Temp', height: 300, menubar: 'file edit view format table tools', plugins: ['advlist autolink lists link image charmap print preview anchor textcolor', 'searchreplace visualblocks code fullscreen', 'insertdatetime media table contextmenu paste code help'], toolbar: 'undo redo |  styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | table | forecolor backcolor', relative_urls: false,
+            remove_script_host: false,
+            convert_urls: true,
+            image_title: true,
+            image_advtab: true,
+            file_picker_types: 'image',
+            media_alt_source: false,
+            media_url_resolver: function (data, resolve) {
+                if (data.url.indexOf('YOUR_SPECIAL_VIDEO_URL') === -1) {
+                    var embedHtml = "<iframe src=' + data.url + ' width='400' height='400'class='uploadVideo'></iframe>";
+                    resolve({ html: embedHtml });
+                } else { resolve({ html: '' }); }
+            },
+            table_default_attributes: { border: 1, cellpadding: 4, },
+            table_default_styles: { borderCollapse: 'collapse', borderStyle: 'solid', },
+            file_picker_callback: function (cb, value, meta) {
+                var input = document.createElement('input');
+                input.setAttribute('type', 'file');
+                if (meta.filetype == 'media') {
+                    input.setAttribute('accept', 'video/*');
+                }
+                if (meta.filetype == 'image') { input.setAttribute('accept', 'image'); }
+                input.onchange = function () {
+                    var file = this.files[0]; var id = Math.round(Date.now() / 1000); var reader = new FileReader();
+                    reader.onload = function () {
+                        var base64 = reader.result.split(',')[1];
+                        $.ajax({
+                            url: BASE_URL + '/TinymceImgUpload.ashx',
+                            type: 'POST',
+                            data: { id: id, image64: base64, type: meta.filetype, folder: 'forms' },
+                            success: function (data) {
+                                data = $.parseJSON(data);
+                                if (data.code == '1') {
+                                    if (meta.filetype == 'image') {
+                                        cb(data.url, { alt: '', title: id + '.jpg' });
+                                    }
+                                    if (meta.filetype == 'media') {
+                                        cb(data.url, { source2: 'alt.ogg', poster: 'image.jpg' });
+                                    }
+                                } else {
+                                    alert(data.msg);
+                                }
+                            },
+                            error: function (error) { }
+                        })
+                    };
+                    reader.readAsDataURL(file);
+                }; input.click();
+            }
+        });
 
 
     }
+
+
+    if (formid == 208506 || formid == 208508) {
+
+        if (!isEdit) {
+
+            var cname = getParameterByName('cname');
+            var value = getParameterByName('value');
+            var ele = $('#' + cname);
+            ele.val(value);
+            ele.attr("disabled", false);
+            ele.find('option:not([value="' + value + '"])').attr("disabled", true);
+        }
+    }
+
 }
 function getParameterByName(name, url = window.location.href) {
     name = name.replace(/[\[\]]/g, '\\$&');
@@ -15575,17 +15598,32 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
     if (formid == 208491) {
         return "ContractFormEntry";
     }
+    if (formid == 208495) {
+        return "TicketFormEntry";
+    }
     return "GeneratedFormData";
 }
 
-function AfterSubmitSuccess(formid, isEdit,response,$state) {
+function AfterSubmitSuccess(formid, isEdit, response, $state) {
 
-    if (formid == 208491) {
+    if (formid == 208491 || formid == 208501 || formid == 208495 || formid == 208506 || formid == 208508) {
 
         if (isEdit) {
             location.reload();
         } else {
-            $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup:"1" });
+            if (formid == 208491) {
+                $state.go("contractedit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
+            } else if (formid == 208501) {
+                $state.go("itemtemplatesedit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
+            } else if (formid == 208495) {
+                $state.go("ticketedit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
+            }
+            else if (formid == 208506 || formid == 208508) {
+                $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
+            }
+            else {
+                location.reload();
+            }
         }
 
     } else {
@@ -15595,3 +15633,9 @@ function AfterSubmitSuccess(formid, isEdit,response,$state) {
 
 }
 
+function groupbyTabulator(formid, tabulatorId) {
+    if (formid == "208491") {
+        window["tabulators"][tabulatorId].setGroupBy("Work_Item_Group");
+    }
+
+}

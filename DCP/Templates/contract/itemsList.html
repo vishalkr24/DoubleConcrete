@@ -1,0 +1,28 @@
+﻿<div class="modal fade" id="tblItemListModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="tblTermsConditionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tblTermsConditionModalLabel">Item List</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="tabulator-section">
+                    <div class="form-builder-loader text-center">
+                        <div class="loader">
+                            <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                            <div>
+                                {{translation.Loading_Form_Tabulator}}...
+                            </div>
+                        </div>
+                    </div>
+                    <div id="form-item_list"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" ng-click="AddRow()">Add</button>
+            </div>
+        </div>
+    </div>
+</div>
