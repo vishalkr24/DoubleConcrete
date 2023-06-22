@@ -55,16 +55,14 @@
                     }
                 });
             }
-            ////////////
-            //if page load on QR check=anonymous   request   if ( request==QR req  && login details not exists)      //password protection will be disable in case of QR request.
-            ///////////
+           
 
             if (angular.isDefined(qrString.check)) {
                 isExists = true;
             }
             if (angular.isDefined(qrString.check) && !angular.isDefined($scope.userDetail.Id)) {
                 isExists = true;
-                isAnonymous(qrString);
+                
             }
             else if (!angular.isDefined(qrString.check) && formPassword != null && formPassword != '' && isExists == false) {
                 $scope.promptProtectedPassword(formPassword, formsObj, formID, mainService.getBaseUrl());
@@ -80,7 +78,6 @@
         $scope.promptProtectedPassword = function (formPassword, formString, formID, baseUrl) {
             bootbox.dialog({
                 onEscape: function () {
-                    // alert(baseUrl + "#/forms");
                     var url = (document.referrer !== "") ? document.referrer : baseUrl + "#/forms";
                     window.location.href = url;
                 },
@@ -117,145 +114,7 @@
             return result;
         };
 
-        var isAnonymous = function (searchVal) {           
-            var signUpString = "signUp";
-            // var signUp = window.location.href + '?quickReg=signUp'
-            if (searchVal.check == "anonymous") {
-                $scope.QRstring = true;
-                bootbox.dialog({
-                    message: "<p>Do you want to join geligulu or stay at anonymous ?</p>",
-                    buttons: {
-                        join: {
-                            label: "Join Geligulu",
-                            className: 'btn-danger',
-                            callback: function () {
-                                bootbox.dialog({
-                                    title: "Quick signup",
-                                    message:
-                                        '<div class="card panel-default">' +
-                                        '<div class="row">' +
-                                        '<div class="col-sm-12">' +
-                                        '<form id="quickSignUp" >' +
-                                        '<div class="col-sm-12 form-group row">' +
-                                        '<div class="col-sm-6">' +
-                                        '<label class="col-form-label">User Name</label></div>' +
-                                        '<div class="col-sm-6">' +
-                                        // '<input type="hidden" name="return_url" value="' + window.location.href.split("?")[0] + '" />' +
-                                        '<input type="text" class="form-control" id="username" placeholder="Please enter user name" name="username" required="required" >' +
-                                        '</div>' +
-                                        '</div>' +
-                                        '<div class="col-sm-12 form-group row">' +
-                                        '<div class="col-sm-4"></div>' +
-                                        '<div class="col-sm-6">' +
-                                        '<span id="errormsg_name"></span></div></div>' +
-                                        '<div class="col-sm-12 form-group row">' +
-                                        '<div class="col-sm-6">' +
-                                        '<label class="col-form-label">Password</label></div>' +
-                                        '<div class="col-sm-6">' +
-                                        '<input type="password" maxlength="100" id="password" minlength="6" required="required" class="form-control" placeholder="Enter Password" autocomplete="off" name="password" >' +
-                                        '</div>' +
-                                        '</div>' +
-                                        '<div class="col-sm-12 form-group row">' +
-                                        '<div class="col-sm-6">' +
-                                        '<label class="col-form-label">Confirm Password</label></div>' +
-                                        '<div class="col-sm-6">' +
-                                        '<input type="password" maxlength="100" minlength="6" required="required" class="form-control" placeholder="Enter Confirm Password" autocomplete="off" name="re-password"  id="re-password">' +
-                                        '</div>' +
-                                        '</div>' +
-                                        '<button class="btn btn-primary" type="button" id="signUp" onclick="quickSignUp(this.id)" id="save_link">Sign Up</button>&nbsp;' +
-                                        //'<button class="btn btn-default" data-dismiss="modal">Cancel</button>'+
-                                        '</form></div></div></div>',
-                                    closeButton: false
-                                })
-                            }
-                        },
-                        anonymous: {
-                            label: "Stay Anonymous",
-                            className: 'btn-warning',
-                            callback: function () {
-                                var csrf_token = getRandom(10);  // document.getElementById('csrf_token').innerHTML;
-                                var random_name = getRandom(5); //"{{substr(md5(microtime()),rand(0,26),6)}}";
-                                var f = document.createElement("form");
-                                // f.setAttribute('method', "get");
-                                f.setAttribute('id', "redirect_form");
-                                f.setAttribute('class', "hidden");
-                                //  f.setAttribute('action', window.location.href+'?quickReg=anonymous');
-                                //for hidden token
-                                var a = document.createElement("input");
-                                a.setAttribute('type', "hidden");
-                                a.setAttribute('name', "_token");
-                                a.setAttribute('value', csrf_token);
-                                var b = document.createElement("input");
-                                b.setAttribute('type', "text");
-                                b.setAttribute('name', "name");
-                                b.setAttribute('id', "txtAnonymousUserId");
-                                b.setAttribute('value', random_name);
-                                var c = document.createElement("input");
-                                c.setAttribute('type', "text");
-                                c.setAttribute('name', "password");
-                                c.setAttribute('id', "txtAnonymousPassword");
-                                c.setAttribute('value', '123456');
-                                //var d = document.createElement("input");
-                                //d.setAttribute('type', "text");
-                                //d.setAttribute('name', "return_url");
-                                //d.setAttribute('value', window.location.href.split("?")[0]);
-                                var e = document.createElement("input");
-                                e.setAttribute('type', "text");
-                                e.setAttribute('name', "type");
-                                e.setAttribute('value', 'anonymous');
-                                f.appendChild(a); f.appendChild(b); f.appendChild(c);// f.appendChild(d);
-                                f.appendChild(e);
-                                document.body.appendChild(f);
-                                //console.log(f);
-                                quickSignUp('anonymous');
-                                // f.submit();
-                                //return false;
-                            }
-                        },
-                        ok: {
-                            label: "Login",
-                            className: 'btn-info',
-                            callback: function () {
-                                //window.open("{{url('auth/login')}}","_self");
-                                bootbox.dialog({
-                                    title: "Quick login",
-                                    message:
-                                        '<div class="card panel-default">' +
-                                        '<div class="row">' +
-                                        '<div class="col-sm-12">' +
-                                        '<form id="quickLogin1" >' +
-                                        '<div class="col-sm-12 form-group row ">' +
-                                        '<div class="col-sm-6">' +
-                                        '<label class="col-form-label">User Name / Email</label></div>' +
-                                        '<div class="col-sm-6">' +
-                                        // '<input type="hidden" name="return_url" value="' + window.location.href.split("?")[0] + '" />' +
-                                        '<input type="text" class="form-control" id="loginUserName" placeholder="Please enter user name" name="email" required="required" >' +
-                                        '</div>' +
-                                        '</div>' +
-                                        '<div class="col-sm-12 form-group row">' +
-                                        '<div class="col-sm-4"></div>' +
-                                        '<div class="col-sm-6">' +
-                                        '<span id="errormsg_name"></span></div></div>' +
-                                        '<div class="col-sm-12 form-group row">' +
-                                        '<div class="col-sm-6">' +
-                                        '<label class="col-form-label">Password</label></div>' +
-                                        '<div class="col-sm-6">' +
-                                        '<input type="password" maxlength="100" minlength="6" id="loginPassword" required="required" class="form-control" placeholder="Enter Password" autocomplete="off" name="password" >' +
-                                        '</div>' +
-                                        '</div>' +
-                                        '<button class="btn btn-primary" type="button" onclick="quickLogin()" id="save_link1">Log In</button>&nbsp;' +
-                                        //'<button class="btn btn-default" data-dismiss="modal">Cancel</button>'+
-                                        '</form></div></div></div>',
-                                    closeButton: false
-                                })
-                            }
-                        }
-                    },
-                    closeButton: false
-                });
-            }
-
-        };
+        
 
         var multilFiles = function (cell, formatterParams) {
             var temp = !DataService.isEmpty(cell.getValue()) ? cell.getValue() : "";
@@ -266,7 +125,7 @@
             else
                 return arrowImage(cell, formatterParams);
         };
-        function getAllFiles1(formData, fieldNameParam) {
+        function getAllFiles(formData, fieldNameParam) {
             $rootScope.$emit("ShowLoading");
             $('#galleryModal .modal-body').html('');
             var param = {};
@@ -1561,196 +1420,8 @@
                     console.log("some error occured." + err);
                 });
         };
-        $scope.navigateButtonFunc = function (type, controlId) {
-            var currentTab = 0;
-
-            // alert(type);
-            var activate = false,
-                tabLinks = $('.nav nav-tabs li'),
-                tabContent = $('div.tab-content');
-
-            var ulList = $(".tab-nav-bar li");
-            currentTab = ulList.parent().children('.active').index();
-            _.each(ulList, function (item) {
-                if (item.className.contains("_page" + controlId)) {
-                    ulList.removeClass("active")
-                    item.className += " active";
-                    return true;
-                }
-            });
-            if (type == "next" || type == "previous") {
-                ulList.removeClass("active");
-                tabContent.children("div").removeClass("in active");
-            } else {
-
-            }
-            // tabContent.children("div").removeClass("active in");
-            setTimeout(function () {
-
-                if (type == "next") {
-                    var tabs = ulList;
-                    var c = ulList.length;
-
-                    currentTab = currentTab == (c - 1) ? currentTab : (currentTab + 1);
-                    //tabs.tabs('select', currentTab);
-                    //tabLinks.eq(currentTab).trigger('click')
-                    //ulList.eq(currentTab).addClass("active");
-                    ulList.eq(currentTab).children().click();
-                    ulList.eq(currentTab).addClass("active");
-                    tabContent.children("div").eq(currentTab).addClass("in active");
-                    $("input.previous").show();
-                    if (currentTab == (c - 1)) {
-                        $("input." + type).hide();
-                    } else {
-                        $("input." + type).show();
-                    }
-                }
-                else if (type == "previous") {
-                    var tabs = ulList;
-                    var c = ulList.length;
-                    currentTab = currentTab == 0 ? currentTab : (currentTab - 1);
-                    // ulList.eq(currentTab).addClass("active");
-                    ulList.eq(currentTab).children().click();
-                    ulList.eq(currentTab).addClass("active");
-                    tabContent.children("div").eq(currentTab).addClass("in active");
-                    if (currentTab == 0) {
-                        $("input.next").show();
-                        $("input." + type).hide();
-                    }
-                    if (currentTab < (c - 1) && currentTab != 0) {
-                        $("input.next").show();
-                    }
-                }
-                else if (type == "default") {
-                    currentTab = ulList.parent().children('.active').index();
-                    if (currentTab == ulList.length - 1) {
-                        $("input.previous").show();
-                        $("input.next").hide();
-                    } else if (currentTab == 0) {
-                        $("input.previous").hide();
-                        $("input.next").show();
-                    } else {
-                        $("input.previous").show();
-                        $("input.next").show();
-                    }
-                }
-
-
-            }, 150);
-            $rootScope.safeApply();
-        };
-        $scope.isSubscription = function (formIdParam, checkType) {
-            // get subscription form's entry. and check if apply for subscription.
-            if (angular.isDefined(formIdParam)) {
-                var param = {};
-                param.action = 26;
-
-                param.formId = formIdParam;
-                param.userid = $scope.userDetail.Id;
-                var returnObj = false;
-
-
-                mainService.manageSubscription("ManageSubscription", param)
-                    .then(function (response) {
-                        var data = response.data.data;
-                        if (typeof data === "undefined") {
-                            returnObj = false;
-                            $scope.subscription.isAllowToLoad = false;
-
-                            return returnObj;
-                        }
-                        else {
-                            if (data.length > 0) {
-                                var fieldTocheck = data[0].columnToCheck;
-                                if (fieldTocheck == 2) {
-
-                                    returnObj = true;
-                                    $scope.subscription.isAllowToLoad = true;
-                                    return returnObj;
-                                }
-                                else {
-
-                                    returnObj = false;
-                                    $scope.subscription.isAllowToLoad = false;
-
-                                    $scope.popUpIfNotApproved();
-                                    return returnObj;
-
-                                }
-
-
-                            }
-                            else {
-                                returnObj = false;
-                                $scope.popUpIfNotReq(response.data.subscriptionId);
-                                return returnObj;
-
-                            }
-                        }
-                        //console.log(data);
-
-
-                    }, function (err) {
-
-                        $rootScope.$emit("HideLoading");
-                        //window["subscriptionData"] = null;
-                        console.log("some error occured." + err);
-                        return false;
-                    });
-            }
-            else
-                return false;
-
-            // console.log('returnObj is' + returnObj);
-
-        };
-        $scope.popUpIfNotApproved = function () {
-            $('#tabs').hide();
-            swal({
-                title: '',
-                text: "Request is pending to approve",
-                type: 'warning',
-                showCancelButton: false,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'OK',
-                cancelButtonText: 'No'
-            }).then(function (isConfirm) {
-                var url = mainService.getBaseUrl() + "#/application/edit/" + $scope.importFormSettings.applicationId + "";
-                window.location.href = url;
-            });
-
-        };
-        $scope.popUpIfNotReq = function (formIdParam) {
-            $('#tabs').hide();
-            swal({
-                title: '',
-                text: "Subscribe this form",
-                type: 'warning',
-                showCancelButton: true,
-
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Subscribe',
-                cancelButtonText: 'Cancel'
-            }).then(function (isConfirm) {
-                if (isConfirm.dismiss == "cancel") {
-                    // alert('canceled');
-                    //$scope.formDetailsDataInfo.formId
-                    //console.log($scope.importFormSettings.applicationId);
-                    var url = mainService.getBaseUrl() + "#/application/edit/" + $scope.importFormSettings.applicationId + "";
-                    window.location.href = url;
-                }
-                else {
-                    //console.log(isConfirm);
-
-                    var url = mainService.getBaseUrl() + "#/form/saveEntry/" + formIdParam + "?popup=1";
-                    window.location.href = url;
-                }
-            }
-            );
-
-        };
+     
+       
         $scope.ExcecuteMacro = function (m_nm) {
             $scope.macro_nm = m_nm;
             updateExcel(true);
@@ -1767,32 +1438,10 @@
                 .then(function (response) {
 
                     if (response.data != null && angular.isDefined(response.data)) {
-                        var frmDataCheck = response.data;
-                        //console.log(frmDataCheck[0].fields, "frmDataCheck");
-                        if (frmDataCheck.PlanExpired == 1) {
-                            //notifierService.notifySweetAlertMessage('warning', 'Subscription Plan', frmDataCheck.Message);
-                            if (frmDataCheck.GracePeriodActive == 0) {
-                                $rootScope.$emit("HideLoading");
-                                notifierService.notifySweetAlertMessageForRole('warning', 'Subscription Plan', frmDataCheck.Message, 'topic');
-                                return false;
-                            }
-                            else if (frmDataCheck.GracePeriodActive == 2) {
-                                $rootScope.$emit("HideLoading");
-                                notifierService.notifySweetAlertMessageForRole('warning', 'Subscription Plan', "Retention Period is over, kindly re-subscribe to perform entry", 'topic');
-                                return false;
-                            }
-
-
-                        }
 
                         var formdata = response.data[0];
                         $scope.formDetailsDataInfo = response.data[0];
-                        if ($scope.isEdit == false && formdata.PlanExpired == 1 && formdata.GracePeriodActive == 1) {
-                            $rootScope.$emit("HideLoading");
-                            notifierService.notifySweetAlertMessageForRole('warning', 'Subscription Plan', "Retention Period is active, form entries not allowed", 'topic');
-
-                            return false;
-                        }
+                       
                         if (formdata.res == 5001) {
                             $rootScope.$emit("HideLoading");
                             notifierService.notifySweetAlertMessageForRole('warning', 'Form Access Rights', "You do not have the access right to this page. You will proceed to Home page", 'Home');
@@ -1810,26 +1459,7 @@
                                 ary = Object.values(obj)[0];
                             }
                         }
-                        //console.log('converted array', ary, 'str', str1);
-                        var checkcontrol = ary.filter(x => x.type == "PayPal");
-                        $scope.PPControl = false;
-                        for (var i = 0; i < ary.length; i++) {
-                            if (ary[i].type === "PayPal") {
-                                $scope.PPControl = true;
-                                $rootScope.amount = ary[i].amount;
-                                $rootScope.paypal_id = ary[i].PAYPAL_ID;
-                                $rootScope.paypal_currency = ary[i].PAYPAL_CURRENCY;
-                                //console.log('amt:', $rootScope.amount, $scope.PPControl);
-
-                            }
-                        }
-                        //if (checkcontrol.length > 0) {
-                        //    console.log('$scope.PPControl', checkcontrol.length);
-                        //    //$scope.amount = JSON.parse(Object.values(obj)[0]).filter(x => x.type == "amount").val
-
-
-                        //}
-                        //var checkMapcontrol = JSON.parse(Object.values(obj)[0]).filter(x => x.type == "map");
+                       
                         $scope.mapControl = false;
                         for (var i = 0; i < ary.length; i++) {
                             if (ary[i].type === "map") {
@@ -1837,16 +1467,12 @@
                             }
                         }
                         if (!DataService.isEmpty(response.data[0].macroList)) {
-                            console.log(response.data[0].macroList, 'macros')
                             $scope.macros = (response.data[0].macroList).split(',');
                         }
 
                         if (response.data.length > 0) {
-
-
                             $scope.importFormSettings = response.data[0];
                             $scope.IsFreePlan = $scope.importFormSettings.IsFreePlan;
-                            //console.log($scope.importFormSettings.IsFreePlan, 'IsFreePlan')
                             if ($scope.defaultSelected) {
                                 defaultSelectedControl();
                             }
@@ -1882,25 +1508,16 @@
 
                             }
                             if ($scope.importFormSettings.res == 1 || $scope.isEdit == true) {
-                                //console.log('imprrsasd');
-                                //console.log($scope.importFormSettings);
-
-
                                 var frmData = response.data[0];
-                                //console.log(frmData, "FormData");
                                 var qrString = $location.search();
                                 $scope.QRstring = false;
                                 // if form type !=open
                                 if (angular.isDefined(qrString.check) && frmData.formType !== 3) {
-                                    //clear the login storage .. and redirect to login page .
-                                    //localStorage.removeItem('detail');
-                                    //alert("not an open form.");
-                                    //$state.go("login", { reload: true, inherit: false });
+                                    
                                     $scope.QRstring = true;
                                     setTimeout(function () {
                                         bootbox.hideAll();
                                     }, 500);
-                                    //localStorage.setItem("absURL", "");
                                     var userlog = localStorage.getItem("detail");
                                     swal({
                                         text: 'Not an open form!',
@@ -1929,7 +1546,6 @@
                                 var isSubscriptionVarified = true;
                                 var subscriptionFormID = frmData.subscriptionFormID;
                                 if (angular.isDefined(subscriptionFormID)) {
-                                    //alert(subscriptionFormID);
                                     if (subscriptionFormID != 0) {
                                         setTimeout(function () {
                                             isSubscriptionVarified = $scope.isSubscription($scope.importFormSettings.formId, "checkIfRequested");
@@ -1941,7 +1557,6 @@
 
                                     if (isSubscriptionVarified) {
                                         $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
-                                        console.log($scope.importFormSettings,"form settings");
                                         var temp = [];
                                         temp.push({});
 
@@ -2135,8 +1750,7 @@
                     angular.forEach(tempDataForEdit, function (item, key) {
 
                         var controlExists = _.findWhere($scope.formFieldsAll, { "name": key });
-                        if (!DataService.isEmpty(controlExists)) {
-                            //console.log('controlExists 19301');
+                        if (!DataService.isEmpty(controlExists)) {                           
                             if (controlExists.type == "checkbox-group") {
                                 isCheckBoxGroup = true;
                                 if (item != null && item.length > 0) {
@@ -2166,7 +1780,7 @@
 
                             }
                             else if (controlExists.type == "map") {
-                                //console.log(key, item, 'Hi i am map control')
+                               
                                 $("#customFormNew :input[name=" + key + "]").val(item)
                                 if (item != null && item.length > 0) {
 
@@ -2830,6 +2444,7 @@
             }
         }
         $scope.bindFields = function () {
+            debugger;
             angular.forEach($scope.formFields, function (pageData, pageKey) {
                 angular.forEach(pageData, function (item, key) {
                     item.controlHtml = "";
@@ -4476,7 +4091,7 @@
                                 finalArray.push({
                                     title: item.title, formatter: multilFiles, headerSort: false, columnType: type, align: "center", field: item.field, align: "left", cellClick: function (e, cell) {
 
-                                        getAllFiles1(cell.getValue(), cell.getField()); console.log('cell-clicked')
+                                        getAllFiles(cell.getValue(), cell.getField()); console.log('cell-clicked')
                                     }
                                 });
                             }
@@ -4765,7 +4380,6 @@
                 
                 mainService.getReferralFormFieldsAndData("getReferralFormFieldsAndData", param)
                     .then(function (response) {
-                        //console.log(response);
                         $scope.allReferrenceData1 = response.data;
                         $scope.tabList = _.without($scope.allReferrenceData1.tablist, _.findWhere($scope.allReferrenceData1.tablist, { value: "0" }));
                         if (!DataService.isEmpty($scope.allReferrenceData1.formDataHeaders)) {
@@ -4773,9 +4387,6 @@
                             $scope.allReferrenceData.groupColumns.name = firstName.field;
                         }
                         $scope.formDataTabulatorTempWithoutGroupBy1 = $scope.allReferrenceData1.formDataListNew;
-                        //console.log($scope.formDataTabulatorTempWithoutGroupBy1, 'allReferrenceData')
-                        //console.log($scope.allReferrenceData1.formDataHeaders, 'Header')
-
                         $("#addTransactionRecordTabulatorModal input[name=formID]").val(param.formId);
                         //if ($scope.formDataTabulatorTempWithoutGroupBy.length > 0)
                         // $("#addTransactionRecordTabulatorModal input[name=formID]").val($scope.formDataTabulatorTempWithoutGroupBy[0].formId);
@@ -4785,13 +4396,11 @@
                         var rows = window["popupTabulatorTransaction"].getRows();
                         var fieldName = $('#form-tableTransaction').find('.tabulator-headers').children('.tabulator-col:visible').eq(0).attr('tabulator-field');
                         _.each(rows, function (row) {
-                            // console.log(row.getData(), 'itm')
+                          
                             var obj = row.getData();
                             var temp = {};
                             temp.Id = obj["Id"];
                             temp.value = obj[fieldName];
-
-                            // $scope.whitelist.push(temp);
                         });
 
                         $("input[name='modal-one-to-many']").val("1");
@@ -4829,7 +4438,6 @@
         };
 
         $scope.entryPage = function (formId, isEdit, formGroupKey, fieldName, isTab, isLocally, tabularId, extraParam) {
-            var reference_form = "2196";
             var params = windowParams();
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
@@ -5296,7 +4904,7 @@
                             if (type == "file" && item.multiple == true) {
                                 finalArray.push({
                                     title: item.label, visible: true, formatter: multilFiles, width: 200, headerFilter: false, headerSort: false, align: "center", field: item.name, align: "left", cellClick: function (e, cell) {
-                                        getAllFiles1(cell.getValue(), cell.getField()); console.log('cell-clicked')
+                                        getAllFiles(cell.getValue(), cell.getField()); console.log('cell-clicked')
                                     }
                                 });
                             }
@@ -7263,75 +6871,7 @@
                         });
                 }, 450);
             }
-            //modal.find('.modal-body').block({ message: '<img src="' + loader + '" />', css: { position: 'relative', width: '100%' } });
-            //if(form_id != lastFormId){
-            //$.getJSON("dddddd/create-form-tabulator-tabs/" + form_id, function (data) {
-            //    var hideColumn = "";
-            //    if (modal.find('#tabs').tabs("instance")) {
-            //        modal.find('#tabs').tabs("destroy");
-            //    }
-
-            //    //if (data.template !== "") {
-            //    //    hideColumn = data.column;
-            //    //    $.each(data.fields, function (key, value) {
-            //    //        $("#form-table").tabulator("removeFilter", hideColumn, '=', value);
-            //    //    });
-
-            //    //    modal.find('#tabs')
-            //    //        .html(data.template)
-            //    //        .tabs({
-            //    //            create: function (event, ui) {
-            //    //                $("#form-table").tabulator("addFilter", hideColumn, '=', ui.tab.data('value'));
-            //    //            },
-            //    //            activate: function (event, ui) {
-            //    //                //$("#form-table").tabulator("setData","{{ url('formDataList') }}/" + form_id);
-            //    //                $("#form-table").tabulator("removeFilter", hideColumn, '=', ui.oldTab.data('value'));
-            //    //                $("#form-table").tabulator("addFilter", hideColumn, '=', ui.newTab.data('value'));
-            //    //            }
-            //    //        });
-            //    //}
-            //});
-            //$.getJSON("dddd/create-form-tabulator/" + form_id, function (data) {
-            //    //modal.find('.modal-body').unblock();
-            //    modal.find('.modal-title').text(data.formTitle);
-            //    //$("#form-table").tabulator("setHeight", "450px");
-
-            //    $.each(data.formDataHeaders, function (index, column) {
-            //        if (data.formDataHeaders[index]['columnType'] === 'file') {
-            //            data.formDataHeaders[index]['formatter'] = imageFormatter;
-            //        }
-            //    });
-            //    $("#form-table").tabulator("setColumns", data.formDataHeaders) //overwrite existing columns with new columns definition array
-            //    //$("#form-table").tabulator("hideColumn", hideColumn);
-            //    //$("#form-table").tabulator("setData", "tempURLlink/form-generator/public/formDataList/" + form_id + "/popup");
-            //    $formIdField.val(form_id);
-            //    // Set filters
-            //    var userRole = data.userRole, recordFilters = data.recordFilters;
-            //    //if (userRole == 0) {
-            //    //    $.each(recordFilters, function (key, value) {
-            //    //        if (typeof (value['filter-type']) !== 'undefined') {
-            //    //            if (value['filter-type'] !== '' && value['value'] !== '') {
-            //    //                //console.log(key, value);
-            //    //                if (value['filter-type'] == "between") {
-            //    //                    $("#form-records").tabulator("addFilter", betweenFilter, [key, value['value'], value['second']]);
-            //    //                } else if (value['filter-type'] == "between_today_and_date" || value['filter-type'] == "between_date_and_today") {
-            //    //                    $("#form-records").tabulator("addFilter", betweenDateFilter, [key, value['filter-type'], "<?php echo date('Y-m-d'); ?>", value['value']]);
-            //    //                } else {
-            //    //                    $("#form-records").tabulator("addFilter", key, value['filter-type'], value['value']);
-            //    //                }
-            //    //            } else if (value['filter-type'] == "before_today" || value['filter-type'] == "after_today") {
-            //    //                $("#form-records").tabulator("addFilter", todayFilter, [key, value['filter-type'], "<?php echo date('Y-m-d'); ?>"]);
-            //    //            }
-            //    //        } else {
-            //    //            $("#form-records").tabulator("addFilter", radioFilter, [key, value]);
-            //    //        }
-            //    //    });
-            //    //}
-            //});
-            //}else{
-            //$("#form-table").tabulator("setData","{{ url('formDataList') }}/" + form_id);
-            //}
-            //modal.find('.modal-body input').val(recipient)
+            
         });
 
         function bindTColumnHeader(formDetails, isExpend, isEdit) {
@@ -7339,8 +6879,6 @@
             var isTabulator = {};
             angular.forEach(formDetails, function (item, pageKey) {
                 var type = item.columnType;
-                // angular.forEach(pageData, function (item, key) {
-                /// var type = _.find(item, function (itemitem, keykey) { return keykey == "type" });
                 if (type == "radio-group" || type == "textarea" || type == "text-with-input" || type == "number" || type == "text" || type == "file" || type == "date"
                     || type == "autocomplete" || type == "checkbox-group" || type == "select") {
                     if (type == "file") {
@@ -7348,7 +6886,7 @@
                             finalArray.push({
                                 title: item.title, columnType: type, formatter: multilFiles, headerSort: false, align: "center", field: item.field, align: "left", cellClick: function (e, cell) {
 
-                                    getAllFiles1(cell.getValue(), cell.getField()); console.log('cell-clicked')
+                                    getAllFiles(cell.getValue(), cell.getField()); console.log('cell-clicked')
                                 }
                             });
                         }
@@ -7430,12 +6968,12 @@
 
                             }
                             else if (linkMode == '2') {
-                                // alert('mode is 2');
+                                
                                 window.open(url, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,width=1000,height=1000");
 
                             }
                         }
-                        console.log(data, 'data');
+                        
                     }, function (err) {
                         $rootScope.$emit("HideLoading");
                         console.log("some error occured." + err);
@@ -7494,9 +7032,8 @@
                 $scope.selectedLanguage = 'en';
             }
 
-
             translationService.getTranslation($scope, $scope.selectedLanguage);
-            //$scope.ApplyMultilingualText();
+            
         };
 
         $scope.init();

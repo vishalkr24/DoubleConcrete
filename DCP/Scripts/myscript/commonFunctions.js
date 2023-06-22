@@ -15480,6 +15480,18 @@ function NewformEntryfunctionality(formid, isEdit) {
     }
 
 
+    if (formid == 208495) {
+        $('ul#pills-tab1 a').each(function (index, el) {
+            let data_traget = $(el).attr("data-target");
+            $(el).removeAttr("data-target");
+            $(el).removeAttr("data-toggle");
+            $(el).attr("data-bs-target", data_traget);
+            $(el).attr("data-bs-toggle", "pill");
+
+        });
+    }
+
+
 
     if (formid == 208491) {
 

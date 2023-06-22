@@ -49,92 +49,8 @@
         var ASSET_URL = "@baseUrl", BASE_URL = "@baseUrl";
         var API_URL = "@webapibaseurl";
     </script>
-    <script>
-        window.hs_config = { "autopath": "@@autopath", "deleteLine": "hs-builder:delete", "deleteLine:build": "hs-builder:build-delete", "deleteLine:dist": "hs-builder:dist-delete", "previewMode": false, "startPath": "/index.html", "vars": { "themeFont": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap", "version": "?v=1.0" }, "layoutBuilder": { "extend": { "switcherSupport": true }, "header": { "layoutMode": "default", "containerMode": "container-fluid" }, "sidebarLayout": "default" }, "themeAppearance": { "layoutSkin": "default", "sidebarSkin": "default", "styles": { "colors": { "primary": "#377dff", "transparent": "transparent", "white": "#fff", "dark": "132144", "gray": { "100": "#f9fafc", "900": "#1e2022" } }, "font": "Inter" } }, "languageDirection": { "lang": "en" }, "skipFilesFromBundle": { "dist": ["/Content/assets/js/hs.theme-appearance.js", "/Content/assets/js/hs.theme-appearance-charts.js", "/Content/assets/js/demo.js"], "build": ["/Content/assets/css/theme.css", "/Content/assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js", "/Content/assets/js/demo.js", "/Content/assets/css/theme-dark.html", "/Content/assets/css/docs.css", "/Content/assets/vendor/icon-set/style.html", "/Content/assets/js/hs.theme-appearance.js", "/Content/assets/js/hs.theme-appearance-charts.js", "node_modules/chartjs-plugin-datalabels/dist/chartjs-plugin-datalabels.min.html", "/Content/assets/js/demo.js"] }, "minifyCSSFiles": ["/Content/assets/css/theme.css", "/Content/assets/css/theme-dark.css"], "copyDependencies": { "dist": { "*/Content/assets/js/theme-custom.js": "" }, "build": { "*/Content/assets/js/theme-custom.js": "", "node_modules/bootstrap-icons/font/*fonts/**": "/Content/assets/css" } }, "buildFolder": "", "replacePathsToCDN": {}, "directoryNames": { "src": "./src", "dist": "./dist", "build": "./build" }, "fileNames": { "dist": { "js": "theme.min.js", "css": "theme.min.css" }, "build": { "css": "theme.min.css", "js": "theme.min.js", "vendorCSS": "vendor.min.css", "vendorJS": "vendor.min.js" } }, "fileTypes": "jpg|png|svg|mp4|webm|ogv|json" }
-        window.hs_config.gulpRGBA = (p1) => {
-            const options = p1.split(',')
-            const hex = options[0].toString()
-            const transparent = options[1].toString()
+    
 
-            var c;
-            if (/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)) {
-                c = hex.substring(1).split('');
-                if (c.length == 3) {
-                    c = [c[0], c[0], c[1], c[1], c[2], c[2]];
-                }
-                c = '0x' + c.join('');
-                return 'rgba(' + [(c >> 16) & 255, (c >> 8) & 255, c & 255].join(',') + ',' + transparent + ')';
-            }
-            throw new Error('Bad Hex');
-        }
-        window.hs_config.gulpDarken = (p1) => {
-            const options = p1.split(',')
-
-            let col = options[0].toString()
-            let amt = -parseInt(options[1])
-            var usePound = false
-
-            if (col[0] == "#") {
-                col = col.slice(1)
-                usePound = true
-            }
-            var num = parseInt(col, 16)
-            var r = (num >> 16) + amt
-            if (r > 255) {
-                r = 255
-            } else if (r < 0) {
-                r = 0
-            }
-            var b = ((num >> 8) & 0x00FF) + amt
-            if (b > 255) {
-                b = 255
-            } else if (b < 0) {
-                b = 0
-            }
-            var g = (num & 0x0000FF) + amt
-            if (g > 255) {
-                g = 255
-            } else if (g < 0) {
-                g = 0
-            }
-            return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
-        }
-        window.hs_config.gulpLighten = (p1) => {
-            const options = p1.split(',')
-
-            let col = options[0].toString()
-            let amt = parseInt(options[1])
-            var usePound = false
-
-            if (col[0] == "#") {
-                col = col.slice(1)
-                usePound = true
-            }
-            var num = parseInt(col, 16)
-            var r = (num >> 16) + amt
-            if (r > 255) {
-                r = 255
-            } else if (r < 0) {
-                r = 0
-            }
-            var b = ((num >> 8) & 0x00FF) + amt
-            if (b > 255) {
-                b = 255
-            } else if (b < 0) {
-                b = 0
-            }
-            var g = (num & 0x0000FF) + amt
-            if (g > 255) {
-                g = 255
-            } else if (g < 0) {
-                g = 0
-            }
-            return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
-        }</script>
-
-    <script>
-        localStorage.setItem("detail", '{"Id":30314,"firebase_uid":null,"chatId":"jXZMF2dU3Uyz2okULv6shQuu","uid":"kk53yimj","fullName":"AG Ashutosh Shukla","name":"augursuser","email":"formgeneratorclient@gmail.com","emailVerified":"0","emailCheck":"0","isEmailCheck":false,"isQuickSignUp":false,"password":"","newPassword":null,"password_confirmation":null,"confirmPassword":null,"isUpdatePassword":0,"remember_token":null,"userIcon":"user-avatar-with-check-mark.png","phoneNumber":null,"phoneVerified":"No","isPhoneVerified":null,"phoneCheck":"No","isPhoneCheck":false,"role":1,"status":"Active","planID":9,"planSequence":"1,2,5,13","tooltipSequence":null,"FB_id":null,"GPlus_id":null,"created_ip":"","groupId":0,"checkType":null,"title":null,"verificationCode":null,"isVerificationReq":false,"ayCheck":0,"specialAccess":"1","reset_token":null,"reset_valid_till":null,"isUsable":0,"action":0,"created_by":0,"updated_by":0,"created_at":"Jan 20 2021  3:32PM","newcreated_at":null,"updated_at":"Jan 20 2021  3:32PM","newupdated_at":null,"res":1,"Message":"Login Success|登錄成功|登录成功","IsActive":false,"IsDeleted":false,"IsUnique":false,"page":0,"size":0,"total_records":0,"last_page":0,"page_records":0,"filters":null,"sorters":null,"query":null}');
-    </script>
     <style>
         .form-inline {
             display: -ms-flexbox;
@@ -705,8 +621,7 @@
             <ul id="menu">
                 <li class="mm-active" id="ContractMaster">
                     <a href="/#/form/records/208491">
-                        <div class="parent-icon">
-                            @*<span class="dollersighn">$</span>*@
+                        <div class="parent-icon">                           
                             <i class="lni lni-coin"></i>
                         </div>
 
@@ -758,8 +673,7 @@
                 <li id="MachineMaster">
                     <a href="/#/form/records/208494">
                         <div class="parent-icon">
-                            @*<i class="bi bi-currency-dollar"></i>*@
-                            @*<i class="bi bi-file-earmark-text-fill"></i>*@
+                           
                             <i class="lni lni-delivery"></i>
                         </div>
                         <div class="menu-title">Machine master</div>
@@ -770,8 +684,7 @@
                 <li id="MachineMaster">
                     <a href="/#/form/records/208496">
                         <div class="parent-icon">
-                            @*<i class="bi bi-currency-dollar"></i>*@
-                            @*<i class="bi bi-file-earmark-text-fill"></i>*@
+                            
                             <i class="lni lni-delivery"></i>
                         </div>
                         <div class="menu-title">Pump type master</div>
