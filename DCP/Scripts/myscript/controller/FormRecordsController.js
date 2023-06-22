@@ -21,12 +21,10 @@
             $scope.subscription.isAllowToLoad = true;
             $scope.isShowAdvanceSearch = false;
             $scope.limit = 5;
-            //$scope.selectedLanguage = 'en';
             window["formGroupKeyList"] = null;
             $scope.selectedDeletedRecordList = [];
             $ngBootbox.hideAll();
             var formId = $stateParams.formId;
-            // $rootScope.$emit("ShowLoading");
             $scope.userDetail = mainService.loginDetails();
             $scope.user = {};
             $scope.user = $scope.userDetail;
@@ -55,18 +53,11 @@
             $scope.paginationSizeFormRecords = 300;
             $scope.getLanguage();
             //Deisy 06102020  
-            $scope.ApplyMultilingualText();
-            
-           
-           
-           $scope.importFormSettings = { language: 1 };
-
-            
+            $scope.ApplyMultilingualText();           
+           $scope.importFormSettings = { language: 1 };            
             localStorage.removeItem("newWindow");
-
             $scope.isInvoiceForm = false;
             $scope.calenderFormId = 0;
-
             $scope.allFormsList = [];
             $scope.isTransactionForm = false;
             $scope.printType = 0;
@@ -165,9 +156,6 @@
                             if (response.data.length > 0) {
                                 var exists = response.data[0];
                                 $rootScope.currentUserFormRole = exists.role;
-
-
-
                                 $scope.summaryAccess = $scope.allowViewSumm.includes(exists.role);
                                 // console.log($scope.currentUserFormRole, $scope.summaryAccess);
                                 $timeout(function () {
