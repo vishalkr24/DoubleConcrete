@@ -892,7 +892,6 @@
     <Content Include="Content\assets\images\error\Image_Cat_AH000.jpg" />
     <Content Include="Content\assets\images\error\logo-landscape.png" />
     <Content Include="Content\assets\images\favicon-32x32.png" />
-    <Content Include="Content\assets\images\icons\search.svg" />
     <Content Include="Content\assets\images\logo-icon.png" />
     <Content Include="Content\assets\images\logo-landscape.png" />
     <Content Include="Content\assets\js\app-chat-box.js" />
@@ -2462,16 +2461,6 @@
     <Content Include="fg-newAssets\fonts\fontAwesome\fa-solid-900.svg" />
     <Content Include="fg-newAssets\fonts\Montserrat\OFL.txt" />
     <Content Include="fg-newAssets\fonts\Roboto\LICENSE.txt" />
-    <Content Include="fg-newAssets\icons\chat.png" />
-    <Content Include="fg-newAssets\icons\Forum.png" />
-    <Content Include="fg-newAssets\icons\LearningCentre.png" />
-    <Content Include="fg-newAssets\icons\Parent.png" />
-    <Content Include="fg-newAssets\icons\Schedule.png" />
-    <Content Include="fg-newAssets\icons\Student.png" />
-    <Content Include="fg-newAssets\icons\Teacher.png" />
-    <Content Include="fg-newAssets\icons\TeachingMaterial.png" />
-    <Content Include="fg-newAssets\icons\Therapist.png" />
-    <Content Include="fg-newAssets\icons\visa.png" />
     <Content Include="fg-newAssets\images\404.png" />
     <Content Include="fg-newAssets\images\broken.png" />
     <Content Include="fg-newAssets\images\carousel\clinic1.jpg" />
@@ -2563,13 +2552,11 @@
     <Content Include="fg-assets\css\fonts\Aller-Regular.ttf" />
     <Content Include="fg-assets\css\fonts\Aller-Regular.woff" />
     <Content Include="fg-assets\css\fonts\Aller-Regular.woff2" />
-    <Content Include="fg-assets\css\fonts\aller.zip" />
     <Content Include="fg-assets\data.json" />
     <Content Include="fg-assets\easy-autocomplete\maps\easy-autocomplete.css.map" />
     <Content Include="fg-assets\easy-autocomplete\maps\easy-autocomplete.min.css.map" />
     <Content Include="fg-assets\easy-autocomplete\maps\easy-autocomplete.themes.css.map" />
     <Content Include="fg-assets\easy-autocomplete\maps\easy-autocomplete.themes.min.css.map" />
-    <Content Include="fg-assets\firechat.zip" />
     <Content Include="fg-assets\fonts\fontawesome-webfont.eot" />
     <Content Include="fg-assets\fonts\fontawesome-webfont.ttf" />
     <Content Include="fg-assets\fonts\fontawesome-webfont.woff" />
@@ -2582,8 +2569,6 @@
     <Content Include="fg-assets\i18n\ch.json" />
     <Content Include="fg-assets\i18n\en.json" />
     <Content Include="fg-assets\jquery-ui-signature\js\jquery.signature.min.map" />
-    <Content Include="fg-assets\lightbox\img\demopage\Thumbs.db" />
-    <Content Include="fg-assets\lightbox\img\Thumbs.db" />
     <Content Include="fg-assets\PivotTablejs\dist\c3_renderers.js.map" />
     <Content Include="fg-assets\PivotTablejs\dist\c3_renderers.min.js.map" />
     <Content Include="fg-assets\PivotTablejs\dist\d3_renderers.js.map" />
@@ -2631,8 +2616,6 @@
     <Content Include="fg-assets\pivottable\js\export_renderers.js.map" />
     <Content Include="fg-assets\pivottable\js\gchart_renderers.js.map" />
     <Content Include="fg-assets\pivottable\js\pivot.min.js.map" />
-    <Content Include="fg-assets\tabulator-4.zip" />
-    <Content Include="fg-assets\tabulator.zip" />
     <Content Include="fg-assets\tabulator\css\bootstrap\tabulator_bootstrap.min.css.map" />
     <Content Include="fg-assets\tabulator\css\bootstrap\tabulator_bootstrap4.min.css.map" />
     <Content Include="fg-assets\tabulator\css\bulma\tabulator_bulma.min.css.map" />
@@ -2690,7 +2673,6 @@
     <Content Include="fg-newAssets\css\fonts\Aller-Regular.ttf" />
     <Content Include="fg-newAssets\css\fonts\Aller-Regular.woff" />
     <Content Include="fg-newAssets\css\fonts\Aller-Regular.woff2" />
-    <Content Include="fg-newAssets\css\fonts\aller.zip" />
     <Content Include="fg-newAssets\css\style.css.map" />
     <Content Include="fg-newAssets\css\style2.css.map" />
     <Content Include="fg-newAssets\fontawesomejson\font-awesome-4.7.0.json" />
@@ -2761,6 +2743,7 @@
     <Content Include="Content\assets\fonts\LineIcons.ttf" />
     <Content Include="Content\assets\fonts\LineIcons.woff" />
     <Content Include="Content\assets\fonts\LineIcons.woff2" />
+    <Content Include="Logs\2023-06-16-api.log" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />
@@ -3162,7 +3145,8 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Logs\" />
+    <Folder Include="Content\assets\images\icons\" />
+    <Folder Include="fg-newAssets\icons\" />
     <Folder Include="uploadImages\" />
     <Folder Include="Views\FormAPI\" />
     <Folder Include="Views\Master\" />
