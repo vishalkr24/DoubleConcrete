@@ -183,87 +183,10 @@
         padding: 7px;
     }
 </style>
-<script id="courseDetails.html" type="text/ng-template">
-
-    <div id="courseDetails">
-
-        <div class="modal-body">
-
-            <div class="col-sm-12" ng-repeat="(key,item) in generateInvoiceDataDetails.listCourse track by $index">
-                <div class="row mb-6">
-                    <label class="control-label col-sm-6 d-inline-flex">
-                        <strong>
-                            {{key}}
-                        </strong>
-                    </label>
-
-                </div>
-                <div class="table-responsive" ng-show="item.length>0">
-                    <table class="table  table-hover ">
-                        <thead>
-                            <tr>
-                                <th>
-                                    Date
-                                </th>
-                                <th>
-                                    Time
-                                </th>
-                                <th class="text-right">
-                                    Fees
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            <tr ng-repeat="row in item">
-                                <td>{{row.startDate}}</td>
-                                <td>{{row.startTime}} - {{row.endTime}}</td>
-                                <td class="text-right"> {{row.fees_1}}</td>
-                            </tr>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-
-                                <td></td>
-                                <td>
-                                </td>
-                                <td class="text-right">
-                                    <label class="mr-2"> Sub Total</label>
-                                    {{generateInvoiceDataDetails.generateInvoiceDataCourseListSubTotal[$index]}}
-                                </td>
-
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-        </div>
-    </div>
-</script>
 
 
-<script id="addTransactionRecordTabulatorModal.html" type="text/ng-template">
 
-    <div id="addTransactionRecordTabulatorModal">
 
-        <div class="modal-body">
-            <input type="hidden" name="formID" />
-            <input type="hidden" name="modal-one-to-many" value="0" />
-            <input type="hidden" name="tabulator-id" />
-            <input type="hidden" name="modal-field-map" />
-            <div class="tabulator-section">
-                <div id="form-tableTransaction"></div>
-            </div>
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-primary" id="get-tabulator-valuesOtherReferrences" data-dismiss="modal">Save changes</button>
-        </div>
-    </div>
-</script>
 
 <div class="page-header">
     <div class="row align-items-end">
@@ -278,15 +201,15 @@
             </nav>-->
 
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">{{formDetailsDataInfo.title}}</h5></div>
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Tickets</h5></div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
                             <li class="breadcrumb-item">
                                 <a href="#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page"> <a href="#/form/records/{{formDetailsDataInfo.formId}}"> {{formDetailsDataInfo.title}}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">Cerate</li>
+                            <li class="breadcrumb-item" aria-current="page"> <a href="#/form/records/208495"> Ticket Master</a></li>
+                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">Create</li>
                             <li class="breadcrumb-item active" aria-current="page" ng-if="isEdit">Edit</li>
                         </ol>
                     </nav>
@@ -306,6 +229,7 @@
 </div>
 
 <div class="card card-default">
+
     <div class="card-body">
         <div class="row">
             <div ng-repeat="m_nm in macros">
@@ -316,54 +240,58 @@
             </div>
 
 
-            <div id="tabs" class="col-sm-12 col-lg-12 text-left">
+            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
                 <!--<ul class="nav nav-tabs" role="tablist" ng-show="pageLength>1">
-        <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
-    </ul>-->
+                    <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
+                </ul>-->
                 <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
+                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" ng-click="renderOtherForms()" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
                     </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-photos-tab" data-bs-toggle="pill" data-bs-target="#pills-photos" type="button" role="tab" aria-controls="pills-photos" aria-selected="false">Photos</button>
-                    </li>
+                    <!--<li class="nav-item" role="presentation">
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-photos-tab" data-bs-toggle="pill" data-bs-target="#pills-photos" type="button" role="tab" aria-controls="pills-photos" aria-selected="false">Photos</button>
+                    </li>-->
 
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">Operator</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">Operator</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">Operator report</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">Operator report</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">Claim form</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">Claim form</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">Gas refill</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">Gas refill</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">Repair</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">Repair</button>
                     </li>
                 </ul>
+                
+
                 <div class="tab-content" id="pills-tabContent">
                     <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
+                        
+                        <!--<iframe id="frame-pills-basic-info-tab" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{basicInfoUrl}}"></iframe>-->
 
                         <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
                         <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
@@ -376,171 +304,149 @@
                         </form>
 
                     </div>
+                    <div class="tab-group-1" ng-controller="TicketEntryCtrl">
 
-                    <!--<div ng-controller="TicketEntryCtrl">-->
-                        <div  ng-controller="TicketEntryCtrl" class="tab-pane fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
+
+                        <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
                             <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
                         </div>
-                        <div class="tab-pane fade" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
-                            <iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>
-                        </div>
-                        <div class="tab-pane fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
-                            <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
 
+                        <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html'"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            
+                            <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
                         </div>
-                        <div ng-controller="TicketEntryCtrl" class="tab-pane fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
+
+                        <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
+                            <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
+                        </div>
+
+
+
+
+
+                        <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
                             <iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
                         </div>
-                        <div class="tab-pane fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
+                        <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
 
-                            <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208509"></iframe>
+                            </div>
+                            <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
                         </div>
-                        <div class="tab-pane fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
-                            <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208512"></iframe>
-                        </div>
-                        <div class="tab-pane fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
+                        <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
 
-                            <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208513"></iframe>
+                            </div>
+                            <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
                         </div>
-                        <div class="tab-pane fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
-                            <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208514"></iframe>
+                        <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
+                            <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>
+                        </div>
+                        <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
+                            <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
 
                         </div>
-                        <div class="tab-pane fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
+                        <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
                             <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
 
                         </div>
-                        <div class="tab-pane fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
-                            <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208517"></iframe>
-                        </div>
-                        <div class="tab-pane fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
+                        <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
 
+                            </div>
+                            <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
+                        </div>
+                        <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
+
+                            </div>
                             <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208518"></iframe>
                         </div>
-                        <div class="tab-pane fade" id="pills-repair" role="tabpanel"  aria-labelledby="pills-repair-tab">
+                        <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
+                            <div class="row" style="margin-left:0px;">
+                                <div class="col-lg-12">
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                </div>
 
+                            </div>
                             <iframe id="frame-pills-repair" style="width:100%" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208519"></iframe>
                         </div>
-                    <!--</div>-->
-                    
+                    </div>
                 </div>
 
 
-                
+
             </div>
         </div>
     </div>
 </div>
-<script type="text/ng-template" id="AccessDenied.html">
-    <div class="row">
-
-        <div class="col-sm-12">
-            <div class="swal2-icon swal2-error swal2-animate-error-icon" style="display: block;">
-                <span class="swal2-x-mark swal2-animate-x-mark">
-                    <span class="swal2-x-mark-line-left"></span><span class="swal2-x-mark-line-right"></span>
-                </span>
-            </div>
-            <div class="swal2-contentwrapper">
-                <h5 class="swal2-title" id="swal2-title">{{translation.Form_Entry}}</h5>
-                <div id="swal2-content" class="swal2-content" style="display: block;" ng-if="importFormSettings.res==1">
-                    {{translation.You_are_not_allowed_to_do_this_operation_Form_Based_Roles}}
-                </div>
-                <div id="swal2-content" class="swal2-content" style="display: block;" ng-if="importFormSettings.res!=1">
-                    {{importFormSettings.Message}}
-                </div>
-                <a ui-sref="Home" class="btn btn-primary">{{translation.Back_To_Home}}</a>
-            </div>
-
-        </div>
-    </div>
-</script>
-
-
-<script type="text/ng-template" id="AccessControl.html">
-
-    <div class="row">
-
-        <div class="col-sm-12">
-            <div class="swal2-icon swal2-error swal2-animate-error-icon" style="display: block;">
-                <span class="swal2-x-mark swal2-animate-x-mark">
-                    <span class="swal2-x-mark-line-left"></span><span class="swal2-x-mark-line-right"></span>
-                </span>
-            </div>
-            <div class="swal2-contentwrapper">
-                <h5 class="swal2-title" id="swal2-title">{{useraction}}</h5>
-                <div id="swal2-content" class="swal2-content" style="display: block;">
-                    {{alertmsg}}
-                </div>
-            </div>
-
-        </div>
-    </div>
-</script>
 
 
 
 
-
-<div id="tabulatorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-
-
-                <h4 class="modal-title">
-
-                    {{allReferrenceData.formDetails.title}}
-
-                    <small>
-                        ({{(allReferrenceData.formDetails.applicationTitle==allReferrenceData.formDetails.title)?'*':allReferrenceData.formDetails.applicationTitle}},
-                        {{(allReferrenceData.formDetails.topicTitle==allReferrenceData.formDetails.title)?'*':allReferrenceData.formDetails.topicTitle}})
-                    </small>
-                </h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-
-            </div>
-            <div class="modal-body">
-                <input type="hidden" name="formID" />
-                <input type="hidden" name="modal-one-to-many" value="0" />
-                <input type="hidden" name="tabulator-id" />
-                <input type="hidden" name="modal-field-map" />
-                <div id="tabs"></div>
-                <div id="page-tabs" class="ui-tabs ui-corner-all ui-widget ui-widget-content" ng-if="tabList.length>0">
-                    <ul class="ui-tabs-nav ui-corner-all ui-helper-reset ui-helper-clearfix ui-widget-header">
-                        <li tabindex="-1" class="ui-tabs-tab ui-corner-top ui-state-default ui-tab" id="tab-{{$index}}" ng-repeat="l in tabList track by $index" ng-click="selectedTabFilter(l,$index)">
-                            <a data-target="#{{l.value}}" tabindex="-1" class="ui-tabs-anchor">{{l.label}}</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="tabulator-section">
-                    <div id="form-table"></div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{translation.Close}}</button>
-                <button type="button" class="btn btn-primary" id="get-tabulator-values">{{translation.Save_changes}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="galleryModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-
-                <h4 class="modal-title"></h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            </div>
-            <div class="modal-body">
-
-
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{translation.Close}}</button>
-            </div>
-        </div>
-    </div>
-</div>
 <!--<link href="../../fg-assets/css/bootstrap.min.css" rel="stylesheet" />-->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.js"></script>

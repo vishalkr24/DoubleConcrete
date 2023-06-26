@@ -15411,7 +15411,9 @@ function NewformEntryfunctionality(formid, isEdit) {
             //$.get(loadurl, function (data) {
             //    $(targ).html(data)
             //});
-            //$(this).tab('show')
+            $(targ).tab('show')
+
+            
 
             var iframes = document.getElementById("frame-" + targ.replace("#", ""));
             resizeIFrameToFitContent(iframes);
@@ -15578,6 +15580,7 @@ function NewformEntryfunctionality(formid, isEdit) {
 }
 function resizeIFrameToFitContent(iFrame) {
     //iFrame.width  = iFrame.contentWindow.document.body.scrollWidth;
+    
     iFrame.height = iFrame?.contentWindow.document.body?.scrollHeight;
 }
 

@@ -337,14 +337,51 @@
 
     FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $scope.CurrentIFrame = "";
+
+        if (!DataService.isEmpty($stateParams.Id)) {
+            $scope.isEdit = true;
+        } else {
+            $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
+            $scope.isEdit = false;
+        }
 
 
-      
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
+
             adminService.postAsync('Admin/GetTicketOtherFormDetails/' + id, {}).then(function (response) {
-                $rootScope.$emit("HideLoading");
+                
                 var result = response.data;
+                console.log(result);
+                // for basic Info details
+                if (!DataService.isEmpty(result.ticketMasterDetails)) {
+                    var ticketMasterDetails = result.ticketMasterDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.basicInfoUrl = `/Template/Index/#/form/editEntry/${ticketMasterDetails.formID}/${ticketMasterDetails.formGroupKey}/${ticketMasterDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
+                }
+
+                // for ticket remarks data
+                if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
+                    for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
+                        
+                        result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
+                    }
+                    $scope.remarksList = result.ticketRemarksMasterDetails;
+                }
+
+                // for ticket photo data
+                if (!DataService.isEmpty(result.ticketPhotoMasterDetails)) {
+                    $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
+                }
+
+
+                // for order details
                 if (!DataService.isEmpty(result.orderDetails)) {
                     var orderDetails = result.orderDetails;
                     $scope.CustomEdit = true;
@@ -356,6 +393,7 @@
                     $scope.OrderUrl = "/Template/Index/#/form/saveEntry/208506?cname=Ticket_Id&value=" + $stateParams.Id;
                 }
 
+                // for operator details
                 if (!DataService.isEmpty(result.operatorDetails)) {
                     var operatorDetails = result.operatorDetails;
                     $scope.CustomEdit = true;
@@ -367,14 +405,79 @@
                     $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
                 }
 
+                // for part time Master Details
+                if (!DataService.isEmpty(result.partTimeMasterDetails)) {
+                    var partTimeMasterDetails = result.partTimeMasterDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.partTimeUrl = `/Template/Index/#/form/editEntry/${partTimeMasterDetails.formID}/${partTimeMasterDetails.formGroupKey}/${partTimeMasterDetails.Id}?popup=1`;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.partTimeUrl = "/Template/Index/#/form/saveEntry/208509?cname=Ticket_Id&value=" + $stateParams.Id;
+                }
+
+                // for operator report Details
+                if (!DataService.isEmpty(result.operatorReportDetails)) {
+                    var operatorReportDetails = result.operatorReportDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.operatorReportUrl = `/Template/Index/#/form/editEntry/${operatorReportDetails.formID}/${operatorReportDetails.formGroupKey}/${operatorReportDetails.Id}?popup=1`;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.operatorReportUrl = "/Template/Index/#/form/saveEntry/208512?cname=Ticket_Id&value=" + $stateParams.Id;
+                }
+
+
+                // for trailer Details
+                if (!DataService.isEmpty(result.trailerMasterDetails)) {
+                    var trailerMasterDetails = result.trailerMasterDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.trailerUrl = `/Template/Index/#/form/editEntry/${trailerMasterDetails.formID}/${trailerMasterDetails.formGroupKey}/${trailerMasterDetails.Id}?popup=1`;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.trailerUrl = "/Template/Index/#/form/saveEntry/208513?cname=Ticket_Id&value=" + $stateParams.Id;
+                }
+
+
+                // for delivery Details
+                if (!DataService.isEmpty(result.deliveryMasterDetails)) {
+                    var deliveryMasterDetails = result.deliveryMasterDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.deliveryUrl = `/Template/Index/#/form/editEntry/${deliveryMasterDetails.formID}/${deliveryMasterDetails.formGroupKey}/${deliveryMasterDetails.Id}?popup=1`;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.deliveryUrl = "/Template/Index/#/form/saveEntry/208514?cname=Ticket_Id&value=" + $stateParams.Id;
+                }
+
+
+                // for claim form
+                if (!DataService.isEmpty(result.claimFormMasterDetails)) {
+                    var claimFormMasterDetails = result.claimFormMasterDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.claimFormUrl = `/Template/Index/#/form/editEntry/${claimFormMasterDetails.formID}/${claimFormMasterDetails.formGroupKey}/${claimFormMasterDetails.Id}?popup=1`;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.claimFormUrl = "/Template/Index/#/form/saveEntry/208517?cname=Ticket_Id&value=" + $stateParams.Id;
+                }
+
+
                 setTimeout(function () {
                     var iframes = document.querySelectorAll("iframe");
                     for (var i = 0; i < iframes.length; i++) {
                         resizeIFrameToFitContent(iframes[i]);
                     }
                 }, 3000);
-                
 
+
+                $rootScope.$emit("HideLoading");
 
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -382,10 +485,98 @@
             });
         };
 
+
+        $scope.entryPage = function (formId, isEdit, formGroupKey, fieldName, extraParam) {
+            var params = windowParams();
+            
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+                    clearInterval(timer);
+
+                    var param = {};
+                    param.action = 4;
+                    param.fieldName = fieldName;
+                    if (!DataService.isEmpty(tabularId))
+                        param.tabularId = "formGeneratorTabulator" + tabularId;
+                    else
+                        param.tabularId = "formGeneratorTabulator" + fieldName;
+
+
+                    param.formGroupKey = angular.copy(localStorage.getItem("formGroupKey" + $scope.currentFormId));
+                    //var dataSubForm = localStorage.getItem("formOneData");
+                    //$scope.GetTabOneToManyDynamimc(param, param.action)
+                    if (param.action == 4)
+                        if (!DataService.isEmpty(param.fieldName))
+                            if (DataService.isEmpty(param.tabularId))
+                                param.tabularId = "formGeneratorTabulator" + param.fieldName;
+
+                    param.formId = 0;
+                    var listAllFields = [];
+                    angular.forEach($scope.formFields, function (pageData, pageKey) {
+                        angular.forEach(pageData, function (item, key) {
+                            listAllFields.push(item);
+                        });
+                    });
+
+                    if (DataService.isEmpty(tabularId))
+                        tabularId = param.fieldName;
+                    var exists = _.findWhere(listAllFields, { name: tabularId });
+                    if (!DataService.isEmpty(exists)) {
+                        param.formId = exists.reference_form;
+                        fieldName = tabularId;
+                    }
+                    param.formGroupKeyTemp = angular.copy(param.formGroupKey);
+                    param.isFormGroupKey = true;
+                    $scope.bindOneToManyControl(param, param.tabularId, fieldName);
+                   
+                    if (localStorage.getItem("formGroupKey") != "") {
+                        var keydata = localStorage.getItem("formGroupKey")
+                        $("input:hidden[name=linked_record_key]").attr('value', keydata);
+                    }
+                   
+                }
+
+            }, 500);
+        };
+
+
         $scope.CustomId = '';
         $scope.CustomEdit = false;
-        if (!DataService.isEmpty($stateParams.Id)) {
+
+        $scope.openRemarksForm = function () {
+
+            $scope.entryPage(208510, false, null, "Remarks", null );
+
+        }
+
+        $scope.openPhotosForm = function () {
+
+            $scope.entryPage(208511, false, null, "Photos", null);
+
+        }
+
+        if ($scope.isEdit) {
+            $scope.ticketNo = String("00000" + $stateParams.Id).slice(-5);
+            $("#ticket-no-area").show();
             $scope.BindOtherFormDetails($stateParams.Id);
+
+        } else {
+            $("#ticket-no-area").hide();
+           
+        }
+
+        $scope.renderOtherForms = function () {
+            //var iframes = document.querySelectorAll("iframe");
+            //for (var i = 0; i < iframes.length; i++) {
+            //    resizeIFrameToFitContent(iframes[i]);
+            //}
+            
         }
 
 
