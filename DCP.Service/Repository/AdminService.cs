@@ -321,11 +321,48 @@ namespace DCP.Service.Repository
 
             var ticketOperatorReportDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
             
+
             sqlString = $@"select *from [Trailer_Master_1948] where Ticket_Id={id}";
 
             var trailerMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
-            return new { orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails }.ToDictionary();
+
+            sqlString = $@"select *from [Ticket_part_time_1944] where Ticket_Id={id}";
+
+            var partTimeMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            sqlString = $@"select *from [Ticket_Operator_Report_1947] where Ticket_Id={id}";
+
+            var operatorReportDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            sqlString = $@"select *from [Ticket_Master_1926] where Id={id}";
+
+            var ticketMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            sqlString = $@"select *from [Ticket_Delivery_Master_1950] where Ticket_Id={id}";
+
+            var deliveryMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            sqlString = $@"select *from [Claim_form_1952] where Ticket_Id={id}";
+
+            var claimFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            sqlString = $@"select *from [Ticket_Remarks_Master_1945] where Ticket_Id={id}";
+
+            var ticketRemarksMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+
+            sqlString = $@"select *from [Ticket_Photo_Master_1946] where Ticket_Id={id}";
+
+            var ticketPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+
+            return new { ticketMasterDetails, orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails }.ToDictionary();
         }
 
         #endregion

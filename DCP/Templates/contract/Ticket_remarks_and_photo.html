@@ -1,0 +1,110 @@
+﻿
+<div class="row" style="margin: auto 15px;">
+    <div class="col-lg-12" style="margin-left:0px;">
+        <div style="text-align:right; padding-bottom:8px;">
+            <button class="btn btn-primary" ng-click="openRemarksForm()">
+                Add
+            </button>
+        </div>
+
+        <div style="border: 1px solid lightgrey;">
+
+            <div style="width: 100%; background: #E6F7FF; padding:8px; color: #0075BC; border-bottom: 2px solid #0075BC;">
+                <label style="font-size:15px;">Remarks/ Photo</label>
+            </div>
+            <div style="padding:20px;">
+                <div class="remark" ng-repeat="remark in remarksList">
+                    <label>Name (Operator) {{remark.created_at}}</label>
+                    <div style="font-weight:bold;">
+                        <p style="padding-top:6px; margin-bottom:6px;">
+                            <a href="{{remark.Remarks_File}}" download style="border:1px solid lightgrey; padding:2px 4px; border-radius:3px;">{{remark.Remarks_File_Type}} file</a>
+                        </p>
+                        
+                        <p>
+                            {{remark.Ticket_Remarks}}
+                        </p>
+                        
+                    </div>
+                    <br />
+                </div>
+                
+               
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="col-lg-12 mt-4" style="margin-left:0px;">
+        
+        <div>
+
+            <div style="width:100%; padding:8px;">
+                <label style="font-size:16px;">Picture/ Video</label>
+                <button class="btn btn-primary" style="float:right;" ng-click="openPhotosForm()">
+                    Add
+                </button>
+            </div>
+            <div style="padding-top:20px;">
+                <div class="carousel">
+                    <div class="item" ng-repeat="photo in ticketPhotoList">
+                        photo
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    <br />
+
+
+
+
+
+<div class="modal fade" id="tbltemplateModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Quotation Template</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <table class="table w-100 table-bordered">
+                    <thead style="background: #E6F7FF; ">
+                        <tr>
+                            <th></th>
+                            <th>Template name</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-if="QuatationList.length==0">
+                            <td colspan="3" class="text-center">NO DATA</td>
+                        </tr>
+                        <tr ng-repeat="item in QuatationList">
+                            <td>
+                                <button class="btn btn-outline-primary" ng-click="BindQuotationItemList(item.Id)" data-bs-target="#tblItemModel" data-bs-toggle="modal">View</button>
+                                <button class="btn btn-outline-primary" ng-click="AddQuotationtemp(item.Id)">Add</button>
+                            </td>
+                            <td>
+                                {{item.Template_Name}}
+                            </td>
+                            <td>
+                                {{item.Template_Description}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!--<div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>-->
+        </div>
+    </div>
+</div>
+
