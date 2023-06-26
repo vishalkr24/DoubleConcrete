@@ -980,6 +980,7 @@
         };
 
         function loadFormHtml() {
+            debugger;
             var formGroupKey = $stateParams.formGroupKey;
             var formId = $stateParams.formId;
             $scope.rowId = $stateParams.Id;
@@ -995,6 +996,7 @@
                     if (localStorage.getItem("globalLang") != null)
                         $scope.isEdit = false;
                     if ($stateParams.popup == 2) {
+                        debugger;
                         if (localStorage.getItem("formGroupKey" + formId) == null) {
                             $scope.freshEntryformGroupKey = create_UUID();
                             $("#formGroupKey").val($scope.freshEntryformGroupKey);
@@ -4849,8 +4851,13 @@
                 if (localStorage.getItem("tabulatorOnetomany-" + formId) == null) {
                     if (isEdit)
                         newWindow = window.open(baseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=2" + extraParam, 'example', params, true);
-                    else
-                        newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+                    else {
+                        if (extraParam) {
+                            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+                        } else {
+                            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+                        }
+                    }
                 } else {
                     var url = "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=3";
                     newWindow = window.open(baseUrl + url, 'example', params, true);

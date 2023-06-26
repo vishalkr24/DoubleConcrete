@@ -15407,33 +15407,18 @@ function NewformEntryfunctionality(formid, isEdit) {
             //e.preventDefault();
             //debugger;
             //var loadurl = BASE_URL+"Template/Index/"+ $(this).attr('href')
-            //var targ = $(this).attr('data-bs-target')
+            var targ = $(this).attr('data-bs-target')
             //$.get(loadurl, function (data) {
             //    $(targ).html(data)
             //});
             //$(this).tab('show')
 
-            var iframes = document.querySelectorAll("iframe");
-            for (var i = 0; i < iframes.length; i++) {
-                resizeIFrameToFitContent(iframes[i]);
-            }
-
+            var iframes = document.getElementById("frame-" + targ.replace("#", ""));
+            resizeIFrameToFitContent(iframes);
         });
 
         $('#Ticket_No').attr("readonly", true);
         $('#Ticket_No').attr("disabled", true);
-    }
-
-
-    if (formid == 208495) {
-        $('ul#pills-tab1 a').each(function (index, el) {
-            let data_traget = $(el).attr("data-target");
-            $(el).removeAttr("data-target");
-            $(el).removeAttr("data-toggle");
-            $(el).attr("data-bs-target", data_traget);
-            $(el).attr("data-bs-toggle", "pill");
-
-        });
     }
 
 
@@ -15582,19 +15567,20 @@ function NewformEntryfunctionality(formid, isEdit) {
 
 
     if (formid == 208506 || formid == 208508) {
-
-        if (!isEdit) {
-
-            var cname = getParameterByName('cname');
-            var value = getParameterByName('value');
-            var ele = $('#' + cname);
-            ele.val(value);
-            ele.attr("disabled", false);
-            ele.find('option:not([value="' + value + '"])').attr("disabled", true);
-        }
+        var cname = getParameterByName('cname');
+        var value = getParameterByName('value');
+        var ele = $('#' + cname);
+        ele.val(value);
+        ele.attr("disabled", false);
+        ele.find('option:not([value="' + value + '"])').attr("disabled", true);
     }
 
 }
+function resizeIFrameToFitContent(iFrame) {
+    //iFrame.width  = iFrame.contentWindow.document.body.scrollWidth;
+    iFrame.height = iFrame?.contentWindow.document.body?.scrollHeight;
+}
+
 function getParameterByName(name, url = window.location.href) {
     name = name.replace(/[\[\]]/g, '\\$&');
     var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),

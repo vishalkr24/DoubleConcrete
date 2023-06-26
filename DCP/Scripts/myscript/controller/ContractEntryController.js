@@ -349,7 +349,7 @@
                     var orderDetails = result.orderDetails;
                     $scope.CustomEdit = true;
                     $scope.CustomId = $stateParams.Id;
-                    $scope.OrderUrl = `/Template/Index/#/form/editEntry/${orderDetails.formID}/${orderDetails.formGroupKey}/${orderDetails.Id}?popup=1`;
+                    $scope.OrderUrl = `/Template/Index/#/form/editEntry/${orderDetails.formID}/${orderDetails.formGroupKey}/${orderDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
                 } else {
                     $scope.CustomEdit = true;
                     $scope.CustomId = $stateParams.Id;
@@ -367,11 +367,13 @@
                     $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
                 }
 
-
-                var iframes = document.querySelectorAll("iframe");
-                for (var i = 0; i < iframes.length; i++) {
-                    resizeIFrameToFitContent(iframes[i]);
-                }
+                setTimeout(function () {
+                    var iframes = document.querySelectorAll("iframe");
+                    for (var i = 0; i < iframes.length; i++) {
+                        resizeIFrameToFitContent(iframes[i]);
+                    }
+                }, 3000);
+                
 
 
             }, function (err) {
