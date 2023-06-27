@@ -15568,7 +15568,10 @@ function NewformEntryfunctionality(formid, isEdit) {
     }
 
 
-    if (formid == 208506 || formid == 208508) {
+    
+
+    if (ticketOtherformlist.find(x => x == formid)) {
+        
         var cname = getParameterByName('cname');
         var value = getParameterByName('value');
         var ele = $('#' + cname);
@@ -15578,6 +15581,32 @@ function NewformEntryfunctionality(formid, isEdit) {
     }
 
 }
+var ticketOtherformlist = [208506, 208508, 208509, 208517, 208510, 208511, 208512, 208513, 208514, 208518, 208519];
+function newListModify(formid, newList,isEdit) {
+
+    if (ticketOtherformlist.find(x => x == formid)) {
+
+        if (isEdit) {
+            if (newList.findIndex(x => x.name == "Updated_User_Id") > -1) {
+                var index = newList.findIndex(x => x.name == "Updated_User_Id");
+                newList[index]["value"] = getCurrentUserId();
+            } else {
+                newList.push({ name: "Updated_User_Id", value: getCurrentUserId() });
+            }
+        } else {
+
+            if (newList.findIndex(x => x.name == "Created_User_Id") > -1) {
+                var index = newList.findIndex(x => x.name == "Created_User_Id");
+                newList[index]["value"] = getCurrentUserId();
+            } else {
+                newList.push({ name: "Created_User_Id", value: getCurrentUserId() });
+            }
+        }
+    }
+
+    return newList;
+}
+
 function resizeIFrameToFitContent(iFrame) {
     //iFrame.width  = iFrame.contentWindow.document.body.scrollWidth;
     
@@ -15606,6 +15635,10 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
 }
 
 function AfterSubmitSuccess(formid, isEdit, response, $state) {
+
+    if (ticketOtherformlist.find(x => x == formid)) {
+        window.location.reload();
+    }
 
     if (formid == 208491 || formid == 208501 || formid == 208495 || formid == 208506 || formid == 208508) {
 

@@ -85,7 +85,7 @@
 </script>
 
 <div ng-app="FormGeneratorApp" ng-controller="IndexController">
-
+    <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <div class="favicon-loader-overlay active" ng-show="IND_loading">
         <div class="favicon-loader">

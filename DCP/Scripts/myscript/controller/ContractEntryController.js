@@ -336,7 +336,7 @@
     });
 
     FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-
+        
         $scope.CurrentIFrame = "";
 
         if (!DataService.isEmpty($stateParams.Id)) {
@@ -346,14 +346,16 @@
             $scope.isEdit = false;
         }
 
-
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
 
             adminService.postAsync('Admin/GetTicketOtherFormDetails/' + id, {}).then(function (response) {
-                
+                $scope.OperatorName = "";
+
                 var result = response.data;
-                console.log(result);
+
+                console.log($stateParams);
+
                 // for basic Info details
                 if (!DataService.isEmpty(result.ticketMasterDetails)) {
                     var ticketMasterDetails = result.ticketMasterDetails;
@@ -366,19 +368,7 @@
                     $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
                 }
 
-                // for ticket remarks data
-                if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
-                    for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
-                        
-                        result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
-                    }
-                    $scope.remarksList = result.ticketRemarksMasterDetails;
-                }
-
-                // for ticket photo data
-                if (!DataService.isEmpty(result.ticketPhotoMasterDetails)) {
-                    $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
-                }
+                
 
 
                 // for order details
@@ -396,6 +386,7 @@
                 // for operator details
                 if (!DataService.isEmpty(result.operatorDetails)) {
                     var operatorDetails = result.operatorDetails;
+                    $scope.OperatorName = result.operatorDetails.Operator_name;
                     $scope.CustomEdit = true;
                     $scope.CustomId = $stateParams.Id;
                     $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
@@ -404,6 +395,65 @@
                     $scope.CustomId = $stateParams.Id;
                     $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
                 }
+
+
+                // for ticket remarks data
+                if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
+                    for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
+
+                        result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
+                    }
+                    $scope.remarksList = result.ticketRemarksMasterDetails;
+                }
+
+                // for ticket photo data
+                if (!DataService.isEmpty(result.ticketPhotoMasterDetails)) {
+                    $("#photo-area").empty();
+
+                    $("#photo-area").append(`<div id="owl-demo2" class="owl-carousel owl-theme"></div>`);
+
+                    for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
+                        $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
+                        <div class="item-inner">
+                            <a href="${result.ticketPhotoMasterDetails[i].Ticket_Media}" target="_blank">
+                                <div class="pro-im">
+                                    <img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">
+                                </div>
+                            </a>
+                            <div class="pro-text">
+                                <div class="p1">Username</div>
+                                <div class="p2">${moment(result.ticketPhotoMasterDetails[i].created_at).format("YYYY-MM-DD")}</div>
+                                <div class="p3">${moment(result.ticketPhotoMasterDetails[i].created_at).format("hh:mm a")}</div>
+                            </div>
+                        </div>
+                    </div>`);
+
+                    }
+                    $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
+                    $("#owl-demo2").owlCarousel({
+                        loop: true,
+                        margin: 10,
+                        dots: false,
+                        responsiveClass: true,
+                        responsive: {
+                            0: {
+                                items: 1,
+                                nav: false
+                            },
+                            600: {
+                                items: 3,
+                                nav: false
+                            },
+                            1000: {
+                                items: 6,
+                                nav: true,
+                                loop: false,
+                                margin: 20
+                            }
+                        }
+                    });
+                }
+
 
                 // for part time Master Details
                 if (!DataService.isEmpty(result.partTimeMasterDetails)) {
@@ -465,7 +515,33 @@
                 } else {
                     $scope.CustomEdit = true;
                     $scope.CustomId = $stateParams.Id;
-                    $scope.claimFormUrl = "/Template/Index/#/form/saveEntry/208517?cname=Ticket_Id&value=" + $stateParams.Id;
+                    $scope.claimFormUrl = "/Template/Index/#/form/saveEntry/208517?cname=Ticket_Id&value=" + $stateParams.Id + "&popup=2";
+                }
+
+
+                // for gas refill form
+                if (!DataService.isEmpty(result.gasRefillFormMasterDetails)) {
+                    var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.gasRefillFormUrl = `/Template/Index/#/form/editEntry/${gasRefillFormMasterDetails.formID}/${gasRefillFormMasterDetails.formGroupKey}/${gasRefillFormMasterDetails.Id}?popup=1`;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.gasRefillFormUrl = "/Template/Index/#/form/saveEntry/208518?cname=Ticket_Id&value=" + $stateParams.Id;
+                }
+
+
+                // for repair form
+                if (!DataService.isEmpty(result.repairFormMasterDetails)) {
+                    var repairFormMasterDetails = result.repairFormMasterDetails;
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.repairFormUrl = `/Template/Index/#/form/editEntry/${repairFormMasterDetails.formID}/${repairFormMasterDetails.formGroupKey}/${repairFormMasterDetails.Id}?popup=1`;
+                } else {
+                    $scope.CustomEdit = true;
+                    $scope.CustomId = $stateParams.Id;
+                    $scope.repairFormUrl = "/Template/Index/#/form/saveEntry/208519?cname=Ticket_Id&value=" + $stateParams.Id;
                 }
 
 
@@ -474,6 +550,7 @@
                     for (var i = 0; i < iframes.length; i++) {
                         resizeIFrameToFitContent(iframes[i]);
                     }
+                    
                 }, 3000);
 
 
@@ -486,60 +563,19 @@
         };
 
 
-        $scope.entryPage = function (formId, isEdit, formGroupKey, fieldName, extraParam) {
+        $scope.entryPageCustom = function (formId, isEdit, formGroupKey, fieldName, extraParam='') {
             var params = windowParams();
             
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
 
-            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
 
             newWindow.focus();
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-
-                    var param = {};
-                    param.action = 4;
-                    param.fieldName = fieldName;
-                    if (!DataService.isEmpty(tabularId))
-                        param.tabularId = "formGeneratorTabulator" + tabularId;
-                    else
-                        param.tabularId = "formGeneratorTabulator" + fieldName;
-
-
-                    param.formGroupKey = angular.copy(localStorage.getItem("formGroupKey" + $scope.currentFormId));
-                    //var dataSubForm = localStorage.getItem("formOneData");
-                    //$scope.GetTabOneToManyDynamimc(param, param.action)
-                    if (param.action == 4)
-                        if (!DataService.isEmpty(param.fieldName))
-                            if (DataService.isEmpty(param.tabularId))
-                                param.tabularId = "formGeneratorTabulator" + param.fieldName;
-
-                    param.formId = 0;
-                    var listAllFields = [];
-                    angular.forEach($scope.formFields, function (pageData, pageKey) {
-                        angular.forEach(pageData, function (item, key) {
-                            listAllFields.push(item);
-                        });
-                    });
-
-                    if (DataService.isEmpty(tabularId))
-                        tabularId = param.fieldName;
-                    var exists = _.findWhere(listAllFields, { name: tabularId });
-                    if (!DataService.isEmpty(exists)) {
-                        param.formId = exists.reference_form;
-                        fieldName = tabularId;
-                    }
-                    param.formGroupKeyTemp = angular.copy(param.formGroupKey);
-                    param.isFormGroupKey = true;
-                    $scope.bindOneToManyControl(param, param.tabularId, fieldName);
-                   
-                    if (localStorage.getItem("formGroupKey") != "") {
-                        var keydata = localStorage.getItem("formGroupKey")
-                        $("input:hidden[name=linked_record_key]").attr('value', keydata);
-                    }
-                   
+                    $scope.BindOtherFormDetails($stateParams.Id);
                 }
 
             }, 500);
@@ -551,13 +587,13 @@
 
         $scope.openRemarksForm = function () {
 
-            $scope.entryPage(208510, false, null, "Remarks", null );
+            $scope.entryPageCustom(208510, false, null, "Remarks", "&cname=Ticket_Id&value=" + $stateParams.Id);
 
         }
 
         $scope.openPhotosForm = function () {
 
-            $scope.entryPage(208511, false, null, "Photos", null);
+            $scope.entryPageCustom(208511, false, null, "Photos", "&cname=Ticket_Id&value=" + $stateParams.Id);
 
         }
 
@@ -571,13 +607,6 @@
            
         }
 
-        $scope.renderOtherForms = function () {
-            //var iframes = document.querySelectorAll("iframe");
-            //for (var i = 0; i < iframes.length; i++) {
-            //    resizeIFrameToFitContent(iframes[i]);
-            //}
-            
-        }
 
 
     });

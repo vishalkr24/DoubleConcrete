@@ -182,8 +182,8 @@
         height: 58px;
         padding: 7px;
     }
-</style>
 
+</style>
 
 
 
@@ -228,8 +228,9 @@
     <!-- End Row -->
 </div>
 
-<div class="card card-default">
 
+<div class="card card-default">
+    
     <div class="card-body">
         <div class="row">
             <div ng-repeat="m_nm in macros">
@@ -246,51 +247,52 @@
                 </ul>-->
                 <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" ng-click="renderOtherForms()" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
+                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
                     </li>
                     <!--<li class="nav-item" role="presentation">
                         <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-photos-tab" data-bs-toggle="pill" data-bs-target="#pills-photos" type="button" role="tab" aria-controls="pills-photos" aria-selected="false">Photos</button>
                     </li>-->
 
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">Operator</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">Operator</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">Operator report</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">Operator report</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">Claim form</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">Claim form</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">Gas refill</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">Gas refill</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">Repair</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">Repair</button>
                     </li>
                 </ul>
-                
+
 
                 <div class="tab-content" id="pills-tabContent">
+
                     <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
-                        
+
                         <!--<iframe id="frame-pills-basic-info-tab" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{basicInfoUrl}}"></iframe>-->
 
                         <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
@@ -304,9 +306,9 @@
                         </form>
 
                     </div>
-                    <div class="tab-group-1" ng-controller="TicketEntryCtrl">
+                    <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="TicketEntryCtrl">
 
-
+                        
                         <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
                             <div class="row" style="margin-left:0px;">
                                 <div class="col-lg-12">
@@ -328,12 +330,12 @@
                             <div class="content">
                                 <div class="row">
                                     <div class="col-lg-12">
-                                        <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html'"></div>
+                                        <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html?v=4'"></div>
                                     </div>
                                 </div>
                             </div>
-                            
-                            
+
+
                             <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
                         </div>
 
@@ -421,18 +423,16 @@
                                 <div class="col-lg-12">
                                     <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208518"></iframe>
+                            <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
                         </div>
                         <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
                             <div class="row" style="margin-left:0px;">
                                 <div class="col-lg-12">
                                     <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-repair" style="width:100%" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208519"></iframe>
+                            <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
                         </div>
                     </div>
                 </div>

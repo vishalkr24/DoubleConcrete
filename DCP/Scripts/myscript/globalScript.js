@@ -19,6 +19,9 @@ function pageActionsToggleer() {
     $('.pageActions').toggleClass('active');
     $('.pageActionsToggleer').toggleClass('active');
 }
+function getCurrentUserId() {
+    return $("#txtCurrentUserId").val();
+}
 function createClass(name, rules) {
     var style = document.createElement('style');
     style.type = 'text/css';

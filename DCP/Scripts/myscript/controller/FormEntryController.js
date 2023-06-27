@@ -6411,6 +6411,10 @@
                     param.MasterFormRow = $scope.listOfReferrenceFields[0].MasterFormRow;
                 }
 
+
+                newList = newListModify($scope.currentFormId, newList, $scope.isEdit);
+
+
                 param.formfieldDataListTemp = JSON.stringify(newList);
 
 
