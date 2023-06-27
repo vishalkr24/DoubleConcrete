@@ -357,12 +357,22 @@ namespace DCP.Service.Repository
             var ticketRemarksMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"select *from [Ticket_Photo_Master_1946] where Ticket_Id={id}";
+            sqlString = $@"select *from [Ticket_Photo_Master_1946] where Ticket_Id={id} order by created_at desc";
 
             var ticketPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            return new { ticketMasterDetails, orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails }.ToDictionary();
+            sqlString = $@"select *from [Ticket_Gas_refill_1953] where Ticket_Id={id} order by created_at desc";
+
+            var gasRefillFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            sqlString = $@"select *from [Ticket_repair_1954] where Ticket_Id={id} order by created_at desc";
+
+            var repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
         #endregion

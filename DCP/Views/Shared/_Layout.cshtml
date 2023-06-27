@@ -42,7 +42,9 @@
     <link href="fg-assets/css/app.css" rel="stylesheet" />
     <link href="fg-assets/tabulator/css/tabulator_site.min.css" rel="stylesheet" />
     <link href="Content/myStyle.css" rel="stylesheet" />
-
+    
+    <link href="~/Content/assets/owl/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/owl/owl.theme.default.min.css" rel="stylesheet" />
     <title>DCP</title>
 
     <script>
@@ -109,6 +111,8 @@
 </head>
 
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
+    
+    <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name"/>
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <div class="favicon-loader-overlay active" ng-show="IND_loading">
         <div class="favicon-loader">
@@ -188,10 +192,10 @@
     </script>
     <script type="text/ng-template" id="bg-svg.html">
         <svg fill="#cccccc">
-        <g id="main">
-            <path id="Rectangle" d="M1280,925c-133.8-192.4-264-288.5-390.5-288.5c-189.8,0-387.2,389.8-606.5,268   C136.8,823.2,42.5,750.6,0,686.5V81c114.5,99.3,229.7,148.9,345.8,148.9c174.1,0,228.2-332.1,454.9-198   C951.8,121.3,1118.6,137.7,1301,81L1280,925z"></path>
-        </g>
-    </svg>
+            <g id="main">
+                <path id="Rectangle" d="M1280,925c-133.8-192.4-264-288.5-390.5-288.5c-189.8,0-387.2,389.8-606.5,268   C136.8,823.2,42.5,750.6,0,686.5V81c114.5,99.3,229.7,148.9,345.8,148.9c174.1,0,228.2-332.1,454.9-198   C951.8,121.3,1118.6,137.7,1301,81L1280,925z"></path>
+            </g>
+        </svg>
     </script>
     <!--start wrapper-->
     <div class="wrapper">
@@ -801,6 +805,7 @@
     <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
     <!--plugins-->
     <script src="~/Content/assets/js/jquery.min.js"></script>
+    
     <script src="~/Content/assets/plugins/simplebar/js/simplebar.min.js"></script>
     <script src="~/Content/assets/plugins/metismenu/js/metisMenu.min.js"></script>
     <script src="~/Content/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
@@ -856,12 +861,12 @@
     <!-- END formgenerator plugin -->
     @*<script src="~/Content/assets/js/demo.js"></script>*@
     <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
-
+    <script src="~/Content/assets/owl/owl.carousel.js"></script>
     <script>
         (function () {
             window.onload = function () {
 
-
+                
                 // INITIALIZATION OF NAVBAR VERTICAL ASIDE
                 // =======================================================
                 //new HSSideNav('.js-navbar-vertical-aside').init()
@@ -937,13 +942,12 @@
         });
 
 
-
     </script>
 
 
 
     <script>
-                                                                                                    //new PerfectScrollbar(".best-product")
+                                                                                                        //new PerfectScrollbar(".best-product")
     </script>
 
 

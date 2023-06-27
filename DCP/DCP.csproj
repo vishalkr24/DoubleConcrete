@@ -324,6 +324,9 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\assets\owl\owl.carousel.js" />
+    <Content Include="Content\assets\owl\owl.carousel.min.css" />
+    <Content Include="Content\assets\owl\owl.theme.default.min.css" />
     <Content Include="Templates\bg-svg.html" />
     <Content Include="Content\angular-breadcrumb\angular-breadcrumb.min.js" />
     <Content Include="Content\angular-cookies\angular-cookies.min.js" />
