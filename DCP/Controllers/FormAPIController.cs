@@ -22,7 +22,8 @@ using Newtonsoft.Json.Linq;
 
 namespace DCP.Controllers
 {
-    [MyAuthorize(Roles = "ADMIN")]
+    //[MyAuthorize(Roles = "ADMIN")]
+    [Authorize]
     public class FormAPIController : Controller
     {
         private readonly IFormAPIRepository formAPIRepository;

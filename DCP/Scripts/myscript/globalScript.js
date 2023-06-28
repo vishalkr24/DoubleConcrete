@@ -22,6 +22,20 @@ function pageActionsToggleer() {
 function getCurrentUserId() {
     return $("#txtCurrentUserId").val();
 }
+
+function getAccessibilityData() {
+    var data = []
+    $.ajax({
+        url: "/Accessibility/GetAccessibilityData/",
+        type: "POST",
+        async: false,
+        success: function (response) {
+            data = response;
+        }
+    })
+    return data;
+}
+
 function createClass(name, rules) {
     var style = document.createElement('style');
     style.type = 'text/css';

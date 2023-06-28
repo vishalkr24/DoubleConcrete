@@ -29,7 +29,7 @@ namespace DCP.Service.Repository
         private readonly RestClient _client;
         private readonly string _url = ConfigurationManager.AppSettings["webapibaseurl"];
 
-        public AuthService(IMapper mapper, ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository,IUserIdentity userIdentity)
+        public AuthService(IMapper mapper, ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository, IUserIdentity userIdentity)
         {
             this.mapper = mapper;
             this.sqlFunction = sqlFunction;
@@ -59,7 +59,7 @@ namespace DCP.Service.Repository
                         return new AddUpdateDelete<IDictionary<string, object>>() { Status = false, Message = "Invalid Email or Password" };
                     }
 
-                    if (user["Status"].ToString()== "true" || user["Status"].ToString() == "Active")
+                    if (user["Status"].ToString() == "true" || user["Status"].ToString() == "Active")
                     {
                         if (string.IsNullOrEmpty(user["Role_Id"]?.ToString()))
                         {
@@ -69,7 +69,11 @@ namespace DCP.Service.Repository
                         {
                             return new AddUpdateDelete<IDictionary<string, object>>() { Status = true, Message = "Success", Data = user };
                         }
-                        if (user["Role_Name"].ToString().ToUpper() == "ADMIN")
+                        //if (user["Role_Name"].ToString().ToUpper() == "ADMIN")
+                        //{
+                        //    return new AddUpdateDelete<IDictionary<string, object>>() { Status = true, Message = "Success", Data = user };
+                        //}
+                        if (!string.IsNullOrEmpty(user["Role_Name"].ToString()))
                         {
                             return new AddUpdateDelete<IDictionary<string, object>>() { Status = true, Message = "Success", Data = user };
                         }
@@ -289,7 +293,7 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> GetUser(string userName,FormRole formRole)
+        public async Task<AddUpdateDelete> GetUser(string userName, FormRole formRole)
         {
             try
             {
@@ -599,7 +603,7 @@ namespace DCP.Service.Repository
         //    return new AddUpdateDelete() { Status = false, Message = "Password Link not generate!" };
         //}
 
-       
+
         public async Task<AddUpdateDelete> CheckUserExists(string UserName)
         {
             try
@@ -610,11 +614,11 @@ namespace DCP.Service.Repository
                 if (result.Count() > 0)
                 {
 
-                    var user = result.FirstOrDefault();                   
+                    var user = result.FirstOrDefault();
 
                     if (user["Status"]?.ToString() == "0")
-                    { 
-                        return new AddUpdateDelete() { Status = false, Message = "your account deactivated Please contact to administrator!" };                        
+                    {
+                        return new AddUpdateDelete() { Status = false, Message = "your account deactivated Please contact to administrator!" };
                     }
                     else
                     {
@@ -645,8 +649,8 @@ namespace DCP.Service.Repository
                 if (result.Count() > 0)
                 {
 
-                       var user = result.FirstOrDefault();
-                       return new AddUpdateDelete() { Status = false, Message = "success !" ,Data = user };
+                    var user = result.FirstOrDefault();
+                    return new AddUpdateDelete() { Status = false, Message = "success !", Data = user };
                 }
                 else
                 {
@@ -661,6 +665,6 @@ namespace DCP.Service.Repository
 
         }
 
-        
+
     }
 }

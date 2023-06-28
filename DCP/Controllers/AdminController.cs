@@ -21,7 +21,8 @@ using DCP.DTO.Contract;
 
 namespace DCP.Controllers
 {
-    [MyAuthorize(Roles = "ADMIN")]
+    //[MyAuthorize(Roles = "ADMIN")]
+    [Authorize]
     public class AdminController : Controller
     {
 
