@@ -16,16 +16,19 @@ using System.Web.Mvc;
 using System.Web.UI.WebControls;
 using DCP.Utility.Common;
 using DocumentFormat.OpenXml.Bibliography;
+using DCP.Service.Repository;
 
 namespace DCP.Controllers
 {
     public class AccountController : Controller
     {
         private readonly IAuthService authService;
+        private readonly IAdminService adminService;
 
-        public AccountController(IAuthService authService)
+        public AccountController(IAuthService authService, IAdminService adminService)
         {
             this.authService = authService;
+            this.adminService = adminService;
         }
         // GET: Account
         [AllowAnonymous]
@@ -94,7 +97,6 @@ namespace DCP.Controllers
 
             return View();
         }
-
 
         [HttpGet]
         public async Task<ActionResult> verification(string userName, string token, string role)
