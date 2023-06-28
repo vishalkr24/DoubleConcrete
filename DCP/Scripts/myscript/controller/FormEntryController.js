@@ -6412,6 +6412,12 @@
                 }
 
 
+
+                //if ($rootScope.permissions.find(x => x.Form_Id == $scope.currentFormId).Permissions.includes("Update")) {
+
+                //}
+
+
                 newList = newListModify($scope.currentFormId, newList, $scope.isEdit);
 
 

@@ -36,6 +36,32 @@ function getAccessibilityData() {
     return data;
 }
 
+function makeReadOnly() {
+    $('#myForm input,select,textarea').each(function (i, v) {
+        if ($(this).is('select')) {
+            let name = $(this).attr("name");
+            let value = $(this).find('option:selected').text();
+            let id = $(this).attr("id");
+
+            $(this).closest('div').append("<input type='text' class='form-control' readonly id='" + id + "_text' value='" + value + "' name='" + name + "_text' />");
+
+            $(this).hide();
+            $('[data-id="' + name + '"]').hide();
+        }
+        if ($(this).is('input [type="radio"]').length > 0) {
+            $(this).prop('disabled', true);
+        } else {
+            $(this).prop('readonly', true);
+            $(this).prop('disabled', true);
+        }
+
+        if ($(this).is("button") || $(this).is('input [type="button"]')) {
+            $(this).addClass("disabled");
+            $(this).attr("disabled", true);
+        }
+    });
+}
+
 function createClass(name, rules) {
     var style = document.createElement('style');
     style.type = 'text/css';

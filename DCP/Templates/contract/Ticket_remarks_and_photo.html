@@ -2,7 +2,7 @@
 <div class="row" style="margin: auto 15px;">
     <div class="col-lg-12" style="margin-left:0px;">
         <div style="text-align:right; padding-bottom:8px;">
-            <button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openRemarksForm()">
+            <button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openRemarksForm()" ng-if="CanAddRemarks">
                 Add
             </button>
         </div>
@@ -57,7 +57,7 @@
 
             <div style="width:100%; padding:8px;">
                 <label style="font-size:16px;">Picture/ Video</label>
-                <button class="btn btn-primary" style="float: right; padding: 6px 20px;" ng-click="openPhotosForm()">
+                <button class="btn btn-primary" style="float: right; padding: 6px 20px;" ng-click="openPhotosForm()" ng-if="CanAddPhoto">
                     Add
                 </button>
             </div>
