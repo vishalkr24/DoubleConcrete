@@ -631,7 +631,7 @@
 
             <ul id="menu" class="hide">
                 <li class="mm-active" id="ContractMaster">
-                    <a href="/#/form/records/208491">
+                    <a href="/Home/Index#/form/records/208491">
                         <div class="parent-icon">
                             <i class="lni lni-coin"></i>
                         </div>
@@ -642,7 +642,7 @@
                 </li>
 
                 <li id="TicketMaster">
-                    <a href="/#/form/records/208495">
+                    <a href="/Home/Index#/form/records/208495">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
                         </div>
@@ -662,7 +662,7 @@
 
 
                 <li id="UserMaster">
-                    <a href="/#/form/records/208484">
+                    <a href="/Home/Index#/form/records/208484">
                         <div class="parent-icon">
                             <i class="bi bi-person-fill"></i>
                         </div>
@@ -671,7 +671,7 @@
 
                 </li>
                 <li id="ClientMaster">
-                    <a href="/#/form/records/208493">
+                    <a href="/Home/Index#/form/records/208493">
                         <div class="parent-icon">
 
                             <i class="bi bi-person-lines-fill"></i>
@@ -682,7 +682,7 @@
                 </li>
 
                 <li id="MachineMaster">
-                    <a href="/#/form/records/208494">
+                    <a href="/Home/Index#/form/records/208494">
                         <div class="parent-icon">
 
                             <i class="lni lni-delivery"></i>
@@ -693,7 +693,7 @@
                 </li>
 
                 <li id="PumpTypeMaster">
-                    <a href="/#/form/records/208496">
+                    <a href="/Home/Index#/form/records/208496">
                         <div class="parent-icon">
 
                             <i class="lni lni-delivery"></i>
@@ -704,7 +704,7 @@
                 </li>
 
                 <li id="ClaimTransaction">
-                    <a href="/#/form/records/208497">
+                    <a href="/Home/Index#/form/records/208497">
                         <div class="parent-icon">
 
                             <i class="bi bi-file-earmark-spreadsheet-fill"></i>
@@ -717,7 +717,7 @@
 
 
                 <li id="GasRefillTransaction">
-                    <a href="/#/form/records/208498">
+                    <a href="/Home/Index#/form/records/208498">
                         <div class="parent-icon">
 
                             <i class="bi bi-droplet-fill"></i>
@@ -728,7 +728,7 @@
                 </li>
 
                 <li id="RepairTransaction">
-                    <a href="/#/form/records/208499">
+                    <a href="/Home/Index#/form/records/208499">
                         <div class="parent-icon">
                             <i class="fadeIn animated bx bx-wrench"></i>
                         </div>
@@ -746,10 +746,10 @@
                     </a>
                     <ul class="mm-collapse" style="height: 2px;">
                         <li>
-                            <a href="/#/form/records/208520"><i class="bi bi-circle"></i>Item master</a>
+                            <a href="/Home/Index#/form/records/208520"><i class="bi bi-circle"></i>Item master</a>
                         </li>
                         <li>
-                            <a href="/#/form/records/208521"><i class="bi bi-circle"></i>Item type master</a>
+                            <a href="/Home/Index#/form/records/208521"><i class="bi bi-circle"></i>Item type master</a>
                         </li>
                     </ul>
                 </li>
@@ -764,12 +764,22 @@
                     </a>
                     <ul class="mm-collapse" style="height: 2px;">
                         <li>
-                            <a href="/#/form/records/208501"><i class="bi bi-circle"></i>Item template</a>
+                            <a href="/Home/Index#/form/records/208501"><i class="bi bi-circle"></i>Item template</a>
                         </li>
                         <li>
-                            <a href="/#/form/records/208504"><i class="bi bi-circle"></i>Terms and condition template</a>
+                            <a href="/Home/Index#/form/records/208504"><i class="bi bi-circle"></i>Terms and condition template</a>
                         </li>
                     </ul>
+                </li>
+
+                <li id="PermissionsMaster">
+                    <a href="/Home/Index#/admin/permissions">
+                        <div class="parent-icon">
+                            <i class="fadeIn animated bx bx-wrench"></i>
+                        </div>
+                        <div class="menu-title">Permissions Master</div>
+                    </a>
+
                 </li>
 
 
@@ -1010,6 +1020,13 @@
                     $("#TemplateMaster").show();
                 } else {
                     $("#TemplateMaster").hide();
+                }
+                
+                // Permissions master access
+                if (access.Data.find(x => x.Form_Id == "208522")) {
+                    $("#PermissionsMaster").show();
+                } else {
+                    $("#PermissionsMaster").hide();
                 }
             }
             $("#menu").removeClass("hide");

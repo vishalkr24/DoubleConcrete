@@ -1958,6 +1958,20 @@
                     parent: 'home'
                 }
             })
+                .state('permissionsManagement', {
+                    url: '/admin/permissions',
+                    onEnter: function ($window) { $window.document.title = "Permissions Management"; },
+                    views: {
+                        'content': {
+                            templateUrl: 'Templates/admin/permissions.html?token=' + uuid,
+                            controller: 'PermissionsController'
+                        }
+                    },
+                    ncyBreadcrumb: {
+                        label: 'Permissions',
+                        parent: 'home'
+                    }
+                })
 
     }]);
 }(FormGeneratorApp));

@@ -329,6 +329,9 @@
     <Content Include="Content\assets\owl\owl.carousel.js" />
     <Content Include="Content\assets\owl\owl.carousel.min.css" />
     <Content Include="Content\assets\owl\owl.theme.default.min.css" />
+
+    <Content Include="Templates\admin\permissions.html" />
+
     <Content Include="pwa\css\mediaquery.css" />
     <Content Include="pwa\css\style.css" />
     <Content Include="pwa\image\2play.png" />
@@ -342,6 +345,7 @@
     <Content Include="pwa\image\time.png" />
     <Content Include="pwa\image\trans.png" />
     <Content Include="pwa\js\main.js" />
+
     <Content Include="Templates\bg-svg.html" />
     <Content Include="Content\angular-breadcrumb\angular-breadcrumb.min.js" />
     <Content Include="Content\angular-cookies\angular-cookies.min.js" />
