@@ -346,6 +346,15 @@
             $scope.isEdit = false;
         }
 
+        adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
+
+            if (response.data.Status) {
+                $rootScope.permissions = response.data.Data;
+            }
+
+        });
+
+
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
 

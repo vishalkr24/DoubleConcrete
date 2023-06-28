@@ -291,6 +291,7 @@
     <Compile Include="App_Start\UnityConfig.cs" />
     <Compile Include="App_Start\UnityMvcActivator.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AccessibilityController.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\API\v1\AuthenticateController.cs" />
@@ -3152,6 +3153,7 @@
     <Folder Include="Content\assets\images\icons\" />
     <Folder Include="fg-newAssets\icons\" />
     <Folder Include="uploadImages\" />
+    <Folder Include="Views\Accessibility\" />
     <Folder Include="Views\FormAPI\" />
     <Folder Include="Views\Master\" />
   </ItemGroup>

@@ -108,7 +108,33 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> updateContractref(string contractRef,int id)
+        public async Task<AddUpdateDelete> GetAccessibilityData(string role)
+        {
+            try
+            {
+                string sqlQuery = $@"select am.*, pm.Form_Id from Page_Accessibility_Master_1957 am
+                                        join RoleMaster_1940 role_m on am.Role_Id = role_m.Id
+                                        join Page_Master_1958 pm on pm.Id = am.Page_Id
+                                        where role_m.Role_Name = '{role}'";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> updateContractref(string contractRef, int id)
         {
             try
             {
