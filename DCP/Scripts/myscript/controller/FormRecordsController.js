@@ -5,6 +5,8 @@
         var tabulatorChildren = {};       
         //var isSubscription = $scope.isSubscription($scope.formDetailsDataInfo.formId, "checkIfRequested");;
         $scope.init = function () {
+            $scope.hasCreateAccess = checkAccess($stateParams.formId, "Add");
+            $scope.hasDeleteAccess = checkAccess($stateParams.formId, "Delete");
 
             $scope.userDetails = mainService.loginDetails();
             $scope.InformationLink = {};
@@ -4217,6 +4219,12 @@
 
             headers = removeColumns($scope.currentFormId, headers);
             headers = addNewColumns($scope.currentFormId, headers);
+
+
+            $scope.hasUpdateAccess = checkAccess($stateParams.formId, "Update");
+            if (!$scope.hasUpdateAccess) {
+                headers = customRemoveEditColumn($scope.currentFormId, headers);
+            }
 
             $timeout(function () {
                 if (!DataService.isEmpty(data))

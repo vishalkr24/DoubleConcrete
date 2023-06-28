@@ -374,7 +374,7 @@
 
 
                     if (!DataService.isEmpty(result.ticketMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Read")) {
                             var ticketMasterDetails = result.ticketMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -399,7 +399,7 @@
                 if ($scope.orderPermit != undefined) {
                     if (!DataService.isEmpty(result.orderDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Read")) {
                             var orderDetails = result.orderDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -419,15 +419,13 @@
                 $scope.operatorPermit = $rootScope.permissions.find(x => x.Form_Id == "208508");
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Read")) {
                             var operatorDetails = result.operatorDetails;
                             $scope.OperatorName = result.operatorDetails.Operator_name;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
-                        } else if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Read")) {
-                            makeReadOnly();
-                        }
+                        } 
 
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Add")) {
@@ -533,7 +531,7 @@
                 if ($scope.partTimePermit != undefined) {
 
                     if (!DataService.isEmpty(result.partTimeMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Read")) {
                             var partTimeMasterDetails = result.partTimeMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -557,7 +555,7 @@
                 if ($scope.operatorReportPermit != undefined) {
 
                     if (!DataService.isEmpty(result.operatorReportDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Read")) {
                             var operatorReportDetails = result.operatorReportDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -581,7 +579,7 @@
                 $scope.trailerPermit = $rootScope.permissions.find(x => x.Form_Id == "208513");
                 if ($scope.trailerPermit != undefined) {
                     if (!DataService.isEmpty(result.trailerMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Read")) {
                             var trailerMasterDetails = result.trailerMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -604,7 +602,7 @@
                 $scope.deliveryPermit = $rootScope.permissions.find(x => x.Form_Id == "208514");
                 if ($scope.deliveryPermit != undefined) {
                     if (!DataService.isEmpty(result.deliveryMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Updated")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Read")) {
                             var deliveryMasterDetails = result.deliveryMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -628,7 +626,7 @@
                 if ($scope.claimPermit != undefined) {
                     if (!DataService.isEmpty(result.claimFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Updated")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Read")) {
                             var claimFormMasterDetails = result.claimFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -653,7 +651,7 @@
                 if ($scope.gasRefillPermit != undefined) {
                     if (!DataService.isEmpty(result.gasRefillFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Updated")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Read")) {
                             var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -677,7 +675,7 @@
                 if ($scope.repairPermit != undefined) {
                     if (!DataService.isEmpty(result.repairFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Read")) {
                             var repairFormMasterDetails = result.repairFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -764,4 +762,22 @@
 
 
     });
+
+    FormGeneratorApp.controller('PermissionsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+        alert("Hi");
+        $scope.getUserAccessibility = function () {
+
+            adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
+
+                if (response.data.result.Status) {
+                    $rootScope.permissions = response.data.result.Data;
+                }
+
+            });
+
+        }
+
+
+    });
+    
 }(FormGeneratorApp));
