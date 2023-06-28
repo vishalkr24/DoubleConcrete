@@ -35,6 +35,10 @@ namespace DCP.Controllers
         [HttpGet]
         public async Task<ActionResult> Login()
         {
+            if (User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Index", "Home");
+            }
             return View();
         }
 

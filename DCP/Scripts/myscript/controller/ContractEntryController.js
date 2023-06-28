@@ -346,15 +346,18 @@
             $scope.isEdit = false;
         }
 
-        adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
+        $scope.getUserAccessibility = function () {
 
-            if (response.data.Status) {
-                $rootScope.permissions = response.data.Data;
-            }
+            adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
 
-        });
+                if (response.data.Status) {
+                    $rootScope.permissions = response.data.Data;
+                }
 
+            });
 
+        }
+        
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
 
@@ -605,6 +608,8 @@
             $scope.entryPageCustom(208511, false, null, "Photos", "&cname=Ticket_Id&value=" + $stateParams.Id);
 
         }
+
+        $scope.getUserAccessibility();
 
         if ($scope.isEdit) {
             $scope.ticketNo = String("00000" + $stateParams.Id).slice(-5);

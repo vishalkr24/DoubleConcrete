@@ -1,7 +1,10 @@
-﻿@{
+﻿@using DCP.Service.Repository
+@{
     var baseUrl = System.Web.Configuration.WebConfigurationManager.AppSettings["baseURL"].ToString();
     var webapibaseurl = System.Web.Configuration.WebConfigurationManager.AppSettings["webapibaseurl"].ToString();
     string token = DateTime.Now.ToString("ddMMyyyyHHmmssffffff");
+
+    UserIdentity userIdentity = new UserIdentity();
 }
 <!doctype html>
 <html lang="en">
@@ -558,10 +561,10 @@
                 <div class="dropdown dropdown-user-setting">
                     <a class="dropdown-toggle dropdown-toggle-nocaret" href="#" data-bs-toggle="dropdown">
                         <div class="user-setting d-flex align-items-center gap-3">
-                            <img src="~/Content/assets/images/avatars/avatar-1.png" class="user-img" alt="" />
+                            <img src='@User.GetClaimValue("Profile_picture")' onerror="this.src = '../Content/assets/images/avatars/avatar-1.png'" class="user-img" alt="" />
                             <div class="d-none d-sm-block">
                                 <p class="user-name mb-0">@User.Identity.Name</p>
-                                <small class="mb-0 dropdown-user-designation">Admin</small>
+                                <small class="mb-0 dropdown-user-designation">@userIdentity.Role</small>
                             </div>
                         </div>
                     </a>
@@ -626,7 +629,7 @@
 
         <aside class="sidebar-wrapper" data-simplebar="true">
 
-            <ul id="menu">
+            <ul id="menu" class="hide">
                 <li class="mm-active" id="ContractMaster">
                     <a href="/#/form/records/208491">
                         <div class="parent-icon">
@@ -689,7 +692,7 @@
 
                 </li>
 
-                <li id="MachineMaster">
+                <li id="PumpTypeMaster">
                     <a href="/#/form/records/208496">
                         <div class="parent-icon">
 
@@ -700,7 +703,7 @@
 
                 </li>
 
-                <li id="MachineMaster">
+                <li id="ClaimTransaction">
                     <a href="/#/form/records/208497">
                         <div class="parent-icon">
 
@@ -713,7 +716,7 @@
 
 
 
-                <li id="MachineMaster">
+                <li id="GasRefillTransaction">
                     <a href="/#/form/records/208498">
                         <div class="parent-icon">
 
@@ -724,7 +727,7 @@
 
                 </li>
 
-                <li id="MachineMaster">
+                <li id="RepairTransaction">
                     <a href="/#/form/records/208499">
                         <div class="parent-icon">
                             <i class="fadeIn animated bx bx-wrench"></i>
@@ -734,7 +737,7 @@
 
                 </li>
 
-                <li class="">
+                <li class="" id="ItemMaster">
                     <a href="javascript:;" class="has-arrow" aria-expanded="false">
                         <div class="parent-icon">
                             <i class="fadeIn animated bx bx-spreadsheet"></i>
@@ -752,7 +755,7 @@
                 </li>
 
 
-                <li class="">
+                <li class="" id="TemplateMaster">
                     <a href="javascript:;" class="has-arrow" aria-expanded="false">
                         <div class="parent-icon">
                             <i class="fadeIn animated bx bx-spreadsheet"></i>
@@ -862,6 +865,8 @@
     @*<script src="~/Content/assets/js/demo.js"></script>*@
     <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
     <script src="~/Content/assets/owl/owl.carousel.js"></script>
+
+
     <script>
         (function () {
             window.onload = function () {
@@ -926,6 +931,91 @@
     <script>
         $(document).ready(function () {
             $.fn.bstooltip = $.fn.tooltip.noConflict(true);
+
+            var access = getAccessibilityData().result;
+            
+            if (access.Status) {
+                // contact master access
+                if (access.Data.find(x => x.Form_Id == "208491")) {
+                    $("#ContractMaster").show();
+                } else {
+                    $("#ContractMaster").hide();
+                }
+
+                // Ticket Master access
+                if (access.Data.find(x => x.Form_Id == "208495")) {
+                    $("#TicketMaster").show();
+                } else {
+                    $("#TicketMaster").hide();
+                }
+
+                // User master access
+                if (access.Data.find(x => x.Form_Id == "208484")) {
+                    $("#UserMaster").show();
+                } else {
+                    $("#UserMaster").hide();
+                }
+
+                // Client master access
+                if (access.Data.find(x => x.Form_Id == "208493")) {
+                    $("#ClientMaster").show();
+                } else {
+                    $("#ClientMaster").hide();
+                }
+
+                // Machine master access
+                if (access.Data.find(x => x.Form_Id == "208494")) {
+                    $("#MachineMaster").show();
+                } else {
+                    $("#MachineMaster").hide();
+                }
+
+                // Pump type master access
+                if (access.Data.find(x => x.Form_Id == "208496")) {
+                    $("#PumpTypeMaster").show();
+                } else {
+                    $("#PumpTypeMaster").hide();
+                }
+
+                // Claim Transaction master access
+                if (access.Data.find(x => x.Form_Id == "208497")) {
+                    $("#ClaimTransaction").show();
+                } else {
+                    $("#ClaimTransaction").hide();
+                }
+
+                // GasRefillTransaction master access
+                if (access.Data.find(x => x.Form_Id == "208498")) {
+                    $("#GasRefillTransaction").show();
+                } else {
+                    $("#GasRefillTransaction").hide();
+                }
+
+                // Repair transaction master access
+                if (access.Data.find(x => x.Form_Id == "208499")) {
+                    $("#RepairTransaction").show();
+                } else {
+                    $("#RepairTransaction").hide();
+                }
+
+                // Item master access
+                if (access.Data.find(x => x.Form_Id == "208520")) {
+                    $("#ItemMaster").show();
+                } else {
+                    $("#ItemMaster").hide();
+                }
+
+                // Template master access
+                if (access.Data.find(x => x.Form_Id == "208501")) {
+                    $("#TemplateMaster").show();
+                } else {
+                    $("#TemplateMaster").hide();
+                }
+
+                $("#menu").removeClass("hide");
+
+            }
+
         })
         $('.nav-link').click(function () {
 
