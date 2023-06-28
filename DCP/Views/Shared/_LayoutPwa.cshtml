@@ -1,0 +1,85 @@
+﻿<html lang="en">
+<head>
+    <title>DCP</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">    
+    <link href="~/pwa/css/style.css" rel="stylesheet" />
+    <link href="~/pwa/css/mediaquery.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Sidebar -->
+                    <div id="mySidenav" class="sidenav" style="width: 0px;">
+                        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+                        <nav class="navbar">
+                            <div class="container-fluid">
+                                <ul class="nav navbar-nav">
+                                    <li class="active"><a href="index.html">Home page (Upcoming orders)</a></li>
+                                    <li class="dropdown">
+                                        <a href="work_history.html">Work history</a>
+                                    </li>
+                                    <li><a href="#">My Profile</a></li>
+                                    <li class="dropdown">
+                                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">Language (English / Chinese) </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="#">English</a></li>
+                                            <li><a href="#">Chinese</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="#">Log out</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+
+
+
+                    <!-- Page Content -->
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="logo-bar">
+                                    <div class="lodo">
+                                        <img src="~/pwa/image/logo-icon.png" alt="LOgo" style="width: 70px;height: 70px;">
+
+                                    </div>
+                                    <div class="bar">
+                                        <span style="font-size: 35px;cursor:pointer;line-height: 66px;color: #006bb0;" onclick="openNav()">☰ </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end header -->
+
+    <div class="container">
+        <div class="row">
+            @RenderBody()
+        </div>
+    </div>
+    <script src="~/pwa/js/main.js"></script>
+    <script>
+        function openNav() {
+            document.getElementById("mySidenav").style.width = "100%";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidenav").style.width = "0";
+        }
+    </script>
+
+
+</body>
+</html>
