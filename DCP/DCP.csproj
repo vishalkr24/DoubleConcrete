@@ -330,6 +330,11 @@
     <Content Include="Content\assets\owl\owl.carousel.min.css" />
     <Content Include="Content\assets\owl\owl.theme.default.min.css" />
 
+    <Content Include="Content\NestedListUI\js\jquery.nestable.js" />
+    <Content Include="Content\NestedListUI\js\jquery.nestable.min.js" />
+    <Content Include="Content\NestedListUI\js\ui-nested-lists.js" />
+    <Content Include="Content\NestedListUI\nestable.cleanui.css" />
+
     <Content Include="Templates\admin\permissions.html" />
 
     <Content Include="pwa\css\mediaquery.css" />
