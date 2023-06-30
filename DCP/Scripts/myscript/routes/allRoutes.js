@@ -1958,6 +1958,55 @@
                     parent: 'home'
                 }
             })
+
+            //Opertator
+            .state('OperatorDasboard', {
+                url: '/OperatorDasboard',
+                onEnter: function ($window) { $window.document.title = "OperatorDasboard"; },
+                abstract: false,
+
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/dashboard.html?token=' + uuid,
+                        controller: 'OperatorDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'OperatorDasboard',
+                    parent: ''
+                }
+
+            }).state('ViewTicket', {
+                url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('OperatorWorkHistory', {
+                url: '/form/OperatorWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
+
                 .state('permissionsManagement', {
                     url: '/admin/permissions',
                     onEnter: function ($window) { $window.document.title = "Permissions Management"; },
@@ -1972,6 +2021,7 @@
                         parent: 'home'
                     }
                 })
+
 
     }]);
 }(FormGeneratorApp));

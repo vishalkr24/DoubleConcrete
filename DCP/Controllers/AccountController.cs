@@ -65,12 +65,63 @@ namespace DCP.Controllers
                                                     new Claim(ClaimTypes.Sid, user["Id"].ToString()),
                                                     new Claim(ClaimTypes.Role, user["Role_Name"].ToString()),
                                                     new Claim("PROFILE_PIC",userPic),
-                                                    new Claim("Firstname",user["First_Name"].ToString()),
-                                                    new Claim("LastName",user["Last_Name"].ToString()),
+                                                    new Claim("English_Name",user["English_Name"].ToString()),
+                                                    new Claim("Chinese_Name",user["Chinese_Name"].ToString()),
                                                     //new Claim("formGroupKey",user["formGroupKey"]?.ToString()??""),
                                                     }, CookieAuthenticationDefaults.AuthenticationType);
                 HttpContext.GetOwinContext().Authentication.SignIn(new AuthenticationProperties { IsPersistent = true }, claims);
-                return RedirectToAction("Index", "Home");
+                //return RedirectToAction("Index", "Home");
+
+                if (user["Role_Name"].ToString() == "Admin")
+                {
+                    return Redirect("/#/Home");
+                }
+
+                if (user["Role_Name"].ToString() == "Customer")
+                {
+                    return Redirect("/#/Home");
+                }
+
+                if (user["Role_Name"].ToString() == "Delivery driver")
+                {
+                    return Redirect("/#/Home");
+                }
+                if (user["Role_Name"].ToString() == "Gas station")
+                {
+                    return Redirect("/#/Home");
+                }
+
+                if (user["Role_Name"].ToString() == "Maintenance shop")
+                {
+                    return Redirect("/#/Home");
+                }
+
+                if (user["Role_Name"].ToString() == "Operator")
+                {
+                    return Redirect("/#/OperatorDasboard");
+                }
+
+                if (user["Role_Name"].ToString() == "Part-time")
+                {
+                    return Redirect("/#/Home");
+                }
+
+                if (user["Role_Name"].ToString() == "Sales person/ Logistic department (ticket creator)")
+                {
+                    return Redirect("/#/Home");
+                }
+
+                if (user["Role_Name"].ToString() == "Trailer driver")
+                {
+                    return Redirect("/#/Home");
+                }
+
+                else
+                {
+                    return Redirect("/#/Home");
+                }
+
+                //OperatorDasboard
             }
             else
             {
