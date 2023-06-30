@@ -1,4 +1,6 @@
-﻿(function () {
+﻿var permissionList = [];
+
+(function () {
     'use strict';
     FormGeneratorApp.controller('ContractEntryController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
@@ -374,7 +376,7 @@
 
 
                     if (!DataService.isEmpty(result.ticketMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Read")) {
                             var ticketMasterDetails = result.ticketMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -399,7 +401,7 @@
                 if ($scope.orderPermit != undefined) {
                     if (!DataService.isEmpty(result.orderDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Read")) {
                             var orderDetails = result.orderDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -419,15 +421,13 @@
                 $scope.operatorPermit = $rootScope.permissions.find(x => x.Form_Id == "208508");
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Read")) {
                             var operatorDetails = result.operatorDetails;
                             $scope.OperatorName = result.operatorDetails.Operator_name;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
-                        } else if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Read")) {
-                            makeReadOnly();
-                        }
+                        } 
 
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Add")) {
@@ -533,7 +533,7 @@
                 if ($scope.partTimePermit != undefined) {
 
                     if (!DataService.isEmpty(result.partTimeMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Read")) {
                             var partTimeMasterDetails = result.partTimeMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -557,7 +557,7 @@
                 if ($scope.operatorReportPermit != undefined) {
 
                     if (!DataService.isEmpty(result.operatorReportDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Read")) {
                             var operatorReportDetails = result.operatorReportDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -581,7 +581,7 @@
                 $scope.trailerPermit = $rootScope.permissions.find(x => x.Form_Id == "208513");
                 if ($scope.trailerPermit != undefined) {
                     if (!DataService.isEmpty(result.trailerMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Read")) {
                             var trailerMasterDetails = result.trailerMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -604,7 +604,7 @@
                 $scope.deliveryPermit = $rootScope.permissions.find(x => x.Form_Id == "208514");
                 if ($scope.deliveryPermit != undefined) {
                     if (!DataService.isEmpty(result.deliveryMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Updated")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Read")) {
                             var deliveryMasterDetails = result.deliveryMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -628,7 +628,7 @@
                 if ($scope.claimPermit != undefined) {
                     if (!DataService.isEmpty(result.claimFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Updated")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Read")) {
                             var claimFormMasterDetails = result.claimFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -653,7 +653,7 @@
                 if ($scope.gasRefillPermit != undefined) {
                     if (!DataService.isEmpty(result.gasRefillFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Updated")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Read")) {
                             var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -677,7 +677,7 @@
                 if ($scope.repairPermit != undefined) {
                     if (!DataService.isEmpty(result.repairFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Update")) {
+                        if ($rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Read")) {
                             var repairFormMasterDetails = result.repairFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -764,4 +764,322 @@
 
 
     });
+
+    FormGeneratorApp.controller('PermissionsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
+
+            if (response.data.result.Status) {
+                if (!response.data.result.Data.find(x => x.Form_Id == "208522")) {
+                    window.location.href = "/Home/Index#/home";
+                } else {
+                    if (response.data.result.Data.find(x => x.Form_Id == "208522").Permissions.includes("Update") || response.data.result.Data.find(x => x.Form_Id == "208522").Permissions.includes("Add") || response.data.result.Data.find(x => x.Form_Id == "208522").Permissions.includes("Delete")) {
+                        
+                    } else {
+                        $("#SubmitButton").remove();
+                    }
+                }
+            } else {
+                window.location.href = "/Home/Index#/home"
+            }
+
+        });
+
+        $scope.bindPermissions = function (firstCall = false) {
+
+            var RoleIds = null
+
+            if (!firstCall) {
+                RoleIds = $("#ddRoleSelector option:selected").val();
+            }
+
+            adminService.postAsync('Accessibility/GetPermissionsViewData/', { Roles: RoleIds}).then(function (response) {
+                
+                var rolesList = response.data.Data[0];
+                
+                $("#ddRoleSelector").empty();
+                for (var i = 0; i < rolesList.length; i++) {
+                    $("#ddRoleSelector").append(`
+                                        <option ${(rolesList[i].check == "true")? "selected": ""} value="${rolesList[i].Id}">
+                                            ${rolesList[i].Role_Name}
+                                        </option>`);
+                }
+
+                var permissions = response.data.Data[1];
+                $("#nestable_list_1").empty();
+                $("#nestable_list_1").append(`
+                                    <div class="dd">
+                                        <ol class="dd-list noDragClass" id="permissionsSelectorOL">
+                                        </ol>
+                                    </div>`);
+
+                permissionList = [];
+                var permit = ["", "", "", ""];
+                
+                for (var i = 0; i < permissions.length; i++) {
+                    permit = ["", "", "", ""];
+                    if (permissions[i].Permissions != null) {
+                        if (permissions[i].Permissions.includes("Add")) {
+                            permit[0] = "checked";
+                        }
+                    }
+
+                    if (permissions[i].Permissions != null) {
+                        if (permissions[i].Permissions.includes("Update")) {
+                            permit[1] = "checked";
+                        }
+                    }
+
+                    if (permissions[i].Permissions != null) {
+                        if (permissions[i].Permissions.includes("Delete")) {
+                            permit[2] = "checked";
+                        }
+                    }
+
+                    if (permissions[i].Permissions != null) {
+                        if (permissions[i].Permissions.includes("Read")) {
+                            permit[3] = "checked";
+                        }
+                    }
+
+                    permissionList.push({
+                        Id: permissions[i].Id,
+                        RoleId: permissions[i].RoleId,
+                        Permissions: permissions[i].Permissions,
+                        IsUpdated: false,
+                        Name: permissions[i].Page_Name
+                    });
+
+                    $("#permissionsSelectorOL").append(`
+                                            <li class="dd-item nodrag">
+                                                <div class="dd-handle dd2-handle">
+                                                    <div class="checkbox">
+                                                        <label id="LblMainMenu" class="MainMenuLbl form-checkbox form-icon" onclick="MainMenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}" my-click-once>
+                                                            <input id="ChkBoxMainMenu" ${(permissions[i].Permissions == "Add,Update,Delete,Read") ? "checked": ""} class="ChkBoxMainMenu" type="checkbox" value="${permissions[i].Id}">  ${permissions[i].Page_Name}
+                                                        </label>
+                                                
+                                                    </div>
+                                                  
+                                                </div>
+                                                <ol class="MainMenuChildMenu dd-list">
+                                                    <li class="dd-item clearfix">
+                                                        <div class="dd-handle dd2-handle">
+                                                            <div class="checkbox">
+                                                                <label id="LblMenu" class="MenuLbl form-checkbox form-icon" onclick="MenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}_Add" my-click-once>
+                                                                    <input id="ChkBoxMenuID" ${permit[0]} class="ChkBoxMenu" type = "checkbox" value = "${permissions[i].Id}_Add" > Add
+                                                                </label>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </li>
+                                                    <li class="dd-item clearfix">
+                                                        <div class="dd-handle dd2-handle">
+                                                            <div class="checkbox">
+                                                                <label id="LblMenu" class="MenuLbl form-checkbox form-icon" onclick="MenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}_Update" my-click-once>
+                                                                    <input id="ChkBoxMenuID" ${permit[1]} class="ChkBoxMenu" type="checkbox" value="${permissions[i].Id}_Update"> Update
+                                                                </label>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </li>
+                                                    <li class="dd-item clearfix">
+                                                        <div class="dd-handle dd2-handle">
+                                                            <div class="checkbox">
+                                                                <label id="LblMenu" class="MenuLbl form-checkbox form-icon" onclick="MenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}_Delete" my-click-once>
+                                                                    <input id="ChkBoxMenuID" ${permit[2]} class="ChkBoxMenu" type="checkbox" value="${permissions[i].Id}_Delete"> Delete
+                                                                </label>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </li>
+                                                    <li class="dd-item clearfix" >
+                                                        <div class="dd-handle dd2-handle">
+                                                            <div class="checkbox">
+                                                                <label id="LblMenu" class="MenuLbl form-checkbox form-icon" onclick="MenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}_Read" my-click-once>
+                                                                    <input id="ChkBoxMenuID" ${permit[3]} class="ChkBoxMenu" type="checkbox" value="${permissions[i].Id}_Read"> Read
+                                                                </label>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </li>
+                                                </ol>
+                                            </li>`);
+                }
+
+                // activate Nestable for list 1
+                $('.dd').nestable({
+                    group: 1,
+                    noDragClass: "nodrag"
+                }).nestable('collapseAll');
+                displayPermissions();
+            });
+
+        }
+
+        $scope.submitPermissionData = function () {
+
+            for (var i = 0; i < permissionList.length; i++) {
+                permissionList[i].RoleId = $("#ddRoleSelector option:selected").val();
+            }
+
+            $.ajax({
+                url: "/Accessibility/SubmitAccessibilityData",
+                type: "POST",
+                data: {
+                    data: JSON.stringify(permissionList)
+                },
+                success: function (data) {
+                    
+                    if (data.Status) {
+                        swal({
+                            icon: "success",
+                            title: "Success!",
+                            text: data.Message,
+                            buttons: {
+                                confirm: "Okay"
+                            }
+                        }).then(function (value) {
+                            $scope.bindPermissions();
+                        })
+                    }
+                }
+            })
+        }
+
+        $scope.bindPermissions(true);
+    });
+    
 }(FormGeneratorApp));
+
+function bindPermissions() {
+    angular.element($("#ddRoleSelector")).scope().bindPermissions(false);
+}
+
+function MainMenuChkBoxClick(event) {
+    let Id = $(event).attr("myattribute");
+    
+    var checkedVal = $("label[myattribute=" + Id + "] input").is(":checked");
+
+    $("label[myattribute=" + Id + "_Add] input").prop("checked", checkedVal)
+    $("label[myattribute=" + Id + "_Update] input").prop("checked", checkedVal)
+    $("label[myattribute=" + Id + "_Delete] input").prop("checked", checkedVal)
+    $("label[myattribute=" + Id + "_Read] input").prop("checked", checkedVal)
+
+    permissionList.find(x => x.Id == Id).IsUpdated = true;
+
+    if (checkedVal) {
+        permissionList.find(x => x.Id == Id).Permissions = "Add,Update,Delete,Read"
+    } else {
+        permissionList.find(x => x.Id == Id).Permissions = ""
+    }
+    
+    displayPermissions();
+}
+
+function MenuChkBoxClick(event) {
+    let Id = $(event).attr("myattribute").split('_')[0];
+    let action = $(event).attr("myattribute").split('_')[1];
+
+    permissionList.find(x => x.Id == Id).IsUpdated = true;
+
+    let check1 = $("label[myattribute=" + Id + "_Add] input").is(":checked")
+    let check2 = $("label[myattribute=" + Id + "_Update] input").is(":checked")
+    let check3 = $("label[myattribute=" + Id + "_Delete] input").is(":checked")
+    let check4 = $("label[myattribute=" + Id + "_Read] input").is(":checked")
+    
+    if (check1 && check2 && check3 && check4) {
+        $("label[myattribute=" + Id + "] input").prop("checked", true)
+    } else {
+        $("label[myattribute=" + Id + "] input").prop("checked", false)
+    }
+
+    if ($("label[myattribute=" + $(event).attr("myattribute") + "] input").is(":checked")) {
+        
+        if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
+            if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
+                permissionList.find(x => x.Id == Id).Permissions = action;
+            } else {
+                permissionList.find(x => x.Id == Id).Permissions += "," + action;
+            }
+        }
+    } else {
+        
+        if (permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
+
+            if (permissionList.find(x => x.Id == Id).Permissions.includes(',')) {
+                var tempPermits = permissionList.find(x => x.Id == Id).Permissions.split(',')
+                
+                permissionList.find(x => x.Id == Id).Permissions = "";
+                debugger;
+                for (var i = 0; i < tempPermits.length; i++) {
+                    if (!(tempPermits[i] == $(event).attr("myattribute").split('_')[1])) {
+                        if (i == tempPermits.length - 1) {
+                            permissionList.find(x => x.Id == Id).Permissions += tempPermits[i];
+                        } else {
+                            permissionList.find(x => x.Id == Id).Permissions += tempPermits[i] + ",";
+                        }
+                    }
+                }
+
+
+            } else {
+                permissionList.find(x => x.Id == Id).Permissions = "";
+            }
+            
+        }
+    }
+    
+    // sort the permissions
+
+    if (permissionList.find(x => x.Id == Id).Permissions.includes(',')) {
+
+        
+        var tempSortSplit = permissionList.find(x => x.Id == Id).Permissions.split(',');
+        permissionList.find(x => x.Id == Id).Permissions = "";
+        if (tempSortSplit.find(x => x == "Add")) {
+            permissionList.find(x => x.Id == Id).Permissions = "Add"
+        }
+
+        if (tempSortSplit.find(x => x == "Update")) {
+            if (permissionList.find(x => x.Id == Id).Permissions.length > 0) {
+                permissionList.find(x => x.Id == Id).Permissions += ",Update"
+            } else {
+                permissionList.find(x => x.Id == Id).Permissions += "Update"
+            }
+        }
+
+        if (tempSortSplit.find(x => x == "Delete")) {
+            if (permissionList.find(x => x.Id == Id).Permissions.length > 0) {
+                permissionList.find(x => x.Id == Id).Permissions += ",Delete"
+            } else {
+                permissionList.find(x => x.Id == Id).Permissions += "Delete"
+            }
+        }
+
+        if (tempSortSplit.find(x => x == "Read")) {
+            if (permissionList.find(x => x.Id == Id).Permissions.length > 0) {
+                permissionList.find(x => x.Id == Id).Permissions += ",Read"
+            } else {
+                permissionList.find(x => x.Id == Id).Permissions += "Read"
+            }
+        }
+        
+    }
+    
+    displayPermissions();
+}
+
+function displayPermissions() {
+    $("#DisplayPermissions").empty();
+    for (var i = 0; i < permissionList.length; i++) {
+        if (permissionList[i].Permissions != null && permissionList[i].Permissions != "") {
+            $("#DisplayPermissions").append(`
+                                        <p>
+                                                <b>${permissionList[i].Name}</b>
+                                                <br />
+                                                ${permissionList[i].Permissions}
+                                            </p>`);
+        }
+        
+    }
+}

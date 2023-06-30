@@ -16,18 +16,18 @@ using Newtonsoft.Json;
 
 namespace DCP.Service.Repository
 {
-    public class AdminService:IAdminService
+    public class AdminService : IAdminService
     {
         private readonly ISqlFunction sqlFunction;
         private readonly IFormAPIRepository formAPIRepository;
 
-        public AdminService(ISqlFunction sqlFunction,IFormAPIRepository formAPIRepository)
+        public AdminService(ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository)
         {
             this.sqlFunction = sqlFunction;
             this.formAPIRepository = formAPIRepository;
         }
 
-        
+
 
         #region Admin User validation Check
 
@@ -41,7 +41,7 @@ namespace DCP.Service.Repository
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result.FirstOrDefault() };
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
                 }
                 else
                 {
@@ -67,7 +67,7 @@ namespace DCP.Service.Repository
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success , Data = result.FirstOrDefault() };
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
                 }
                 else
                 {
@@ -94,7 +94,7 @@ namespace DCP.Service.Repository
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data = result.FirstOrDefault() };
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
                 }
                 else
                 {
@@ -134,6 +134,128 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id)
+        {
+            try
+            {
+                string sqlQuery = $@"select rm.Id, Role_Name, case when rm.Id = '{Role_Id}' then 'true' else 'false' end as 'check' from RoleMaster_1940 rm
+                                     left join UsersMaster_1938 um on um.Role_Id = rm.Id";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                sqlQuery = $@"
+                                    select pm.Id,pm.Page_Name,pa.Role_Name,pa.RoleId, pa.Permissions from Page_Master_1958 pm
+                                    left join (
+                                    select pm.Id PageId,r.Role_Name,r.Id RoleId, pa.Permissions from Page_Master_1958 pm 
+                                    join Page_Accessibility_Master_1957 pa on pm.Id=pa.Page_Id
+                                    join RoleMaster_1940 r on pa.Role_Id=r.Id where pa.Role_Id = {Role_Id}
+                                    ) pa on pm.Id=pa.PageId";
+
+                var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                List<List<IDictionary<string, object>>> finalResult = new List<List<IDictionary<string, object>>>();
+
+                finalResult.Add(result);
+                finalResult.Add(result2);
+
+                if (result.Count > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = finalResult };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> SubmitAccessibilityData(List<IDictionary<string, object>> data)
+        {
+            try
+            {
+                string sqlQuery = $@"";
+                bool ResultsUpdate = false;
+
+                for (int i = 0; i < data.Count; i++)
+                {
+                    if (data[i]["IsUpdated"].ToString() == "True")
+                    {
+                        var checkQuery = $@"select * from Page_Accessibility_Master_1957
+                                            where Role_Id = '{data[i]["RoleId"].ToString()}' and Page_Id = '{data[i]["Id"].ToString()}'";
+                        List<IDictionary<string, object>> checkData = await sqlFunction.ExecuteSqlQuery(checkQuery);
+                        if (checkData.Count > 0)
+                        {
+                            sqlQuery += $@"update Page_Accessibility_Master_1957
+                                    set Permissions = '{data[i]["Permissions"].ToString()}'
+                                    where Role_Id = '{data[i]["RoleId"].ToString()}' and Page_Id = '{data[i]["Id"].ToString()}'
+                                    
+                                    ";
+                        }
+                        else
+                        {
+                            string value = data[i]["Id"].ToString();
+                            data[i].Remove("Id");
+                            data[i].Add("Page_Id", value);
+
+                            value = data[i]["RoleId"].ToString();
+                            data[i].Remove("RoleId");
+                            data[i].Add("Role_Id", value);
+
+                            data[i].Remove("IsUpdated");
+                            data[i].Remove("Name");
+
+                            Form_DataTable dataTable = new Form_DataTable();
+                            dataTable.action = (int)FormAction.Save;
+                            dataTable.formId = (int)FormSetting.PageAccessibilityMaster;
+                            dataTable.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(data[i]);
+                            dataTable.formGroupKey = Guid.NewGuid().ToString();
+
+                            var formResult = (await formAPIRepository.GeneratedFormData(dataTable)).Data;
+
+                            if (formResult.res == 1)
+                            {
+                                ResultsUpdate = true;
+                            }
+
+                        }
+
+
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(sqlQuery))
+                {
+                    var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+                    if (result > 0)
+                    {
+                        ResultsUpdate = true;
+                    }
+
+                }
+                
+
+                if (ResultsUpdate)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = "Permissions Updated Successfully!" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = true, Message = "No Permissions Updated!" };
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
         public async Task<AddUpdateDelete> updateContractref(string contractRef, int id)
         {
             try
@@ -141,7 +263,7 @@ namespace DCP.Service.Repository
                 string sqlQuery = $@"update Contract_1922 set Contract_Ref='{contractRef}' where Id={id}";
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
-                if (result> 0)
+                if (result > 0)
                 {
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                 }
@@ -179,9 +301,11 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> AddItemsInContract(ContractItemTemplModel data) {
+        public async Task<AddUpdateDelete> AddItemsInContract(ContractItemTemplModel data)
+        {
 
-            try {
+            try
+            {
                 string sqlString = $@"select *from Quotation_Item_templates_1932 where Id={data.TemplateId}";
 
                 var templates = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
@@ -196,26 +320,29 @@ namespace DCP.Service.Repository
                 //    return new AddUpdateDelete() { Status = false, Message = "Template items not found" };
                 //}
 
-                GenerateDynamicFormData reqRecord = new GenerateDynamicFormData() {
+                GenerateDynamicFormData reqRecord = new GenerateDynamicFormData()
+                {
                     action = 32,
                     formId = (int)FormSetting.ContractTemplatesItemsForm,
                     filter = new FilterDTO() { field = "Quotation_Temp_Id", type = "=", value = data.TemplateId.ToString() }
                 };
                 var templatesItemsResult = (await formAPIRepository.GetFormRecordList(reqRecord)).Data;
-                if (templatesItemsResult.data==null || templatesItemsResult.data.Count()==0)
+                if (templatesItemsResult.data == null || templatesItemsResult.data.Count() == 0)
                 {
                     return new AddUpdateDelete() { Status = false, Message = "Template items not found" };
                 }
                 var templatesItems = templatesItemsResult.data;
 
-                List<string> requestList= new List<string>();
+                List<string> requestList = new List<string>();
                 List<string> formGroupKeyListTemp = new List<string>();
                 templatesItems.ForEach(template =>
                 {
                     var excludeColumns = AppSettings.exclude_columns;
-                    IDictionary<string,object> temp= new Dictionary<string,object>();
-                    foreach (var key in template.Keys) {
-                        if (!excludeColumns.Any(x => x == key)) {
+                    IDictionary<string, object> temp = new Dictionary<string, object>();
+                    foreach (var key in template.Keys)
+                    {
+                        if (!excludeColumns.Any(x => x == key))
+                        {
                             temp[key] = template[key];
                         }
                     }
@@ -233,20 +360,22 @@ namespace DCP.Service.Repository
                 request.IsMaxOneRecordPerUser = false;
                 request.MasterFormRow = data.ContractId.ToString();
                 request.formfieldDataListTempList = requestList.ToArray();
-                request.formGroupKeyListTemp= formGroupKeyListTemp.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
                 var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
 
                 if (formResult.res == 1)
                 {
                     return new AddUpdateDelete() { Status = true, Message = formResult.Message };
                 }
-                else {
+                else
+                {
                     return new AddUpdateDelete() { Status = false, Message = formResult.Message };
                 }
-                
 
 
-            } catch(Exception ex)
+
+            }
+            catch (Exception ex)
             {
 
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
@@ -261,11 +390,13 @@ namespace DCP.Service.Repository
 
             try
             {
-                List<IDictionary<string, object>> jsonList = new List<IDictionary<string, object>>(); 
-                try {
+                List<IDictionary<string, object>> jsonList = new List<IDictionary<string, object>>();
+                try
+                {
 
                     jsonList = JsonConvert.DeserializeObject<List<IDictionary<string, object>>>(data.RequestData);
-                } catch(Exception ex)
+                }
+                catch (Exception ex)
                 {
                     return new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest };
                 }
@@ -295,7 +426,7 @@ namespace DCP.Service.Repository
                     temp.Add("Item_Type", template["Item_type"]);
                     temp.Add("Price", 0);
                     temp.Add("Discount", 0);
-                    
+
                     requestList.Add(CustomMethods.ConvertDicToNameValuePair(temp));
                     formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
                 });
@@ -331,11 +462,12 @@ namespace DCP.Service.Repository
 
         }
 
-        public async Task<IDictionary<string,object>> GetTicketOtherFormDetails(int id) {
+        public async Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id)
+        {
 
             string sqlString = $@"select *from Ticket_Order_Details_1941 where Ticket_Id={id}";
 
-            var orderDetails=(await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+            var orderDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
             sqlString = $@"select *from Operator_1943 where Ticket_Id={id}";
@@ -346,7 +478,7 @@ namespace DCP.Service.Repository
             sqlString = $@"select *from [Ticket_Operator_Report_1947] where Ticket_Id={id}";
 
             var ticketOperatorReportDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
-            
+
 
             sqlString = $@"select *from [Trailer_Master_1948] where Ticket_Id={id}";
 

@@ -15329,6 +15329,19 @@ function removeColumns(formid,columns) {
 
 }
 
+function customRemoveEditColumn(formid, columns) {
+    removeActionButtion(formid);
+    var removeColumnsFormid = [formid];
+    var removeColumnName = ['Edit'];
+    var excludeColumAllTable = ['Move Row'];
+    columns = columns.filter(x => !excludeColumAllTable.find(y => x.title && x.title.split('|').find(z => z == y)))
+    if (removeColumnsFormid.find(x => x == formid)) {
+        return columns.filter(x => !removeColumnName.find(y => x.title && x.title.split('|').find(z => z == y)));
+    }
+    return columns;
+
+}
+
 function addNewColumns(formid, columns) {
     formid = parseInt(formid);
     switch (formid) {
@@ -15377,7 +15390,7 @@ function removeActionButtion(formid) {
 
 }
 
-function NewformEntryfunctionality(formid, isEdit) {
+function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
     if (isEdit) {
@@ -15578,9 +15591,47 @@ function NewformEntryfunctionality(formid, isEdit) {
         ele.val(value);
         ele.attr("disabled", false);
         ele.find('option:not([value="' + value + '"])').attr("disabled", true);
+
     }
 
+    if (checkOnlyReadAccess(formid)) {
+        makeReadOnly();
+    }
+
+
 }
+
+function makeReadOnly() {
+    
+    $('#customFormNew input,select,textarea').each(function (i, v) {
+        if ($(this).is('select')) {
+            let name = $(this).attr("name");
+            let value = $(this).find('option:selected').text();
+            let id = $(this).attr("id");
+
+            $(this).closest('div').append("<input type='text' class='form-control' readonly id='" + id + "_text' value='" + value + "' name='" + name + "_text' />");
+
+            $(this).hide();
+            $('[data-id="' + name + '"]').hide();
+        }
+        if ($(this).is('input [type="radio"]').length > 0) {
+            $(this).prop('disabled', true);
+        } else {
+            $(this).prop('readonly', true);
+            $(this).prop('disabled', true);
+        }
+    });
+
+
+    $('#customFormNew button, input[type=button], input[type=submit]').each(function (i, v) {
+        $(this).addClass("disabled");
+        $(this).attr("disabled", true);
+        $(this).hide();
+    });
+
+
+}
+
 var ticketOtherformlist = [208506, 208508, 208509, 208517, 208510, 208511, 208512, 208513, 208514, 208518, 208519];
 function newListModify(formid, newList,isEdit) {
 

@@ -242,17 +242,19 @@
                                     <a data-action="entry" class="btn btn-primary mb-2 mb-lg-0"
                                        ng-click="gosaveForm(currentFormId)"
                                        ng-show="allowAddDelete==true && formDetailsDataInfo.currentFormType!=1 && !isInvoiceForm"
-                                       ng-if="!isTransactionForm">
+                                       ng-if="hasCreateAccess">
                                         <i class="fa fa-plus"></i>
                                         <span class="action-name">{{translation.Entry}}</span>
                                     </a>
 
                                     <a data-action="entry" class="btn btn-primary mb-2 mb-lg-0"
                                        ng-click="saveFormEntryData()"
-                                       ng-show="formDetailsDataInfo.currentFormType==1">
+                                       ng-show="formDetailsDataInfo.currentFormType==1"
+                                       >
                                         <i class="fa fa-plus"> </i>
                                         <span class="action-name">{{translation.Entry}}</span>
                                     </a>
+
                                     <a class="btn btn-primary mb-2 mb-lg-0" ng-click="uploaddownloadPopup()">
                                         <i class="fa fa-download"></i><span class="action-name">
                                             {{translation.Upload_Download}}
@@ -300,7 +302,8 @@
 
                                     <a data-action="delete" ng-click="deleteRecords()"
                                        class="btn btn-danger text-white mb-2 mb-lg-0"
-                                       id="delete-json">
+                                       id="delete-json"
+                                       ng-if="hasDeleteAccess">
                                         <i class="fa fa-trash"> </i>
                                         <span class="action-name">{{translation.Delete_Record}}</span>
                                     </a>

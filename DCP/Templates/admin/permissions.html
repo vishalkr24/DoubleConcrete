@@ -1,0 +1,77 @@
+﻿<div class="page-header">
+    <div class="row align-items-end">
+        <div class="col-sm mb-2 mb-sm-0">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-no-gutter">
+                    <li class="breadcrumb-item">Home</li>
+                    <li>/ Permissions Master</li>
+                </ol>
+            </nav>
+
+            <h1 class="page-header-title ms-2">Permissions Master</h1>
+
+        </div>
+        <!-- End Col -->
+        <!-- End Col -->
+    </div>
+    <!-- End Row -->
+</div>
+
+
+<div class="row mt-2">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="tabulator-section w-100" style="min-height:600px;">
+                            <div class="row">
+                                <div class="col-md-4">
+
+                                    <div class="form-group" style="margin-top: 24px;">
+                                        <label class="label">
+                                            Role Name
+                                        </label>
+                                        <select class="form-control" id="ddRoleSelector" onchange="bindPermissions()">
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group" style="margin-top: 24px;">
+                                        <label class="label">
+                                            Permissions
+                                        </label>
+                                        <div id="nestable_list_1" style="max-height: 500px; overflow-y:scroll; overflow-x:hidden;"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group" style="margin-top: 24px;">
+                                        <label class="label">
+                                            Current Permissions
+                                        </label>
+                                        <div style="max-height: 500px; overflow-y:scroll; overflow-x:hidden;" id="DisplayPermissions">
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button class="btn btn-success" id="SubmitButton" style="margin:20px;" ng-click="submitPermissionData()">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript"
+        src="https://oss.sheetjs.com/sheetjs/xlsx.full.min.js"></script>
+<script type="text/javascript"
+        src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.5/jspdf.min.js"></script>
+<script type="text/javascript"
+        src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.0.5/jspdf.plugin.autotable.js"></script>

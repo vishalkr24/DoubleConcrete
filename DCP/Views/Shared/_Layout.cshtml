@@ -1,4 +1,4 @@
-﻿@using DCP.Service.Repository
+@using DCP.Service.Repository
 @{
     var baseUrl = System.Web.Configuration.WebConfigurationManager.AppSettings["baseURL"].ToString();
     var webapibaseurl = System.Web.Configuration.WebConfigurationManager.AppSettings["webapibaseurl"].ToString();
@@ -45,9 +45,11 @@
     <link href="fg-assets/css/app.css" rel="stylesheet" />
     <link href="fg-assets/tabulator/css/tabulator_site.min.css" rel="stylesheet" />
     <link href="Content/myStyle.css" rel="stylesheet" />
-    
+
     <link href="~/Content/assets/owl/owl.carousel.min.css" rel="stylesheet" />
     <link href="~/Content/assets/owl/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/jquery.nestable.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/nestable.cleanui.css" rel="stylesheet" />
     <title>DCP</title>
 
     <script>
@@ -114,8 +116,8 @@
 </head>
 
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
-    
-    <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name"/>
+
+    <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <div class="favicon-loader-overlay active" ng-show="IND_loading">
         <div class="favicon-loader">
@@ -631,7 +633,7 @@
 
             <ul id="menu" class="hide">
                 <li class="mm-active" id="ContractMaster">
-                    <a href="/#/form/records/208491">
+                    <a href="/Home/Index#/form/records/208491">
                         <div class="parent-icon">
                             <i class="lni lni-coin"></i>
                         </div>
@@ -642,7 +644,7 @@
                 </li>
 
                 <li id="TicketMaster">
-                    <a href="/#/form/records/208495">
+                    <a href="/Home/Index#/form/records/208495">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
                         </div>
@@ -673,7 +675,7 @@
 
 
                 <li id="UserMaster">
-                    <a href="/#/form/records/208484">
+                    <a href="/Home/Index#/form/records/208484">
                         <div class="parent-icon">
                             <i class="bi bi-person-fill"></i>
                         </div>
@@ -682,7 +684,7 @@
 
                 </li>
                 <li id="ClientMaster">
-                    <a href="/#/form/records/208493">
+                    <a href="/Home/Index#/form/records/208493">
                         <div class="parent-icon">
 
                             <i class="bi bi-person-lines-fill"></i>
@@ -693,7 +695,7 @@
                 </li>
 
                 <li id="MachineMaster">
-                    <a href="/#/form/records/208494">
+                    <a href="/Home/Index#/form/records/208494">
                         <div class="parent-icon">
 
                             <i class="lni lni-delivery"></i>
@@ -704,7 +706,7 @@
                 </li>
 
                 <li id="PumpTypeMaster">
-                    <a href="/#/form/records/208496">
+                    <a href="/Home/Index#/form/records/208496">
                         <div class="parent-icon">
 
                             <i class="lni lni-delivery"></i>
@@ -715,7 +717,7 @@
                 </li>
 
                 <li id="ClaimTransaction">
-                    <a href="/#/form/records/208497">
+                    <a href="/Home/Index#/form/records/208497">
                         <div class="parent-icon">
 
                             <i class="bi bi-file-earmark-spreadsheet-fill"></i>
@@ -728,7 +730,7 @@
 
 
                 <li id="GasRefillTransaction">
-                    <a href="/#/form/records/208498">
+                    <a href="/Home/Index#/form/records/208498">
                         <div class="parent-icon">
 
                             <i class="bi bi-droplet-fill"></i>
@@ -739,7 +741,7 @@
                 </li>
 
                 <li id="RepairTransaction">
-                    <a href="/#/form/records/208499">
+                    <a href="/Home/Index#/form/records/208499">
                         <div class="parent-icon">
                             <i class="fadeIn animated bx bx-wrench"></i>
                         </div>
@@ -757,10 +759,10 @@
                     </a>
                     <ul class="mm-collapse" style="height: 2px;">
                         <li>
-                            <a href="/#/form/records/208520"><i class="bi bi-circle"></i>Item master</a>
+                            <a href="/Home/Index#/form/records/208520"><i class="bi bi-circle"></i>Item master</a>
                         </li>
                         <li>
-                            <a href="/#/form/records/208521"><i class="bi bi-circle"></i>Item type master</a>
+                            <a href="/Home/Index#/form/records/208521"><i class="bi bi-circle"></i>Item type master</a>
                         </li>
                     </ul>
                 </li>
@@ -775,12 +777,22 @@
                     </a>
                     <ul class="mm-collapse" style="height: 2px;">
                         <li>
-                            <a href="/#/form/records/208501"><i class="bi bi-circle"></i>Item template</a>
+                            <a href="/Home/Index#/form/records/208501"><i class="bi bi-circle"></i>Item template</a>
                         </li>
                         <li>
-                            <a href="/#/form/records/208504"><i class="bi bi-circle"></i>Terms and condition template</a>
+                            <a href="/Home/Index#/form/records/208504"><i class="bi bi-circle"></i>Terms and condition template</a>
                         </li>
                     </ul>
+                </li>
+
+                <li id="PermissionsMaster">
+                    <a href="/Home/Index#/admin/permissions">
+                        <div class="parent-icon">
+                            <i class="fadeIn animated bx bx-wrench"></i>
+                        </div>
+                        <div class="menu-title">Permissions Master</div>
+                    </a>
+
                 </li>
 
 
@@ -819,7 +831,7 @@
     <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
     <!--plugins-->
     <script src="~/Content/assets/js/jquery.min.js"></script>
-    
+
     <script src="~/Content/assets/plugins/simplebar/js/simplebar.min.js"></script>
     <script src="~/Content/assets/plugins/metismenu/js/metisMenu.min.js"></script>
     <script src="~/Content/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
@@ -876,13 +888,14 @@
     @*<script src="~/Content/assets/js/demo.js"></script>*@
     <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
     <script src="~/Content/assets/owl/owl.carousel.js"></script>
-
+    <script src="~/Content/NestedListUI/js/jquery.nestable.js"></script>
+    <script src="~/Content/NestedListUI/js/ui-nested-lists.js"></script>
 
     <script>
         (function () {
             window.onload = function () {
 
-                
+
                 // INITIALIZATION OF NAVBAR VERTICAL ASIDE
                 // =======================================================
                 //new HSSideNav('.js-navbar-vertical-aside').init()
@@ -943,7 +956,9 @@
         $(document).ready(function () {
             $.fn.bstooltip = $.fn.tooltip.noConflict(true);
 
-            var access = getAccessibilityData().result;           
+
+            var access = getAccessibilityData().result;
+
             if (access.Status) {
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {
@@ -1021,6 +1036,13 @@
                 } else {
                     $("#TemplateMaster").hide();
                 }
+
+                // Permissions master access
+                if (access.Data.find(x => x.Form_Id == "208522")) {
+                    $("#PermissionsMaster").show();
+                } else {
+                    $("#PermissionsMaster").hide();
+                }
             }
             $("#menu").removeClass("hide");
 
@@ -1045,7 +1067,7 @@
 
 
     <script>
-                                                                                                        //new PerfectScrollbar(".best-product")
+                                                                                                                //new PerfectScrollbar(".best-product")
     </script>
 
 

@@ -12,7 +12,8 @@ namespace DCP.Utility.Common
         ContractQuotationForm= 208500,
         ContractForm= 208491,
         ContractTemplatesItemsForm= 208502,
-        ItemsTemplateForm= 208501
+        ItemsTemplateForm= 208501,
+        PageAccessibilityMaster = 208522
     }
 
     public enum FormAction

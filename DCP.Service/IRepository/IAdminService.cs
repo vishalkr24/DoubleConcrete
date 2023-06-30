@@ -20,6 +20,8 @@ namespace DCP.Service.IRepository
         #endregion
 
         Task<AddUpdateDelete> GetAccessibilityData(string role);
+        Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id);
+        Task<AddUpdateDelete> SubmitAccessibilityData(List<IDictionary<string, object>> data);
         Task<AddUpdateDelete> updateContractref(string contractRef, int id);
         Task<AddUpdateDelete> updateTicketNo(string ticketno, int id);
         Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id);
