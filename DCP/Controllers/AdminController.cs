@@ -46,14 +46,16 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> AddContractQuotatationItems(ContractItemTemplModel data) {
+        public async Task<ActionResult> AddContractQuotatationItems(ContractItemTemplModel data)
+        {
 
             var result = await adminService.AddItemsInContract(data);
             return Json(result);
         }
-        
+
         [HttpPost]
-        public async Task<ActionResult> AddItemsmasterTemplate(AddItemMasterTotemplateModel data) {
+        public async Task<ActionResult> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)
+        {
 
             var result = await adminService.AddItemsmasterTemplate(data);
             return Json(result);

@@ -45,9 +45,11 @@
     <link href="fg-assets/css/app.css" rel="stylesheet" />
     <link href="fg-assets/tabulator/css/tabulator_site.min.css" rel="stylesheet" />
     <link href="Content/myStyle.css" rel="stylesheet" />
-    
+
     <link href="~/Content/assets/owl/owl.carousel.min.css" rel="stylesheet" />
     <link href="~/Content/assets/owl/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/jquery.nestable.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/nestable.cleanui.css" rel="stylesheet" />
     <title>DCP</title>
 
     <script>
@@ -114,8 +116,8 @@
 </head>
 
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
-    
-    <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name"/>
+
+    <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <div class="favicon-loader-overlay active" ng-show="IND_loading">
         <div class="favicon-loader">
@@ -818,7 +820,7 @@
     <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
     <!--plugins-->
     <script src="~/Content/assets/js/jquery.min.js"></script>
-    
+
     <script src="~/Content/assets/plugins/simplebar/js/simplebar.min.js"></script>
     <script src="~/Content/assets/plugins/metismenu/js/metisMenu.min.js"></script>
     <script src="~/Content/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
@@ -875,13 +877,14 @@
     @*<script src="~/Content/assets/js/demo.js"></script>*@
     <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
     <script src="~/Content/assets/owl/owl.carousel.js"></script>
-
+    <script src="~/Content/NestedListUI/js/jquery.nestable.js"></script>
+    <script src="~/Content/NestedListUI/js/ui-nested-lists.js"></script>
 
     <script>
         (function () {
             window.onload = function () {
 
-                
+
                 // INITIALIZATION OF NAVBAR VERTICAL ASIDE
                 // =======================================================
                 //new HSSideNav('.js-navbar-vertical-aside').init()
@@ -943,7 +946,7 @@
             $.fn.bstooltip = $.fn.tooltip.noConflict(true);
 
             var access = getAccessibilityData().result;
-            
+
             if (access.Status) {
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {
@@ -1021,7 +1024,7 @@
                 } else {
                     $("#TemplateMaster").hide();
                 }
-                
+
                 // Permissions master access
                 if (access.Data.find(x => x.Form_Id == "208522")) {
                     $("#PermissionsMaster").show();
@@ -1052,7 +1055,7 @@
 
 
     <script>
-                                                                                                        //new PerfectScrollbar(".best-product")
+                                                                                                                //new PerfectScrollbar(".best-product")
     </script>
 
 
