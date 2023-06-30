@@ -62,12 +62,7 @@ input, select, textarea, .input-group {
     display: block;
     padding: 10px 15px;
 }
-.logo-bar {
-    width: 100%;
-    float: left;
-    display: flex;
-    justify-content: space-between;
-}
+
 div#mySidenav nav.navbar ul li a {
     color: #006bb0;
     font-size: 14px;

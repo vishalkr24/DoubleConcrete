@@ -650,6 +650,17 @@
                     </a>
 
                 </li>
+
+                <li id="TicketMaster">
+                    <a href="/#/form/records/208524">
+                        <div class="parent-icon">
+                            <i class="bi bi-file-earmark-break-fill"></i>
+                        </div>
+                        <div class="menu-title">Work History</div>
+                    </a>
+                </li>
+
+
                 <li id="Calendar">
                     <a href="#">
                         <div class="parent-icon">
@@ -932,8 +943,7 @@
         $(document).ready(function () {
             $.fn.bstooltip = $.fn.tooltip.noConflict(true);
 
-            var access = getAccessibilityData().result;
-            
+            var access = getAccessibilityData().result;           
             if (access.Status) {
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {

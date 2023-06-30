@@ -413,6 +413,24 @@ FormGeneratorApp.controller('DashboardController', function ($scope, $http, $tim
     });
 
 });
+
+FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $rootScope.$emit("ShowLoading");
+    adminService.postAsync('Operator/GetOperatorDashboardInfo/', {}).then(function (res) {
+        $scope.dashboardInfo = res.data;
+        $scope.dashboardNotificationCount = res.data.count;
+        console.log($scope.dashboardInfo);
+        console.log($scope.dashboardNotificationCount);
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+});
+
+
+
+
 FormGeneratorApp.controller('CommonCustomDialogController', function ($scope, $ngBootbox, DataService, notifierService, $rootScope, $state, $rootScope, $timeout, $http, $location, $window, mainService, $filter) {
     $scope.init = function () {
         $scope.applicationData = {};
