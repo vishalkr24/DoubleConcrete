@@ -12,8 +12,8 @@
     <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>MOODIES_CARE</RootNamespace>
-    <AssemblyName>MOODIES_CARE</AssemblyName>
+    <RootNamespace>DCP</RootNamespace>
+    <AssemblyName>DCP</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
@@ -35,7 +35,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\MOODIES_CARE.xml</DocumentationFile>
+    <DocumentationFile>bin\DCP.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -298,6 +298,7 @@
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\FormAPIController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\OperatorController.cs" />
     <Compile Include="Controllers\TemplateController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -328,14 +329,37 @@
     <Content Include="Content\assets\owl\owl.carousel.js" />
     <Content Include="Content\assets\owl\owl.carousel.min.css" />
     <Content Include="Content\assets\owl\owl.theme.default.min.css" />
+
     <Content Include="Content\loader.gif" />
     <Content Include="Content\loader2.svg" />
     <Content Include="Content\NestedListUI\jquery.nestable.min.css" />
+
     <Content Include="Content\NestedListUI\js\jquery.nestable.js" />
     <Content Include="Content\NestedListUI\js\jquery.nestable.min.js" />
     <Content Include="Content\NestedListUI\js\ui-nested-lists.js" />
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
+
     <Content Include="Templates\admin\permissions.html" />
+
+    <Content Include="pwa\css\mediaquery.css" />
+    <Content Include="pwa\css\style.css" />
+    <Content Include="pwa\image\2play.png" />
+    <Content Include="pwa\image\locat.png" />
+    <Content Include="pwa\image\logo-icon.png" />
+    <Content Include="pwa\image\logo-landscape.png" />
+    <Content Include="pwa\image\play.png" />
+    <Content Include="pwa\image\play2.png" />
+    <Content Include="pwa\image\remove.png" />
+    <Content Include="pwa\image\right_angle.png" />
+    <Content Include="pwa\image\time.png" />
+    <Content Include="pwa\image\trans.png" />
+    <Content Include="pwa\js\main.js" />
+
+    <Content Include="Scripts\myscript\controller\adminController.js" />
+    <Content Include="Scripts\myscript\controller\allController.js" />
+    <Content Include="Scripts\myscript\controller\ApplicationListController.js" />
+    <Content Include="Scripts\myscript\controller\approvalController.js" />
+
     <Content Include="Templates\bg-svg.html" />
     <Content Include="Content\angular-breadcrumb\angular-breadcrumb.min.js" />
     <Content Include="Content\angular-cookies\angular-cookies.min.js" />
@@ -3046,29 +3070,18 @@
     <Content Include="Content\moment.js\moment.min.js" />
     <Content Include="Scripts\myscript\commonFunctions.js" />
     <Content Include="Scripts\myscript\commonFunctions_04082021backup.js" />
-    <Content Include="Scripts\myscript\controller\adminController.js" />
-    <Content Include="Scripts\myscript\controller\allController.js" />
-    <Content Include="Scripts\myscript\controller\ApplicationListController.js" />
-    <Content Include="Scripts\myscript\controller\approvalController.js" />
     <Content Include="Scripts\myscript\controller\calendarController.js" />
     <Content Include="Scripts\myscript\controller\CalenderRecordsController.js" />
     <Content Include="Scripts\myscript\controller\ContractEntryController.js" />
     <Content Include="Scripts\myscript\controller\CreateApplicationController.js" />
-    <Content Include="Scripts\myscript\controller\CreateGroupController.js" />
     <Content Include="Scripts\myscript\controller\DemoCalenderRecordsController.js" />
-    <Content Include="Scripts\myscript\controller\EditApplicationController.js" />
     <Content Include="Scripts\myscript\controller\MultiTabFormEntryController.js" />
     <Content Include="Scripts\myscript\controller\FormEntryController.js" />
     <Content Include="Scripts\myscript\controller\FormEntryEmbedController.js" />
-    <Content Include="Scripts\myscript\controller\FormGeneratorController.js" />
-    <Content Include="Scripts\myscript\controller\formPreviewModule.js" />
     <Content Include="Scripts\myscript\controller\FormRecordsController.js" />
     <Content Include="Scripts\myscript\controller\GoogleMapController.js" />
     <Content Include="Scripts\myscript\controller\mainModule.js" />
     <Content Include="Scripts\myscript\controller\pivotTableDataSummaryController.js" />
-    <Content Include="Scripts\myscript\controller\PreviewFormController.js" />
-    <Content Include="Scripts\myscript\controller\QueueGeneratorController.js" />
-    <Content Include="Scripts\myscript\controller\quickEditController.js" />
     <Content Include="Scripts\myscript\controller\TicketEntryController.js" />
     <Content Include="Scripts\myscript\directives\directives.js" />
     <Content Include="Scripts\myscript\globalScript.js" />
@@ -3095,6 +3108,7 @@
     <Content Include="Templates\contract\itemtemplates_entry.html" />
     <Content Include="Templates\contract\Ticket_remarks_and_photo.html" />
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
+    <Content Include="Templates\Operator\dashboard.html" />
     <Content Include="Templates\dashboard\dashboard.html" />
     <Content Include="Templates\error\error-500.html" />
     <Content Include="Templates\error\notfound.html" />
@@ -3105,6 +3119,8 @@
     <Content Include="Templates\formgenerator\ConfigrationPopup.html" />
     <Content Include="Templates\formgenerator\democalenderRecords.html" />
     <Content Include="Templates\formgenerator\democalenderRecordsTemp.html" />
+    <Content Include="Templates\Operator\WorkHistory.html" />
+    <Content Include="Templates\Operator\ViewTicket.html" />
     <Content Include="Templates\TicketTemplate\TicketRecords.html" />
     <Content Include="Templates\TicketTemplate\TicketEntry.html" />
     <Content Include="Templates\formgenerator\MultitabformEntryPage.html" />
@@ -3155,6 +3171,9 @@
     <Content Include="service_account.json" />
     <Content Include="Views\Shared\_LayoutAnonymous.cshtml" />
     <Content Include="Views\Template\Index.cshtml" />
+    <Content Include="Views\Operator\Index.cshtml" />
+    <Content Include="Views\Shared\_LayoutPwa.cshtml" />
+    <Content Include="Views\Operator\workHistory.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -3162,6 +3181,7 @@
     <Folder Include="fg-newAssets\icons\" />
     <Folder Include="uploadImages\" />
     <Folder Include="Views\Accessibility\" />
+    <Folder Include="Views\Default\" />
     <Folder Include="Views\FormAPI\" />
     <Folder Include="Views\Master\" />
   </ItemGroup>

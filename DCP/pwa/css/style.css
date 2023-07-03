@@ -1,0 +1,817 @@
+body {
+  font-family: 'Roboto', sans-serif;
+}
+input, select, textarea, .input-group {
+    border: 1px solid #92C9FF !important;
+    border-radius: 0px !important;
+}
+.input-group input, .input-group-btn .btn {
+    border: none !important;
+    box-shadow: none;
+}
+/*aj-side-bar css */
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 30px;
+    margin-left: 50px;
+    color: #006bb0;
+}
+/*end*/
+
+/*=================== aj-header  =======================*/
+.header {
+    width: 100%;
+    float: left;
+    box-shadow: 0px 2px 6px #ddd;
+}
+.navbar-nav>li {
+    float: left;
+    width: 100%;
+}
+.nav>li>a {
+    position: relative;
+    display: block;
+    padding: 10px 15px;
+}
+
+div#mySidenav nav.navbar ul li a {
+    color: #006bb0;
+    font-size: 14px;
+}
+
+/*======= aj-index page =====*/
+.heading, .sale-detail {
+    width: 100%;
+    float: left;
+}
+.sale-detail{
+  overflow-y: auto;
+}
+p.no-bor {
+    margin-bottom: 0;
+    color: #1276b6;
+}
+.heading h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+    padding: 5px;
+}
+.table>thead>tr>th {
+    text-align: center;
+}
+.table>thead>tr>th span
+ {
+    color: #f8656a;
+}
+.table>thead>tr
+{
+    background: #e0f6fe;
+}
+select.no-bor {
+    border: none !important;
+    background: none;
+    color: #006bb0;
+}
+
+.table>tbody>tr>td {
+    text-align: center;
+    padding: 5px 2px;
+}
+.table>tbody>tr>td span {
+    font-size: 12px;
+}
+
+span.status {
+    width: 100%;
+    float: left;
+    line-height: 2;
+}
+
+.orange{
+  background-color: #ffc350;
+}
+.light-orange{
+  background-color: #ffe98d;
+}
+.sky-blue{
+  background-color: #b0dafd;
+}
+.grapes-color{
+  background-color: #aff1d2;
+}
+
+
+/*==================== customer ==================*/
+.add-new-order{
+  width: 100%;
+  float: left;
+  text-align: center;
+}
+.add-order {
+    width: 100%;
+    float: left;
+    background: #0075BC;
+    border-radius: 5px;
+    border: none;
+    color: #fff;
+    padding: 15px 6px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    color: #FFFFFF;
+}
+.add-order:hover {
+    color: #fff;
+    text-decoration: none;
+}
+button.add-order {
+    background: #0075BC;
+    border-radius: 5px;
+    border: none;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    color: #FFFFFF;
+    margin: 0 auto;
+    max-width: 263px;
+    height: 50px;
+    float: none;
+}
+.order-form {
+    width: 100%;
+    float: left;
+}
+
+.order-form label, .order-form p {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+/* identical to box height */
+    letter-spacing: -0.02em;
+
+/* mid dark blue (major CTA) */
+    color: #0075BC;
+}
+.order-form label {
+    margin-bottom: 0px;
+}
+
+.f-700 {
+    font-weight: 700!important;
+}
+.fon-18 {
+    font-size: 18px!important;
+}
+.dark {
+    color: #000!important;
+}
+input[type="time"]::-webkit-calendar-picker-indicator {
+    background: none;
+}
+.order-form input, .order-form select, .order-form .input-group {
+    background: #FFFFFF;
+    border: 1px solid #92C9FF;
+    border-radius: 0px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.order-form .input-group input, .order-form .input-group .btn {
+    border: none;
+    box-shadow: none;
+}
+.order-form .form-group {
+    margin-bottom: 30px;
+}
+.order-form button.cancel {
+    width: 100%;
+    background: #E0E0E0;
+    border-radius: 5px;
+    border: none;
+    padding: 10px 0px;
+    font-weight: 700;
+    font-size: 16px;
+}
+button.save{
+  width: 100%;
+    background: #0075BC;
+    border-radius: 5px;
+    border: none;
+    padding: 10px 0px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+}
+button.submit{
+  width: 100%;
+    background:#273A8A;
+    border-radius: 5px;
+    border: none;
+    padding: 10px 0px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+}
+.footer {
+    width: 100%;
+    float: left;
+    position: fixed;
+    bottom: 0;
+    background-color: #fff;
+    padding: 15px 0px;
+    box-shadow: 4px 4px 4px 7px rgba(0, 0, 0, 0.15);
+}
+.main-body {
+    width: 100%;
+    float: left;
+    padding-bottom: 80px;
+}
+div#cnt {
+    top: 25%;
+}
+div#cnt select {
+    background: #FFFFFF;
+    border: 1px solid #92C9FF;
+    border-radius: 0px;
+    font-size: 20px;
+    font-weight: 700;
+    height: 40px;
+}
+.modal-mid button{
+  width: 130px;
+}
+.cancel {
+    background: #E0E0E0;
+    border-radius: 5px;
+    padding: 10px 0px;
+    font-size: 16px;
+    color: #000000;
+    font-weight: 700;
+    width: 100%;
+    float: left;
+    border: none;
+}
+.create{
+  padding: 10px 0px;
+  font-size: 16px;
+  font-weight: 700;
+  background: #0075BC;
+  border-radius: 5px;
+  color: #fff;
+}
+/*end*/
+
+/*maintain*/
+.da-de, .maintanance, .det-tab{
+  width: 100%;
+  float: left;
+}
+.maintanance .da-de p {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 21px;
+    color: #0075BC;
+}
+
+.det-tab {
+    background: #F2FBFF;
+    border: 1px solid #92C9FF;
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.det-tab table {
+    width: 100%;
+}
+.det-tab table tr td {
+    padding: 5px 0px;
+}
+.det-tab table tr td.mdb {
+    color: #0075BC;
+}
+.det-tab table tbody tr td:nth-child(2)
+{
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 25px;
+  color: #525252;
+}
+
+/*oprator css*/
+.oprater {
+    width: 100%;
+    float: left;
+    margin-top: 5px;
+}
+.light-blue{
+background-color:#F2FBFF;
+}
+.opr-detail {
+    width: 100%;
+    float: left;
+    padding: 15px 15px 50px;
+}
+.lotr {
+    width: 100%;
+    float: left;
+    text-align: right;
+    margin-bottom: 15px;
+}
+.opr-detail ul {
+    padding-left: 0px;
+}
+
+.opr-detail ul.op-list li {
+    list-style-type: none;
+    margin-bottom: 10px;
+}
+.opr-detail ul.op-list li span {
+    background: #FFCC49;
+}
+
+.opr-detail ul.op-list li:nth-child( odd ) {
+    width: 35%;
+    float: left;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+    letter-spacing: -0.02em;
+    color: #0075BC;
+}
+
+.opr-detail ul.op-list li:nth-child( even ) {
+    width: 65%;
+    float: left;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    color: #000000;
+    }
+
+.sl-tab {
+    width: 100%;
+    float: left;
+    overflow: scroll;
+    margin-top: -45px;
+}
+.sl-tab::-webkit-scrollbar {
+    display: none;
+}
+.sl-tab ul {
+    display: flex;
+    white-space: nowrap;
+        border-bottom: none;;
+}
+.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover {
+    color: #555;
+    cursor: default;
+    background-color: transparent;
+    border: none;
+    border-bottom-color: transparent;
+}
+.sl-tab ul li a {
+    font-size: 16px;
+    line-height: 23px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: -0.02em;
+    color: #000000;
+}
+.sl-tab ul .active a {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: #0075BC !important;
+    border-bottom: 3px solid #0075BC !important;
+}
+ul.op-list {
+    width: 100%;
+    float: left;
+}
+
+.opdetails {
+    width: 100%;
+    float: left;
+}
+.tab-content {
+    margin-top: 25px;
+    width: 100%;
+    float: left;
+}
+.blue {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+    letter-spacing: -0.02em;
+    color: #0075BC;
+}
+.dark-text {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    color: #000000;
+}
+
+/*checkmrk design custome*/
+.custome-container {
+    display: block;
+    position: relative;
+    padding-left: 29px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    font-weight: 700;
+    font-size: 20px;
+    color: #000000;
+}
+
+/* Hide the browser's default checkbox */
+.custome-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+  border: 1px solid #92C9FF;
+}
+
+/* On mouse-over, add a grey background color */
+/*.custome-container:hover input ~ .checkmark {
+  background-color: #ccc;
+}*/
+
+/* When the checkbox is checked, add a blue background */
+.custome-container input:checked ~ .checkmark {
+    background-color: #E0E0E0;
+    border: 1px solid #92C9FF;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.custome-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.custome-container .checkmark:after {
+    left: 9px;
+    top: 2px;
+    width: 8px;
+    height: 16px;
+    border: solid black;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+.sp {
+    width: 100%;
+    float: left;
+    border: 1px solid #E0E0E0;
+    padding: 15px;
+}
+.skypump {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    color: #000000;
+}
+.oprepo label.custome-container {
+    display: inline-block;
+    margin-right: 15px;
+}
+audio {
+    display: none;
+}
+audio.show {
+    display: block;
+}
+input.audio-up:after {
+    content: "UPLOAD AUDIO";
+    position: absolute;
+    top: 0px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    line-height: 2.4;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    color: #0075BC;
+    padding: 1px 1px;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #0075BC;
+    border-radius: 5px;
+}
+input.audio-up {
+    opacity: 1;
+    position: relative;
+    width: 140px;
+    height: 40px;
+    border-radius: 5px;
+    padding: 4px;
+    margin-bottom: 10px;
+    border: none !important;
+}
+.upload_audio, .remark {
+    width: 100%;
+    float: left;
+}
+.mt-15{
+  margin-top: 15px;
+}
+.mt-25 {
+    margin-top: 25px;
+}
+.repair-inner select {
+    background: #FFFFFF;
+    border: 1px solid #92C9FF;
+    border-radius: 0px;
+    font-size: 20px;
+    font-weight: 700;
+    height: 40px;
+}
+
+/*gas */
+.gas-container {
+  display: inline-block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default radio button */
+.gas-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Create a custom radio button */
+.oprepo-rad .checkmark {
+    border-radius: 50%;
+    position: absolute;
+    top: 7px;
+    left: 0px;
+    height: 20px;
+    width: 20px;
+    background-color: #eee;
+    border: 1px solid #92C9FF;
+}
+
+
+/* When the radio button is checked, add a blue background */
+.gas-container input:checked ~ .checkmark {
+      background-color: #fff;
+    border: 1px solid #2196F3;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.gas-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the indicator (dot/circle) */
+.gas-container .checkmark:after {
+  top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #2196F3;
+    box-shadow: 0px 0px 9px #2196F3;
+}
+.oprepo-rad {
+    margin-bottom: 15px;
+}
+.oprepo-rad label {
+    margin-right: 30px;
+}
+.table>thead>tr>th {
+    vertical-align: middle;
+    border-bottom: 2px solid #ddd;
+}
+
+.ticketday {
+    width: 100%;
+    float: left;
+}
+
+.ticketday p a {
+    width: 100%;
+    float: left;
+    padding: 10px 7px;
+    color: #D50000;
+    background: #FFE7E7;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+.ticketday p a span {
+    float: right;
+    font-size: 22px;
+    position: relative;
+    top: 0px;
+    line-height: 1;
+}
+.order-form .oprepo-rad label {
+    margin-right: 30px;
+    font-weight: 700;
+    font-size: 20px;
+    color: #000000;
+}
+.order-form .oprepo-rad .checkmark {
+    top: 0px;
+}
+.add-more button {
+    float: right;
+    padding: 6px 34px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0075BC;
+    border: 1px solid #0075BC;
+    background-color: transparent;
+}
+table th {
+    color: #0075BC;
+}
+div#orderdetails label
+ {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+    letter-spacing: -0.02em;
+    color: #0075BC;
+}
+.mb-15{
+  margin-bottom: 15px;
+}
+
+
+.remarks-inner p.redel {
+    background: #E6F7FF;
+    padding: 15px 15px;
+    border-bottom: 2px solid #1380c1;
+    margin-bottom: 0px;
+    width: 100%;
+    float: left;
+}
+
+p.light-dark-text {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+    letter-spacing: -0.02em;
+    color: #000000;
+    margin-bottom: 0px;
+}
+.rdmarklist {
+    width: 100%;
+    float: left;
+    border: 1px solid #ddd;
+    padding: 15px;
+}
+
+
+.file {
+    width: 100%;
+    background-color: #ddd;
+    height: 125px;
+    position: relative;
+    border-radius: 8px;
+}
+.file img.upload {
+    z-index: 0;
+    width: 100%;
+    float: left;
+    height: 100%;
+}
+.file input.input {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 99;
+    position: absolute;
+}
+.add-more {
+    margin-bottom: 15px;
+    width: 100%;
+    float: left;
+}
+.ad-hed {
+    width: 100%;
+    float: left;
+    padding: 15px 0px;
+}
+.udh {
+    width: 100%;
+    float: left;
+    padding: 5px 0px;
+}
+
+.udh .udhl {
+    width: 80%;
+    float: left;
+}
+.udh .udhl p {
+    margin-bottom: 0px;
+}
+.udh .udhl span {
+    display: block;
+}
+
+.udh .remove {
+    width: 20%;
+    float: left;
+    padding-top: 15px;
+}
+
+.udh .remove img {
+    width: 30px;
+}
+
+.bb {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.bb .bl {
+    border-right: 1px solid #ddd;
+    margin-bottom: 8px;
+}
+.form-group {
+    margin-bottom: 30px;
+}
+.aure {
+    width: 100%;
+    float: left;
+    border: 1px solid #2196f3;
+    height: 100px;
+    border-radius: 0px;
+    position: relative;
+        margin-bottom: 30px;
+}
