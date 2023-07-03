@@ -40,7 +40,7 @@ function checkOnlyReadAccess(formId) {
     var accessData = getAccessibilityData().result;
     var currentForm = accessData.Data.find(x => x.Form_Id == formId);
     if (currentForm != undefined) {
-        if (currentForm.Permissions.includes("Read") && !currentForm.Permissions.includes("Update") && !currentForm.Permissions.includes("Add")) {
+        if (currentForm.Permissions.includes("Read") && !currentForm.Permissions.includes("Update")) {
             check = true;
         }
     }

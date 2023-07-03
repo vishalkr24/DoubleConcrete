@@ -632,7 +632,7 @@
         <aside class="sidebar-wrapper" data-simplebar="true">
 
             <ul id="menu" class="hide">
-                <li class="mm-active" id="ContractMaster">
+                <li class="" id="ContractMaster">
                     <a href="/Home/Index#/form/records/208491">
                         <div class="parent-icon">
                             <i class="lni lni-coin"></i>
@@ -794,6 +794,7 @@
         <!--end sidebar -->
         <!--start content-->
         <main class="page-content">
+            
             <div class="content container-fluid" ui-view="content">
                 @RenderBody()
             </div>
@@ -945,96 +946,185 @@
         $(document).ready(function () {
             $.fn.bstooltip = $.fn.tooltip.noConflict(true);
 
+            manageAccessLayout();
+
+        })
+
+        function manageAccessLayout() {
             var access = getAccessibilityData().result;
 
             if (access.Status) {
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {
                     $("#ContractMaster").show();
+                    
+                    if (window.location.href.includes("208491")) {
+                        $("#ContractMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208491")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#ContractMaster").hide();
                 }
 
                 // Ticket Master access
                 if (access.Data.find(x => x.Form_Id == "208495")) {
                     $("#TicketMaster").show();
+                    
+                    if (window.location.href.includes("208495")) {
+                        $("#TicketMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208495")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#TicketMaster").hide();
                 }
 
                 // User master access
                 if (access.Data.find(x => x.Form_Id == "208484")) {
                     $("#UserMaster").show();
+                    
+                    if (window.location.href.includes("208484")) {
+                        $("#UserMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208484")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#UserMaster").hide();
                 }
 
                 // Client master access
                 if (access.Data.find(x => x.Form_Id == "208493")) {
                     $("#ClientMaster").show();
+                    if (window.location.href.includes("208493")) {
+                        $("#ClientMaster").addClass("mm-active");
+                    }
+                    
                 } else {
+                    if (window.location.href.includes("208493")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#ClientMaster").hide();
                 }
 
                 // Machine master access
                 if (access.Data.find(x => x.Form_Id == "208494")) {
                     $("#MachineMaster").show();
+                    
+                    if (window.location.href.includes("208494")) {
+                        $("#MachineMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208494")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#MachineMaster").hide();
                 }
 
                 // Pump type master access
                 if (access.Data.find(x => x.Form_Id == "208496")) {
                     $("#PumpTypeMaster").show();
+                    
+                    if (window.location.href.includes("208496")) {
+                        $("#PumpTypeMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208496")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#PumpTypeMaster").hide();
                 }
 
                 // Claim Transaction master access
                 if (access.Data.find(x => x.Form_Id == "208497")) {
                     $("#ClaimTransaction").show();
+
+                    if (window.location.href.includes("208497")) {
+                        $("#ClaimTransaction").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208497")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#ClaimTransaction").hide();
                 }
 
                 // GasRefillTransaction master access
                 if (access.Data.find(x => x.Form_Id == "208498")) {
                     $("#GasRefillTransaction").show();
+
+                    if (window.location.href.includes("208498")) {
+                        $("#GasRefillTransaction").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208498")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#GasRefillTransaction").hide();
                 }
 
                 // Repair transaction master access
                 if (access.Data.find(x => x.Form_Id == "208499")) {
                     $("#RepairTransaction").show();
+                    
+                    if (window.location.href.includes("208499")) {
+                        $("#RepairTransaction").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208499")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#RepairTransaction").hide();
                 }
 
                 // Item master access
                 if (access.Data.find(x => x.Form_Id == "208520")) {
                     $("#ItemMaster").show();
+
+                    if (window.location.href.includes("208520")) {
+                        $("#ItemMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208520")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#ItemMaster").hide();
                 }
 
                 // Template master access
                 if (access.Data.find(x => x.Form_Id == "208501")) {
                     $("#TemplateMaster").show();
+
+                    if (window.location.href.includes("208501")) {
+                        $("#TemplateMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208501")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#TemplateMaster").hide();
                 }
 
                 // Permissions master access
                 if (access.Data.find(x => x.Form_Id == "208522")) {
                     $("#PermissionsMaster").show();
+
+                    if (window.location.href.includes("/admin/permissions")) {
+                        $("#PermissionsMaster").addClass("mm-active");
+                    }
                 } else {
+                    if (window.location.href.includes("208522")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
                     $("#PermissionsMaster").hide();
                 }
             }
             $("#menu").removeClass("hide");
+        }
 
-        })
         $('.nav-link').click(function () {
 
             $('.nav-link').not(this).removeClass('active');
@@ -1055,7 +1145,7 @@
 
 
     <script>
-                                                                                                                //new PerfectScrollbar(".best-product")
+                                                                                                               
     </script>
 
 
