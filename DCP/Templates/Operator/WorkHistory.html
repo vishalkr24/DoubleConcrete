@@ -13,7 +13,7 @@
 <script src="fg-assets/js/moment.js"></script>
 
 <style>
-/*    nav[aria-label="breadcrumb"] {
+    /*    nav[aria-label="breadcrumb"] {
         position: absolute;
         top: -40px;
     }*/
@@ -131,17 +131,19 @@
                 </nav>-->
 
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">{{formDetailsDataInfo.title}}</h5></div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
                             <li class="breadcrumb-item">
-                                <a href="#/OperatorDasboard"><i class="bx bx-home-alt"></i></a>
+                                <a href="#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
+                            <li class="breadcrumb-item active" aria-current="page"> <a href="#/form/records/{{formDetailsDataInfo.formId}}"> {{formDetailsDataInfo.title}}</a></li>
+
                         </ol>
                     </nav>
                 </div>
-                <div class="pe-3"><h5 class="page-header-title ms-2">Work History</h5></div>
+
             </div>
 
 
@@ -165,9 +167,8 @@
                 <div class="content">
                     <div class="breadcrumbUi d-flex flex-wrap">
                         <span class="hidden" id="menuDescription"></span>-->
-
-                        <!--<div class="card-body">-->
-                        <!--<div class="col-lg-3 col-md-12 text-md-center text-xl-start mb-2 mb-lg-0">
+            <!--<div class="card-body">-->
+            <!--<div class="col-lg-3 col-md-12 text-md-center text-xl-start mb-2 mb-lg-0">
                             <a ui-sref="Home()"
                                class="text-muted custom-br">{{formDetailsDataInfo.applicationTitle}}></a>
                             <span class="custom-br">{{formDetailsDataInfo.title}}</span>
@@ -240,7 +241,7 @@
                                     <a data-action="entry" class="btn btn-primary mb-2 mb-lg-0"
                                        ng-click="gosaveForm(currentFormId)"
                                        ng-show="allowAddDelete==true && formDetailsDataInfo.currentFormType!=1 && !isInvoiceForm"
-                                       ng-if="!isTransactionForm">
+                                       ng-if="hasCreateAccess">
                                         <i class="fa fa-plus"></i>
                                         <span class="action-name">{{translation.Entry}}</span>
                                     </a>
@@ -251,6 +252,7 @@
                                         <i class="fa fa-plus"> </i>
                                         <span class="action-name">{{translation.Entry}}</span>
                                     </a>
+
                                     <a class="btn btn-primary mb-2 mb-lg-0" ng-click="uploaddownloadPopup()">
                                         <i class="fa fa-download"></i><span class="action-name">
                                             {{translation.Upload_Download}}
@@ -298,7 +300,8 @@
 
                                     <a data-action="delete" ng-click="deleteRecords()"
                                        class="btn btn-danger text-white mb-2 mb-lg-0"
-                                       id="delete-json">
+                                       id="delete-json"
+                                       ng-if="hasDeleteAccess">
                                         <i class="fa fa-trash"> </i>
                                         <span class="action-name">{{translation.Delete_Record}}</span>
                                     </a>
@@ -389,7 +392,7 @@
                                                 {{translation.Clear_Filter}}
                                             </button>
                                         </div>
-                                        
+
                                     </form>
                                 </div>
                             </div>
