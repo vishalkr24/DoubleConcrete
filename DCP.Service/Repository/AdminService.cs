@@ -190,11 +190,21 @@ namespace DCP.Service.Repository
                         List<IDictionary<string, object>> checkData = await sqlFunction.ExecuteSqlQuery(checkQuery);
                         if (checkData.Count > 0)
                         {
-                            sqlQuery += $@"update Page_Accessibility_Master_1957
+                            if (string.IsNullOrEmpty(data[i]["Permissions"].ToString()))
+                            {
+                                sqlQuery += $@"delete from Page_Accessibility_Master_1957
+                                               where Role_Id = '{data[i]["RoleId"].ToString()}' and Page_Id = '{data[i]["Id"].ToString()}'
+                                    
+                                    ";
+                            }
+                            else
+                            {
+                                sqlQuery += $@"update Page_Accessibility_Master_1957
                                     set Permissions = '{data[i]["Permissions"].ToString()}'
                                     where Role_Id = '{data[i]["RoleId"].ToString()}' and Page_Id = '{data[i]["Id"].ToString()}'
                                     
                                     ";
+                            }
                         }
                         else
                         {

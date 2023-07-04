@@ -5,9 +5,9 @@
     FormGeneratorApp.controller('ContractEntryController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
 
-        
 
-        
+
+
         $scope.insertRecordsIntoOneManyCustom = function () {
             //var temp = {};
             //temp.formId = formId;
@@ -36,7 +36,7 @@
             });
 
             $scope.BindQuotationList();
-         
+
         };
         $scope.AddQuotationtemp = function (id) {
             var data = { TemplateId: id, ContractId: $scope.rowId };
@@ -117,7 +117,7 @@
                 }
 
             }, function (err) {
-                notifierService.notifyMessage('error', 'failed', 'Some Internal Error'); 
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
             });
         };
@@ -126,7 +126,8 @@
         $scope.BindQuotationItemList = function (Id) {
             $rootScope.$emit("ShowLoading");
             var data = {
-                action: 32, formid: 208502, filter: { "field": "Quotation_Temp_Id", "type": "=", "value": Id } };
+                action: 32, formid: 208502, filter: { "field": "Quotation_Temp_Id", "type": "=", "value": Id }
+            };
             $scope.QuatationItemsList = [];
             adminService.postAsync('FormAPI/GetFormRecordList', data).then(function (response) {
                 $rootScope.$emit("HideLoading");
@@ -161,7 +162,7 @@
                         item.Terms_And_Condition_Temp_Safe = $sce.trustAsHtml(item.Terms_And_Condition_Temp);
                         $scope.TermsConditionList.push(item);
                     });
-                    
+
                 } else {
                     $scope.TermsConditionList = [];
                 }
@@ -180,7 +181,7 @@
             var editorInstance = tinymce.get('Terms_Condition');
             editorInstance.setContent(item?.Terms_And_Condition_Temp);
 
-            
+
 
             var tblTermsConditionModal = document.getElementById('tblTermsConditionModal');
 
@@ -222,13 +223,13 @@
                 { title: 'Time_to', field: 'Time_to' },
                 { title: 'Item_type', field: 'Item_type' }
             ];
-         
-                //columns.unshift({
-                //    title: 'Action', field: 'Action', width: "10%", formatter: function (cell, formatter) {
-                //        return `<button class="btn btn-outline-primary"> Add</button>`;
-                //    }
-                //});
-            
+
+            //columns.unshift({
+            //    title: 'Action', field: 'Action', width: "10%", formatter: function (cell, formatter) {
+            //        return `<button class="btn btn-outline-primary"> Add</button>`;
+            //    }
+            //});
+
             $timeout(function () {
                 table = new Tabulator('#form-item_list',
                     {
@@ -263,7 +264,7 @@
             $('.form-builder-loader').hide();
         };
 
-       
+
 
         $scope.AddRow = function (id) {
 
@@ -294,7 +295,7 @@
 
                 alert('please select data');
             }
-            
+
         }
 
 
@@ -334,11 +335,11 @@
             var myModal = bootstrap.Modal.getInstance(tblItemListModal);
             myModal.hide();
         }
-       
+
     });
 
     FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-        
+
         $scope.CurrentIFrame = "";
 
         if (!DataService.isEmpty($stateParams.Id)) {
@@ -351,7 +352,7 @@
         $scope.getUserAccessibility = function () {
 
             adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
-                
+
                 if (response.data.result.Status) {
                     $rootScope.permissions = response.data.result.Data;
                 }
@@ -359,7 +360,7 @@
             });
 
         }
-        
+
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
 
@@ -381,7 +382,7 @@
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.basicInfoUrl = `/Template/Index/#/form/editEntry/${ticketMasterDetails.formID}/${ticketMasterDetails.formGroupKey}/${ticketMasterDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
-                        } 
+                        }
 
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Add")) {
@@ -394,7 +395,7 @@
 
 
                 }
-                
+
 
                 // for order details
                 $scope.orderPermit = $rootScope.permissions.find(x => x.Form_Id == "208506");
@@ -415,7 +416,7 @@
                         }
                     }
                 }
-                
+
 
                 // for operator details
                 $scope.operatorPermit = $rootScope.permissions.find(x => x.Form_Id == "208508");
@@ -427,7 +428,7 @@
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
-                        } 
+                        }
 
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Add")) {
@@ -439,13 +440,13 @@
                     }
                 }
 
-                
+
 
 
                 // for ticket remarks data
                 $scope.CanAddRemarks = false;
                 $scope.remarksList = null;
-
+                debugger;
                 $scope.remarksPermit = $rootScope.permissions.find(x => x.Form_Id == "208510");
                 if ($scope.remarksPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
@@ -453,20 +454,20 @@
                         for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
                             result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
                         }
+                    }
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Add")) {
-                            CanAddRemarks = true;
-                        }
+                    if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Add")) {
+                        $scope.CanAddRemarks = true;
+                    }
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Read")) {
-                            $scope.remarksList = result.ticketRemarksMasterDetails;
-                        }
-
+                    if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Read")) {
+                        $scope.remarksList = result.ticketRemarksMasterDetails;
                     }
                 }
-                
+
 
                 // for ticket photo data
+
                 $scope.CanAddPhoto = false;
                 $scope.photoPermit = $rootScope.permissions.find(x => x.Form_Id == "208511");
                 if ($scope.photoPermit != undefined) {
@@ -474,11 +475,6 @@
                         $("#photo-area").empty();
 
                         $("#photo-area").append(`<div id="owl-demo2" class="owl-carousel owl-theme"></div>`);
-
-
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Add")) {
-                            CanAddRemarks = true;
-                        }
 
                         if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Read")) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
@@ -524,8 +520,13 @@
                         }
 
                     }
+
+                    if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Add")) {
+                        $scope.CanAddPhoto = true;
+                    }
+
                 }
-                
+
 
 
                 // for part time Master Details
@@ -539,7 +540,7 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.partTimeUrl = `/Template/Index/#/form/editEntry/${partTimeMasterDetails.formID}/${partTimeMasterDetails.formGroupKey}/${partTimeMasterDetails.Id}?popup=1`;
                         }
-                        
+
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Add")) {
                             $scope.CustomEdit = true;
@@ -550,7 +551,7 @@
 
                 }
 
-                
+
 
                 // for operator report Details
                 $scope.operatorReportPermit = $rootScope.permissions.find(x => x.Form_Id == "208512");
@@ -563,18 +564,18 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorReportUrl = `/Template/Index/#/form/editEntry/${operatorReportDetails.formID}/${operatorReportDetails.formGroupKey}/${operatorReportDetails.Id}?popup=1`;
                         }
-                        
+
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Add")) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorReportUrl = "/Template/Index/#/form/saveEntry/208512?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
-                        
+
                     }
 
                 }
-                
+
 
 
                 // for trailer Details
@@ -587,17 +588,17 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.trailerUrl = `/Template/Index/#/form/editEntry/${trailerMasterDetails.formID}/${trailerMasterDetails.formGroupKey}/${trailerMasterDetails.Id}?popup=1`;
                         }
-                        
+
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Add")) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.trailerUrl = "/Template/Index/#/form/saveEntry/208513?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
-                        
+
                     }
                 }
-                
+
 
 
                 // for delivery Details
@@ -610,17 +611,17 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.deliveryUrl = `/Template/Index/#/form/editEntry/${deliveryMasterDetails.formID}/${deliveryMasterDetails.formGroupKey}/${deliveryMasterDetails.Id}?popup=1`;
                         }
-                        
+
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Add")) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.deliveryUrl = "/Template/Index/#/form/saveEntry/208514?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
-                        
+
                     }
                 }
-                
+
 
 
                 // for claim form
@@ -645,7 +646,7 @@
 
                     }
                 }
-                
+
 
 
                 // for gas refill form
@@ -659,17 +660,17 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.gasRefillFormUrl = `/Template/Index/#/form/editEntry/${gasRefillFormMasterDetails.formID}/${gasRefillFormMasterDetails.formGroupKey}/${gasRefillFormMasterDetails.Id}?popup=1`;
                         }
-                        
+
                     } else {
                         if ($rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Add")) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.gasRefillFormUrl = "/Template/Index/#/form/saveEntry/208518?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
-                        
+
                     }
                 }
-                
+
 
 
                 // for repair form
@@ -683,7 +684,7 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.repairFormUrl = `/Template/Index/#/form/editEntry/${repairFormMasterDetails.formID}/${repairFormMasterDetails.formGroupKey}/${repairFormMasterDetails.Id}?popup=1`;
                         }
-                        
+
                     } else {
 
                         if ($rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Add")) {
@@ -691,10 +692,10 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.repairFormUrl = "/Template/Index/#/form/saveEntry/208519?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
-                        
+
                     }
                 }
-                
+
 
 
                 setTimeout(function () {
@@ -702,7 +703,7 @@
                     for (var i = 0; i < iframes.length; i++) {
                         resizeIFrameToFitContent(iframes[i]);
                     }
-                    
+
                 }, 3000);
 
 
@@ -715,9 +716,9 @@
         };
 
 
-        $scope.entryPageCustom = function (formId, isEdit, formGroupKey, fieldName, extraParam='') {
+        $scope.entryPageCustom = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
             var params = windowParams();
-            
+
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
 
@@ -758,15 +759,13 @@
 
         } else {
             $("#ticket-no-area").hide();
-           
+
         }
-
-
 
     });
 
     FormGeneratorApp.controller('PermissionsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-
+        $scope.hasUpdatePermit = true;
         adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
 
             if (response.data.result.Status) {
@@ -774,8 +773,9 @@
                     window.location.href = "/Home/Index#/home";
                 } else {
                     if (response.data.result.Data.find(x => x.Form_Id == "208522").Permissions.includes("Update") || response.data.result.Data.find(x => x.Form_Id == "208522").Permissions.includes("Add") || response.data.result.Data.find(x => x.Form_Id == "208522").Permissions.includes("Delete")) {
-                        
+                        $scope.hasUpdatePermit = true;
                     } else {
+                        $scope.hasUpdatePermit = false;
                         $("#SubmitButton").remove();
                     }
                 }
@@ -793,14 +793,14 @@
                 RoleIds = $("#ddRoleSelector option:selected").val();
             }
 
-            adminService.postAsync('Accessibility/GetPermissionsViewData/', { Roles: RoleIds}).then(function (response) {
-                
+            adminService.postAsync('Accessibility/GetPermissionsViewData/', { Roles: RoleIds }).then(function (response) {
+
                 var rolesList = response.data.Data[0];
-                
+
                 $("#ddRoleSelector").empty();
                 for (var i = 0; i < rolesList.length; i++) {
                     $("#ddRoleSelector").append(`
-                                        <option ${(rolesList[i].check == "true")? "selected": ""} value="${rolesList[i].Id}">
+                                        <option ${(rolesList[i].check == "true") ? "selected" : ""} value="${rolesList[i].Id}">
                                             ${rolesList[i].Role_Name}
                                         </option>`);
                 }
@@ -808,14 +808,14 @@
                 var permissions = response.data.Data[1];
                 $("#nestable_list_1").empty();
                 $("#nestable_list_1").append(`
-                                    <div class="dd">
+                                    <div class="drag_disabled dd">
                                         <ol class="dd-list noDragClass" id="permissionsSelectorOL">
                                         </ol>
                                     </div>`);
 
                 permissionList = [];
                 var permit = ["", "", "", ""];
-                
+
                 for (var i = 0; i < permissions.length; i++) {
                     permit = ["", "", "", ""];
                     if (permissions[i].Permissions != null) {
@@ -850,20 +850,38 @@
                         Name: permissions[i].Page_Name
                     });
 
+                    //var t;
+
+                    //$(document).on("mouseenter", ".main-item", function () {
+                    //    var context = this;
+                    //    t = setTimeout(function () {
+                    //        $(context)[0].children[0].style = "display:block;"
+                    //        $(context)[0].children[1].style = "display:none;"
+                    //        $($(context)[0].children[3]).slideDown(200)
+                    //    }, 1000);
+                    //})
+
+                    $(document).on("mouseleave", ".main-item", function () {
+                        //clearTimeout(t);
+                        $(this)[0].children[1].style = "display:block;";
+                        $(this)[0].children[0].style = "display:none;";
+                        $($(this)[0].children[3]).slideUp();
+                    })
+
                     $("#permissionsSelectorOL").append(`
-                                            <li class="dd-item nodrag">
-                                                <div class="dd-handle dd2-handle">
+                                            <li class="dd-item main-item nodrag drag_disabled">
+                                                <div class="dd-handle dd2-handle drag_disabled">
                                                     <div class="checkbox">
                                                         <label id="LblMainMenu" class="MainMenuLbl form-checkbox form-icon" onclick="MainMenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}" my-click-once>
-                                                            <input id="ChkBoxMainMenu" ${(permissions[i].Permissions == "Add,Update,Delete,Read") ? "checked": ""} class="ChkBoxMainMenu" type="checkbox" value="${permissions[i].Id}">  ${permissions[i].Page_Name}
+                                                            <input id="ChkBoxMainMenu" ${(permissions[i].Permissions == "Add,Update,Delete,Read") ? "checked" : ""} class="ChkBoxMainMenu" type="checkbox" value="${permissions[i].Id}">  ${permissions[i].Page_Name}
                                                         </label>
                                                 
                                                     </div>
                                                   
                                                 </div>
-                                                <ol class="MainMenuChildMenu dd-list">
-                                                    <li class="dd-item clearfix">
-                                                        <div class="dd-handle dd2-handle">
+                                                <ol class="MainMenuChildMenu dd-list drag_disabled">
+                                                    <li class="drag_disabled dd-item clearfix">
+                                                        <div class="drag_disabled dd-handle dd2-handle">
                                                             <div class="checkbox">
                                                                 <label id="LblMenu" class="MenuLbl form-checkbox form-icon" onclick="MenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}_Add" my-click-once>
                                                                     <input id="ChkBoxMenuID" ${permit[0]} class="ChkBoxMenu" type = "checkbox" value = "${permissions[i].Id}_Add" > Add
@@ -892,7 +910,7 @@
                                                             
                                                         </div>
                                                     </li>
-                                                    <li class="dd-item clearfix" >
+                                                    <li class="dd-item clearfix">
                                                         <div class="dd-handle dd2-handle">
                                                             <div class="checkbox">
                                                                 <label id="LblMenu" class="MenuLbl form-checkbox form-icon" onclick="MenuChkBoxClick(this)" MyAttribute="${permissions[i].Id}_Read" my-click-once>
@@ -929,7 +947,7 @@
                     data: JSON.stringify(permissionList)
                 },
                 success: function (data) {
-                    
+
                     if (data.Status) {
                         swal({
                             icon: "success",
@@ -948,7 +966,7 @@
 
         $scope.bindPermissions(true);
     });
-    
+
 }(FormGeneratorApp));
 
 function bindPermissions() {
@@ -957,7 +975,7 @@ function bindPermissions() {
 
 function MainMenuChkBoxClick(event) {
     let Id = $(event).attr("myattribute");
-    
+
     var checkedVal = $("label[myattribute=" + Id + "] input").is(":checked");
 
     $("label[myattribute=" + Id + "_Add] input").prop("checked", checkedVal)
@@ -972,21 +990,23 @@ function MainMenuChkBoxClick(event) {
     } else {
         permissionList.find(x => x.Id == Id).Permissions = ""
     }
-    
+
     displayPermissions();
 }
 
 function MenuChkBoxClick(event) {
+    // get id and action
     let Id = $(event).attr("myattribute").split('_')[0];
     let action = $(event).attr("myattribute").split('_')[1];
 
+    // mark list item as isUpdated
     permissionList.find(x => x.Id == Id).IsUpdated = true;
 
     let check1 = $("label[myattribute=" + Id + "_Add] input").is(":checked")
     let check2 = $("label[myattribute=" + Id + "_Update] input").is(":checked")
     let check3 = $("label[myattribute=" + Id + "_Delete] input").is(":checked")
     let check4 = $("label[myattribute=" + Id + "_Read] input").is(":checked")
-    
+
     if (check1 && check2 && check3 && check4) {
         $("label[myattribute=" + Id + "] input").prop("checked", true)
     } else {
@@ -994,7 +1014,7 @@ function MenuChkBoxClick(event) {
     }
 
     if ($("label[myattribute=" + $(event).attr("myattribute") + "] input").is(":checked")) {
-        
+
         if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
             if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
                 permissionList.find(x => x.Id == Id).Permissions = action;
@@ -1003,12 +1023,12 @@ function MenuChkBoxClick(event) {
             }
         }
     } else {
-        
+
         if (permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
 
             if (permissionList.find(x => x.Id == Id).Permissions.includes(',')) {
                 var tempPermits = permissionList.find(x => x.Id == Id).Permissions.split(',')
-                
+
                 permissionList.find(x => x.Id == Id).Permissions = "";
                 debugger;
                 for (var i = 0; i < tempPermits.length; i++) {
@@ -1025,15 +1045,15 @@ function MenuChkBoxClick(event) {
             } else {
                 permissionList.find(x => x.Id == Id).Permissions = "";
             }
-            
+
         }
     }
-    
+
     // sort the permissions
 
     if (permissionList.find(x => x.Id == Id).Permissions.includes(',')) {
 
-        
+
         var tempSortSplit = permissionList.find(x => x.Id == Id).Permissions.split(',');
         permissionList.find(x => x.Id == Id).Permissions = "";
         if (tempSortSplit.find(x => x == "Add")) {
@@ -1063,23 +1083,34 @@ function MenuChkBoxClick(event) {
                 permissionList.find(x => x.Id == Id).Permissions += "Read"
             }
         }
-        
+
     }
-    
+
     displayPermissions();
 }
 
 function displayPermissions() {
     $("#DisplayPermissions").empty();
-    for (var i = 0; i < permissionList.length; i++) {
-        if (permissionList[i].Permissions != null && permissionList[i].Permissions != "") {
-            $("#DisplayPermissions").append(`
+    if (permissionList.find(x => x.Permissions != null && x.Permissions != "")) {
+        for (var i = 0; i < permissionList.length; i++) {
+            if (permissionList[i].Permissions != null && permissionList[i].Permissions != "") {
+                $("#DisplayPermissions").append(`
                                         <p>
                                                 <b>${permissionList[i].Name}</b>
                                                 <br />
                                                 ${permissionList[i].Permissions}
                                             </p>`);
+            }
+
         }
-        
+    } else {
+        $("#DisplayPermissions").append(`
+                                        <p>
+                                                <b>N/A</b>
+                                                <br />
+                                                
+                                            </p>`);
     }
+
+
 }
