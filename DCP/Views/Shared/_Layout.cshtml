@@ -805,7 +805,7 @@
         <!--end sidebar -->
         <!--start content-->
         <main class="page-content">
-            
+
             <div class="content container-fluid" ui-view="content">
                 @RenderBody()
             </div>
@@ -871,7 +871,7 @@
     <script src="~/Scripts/myscript/controller/adminController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
-
+    
     <script src="~/Scripts/myscript/controller/ContractEntryController.js?token=@token"></script>
 
 
@@ -972,7 +972,7 @@
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {
                     $("#ContractMaster").show();
-                    
+
                     if (window.location.href.includes("208491")) {
                         $("#ContractMaster").addClass("mm-active");
                     }
@@ -986,7 +986,7 @@
                 // Ticket Master access
                 if (access.Data.find(x => x.Form_Id == "208495")) {
                     $("#TicketMaster").show();
-                    
+
                     if (window.location.href.includes("208495")) {
                         $("#TicketMaster").addClass("mm-active");
                     }
@@ -1000,7 +1000,7 @@
                 // User master access
                 if (access.Data.find(x => x.Form_Id == "208484")) {
                     $("#UserMaster").show();
-                    
+
                     if (window.location.href.includes("208484")) {
                         $("#UserMaster").addClass("mm-active");
                     }
@@ -1017,7 +1017,7 @@
                     if (window.location.href.includes("208493")) {
                         $("#ClientMaster").addClass("mm-active");
                     }
-                    
+
                 } else {
                     if (window.location.href.includes("208493")) {
                         window.location.href = "/Home/Index#/home";
@@ -1028,7 +1028,7 @@
                 // Machine master access
                 if (access.Data.find(x => x.Form_Id == "208494")) {
                     $("#MachineMaster").show();
-                    
+
                     if (window.location.href.includes("208494")) {
                         $("#MachineMaster").addClass("mm-active");
                     }
@@ -1042,7 +1042,7 @@
                 // Pump type master access
                 if (access.Data.find(x => x.Form_Id == "208496")) {
                     $("#PumpTypeMaster").show();
-                    
+
                     if (window.location.href.includes("208496")) {
                         $("#PumpTypeMaster").addClass("mm-active");
                     }
@@ -1084,7 +1084,7 @@
                 // Repair transaction master access
                 if (access.Data.find(x => x.Form_Id == "208499")) {
                     $("#RepairTransaction").show();
-                    
+
                     if (window.location.href.includes("208499")) {
                         $("#RepairTransaction").addClass("mm-active");
                     }
@@ -1160,7 +1160,7 @@
 
 
     <script>
-                                                                                                               
+
     </script>
 
 
