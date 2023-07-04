@@ -446,7 +446,7 @@
                 // for ticket remarks data
                 $scope.CanAddRemarks = false;
                 $scope.remarksList = null;
-
+                debugger;
                 $scope.remarksPermit = $rootScope.permissions.find(x => x.Form_Id == "208510");
                 if ($scope.remarksPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
@@ -454,20 +454,20 @@
                         for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
                             result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
                         }
+                    }
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Add")) {
-                            $scope.CanAddRemarks = true;
-                        }
+                    if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Add")) {
+                        $scope.CanAddRemarks = true;
+                    }
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Read")) {
-                            $scope.remarksList = result.ticketRemarksMasterDetails;
-                        }
-
+                    if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Read")) {
+                        $scope.remarksList = result.ticketRemarksMasterDetails;
                     }
                 }
 
 
                 // for ticket photo data
+
                 $scope.CanAddPhoto = false;
                 $scope.photoPermit = $rootScope.permissions.find(x => x.Form_Id == "208511");
                 if ($scope.photoPermit != undefined) {
@@ -475,11 +475,6 @@
                         $("#photo-area").empty();
 
                         $("#photo-area").append(`<div id="owl-demo2" class="owl-carousel owl-theme"></div>`);
-
-
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Add")) {
-                            $scope.CanAddPhoto = true;
-                        }
 
                         if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Read")) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
@@ -525,6 +520,11 @@
                         }
 
                     }
+
+                    if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Add")) {
+                        $scope.CanAddPhoto = true;
+                    }
+
                 }
 
 
