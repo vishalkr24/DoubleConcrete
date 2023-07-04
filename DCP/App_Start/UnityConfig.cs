@@ -56,6 +56,7 @@ namespace DCP
             container.RegisterType<IUserIdentity, UserIdentity>();           
             container.RegisterType<IAdminService, AdminService>();
             container.RegisterType<IOperatorService, OperatorService>();
+            container.RegisterType<ISalespersonService, SalesPersonService>(); 
            
 
             //DependencyResolver.SetResolver(new Unity.Mvc5.UnityDependencyResolver(container));

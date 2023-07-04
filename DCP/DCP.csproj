@@ -299,6 +299,7 @@
     <Compile Include="Controllers\FormAPIController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\OperatorController.cs" />
+    <Compile Include="Controllers\SalesPersionController.cs" />
     <Compile Include="Controllers\TemplateController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -330,17 +331,18 @@
     <Content Include="Content\assets\owl\owl.carousel.min.css" />
     <Content Include="Content\assets\owl\owl.theme.default.min.css" />
 
+
     <Content Include="Content\loader.gif" />
     <Content Include="Content\loader2.svg" />
     <Content Include="Content\NestedListUI\jquery.nestable.min.css" />
+
 
     <Content Include="Content\NestedListUI\js\jquery.nestable.js" />
     <Content Include="Content\NestedListUI\js\jquery.nestable.min.js" />
     <Content Include="Content\NestedListUI\js\ui-nested-lists.js" />
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
-
+    <Content Include="fg-newAssets\Loader.png" />
     <Content Include="Templates\admin\permissions.html" />
-
     <Content Include="pwa\css\mediaquery.css" />
     <Content Include="pwa\css\style.css" />
     <Content Include="pwa\image\2play.png" />
@@ -354,12 +356,10 @@
     <Content Include="pwa\image\time.png" />
     <Content Include="pwa\image\trans.png" />
     <Content Include="pwa\js\main.js" />
-
     <Content Include="Scripts\myscript\controller\adminController.js" />
     <Content Include="Scripts\myscript\controller\allController.js" />
     <Content Include="Scripts\myscript\controller\ApplicationListController.js" />
     <Content Include="Scripts\myscript\controller\approvalController.js" />
-
     <Content Include="Templates\bg-svg.html" />
     <Content Include="Content\angular-breadcrumb\angular-breadcrumb.min.js" />
     <Content Include="Content\angular-cookies\angular-cookies.min.js" />
@@ -3108,6 +3108,9 @@
     <Content Include="Templates\contract\itemtemplates_entry.html" />
     <Content Include="Templates\contract\Ticket_remarks_and_photo.html" />
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
+    <Content Include="Templates\SalesPerson\dashboard.html" />
+    <Content Include="Templates\SalesPerson\ViewTicket.html" />
+    <Content Include="Templates\SalesPerson\WorkHistory.html" />
     <Content Include="Templates\Operator\dashboard.html" />
     <Content Include="Templates\dashboard\dashboard.html" />
     <Content Include="Templates\error\error-500.html" />
@@ -3184,6 +3187,7 @@
     <Folder Include="Views\Default\" />
     <Folder Include="Views\FormAPI\" />
     <Folder Include="Views\Master\" />
+    <Folder Include="Views\SellsPersion\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />

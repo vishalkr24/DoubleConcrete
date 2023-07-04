@@ -2006,7 +2006,58 @@
 
                 }
             })
+            //
+            .state('SalesPersonDasboard', {
+                url: '/SalesPersonDasboard',
+                onEnter: function ($window) { $window.document.title = "SalesPersonDasboard"; },
+                abstract: false,
 
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/SalesPerson/dashboard.html?token=' + uuid,
+                        controller: 'SalesPersonDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'OperatorDasboard',
+                    parent: ''
+                }
+
+            }).state('ViewSalesPersionTicket', {
+                url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/SalesPerson/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('SalesPersonWorkHistory', {
+                url: '/form/SalesPersonWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/SalesPerson/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
+
+
+
+
+            //pernssion manager
                 .state('permissionsManagement', {
                     url: '/admin/permissions',
                     onEnter: function ($window) { $window.document.title = "Permissions Management"; },

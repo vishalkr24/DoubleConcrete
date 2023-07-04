@@ -83,7 +83,8 @@
     .favicon-loader-overlay .favicon-loader {
         display: none;
         /*background-image: url(./../images/favicons/android-chrome-192x192.png);logo.png*/
-        background-image: url(../../logo.png);
+       
+        background-image: url('../loader.png');
         background-position: center;
         display: inline-block;
         vertical-align: middle;
