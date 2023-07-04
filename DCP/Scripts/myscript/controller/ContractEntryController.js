@@ -341,7 +341,7 @@
     FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.CurrentIFrame = "";
-
+        $rootScope.$emit("ShowLoading");
         if (!DataService.isEmpty($stateParams.Id)) {
             $scope.isEdit = true;
         } else {
@@ -372,12 +372,12 @@
                 console.log($stateParams);
 
                 // for basic Info details
-                $scope.ticketPermit = $rootScope.permissions.find(x => x.Form_Id == "208495");
+                $scope.ticketPermit = $rootScope.permissions.filter(x => x.Form_Id == "208495");
                 if ($scope.ticketPermit != undefined) {
 
 
                     if (!DataService.isEmpty(result.ticketMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Read")) {
+                        if ($scope.ticketPermit.find(x => x.Permissions.includes("Update")) || $scope.ticketPermit.find(x => x.Permissions.includes("Read"))) {
                             var ticketMasterDetails = result.ticketMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -385,7 +385,7 @@
                         }
 
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208495").Permissions.includes("Add")) {
+                        if ($scope.ticketPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
@@ -398,18 +398,18 @@
 
 
                 // for order details
-                $scope.orderPermit = $rootScope.permissions.find(x => x.Form_Id == "208506");
+                $scope.orderPermit = $rootScope.permissions.filter(x => x.Form_Id == "208506");
                 if ($scope.orderPermit != undefined) {
                     if (!DataService.isEmpty(result.orderDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Read")) {
+                        if ($scope.orderPermit.find(x => x.Permissions.includes("Update")) || $scope.orderPermit.find(x => x.Permissions.includes("Read"))) {
                             var orderDetails = result.orderDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.OrderUrl = `/Template/Index/#/form/editEntry/${orderDetails.formID}/${orderDetails.formGroupKey}/${orderDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
                         }
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208506").Permissions.includes("Add")) {
+                        if ($scope.orderPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.OrderUrl = "/Template/Index/#/form/saveEntry/208506?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -419,10 +419,10 @@
 
 
                 // for operator details
-                $scope.operatorPermit = $rootScope.permissions.find(x => x.Form_Id == "208508");
+                $scope.operatorPermit = $rootScope.permissions.filter(x => x.Form_Id == "208508");
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Read")) {
+                        if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
                             var operatorDetails = result.operatorDetails;
                             $scope.OperatorName = result.operatorDetails.Operator_name;
                             $scope.CustomEdit = true;
@@ -431,7 +431,7 @@
                         }
 
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208508").Permissions.includes("Add")) {
+                        if ($scope.operatorPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -447,7 +447,7 @@
                 $scope.CanAddRemarks = false;
                 $scope.remarksList = null;
                 debugger;
-                $scope.remarksPermit = $rootScope.permissions.find(x => x.Form_Id == "208510");
+                $scope.remarksPermit = $rootScope.permissions.filter(x => x.Form_Id == "208510");
                 if ($scope.remarksPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
 
@@ -456,11 +456,11 @@
                         }
                     }
 
-                    if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Add")) {
+                    if ($scope.remarksPermit.find(x => x.Permissions.includes("Add"))) {
                         $scope.CanAddRemarks = true;
                     }
 
-                    if ($rootScope.permissions.find(x => x.Form_Id == "208510").Permissions.includes("Read")) {
+                    if ($scope.remarksPermit.find(x => x.Permissions.includes("Read"))) {
                         $scope.remarksList = result.ticketRemarksMasterDetails;
                     }
                 }
@@ -469,14 +469,14 @@
                 // for ticket photo data
 
                 $scope.CanAddPhoto = false;
-                $scope.photoPermit = $rootScope.permissions.find(x => x.Form_Id == "208511");
+                $scope.photoPermit = $rootScope.permissions.filter(x => x.Form_Id == "208511");
                 if ($scope.photoPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketPhotoMasterDetails)) {
                         $("#photo-area").empty();
 
                         $("#photo-area").append(`<div id="owl-demo2" class="owl-carousel owl-theme"></div>`);
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Read")) {
+                        if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
                                                         <div class="item-inner">
@@ -518,10 +518,9 @@
                                 }
                             });
                         }
-
                     }
 
-                    if ($rootScope.permissions.find(x => x.Form_Id == "208511").Permissions.includes("Add")) {
+                    if ($scope.photoPermit.find(x => x.Permissions.includes("Add"))) {
                         $scope.CanAddPhoto = true;
                     }
 
@@ -530,11 +529,11 @@
 
 
                 // for part time Master Details
-                $scope.partTimePermit = $rootScope.permissions.find(x => x.Form_Id == "208509");
+                $scope.partTimePermit = $rootScope.permissions.filter(x => x.Form_Id == "208509");
                 if ($scope.partTimePermit != undefined) {
 
                     if (!DataService.isEmpty(result.partTimeMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Read")) {
+                        if ($scope.partTimePermit.find(x => x.Permissions.includes("Update")) || $scope.partTimePermit.find(x => x.Permissions.includes("Read"))) {
                             var partTimeMasterDetails = result.partTimeMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -542,7 +541,7 @@
                         }
 
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208509").Permissions.includes("Add")) {
+                        if ($scope.partTimePermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.partTimeUrl = "/Template/Index/#/form/saveEntry/208509?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -554,11 +553,11 @@
 
 
                 // for operator report Details
-                $scope.operatorReportPermit = $rootScope.permissions.find(x => x.Form_Id == "208512");
+                $scope.operatorReportPermit = $rootScope.permissions.filter(x => x.Form_Id == "208512");
                 if ($scope.operatorReportPermit != undefined) {
 
                     if (!DataService.isEmpty(result.operatorReportDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Read")) {
+                        if ($scope.operatorReportPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorReportPermit.find(x => x.Permissions.includes("Read"))) {
                             var operatorReportDetails = result.operatorReportDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -566,7 +565,7 @@
                         }
 
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208512").Permissions.includes("Add")) {
+                        if ($scope.operatorReportPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorReportUrl = "/Template/Index/#/form/saveEntry/208512?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -579,10 +578,10 @@
 
 
                 // for trailer Details
-                $scope.trailerPermit = $rootScope.permissions.find(x => x.Form_Id == "208513");
+                $scope.trailerPermit = $rootScope.permissions.filter(x => x.Form_Id == "208513");
                 if ($scope.trailerPermit != undefined) {
                     if (!DataService.isEmpty(result.trailerMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Read")) {
+                        if ($scope.trailerPermit.find(x => x.Permissions.includes("Update")) || $scope.trailerPermit.find(x => x.Permissions.includes("Read"))) {
                             var trailerMasterDetails = result.trailerMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -590,7 +589,7 @@
                         }
 
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208513").Permissions.includes("Add")) {
+                        if ($scope.trailerPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.trailerUrl = "/Template/Index/#/form/saveEntry/208513?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -602,10 +601,10 @@
 
 
                 // for delivery Details
-                $scope.deliveryPermit = $rootScope.permissions.find(x => x.Form_Id == "208514");
+                $scope.deliveryPermit = $rootScope.permissions.filter(x => x.Form_Id == "208514");
                 if ($scope.deliveryPermit != undefined) {
                     if (!DataService.isEmpty(result.deliveryMasterDetails)) {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Read")) {
+                        if ($scope.deliveryPermit.find(x => x.Permissions.includes("Update")) || $scope.deliveryPermit.find(x => x.Permissions.includes("Read"))) {
                             var deliveryMasterDetails = result.deliveryMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -613,7 +612,7 @@
                         }
 
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208514").Permissions.includes("Add")) {
+                        if ($scope.deliveryPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.deliveryUrl = "/Template/Index/#/form/saveEntry/208514?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -625,11 +624,11 @@
 
 
                 // for claim form
-                $scope.claimPermit = $rootScope.permissions.find(x => x.Form_Id == "208517");
+                $scope.claimPermit = $rootScope.permissions.filter(x => x.Form_Id == "208517");
                 if ($scope.claimPermit != undefined) {
                     if (!DataService.isEmpty(result.claimFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Read")) {
+                        if ($scope.claimPermit.find(x => x.Permissions.includes("Update")) || $scope.claimPermit.find(x => x.Permissions.includes("Read"))) {
                             var claimFormMasterDetails = result.claimFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -638,7 +637,7 @@
 
                     } else {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208517").Permissions.includes("Add")) {
+                        if ($scope.claimPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.claimFormUrl = "/Template/Index/#/form/saveEntry/208517?cname=Ticket_Id&value=" + $stateParams.Id + "&popup=2";
@@ -650,11 +649,11 @@
 
 
                 // for gas refill form
-                $scope.gasRefillPermit = $rootScope.permissions.find(x => x.Form_Id == "208518");
+                $scope.gasRefillPermit = $rootScope.permissions.filter(x => x.Form_Id == "208518");
                 if ($scope.gasRefillPermit != undefined) {
                     if (!DataService.isEmpty(result.gasRefillFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Updated") || $rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Read")) {
+                        if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Update")) || $scope.gasRefillPermit.find(x => x.Permissions.includes("Read"))) {
                             var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -662,7 +661,8 @@
                         }
 
                     } else {
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208518").Permissions.includes("Add")) {
+                        
+                        if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.gasRefillFormUrl = "/Template/Index/#/form/saveEntry/208518?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -674,11 +674,11 @@
 
 
                 // for repair form
-                $scope.repairPermit = $rootScope.permissions.find(x => x.Form_Id == "208519");
+                $scope.repairPermit = $rootScope.permissions.filter(x => x.Form_Id == "208519");
                 if ($scope.repairPermit != undefined) {
                     if (!DataService.isEmpty(result.repairFormMasterDetails)) {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Update") || $rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Read")) {
+                        if ($scope.repairPermit.find(x => x.Permissions.includes("Update")) || $scope.repairPermit.find(x=>x.Permissions.includes("Read"))) {
                             var repairFormMasterDetails = result.repairFormMasterDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -687,7 +687,7 @@
 
                     } else {
 
-                        if ($rootScope.permissions.find(x => x.Form_Id == "208519").Permissions.includes("Add")) {
+                        if ($scope.repairPermit.find(x => x.Permissions.includes("Add")) ) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.repairFormUrl = "/Template/Index/#/form/saveEntry/208519?cname=Ticket_Id&value=" + $stateParams.Id;
@@ -703,11 +703,11 @@
                     for (var i = 0; i < iframes.length; i++) {
                         resizeIFrameToFitContent(iframes[i]);
                     }
-
+                    
                 }, 3000);
 
 
-                $rootScope.$emit("HideLoading");
+                
 
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -751,11 +751,21 @@
         }
 
         $scope.getUserAccessibility();
-
+        let t = setInterval(function () {
+            $rootScope.$emit("ShowLoading");
+        }, 100);
+        
         if ($scope.isEdit) {
             $scope.ticketNo = String("00000" + $stateParams.Id).slice(-5);
             $("#ticket-no-area").show();
+
             $scope.BindOtherFormDetails($stateParams.Id);
+
+            setTimeout(function () {
+                t = clearInterval(t);
+                $("div[loaderAttribute=IND_loading]").removeClass("active");
+                $rootScope.$emit("HideLoading");
+            }, 3000);
 
         } else {
             $("#ticket-no-area").hide();

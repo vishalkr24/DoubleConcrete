@@ -412,9 +412,14 @@ FormGeneratorApp.controller('DashboardController', function ($scope, $http, $tim
         $rootScope.$emit("HideLoading");
     });
 
+    if ($("#txtCurrentRole").val().includes("Operator")) {
+        $state.go("OperatorDasboard");
+    }
+
 });
 
 FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $("#OperatorDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
     adminService.postAsync('Operator/GetOperatorDashboardInfo/', {}).then(function (res) {
         $scope.dashboardInfo = res.data;
@@ -425,7 +430,7 @@ FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $ht
     }, function (err) {
         $rootScope.$emit("HideLoading");
     });
-
+    
 });
 
 

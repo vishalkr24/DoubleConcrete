@@ -118,8 +118,10 @@
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
 
     <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
+    <input type="text" style="display:none;" id="txtCurrentRole" value="@userIdentity.Role" />
+    
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
-    <div class="favicon-loader-overlay active" ng-show="IND_loading">
+    <div class="favicon-loader-overlay active" ng-show="IND_loading" loaderAttribute="IND_loading">
         <div class="favicon-loader">
             <div class="loader-circle"></div>
             <div class="loader-line-mask">
@@ -628,10 +630,42 @@
                 </div>
             </nav>
         </header>
+        
+        <style>
+            
+            .footer {
+                width: 100%;
+                float: left;
+                position: fixed;
+                bottom: 0;
+                background-color: white;
+                padding: 15px 0px;
+                box-shadow: 4px 4px 4px 7px rgba(0, 0, 0, 0.15);
+            }
+            
+            .owl-carousel, .owl-carousel .owl-item{
+                position:unset;
+            }
 
+        </style>
         <aside class="sidebar-wrapper" data-simplebar="true">
 
             <ul id="menu" class="hide">
+                @if (userIdentity.Role.Contains("Operator"))
+                {
+                    <li class="" id="OperatorDashboard">
+                        <a href="/#/OperatorDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+                            <div class="menu-title">Operator Dashboard</div>
+                        </a>
+
+                    </li>
+                }
+
+
                 <li class="" id="ContractMaster">
                     <a href="/Home/Index#/form/records/208491">
                         <div class="parent-icon">
@@ -654,7 +688,7 @@
                 </li>
 
                 <li id="TicketMaster">
-                    <a href="/#/form/records/208524">
+                    <a href="/Home/Index#/form/records/208524">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
                         </div>
@@ -964,10 +998,8 @@
 
         function manageAccessLayout() {
 
-
-
             var access = getAccessibilityData().result;
-
+            console.log(access);
             if (access.Status) {
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {
@@ -1136,8 +1168,14 @@
                     }
                     $("#PermissionsMaster").hide();
                 }
+
+                $("#menu").removeClass("hide");
             }
-            $("#menu").removeClass("hide");
+
+            if (window.location.href.includes("/OperatorDasboard")) {
+                $("#OperatorDashboard").addClass("mm-active");
+            }
+
         }
 
         $('.nav-link').click(function () {
