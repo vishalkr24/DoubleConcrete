@@ -978,7 +978,6 @@
         };
 
         function loadFormHtml() {
-            debugger;
             var formGroupKey = $stateParams.formGroupKey;
             var formId = $stateParams.formId;
             $scope.rowId = $stateParams.Id;
@@ -994,7 +993,6 @@
                     if (localStorage.getItem("globalLang") != null)
                         $scope.isEdit = false;
                     if ($stateParams.popup == 2) {
-                        debugger;
                         if (localStorage.getItem("formGroupKey" + formId) == null) {
                             $scope.freshEntryformGroupKey = create_UUID();
                             $("#formGroupKey").val($scope.freshEntryformGroupKey);
@@ -1121,7 +1119,7 @@
                         param.formGroupKey = temp.formGroupKey;
                     else
                         param.formGroupKey = $scope.freshEntryformGroupKey;
-                    param.MasterFormID = temp.MasterFormID;
+                    param.MasterformId = temp.MasterFormID;
                 }
             }
             else {
@@ -4834,7 +4832,6 @@
         $scope.entryPage = function (formId, isEdit, formGroupKey, fieldName, isTab, isLocally, tabularId, extraParam) {
             var reference_form = "2196";
             var params = windowParams();
-            debugger;
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
             var isEdit = isEdit;
