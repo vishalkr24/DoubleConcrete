@@ -35,8 +35,8 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select u.*,R.Role_Name 
-                                    from  UsersMaster_1938  u inner join RoleMaster_1940 R on  u.Role_Id=R.Id where u.User_Name=N'{userName}'";
+                string sqlQuery = $@"select u.*,STUFF((SELECT ',' + R.Role_Name FROM RoleMaster_1940 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
+                                        FROM dbo.SplitString(u.Role_Id, ',')) FOR XML PATH('') ) ,1,1,'') as Role_Name  from UsersMaster_1938 u where u.User_Name='{userName}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -112,10 +112,26 @@ namespace DCP.Service.Repository
         {
             try
             {
+
+                var tempSplit = role.Split(',');
+                role = "";
+                for (int i = 0; i < tempSplit.Length; i++)
+                {
+                    if (i == tempSplit.Length - 1)
+                    {
+                        role += "'" + tempSplit[i] + "'";
+                    }
+                    else
+                    {
+                        role += "'" + tempSplit[i] + "', ";
+                    }
+                    
+                }
+
                 string sqlQuery = $@"select am.*, pm.Form_Id from Page_Accessibility_Master_1957 am
                                         join RoleMaster_1940 role_m on am.Role_Id = role_m.Id
                                         join Page_Master_1958 pm on pm.Id = am.Page_Id
-                                        where role_m.Role_Name = '{role}'";
+                                        where role_m.Role_Name in ({role})";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count > 0)
@@ -138,8 +154,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select rm.Id, Role_Name, case when rm.Id = '{Role_Id}' then 'true' else 'false' end as 'check' from RoleMaster_1940 rm
-                                     left join UsersMaster_1938 um on um.Role_Id = rm.Id";
+                string sqlQuery = $@"select rm.Id, Role_Name, case when rm.Id = '{Role_Id}' then 'true' else 'false' end as 'check' from RoleMaster_1940 rm";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -248,7 +263,7 @@ namespace DCP.Service.Repository
                     }
 
                 }
-                
+
 
                 if (ResultsUpdate)
                 {

@@ -43,10 +43,8 @@ namespace DCP.Service.Repository
         {
             try
             {
-
-
-                string sqlQuery = $@"select u.*,R.Role_Name
-                                    from  UsersMaster_1938  u inner join RoleMaster_1940 R on  u.Role_Id=R.Id where u.User_Name='{email}'";
+                string sqlQuery = $@" select u.*,STUFF((SELECT ',' + R.Role_Name FROM RoleMaster_1940 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
+                                        FROM dbo.SplitString(u.Role_Id, ',')) FOR XML PATH('') ) ,1,1,'') as Role_Name  from UsersMaster_1938 u where u.User_Name='{email}'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)

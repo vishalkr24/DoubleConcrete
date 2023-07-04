@@ -2013,7 +2013,7 @@
                                             $scope.formFields = formData;
                                             $scope.navigateButtonFunc("default", "default");
 
-                                            NewformEntryfunctionality($scope.currentFormId, $scope.isEdit);
+                                            NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope);
 
                                         }, 150);
 
@@ -2130,7 +2130,7 @@
 
             var tempDataForEdit = {};
             if (!DataService.isEmpty($scope.formDataList) && $scope.formDataList.length > 0)
-                if ($scope.formDataList.length == 1) {
+                if ($scope.formDataList.length >= 1) {
                     tempDataForEdit = $scope.formDataList[0];
                     angular.forEach(tempDataForEdit, function (item, key) {
 

@@ -933,6 +933,7 @@
             $.fn.bstooltip = $.fn.tooltip.noConflict(true);
 
             var access = getAccessibilityData().result;
+            
             if (access.Status) {
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {

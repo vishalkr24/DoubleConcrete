@@ -118,8 +118,10 @@
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
 
     <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
+    <input type="text" style="display:none;" id="txtCurrentRole" value="@userIdentity.Role" />
+    
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
-    <div class="favicon-loader-overlay active" ng-show="IND_loading">
+    <div class="favicon-loader-overlay active" ng-show="IND_loading" loaderAttribute="IND_loading">
         <div class="favicon-loader">
             <div class="loader-circle"></div>
             <div class="loader-line-mask">
@@ -628,10 +630,42 @@
                 </div>
             </nav>
         </header>
+        
+        <style>
+            
+            .footer {
+                width: 100%;
+                float: left;
+                position: fixed;
+                bottom: 0;
+                background-color: white;
+                padding: 15px 0px;
+                box-shadow: 4px 4px 4px 7px rgba(0, 0, 0, 0.15);
+            }
+            
+            .owl-carousel, .owl-carousel .owl-item{
+                position:unset;
+            }
 
+        </style>
         <aside class="sidebar-wrapper" data-simplebar="true">
 
             <ul id="menu" class="hide">
+                @if (userIdentity.Role.Contains("Operator"))
+                {
+                    <li class="" id="OperatorDashboard">
+                        <a href="/#/OperatorDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+                            <div class="menu-title">Operator Dashboard</div>
+                        </a>
+
+                    </li>
+                }
+
+
                 <li class="" id="ContractMaster">
                     <a href="/Home/Index#/form/records/208491">
                         <div class="parent-icon">
@@ -654,7 +688,7 @@
                 </li>
 
                 <li id="TicketMaster">
-                    <a href="/#/form/records/208524">
+                    <a href="/Home/Index#/form/records/208524">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
                         </div>
@@ -805,7 +839,7 @@
         <!--end sidebar -->
         <!--start content-->
         <main class="page-content">
-            
+
             <div class="content container-fluid" ui-view="content">
                 @RenderBody()
             </div>
@@ -964,15 +998,13 @@
 
         function manageAccessLayout() {
 
-
-
             var access = getAccessibilityData().result;
-
+            console.log(access);
             if (access.Status) {
                 // contact master access
                 if (access.Data.find(x => x.Form_Id == "208491")) {
                     $("#ContractMaster").show();
-                    
+
                     if (window.location.href.includes("208491")) {
                         $("#ContractMaster").addClass("mm-active");
                     }
@@ -986,7 +1018,7 @@
                 // Ticket Master access
                 if (access.Data.find(x => x.Form_Id == "208495")) {
                     $("#TicketMaster").show();
-                    
+
                     if (window.location.href.includes("208495")) {
                         $("#TicketMaster").addClass("mm-active");
                     }
@@ -1000,7 +1032,7 @@
                 // User master access
                 if (access.Data.find(x => x.Form_Id == "208484")) {
                     $("#UserMaster").show();
-                    
+
                     if (window.location.href.includes("208484")) {
                         $("#UserMaster").addClass("mm-active");
                     }
@@ -1017,7 +1049,7 @@
                     if (window.location.href.includes("208493")) {
                         $("#ClientMaster").addClass("mm-active");
                     }
-                    
+
                 } else {
                     if (window.location.href.includes("208493")) {
                         window.location.href = "/Home/Index#/home";
@@ -1028,7 +1060,7 @@
                 // Machine master access
                 if (access.Data.find(x => x.Form_Id == "208494")) {
                     $("#MachineMaster").show();
-                    
+
                     if (window.location.href.includes("208494")) {
                         $("#MachineMaster").addClass("mm-active");
                     }
@@ -1042,7 +1074,7 @@
                 // Pump type master access
                 if (access.Data.find(x => x.Form_Id == "208496")) {
                     $("#PumpTypeMaster").show();
-                    
+
                     if (window.location.href.includes("208496")) {
                         $("#PumpTypeMaster").addClass("mm-active");
                     }
@@ -1084,7 +1116,7 @@
                 // Repair transaction master access
                 if (access.Data.find(x => x.Form_Id == "208499")) {
                     $("#RepairTransaction").show();
-                    
+
                     if (window.location.href.includes("208499")) {
                         $("#RepairTransaction").addClass("mm-active");
                     }
@@ -1136,8 +1168,14 @@
                     }
                     $("#PermissionsMaster").hide();
                 }
+
+                $("#menu").removeClass("hide");
             }
-            $("#menu").removeClass("hide");
+
+            if (window.location.href.includes("/OperatorDasboard")) {
+                $("#OperatorDashboard").addClass("mm-active");
+            }
+
         }
 
         $('.nav-link').click(function () {
@@ -1160,7 +1198,7 @@
 
 
     <script>
-                                                                                                               
+
     </script>
 
 

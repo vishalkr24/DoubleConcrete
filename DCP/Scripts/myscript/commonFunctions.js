@@ -905,7 +905,7 @@ function addEvent(form) {
 
                     // location.reload(true);
                 } else {
-                    if (response.res == -1) {   
+                    if (response.res == -1) {
                         var current_tab = $('#tabs .ui-tabs-panel:eq(' + $("#tabs").tabs("option", "active") + ')').attr('id');
                         $("#" + current_tab + " .calendar").fullCalendar('refetchEvents');
                         swal({ type: 'error', title: '', text: response.Message });
@@ -913,7 +913,7 @@ function addEvent(form) {
                     } else {
                         swal({ type: 'error', title: '', text: response.overlapMessage });
                     }
-       
+
                 }
 
 
@@ -994,7 +994,7 @@ function changeResourceIDByYSelection(calenderData) {
                                     item.end = moment(item.end).format("YYYY-MM-DD");
                                 }
                             }
-                        } else if (item.customForms!=""){
+                        } else if (item.customForms != "") {
                             var tempformidList = item.customForms.split(",");
                             var tempformentryidList = item.customFormIds.split(",");
                             // var indx = _.indexOf(tempformidList, $scope.ySelection.toString());
@@ -1059,8 +1059,8 @@ function changeResourceIDByXSelection(calenderData) {
                                     item.start = moment(item.start).format("YYYY-MM-DD");
                                     item.end = moment(item.end).format("YYYY-MM-DD");
                                 }
-                            }                        
-                    } else if (item.customForms != "") {
+                            }
+                        } else if (item.customForms != "") {
                             var tempformidList = item.customForms.split(",");
                             var tempformentryidList = item.customFormIds.split(",");
                             var indx = _.findIndex(tempformidList, function (formIdString) { return formIdString.toString().trim() == $scope.xSelection.toString() });
@@ -1146,11 +1146,11 @@ function deleteDimension(refId, refForm, formGroupKey, event) {
     $scope.deleteDimensionCalenderEvent(param);
 }
 
-function changeDimension(formId,formgroupkey,eventId, event) {
+function changeDimension(formId, formgroupkey, eventId, event) {
     //alert(formId)
     console.log(event)
     var param = {};
-    param.formGroupKey= formgroupkey;
+    param.formGroupKey = formgroupkey;
     param.referrenceFormId = formId;
     param.referrenceId = event.value;
     param.Id = eventId;
@@ -1224,19 +1224,19 @@ function refreshEventResourcesActivityNew(calenderType, calenderData, resourceDa
     window["eventListTemp"] = calenderData;
     var $scopeVar = angular.element($("#calendar")).scope();
     renderEventHtml(calenderType, calenderData, resourceData, resColumns, activityFormData, activityColumn, activityEvents, {}, [], []);
-   // $('.calendar').fullCalendar('destroy');
+    // $('.calendar').fullCalendar('destroy');
 
     //loadCalendar(calenderType, calenderData, resourceData, resColumns, activityFormData, activityColumn, activityEvents);
-        
-   // $('#basic-view div.calendar').fullCalendar('removeEvents');
+
+    // $('#basic-view div.calendar').fullCalendar('removeEvents');
     //$('#basic-view div.calendar').fullCalendar('addEventSource', calenderData,  true);
 
 
     //$('#list-view div.calendar').fullCalendar('removeEvents');
     //listCalenderView.addEventSource(calenderData);
     //listCalenderView.render();
-  //  $('#list-view div.calendar').fullCalendar('removeEvents');
- // $('#list-view div.calendar').fullCalendar('addEventSource', calenderData);
+    //  $('#list-view div.calendar').fullCalendar('removeEvents');
+    // $('#list-view div.calendar').fullCalendar('addEventSource', calenderData);
     // $('#list-view div.calendar').fullCalendar('refetchEvents');
     //$('div.calendar').fullCalendar('refetchEvents');
     //$('#agenda-view div.calendar').fullCalendar('removeEvents');
@@ -1277,11 +1277,11 @@ function refreshEventResourcesActivityNew(calenderType, calenderData, resourceDa
     //}
     //$('#vertical-activities-view div.calendar').fullCalendar('removeEvents');
     //$('#vertical-activities-view div.calendar').fullCalendar('addEventSource', activityFormData);
-  
+
 }
 
 
-function changeStateOfCalender(view,start,end) {
+function changeStateOfCalender(view, start, end) {
     var temp = {};
     temp.field = "start";
     var currentdate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
@@ -1304,7 +1304,7 @@ function changeStateOfCalender(view,start,end) {
             temp.value = " CAST([start] as date) between CAST('" + currentdate + "' as date) and CAST('" + currentend + "' as date)  ";
         }
         else if (view.type.toLowerCase().contains("day")) {
-           // currentdate = moment(moment(start._d).subtract(1, "days"), "YYYY-MM-DD").format("YYYY-MM-DD");
+            // currentdate = moment(moment(start._d).subtract(1, "days"), "YYYY-MM-DD").format("YYYY-MM-DD");
 
             temp.value = " CAST([start] as date) =CAST('" + currentdate + "' as date) ";
         }
@@ -1313,7 +1313,7 @@ function changeStateOfCalender(view,start,end) {
 }
 
 
-function renderEventHtml(calenderType, calenderData, resourceData, resColumns, activityFormData, activityColumn, activityEvents, defaultOptions, resourceOrder, activitiesCategory )     {
+function renderEventHtml(calenderType, calenderData, resourceData, resColumns, activityFormData, activityColumn, activityEvents, defaultOptions, resourceOrder, activitiesCategory) {
     var result = "";
     var current_tab = $('#tabs .ui-tabs-panel:eq(' + $("#tabs").tabs("option", "active") + ')').attr('id');
 
@@ -1378,8 +1378,8 @@ function renderEventHtml(calenderType, calenderData, resourceData, resColumns, a
         $('#' + current_tab + ' div.calendar').fullCalendar('removeEvents');
         $('#' + current_tab + ' div.calendar').fullCalendar('addEventSource', calenderData);
     }
-    
-    
+
+
 
     return result;
 }
@@ -1396,8 +1396,8 @@ function removeTitleNew() {
             $(this).closest('.titleContainer').addClass('d-none');
         });
         $('#eventCopy').on('click', function () {
-            var $scope = angular.element($("#calendar")).scope();            
-            var param = {};    
+            var $scope = angular.element($("#calendar")).scope();
+            var param = {};
             if ($scope.listTabulator.length > 0) {
                 var temp = $scope.listTabulator[0];
                 param.formId = temp.reference_form;
@@ -1407,9 +1407,9 @@ function removeTitleNew() {
                 param.isInternalDrop = false;
             }
             param.formGroupKey = $scope.selectEventDetails.formGroupKey;
-            param.parentID = $scope.currentFormId;   
+            param.parentID = $scope.currentFormId;
             param.Id = $scope.selectEventDetails.Id;
-            param.action = 10;       
+            param.action = 10;
             param.newFormGroupKey = "";
             $scope.copyCalenderEventFunction(param);
         });
@@ -1426,7 +1426,7 @@ function removeTitleNew() {
 
         });
     }
-   
+
 }
 
 function loadCalendarWithEventFunction(calenderType, calenderData, resourceData, resColumns, activityFormData, activityColumn, activityEvents) {
@@ -1443,7 +1443,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
     window["eventListTemp"] = calenderData;
     var $scopeVar = angular.element($("#calendar")).scope();
 
-  
+
 
     var basicDetails = window["EventBasicDetail"];
 
@@ -1519,7 +1519,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
     });
     resColumns = _ColumnResults;
     var tagify = "";
-   
+
     var customEventDetailsModelPopUp = angular.element("#customEventDetailsModelPopUp");
     var createCustomEventDetailsModelPopUp = angular.element("#createCustomEventDetailsModelPopUp");
 
@@ -1643,7 +1643,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                         var _seperatedTitles = event.customTitle;
                         var _seperatedFormIDs = event.customForms;
 
-                        if (_seperatedFormIDs && _seperatedFormIDs.split(',').length > 0 && _seperatedFormIDs.split(',').findIndex(x => x == _currResFormId)!=-1) {
+                        if (_seperatedFormIDs && _seperatedFormIDs.split(',').length > 0 && _seperatedFormIDs.split(',').findIndex(x => x == _currResFormId) != -1) {
 
                             var tempSepFIds = _seperatedFormIDs.split(',');
                             var index = tempSepFIds.findIndex(x => x == _currResFormId);
@@ -1800,8 +1800,8 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                                 //    return e.Id != event.Id;
                                 //});
                                 var filteredEventsCalender = CalendarEventList;
-                                if (filteredEventsCalender.findIndex(x=> x.Id == event.Id) != -1) {
-                                    var index = filteredEventsCalender.findIndex(x=> x.Id == event.Id);
+                                if (filteredEventsCalender.findIndex(x => x.Id == event.Id) != -1) {
+                                    var index = filteredEventsCalender.findIndex(x => x.Id == event.Id);
                                     filteredEventsCalender[index] = CalenderEditableRow[0];
                                 } else {
                                     filteredEventsCalender.push(CalenderEditableRow[0]);
@@ -2042,7 +2042,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                             try {
                                 var CalendarEventList = window["CalendarEventList"];
                                 //var ActivityEventList = window["ActivityEventList"];
-                               // var oneToManyList = eventBasicData.eventData;
+                                // var oneToManyList = eventBasicData.eventData;
                                 var CalenderEditableRow = $.grep(CalendarEventList, function (e) {
                                     return e.Id == event.Id;
                                 });
@@ -2184,9 +2184,9 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             var current_tab = $('#tabs .ui-tabs-panel:eq(' + $("#tabs").tabs("option", "active") + ')').attr('id');
             var current_subtab = $('#tabs .ui-tabs-panel:eq(' + $("#tabs").tabs("option", "active") + ')').find('.ui-state-active').attr('class');
             if (current_tab == "agenda-view") {
-               // $scope.$parent.$parent.IND_loading = true;
+                // $scope.$parent.$parent.IND_loading = true;
                 //if ($scope.counterLoader == undefined)
-                    //showLoader();
+                //showLoader();
                 $scope.counterLoader = 1;
             }
             var rowTooltipDisplay = "";
@@ -2216,7 +2216,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                 formGroupKey: event.formGroupKey
             };
             eventData.title = _tempTitle;
-            eventData.Images = event.files;          
+            eventData.Images = event.files;
             if (typeof _associatedTitles !== "undefined" && _associatedTitles !== null && _associatedTitles !== "") {
                 var _arrTitles = _associatedTitles.split(',');
                 var _arrColor = [];
@@ -2316,7 +2316,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
 
                     }
                 }
-                else{
+                else {
                     if (current_tab == "list-view") {
                         var _associatedFormIDsTemp = _associatedFormIDs.split(",");
                         var _associatedTitlestemp = _associatedTitles.split(",").map(function (item) {
@@ -2355,8 +2355,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                 var agendaTempHtml = '<div class="fc-content" style="padding: 2px 1px;border-radius: 3px;background: #ddd;color: #000;" data-original-title="" title="">';
                 var agendaTempHtmlSub = '';
                 var titleCounter = 0;
-                _.each(_arrFormIDs, function (dataRow, position)
-                {
+                _.each(_arrFormIDs, function (dataRow, position) {
                     if (dataRow !== _ySelected.toString()) {
 
                         var lblColor = "";
@@ -2390,58 +2389,58 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                                 if (colorExists.isVisible)
                                     tempHtml += "<div class='fc-content' id='" + event.Id + "_" + position + "_" + currentId + "' style='background:" + (lblColor == undefined || lblColor == "" ? "#7d606c" : lblColor) + ";borderRadius: 3;'><span class='fc-title'>" + slipTitle + "</span></div>"
                                 else
-                                    if (!colorExists.isVisible && listids.length==2)
+                                    if (!colorExists.isVisible && listids.length == 2)
                                         tempHtml += "<div class='fc-content' id='" + event.Id + "_" + position + "_" + currentId + "' style='background:" + (lblColor == undefined || lblColor == "" ? "#7d606c" : lblColor) + ";borderRadius: 3;'><span class='fc-title'>" + slipTitle + "</span></div>"
 
 
-                                }
-                                else {
+                            }
+                            else {
                                 if (titleCounter == 1 && listids.length == 3) {
                                     if (colorExists.isVisible) {
-                                        if (tempHtml.length>0)
-                                        agendaTempHtml += "	<span>-</span>  ";
+                                        if (tempHtml.length > 0)
+                                            agendaTempHtml += "	<span>-</span>  ";
 
                                         agendaTempHtml += "	<span class='fc-title' style='borderRadius: 3;'>" + slipTitle + "</span> ";
                                     }
                                     else {
                                         if (!colorExists.isVisible && listids.length == 2) {
                                             if (tempHtml.length > 0)
-                                            agendaTempHtml += "	<span>-</span>  ";
+                                                agendaTempHtml += "	<span>-</span>  ";
 
                                             agendaTempHtml += "	<span class='fc-title' style='borderRadius: 3;'>" + slipTitle + "</span> ";
                                         }
                                     }
-                                        agendaTempHtml += "	<span class='fc-customtime' >" + formatAMPM(eventData.start) + "</span> ";
-                                    }
-                                    else {
+                                    agendaTempHtml += "	<span class='fc-customtime' >" + formatAMPM(eventData.start) + "</span> ";
+                                }
+                                else {
                                     if (colorExists.isVisible)
                                         agendaTempHtml += "	<span class='fc-title' style='borderRadius: 3;'>" + slipTitle + "</span> ";
                                     else {
                                         if (!colorExists.isVisible && listids.length == 2)
                                             agendaTempHtml += "	<span class='fc-title' style='borderRadius: 3;'>" + slipTitle + "</span> ";
                                     }
-                                        titleCounter += 1;
-                                        if (listids.length == 2) {
-                                            agendaTempHtml += "	<span class='fc-customtime' >" + formatAMPM(eventData.start) + "</span> ";
-                                        }
+                                    titleCounter += 1;
+                                    if (listids.length == 2) {
+                                        agendaTempHtml += "	<span class='fc-customtime' >" + formatAMPM(eventData.start) + "</span> ";
                                     }
+                                }
 
-                                    //if (titleCounter == 1 && listids.length == 3) {
-                                    //    agendaTempHtml += "	<span style='color: #fff;background: #000;'>and</span>  ";
-                                    //    agendaTempHtml += "	<span class='fc-title' style='background:" + (lblColor == undefined || lblColor == "" ? "#7d606c" : lblColor) + ";borderRadius: 3;'>" + slipTitle + "</span> ";
-                                    //}
-                                    //else {
-                                    //    agendaTempHtml += "	<span class='fc-title' style='background:" + (lblColor == undefined || lblColor == "" ? "#7d606c" : lblColor) + ";borderRadius: 3;'>" + slipTitle + "</span> ";
-                                    //    titleCounter += 1;
-                                    //}
-                                
+                                //if (titleCounter == 1 && listids.length == 3) {
+                                //    agendaTempHtml += "	<span style='color: #fff;background: #000;'>and</span>  ";
+                                //    agendaTempHtml += "	<span class='fc-title' style='background:" + (lblColor == undefined || lblColor == "" ? "#7d606c" : lblColor) + ";borderRadius: 3;'>" + slipTitle + "</span> ";
+                                //}
+                                //else {
+                                //    agendaTempHtml += "	<span class='fc-title' style='background:" + (lblColor == undefined || lblColor == "" ? "#7d606c" : lblColor) + ";borderRadius: 3;'>" + slipTitle + "</span> ";
+                                //    titleCounter += 1;
+                                //}
+
                             }
                         }
-                    }                                      
-                    
-                });                
+                    }
+
+                });
                 agendaTempHtml += '</div>';
-              
+
                 if (current_tab != "agenda-view") {
                     _mainTempHtml += tempHtml;
                 }
@@ -2520,13 +2519,13 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                     borderRadius: 3,
                 }), $resize);
         },
-        eventClick: function (calEvent, jsEvent, view) {    
+        eventClick: function (calEvent, jsEvent, view) {
             customEventDetailsModelPopUp.modal('show');
             customEventDetailsModelPopUp.css({ "z-index": "9999" });
-            var $scope = angular.element($("#calendar")).scope();        
-            $scope.selectEventDetails = calEvent;  
+            var $scope = angular.element($("#calendar")).scope();
+            $scope.selectEventDetails = calEvent;
             if (calEvent.formID == undefined) {
-                $scope.selectEventDetails.formID = $scope.currentFormId;  
+                $scope.selectEventDetails.formID = $scope.currentFormId;
             }
             $scope.selectEventDetails.resourceFormId = $scope.ySelection;
             $scope.selectEventDetails.ActivityFormId = $scope.xSelection;
@@ -2546,7 +2545,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             if (listFormDropdown.length > 0) {
                 var listActivities = _.filter($scope.xaxisFormList, function (item) { return item.activitiesForm != $scope.ySelection; });
                 $scope.selectEventDetails.dropdownList = [];
-                _.each(listActivities, function (item,key) {               
+                _.each(listActivities, function (item, key) {
                     var tempDrop = {};
                     var indexForm = _.findIndex($scope.selectEventDetails.customFormsSplit, function (itemForm) { return itemForm.trim() == item.activitiesForm.toString() });
                     if (indexForm != -1) {
@@ -2554,8 +2553,8 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                         tempDrop.Id = $scope.selectEventDetails.customFormIdsSplit[indexForm];
                         tempDrop.formTitle = $scope.selectEventDetails.customTitleSplit[indexForm];
                         tempDrop.dropdownListData = item;
-                        tempDrop.customClass = "false"; 
-                        
+                        tempDrop.customClass = "false";
+
                     } else {
                         tempDrop.formId = item.activitiesForm.toString();
                         tempDrop.Id = "0";
@@ -2565,10 +2564,10 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                     }
                     $scope.selectEventDetails.dropdownList.push(tempDrop);
                 });
-            }           
+            }
 
 
-            
+
 
 
 
@@ -2583,8 +2582,8 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             });
             setTimeout(function () {
 
-                removeTitleNew();                
-              
+                removeTitleNew();
+
                 _.each($scope.totalSelectListTagify, function (item, key) {
                     var param = {};
 
@@ -2635,17 +2634,17 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                     }
                 });
 
-                
-              
-             
+
+
+
             }, 200);
-            $scope.rootScopeSafe(); 
-            var selectedId = $("#newtag-inputHidden").val();     
+            $scope.rootScopeSafe();
+            var selectedId = $("#newtag-inputHidden").val();
             if (selectedId != "") {
-                    var param = {};
-                    param.selectedId = selectedId;
-                    $scope.getTabulatorListFromEvents(param);                                    
-            }      
+                var param = {};
+                param.selectedId = selectedId;
+                $scope.getTabulatorListFromEvents(param);
+            }
             $(document).on('click', function (e) {
                 if ($('.favicon-loader-overlay.active').length) {
                 }
@@ -2692,10 +2691,10 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             }, 150);
         },
 
-      //  eventDragStop: function (event, jsEvent, ui, view) {
-      //      console.log($(jsEvent.target).closest('tr').attr('data-resource-id'));
-      //}
-        
+        //  eventDragStop: function (event, jsEvent, ui, view) {
+        //      console.log($(jsEvent.target).closest('tr').attr('data-resource-id'));
+        //}
+
     },
 
 
@@ -2749,7 +2748,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                                 $('#list-view div.calendar').fullCalendar('removeEvents');
                             }
                             assignEvents(calenderData);
-                            callback(calenderData);                          
+                            callback(calenderData);
                         }
                         else
                             callback([]);
@@ -2796,7 +2795,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             param.filter = {};
             start = $('#agenda-view div.calendar').fullCalendar('getDate');
             param.filter = changeStateOfCalender(view, start, end);
-            param.filter.field = "start";           
+            param.filter.field = "start";
             $.ajax({
                 method: 'POST',
                 url: "api/FormAPI/getReferralFormFields",
@@ -2814,7 +2813,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                         callback(calenderData);
                         window["eventListTemp"] = calenderData;
                         window["eventListTempAgenda"] = calenderData;
-                      
+
                     }
                     else
                         callback([]);
@@ -2826,14 +2825,14 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                     var _ScrollOffset = window["scrollOffset"];
                     window.scrollTo(0, _ScrollOffset);
                     $.unblockUI();
-                  
-                
+
+
                     // $("#" + current_tab + " div.calendar").unblock();
                 }
             });
         },
         scrollTime: '00:00',
-      
+
         allDaySlot: true,
         selectable: true,
         selectHelper: true,
@@ -3197,7 +3196,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
     };
     var calendarOptions = $.extend({}, defaultOptions, myOptions);
     $('#agenda-view div.calendar').fullCalendar(calendarOptions);
-    
+
 
     if ($scopeVar != undefined)
         if ($scopeVar.ySelection != 0) {
@@ -3623,7 +3622,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             $("#" + current_tab + " .calendar").fullCalendar('unselect');
 
 
-            
+
 
         },
         droppable: true, // this allows things to be dropped onto the calendar
@@ -3648,8 +3647,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             var resource = $("#" + current_tab + " .calendar").fullCalendar('getResourceById', resourceId);
 
             //if (parseInt(eventExtData.formid) == $scope.courseFormId && ($scope.currentUserFormRole == 0 || $scope.currentUserFormRole == 1))
-            if ($scope.currentUserFormRole == 0 || $scope.currentUserFormRole == 1)
-            {
+            if ($scope.currentUserFormRole == 0 || $scope.currentUserFormRole == 1) {
                 swal({
                     title: 'Add / Edit Access',
                     text: "User can't access it",
@@ -3812,13 +3810,13 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                 return (item.formTag != undefined ? item.formTag.toLowerCase().contains('booking') : false) && item.formId == eventData.actFormID;
             });
 
-            
+
 
 
             if (exists.length > 0) {
                 exists = _.filter(exists, function (item) { return item.customFormIdsSplit.length == 2 });
                 if (exists.length > 0) {
-                    
+
                     var listExisting = angular.copy(exists);
                     exists = exists[0];
                     eventData.formGroupKey = exists.formGroupKey;
@@ -3842,7 +3840,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                     var _arr1 = _droppedFormsIds.split(',');
                     _.each(listExisting, function (item) {
                         var formlist = item.customForms.split(',');
-                        var formIdslist = item.customFormIds.split(',');                        
+                        var formIdslist = item.customFormIds.split(',');
                         var formExist = _.filter(formlist, function (formItem) { return formItem.toString().trim() === actFormIdParam.toString() });
                         //var formIdExist = _.filter(formIdslist, function (formIdItem) { return formIdItem.toString().trim() === eventData.id.toString() });
                         //if (formExist.length > 0 && formIdExist.length > 0) {
@@ -4109,7 +4107,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                             addExternalEvent(eventData);
                         }
                     } else if (result.dismiss === 'close' || result.dismiss === 'esc' || result.dismiss === 'overlay') {
-                       // $("#" + current_tab + " .calendar").fullCalendar('refetchEvents');
+                        // $("#" + current_tab + " .calendar").fullCalendar('refetchEvents');
                         rebindCalenderWithEvents("deleteEvent");
                     }
                 });
@@ -4198,7 +4196,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             param.filter = {};
             param.filter = changeStateOfCalender(view, start, end);
             param.filter.field = "start";
-      
+
             $.ajax({
                 method: 'POST',
                 url: "api/FormAPI/getReferralFormFields",
@@ -4248,8 +4246,8 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
 
         //    param.resourceFormId = $scopeVar.ySelection;
         //    param.ActivityFormId = $scopeVar.xSelection;
-       
-     
+
+
 
         //    $.ajax({
         //        method: 'POST',
@@ -4295,13 +4293,13 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             }
         },
         selectable: true,
-        select: function (startDate, endDate, jsEvent, view, resource) {          
-      
+        select: function (startDate, endDate, jsEvent, view, resource) {
+
 
             var $scopeVar = angular.element($("#calendar")).scope();
             $scopeVar.createEventDetails = {};
             $scopeVar.createEventDetails.description = "";
-            $scopeVar.createEventDetails.formID = $scopeVar.currentFormId;            
+            $scopeVar.createEventDetails.formID = $scopeVar.currentFormId;
             $scopeVar.createEventDetails.resourceFormId = $scopeVar.ySelection;
             $scopeVar.createEventDetails.resourceId = resource;
             $scopeVar.createEventDetails.startDate = startDate;
@@ -4311,25 +4309,25 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             $scopeVar.createEventDetails.ActivityFormId = $scopeVar.xSelection;
             $scopeVar.createEventDetails.start = customDate(startDate.format());
             $scopeVar.createEventDetails.end = customDate(endDate.format());
-            $scopeVar.createEventDetails.customDate = DateWithDayName($scopeVar.createEventDetails, true);           
-            $scopeVar.createEventDetails.customTime = TimeFormatCalender($scopeVar.createEventDetails, true);    
+            $scopeVar.createEventDetails.customDate = DateWithDayName($scopeVar.createEventDetails, true);
+            $scopeVar.createEventDetails.customTime = TimeFormatCalender($scopeVar.createEventDetails, true);
             $scopeVar.freshEntryformGroupKey = create_UUID();
-          
+
             var listActivities = _.filter($scopeVar.xaxisFormList, function (item) { return item.activitiesForm != $scopeVar.ySelection; });
             $scopeVar.createEventDetails.dropdownList = [];
-                _.each(listActivities, function (item, key) {
-                    var tempDrop = {};                
-                        tempDrop.formId = item.activitiesForm.toString();
-                        tempDrop.Id = "0";
-                        tempDrop.formTitle = item.title;
-                        tempDrop.dropdownListData = item;
-                        tempDrop.customClass = "true";                    
-                    $scopeVar.createEventDetails.dropdownList.push(tempDrop);
-                });
-               
+            _.each(listActivities, function (item, key) {
+                var tempDrop = {};
+                tempDrop.formId = item.activitiesForm.toString();
+                tempDrop.Id = "0";
+                tempDrop.formTitle = item.title;
+                tempDrop.dropdownListData = item;
+                tempDrop.customClass = "true";
+                $scopeVar.createEventDetails.dropdownList.push(tempDrop);
+            });
 
-            $scopeVar.rootScopeSafe(); 
-            setTimeout(function () {               
+
+            $scopeVar.rootScopeSafe();
+            setTimeout(function () {
                 createCustomEventDetailsModelPopUp.modal('show');
                 createCustomEventDetailsModelPopUp.css({ "z-index": "9999" });
 
@@ -4394,7 +4392,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                 }
             }
 
-           // alert('selected ' + startDate.format() + ' to ' + endDate.format() + ' on resource ' + resource.id);
+            // alert('selected ' + startDate.format() + ' to ' + endDate.format() + ' on resource ' + resource.id);
         }
     };
     countLoader = 0;
@@ -4477,7 +4475,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
             var view = $('#vertical-resource-view div.calendar').fullCalendar('getView');
             param.filter = {};
             param.filter = changeStateOfCalender(view, start, end);
-            param.filter.field = "start";        
+            param.filter.field = "start";
             $.ajax({
                 method: 'POST',
                 url: "api/FormAPI/getReferralFormFields",
@@ -4487,12 +4485,12 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
                 success: function (response) {
                     //$.unblockUI();
                     var calenderData = changeResourceIDByYSelection((response.events != undefined) ? response.events : response.events);
-                    if (calenderData != undefined) {     
+                    if (calenderData != undefined) {
                         if ($scopeVar.formDetailsDataInfo.searchByDate != undefined) {
                             $('#vertical-resource-view div.calendar').fullCalendar('removeEvents');
                         }
                         assignEvents(calenderData);
-                        callback(calenderData);                    
+                        callback(calenderData);
                     }
                     else
                         callback([]);
@@ -4541,7 +4539,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
         //                var resourceColumns = $scope.getResourceColumns(resourceData, ResourceInputFields, 'resource');
         //                var resourceFormData = $scope.arrangeData(resourceData, resourceColumns, 'resource');
         //                $scopeVar.resourceFormData = $filter('orderBy')(resourceFormData, 'title', false);
-                       
+
         //            }
         //            else
         //                callback([]);
@@ -4593,7 +4591,7 @@ function loadCalendarWithEventFunction(calenderType, calenderData, resourceData,
 
 
             $scopeVar.rootScopeSafe();
-            setTimeout(function () {                
+            setTimeout(function () {
                 createCustomEventDetailsModelPopUp.modal('show');
                 createCustomEventDetailsModelPopUp.css({ "z-index": "9999" });
 
@@ -6061,7 +6059,7 @@ function loadCalendarWithOutEventFunction(calenderType, calenderData, resourceDa
                 type: 'error'
             });
             rebindCalenderWithEvents("deleteEvent");
-           // $("#agenda-view div.calendar").fullCalendar('refetchEvents');
+            // $("#agenda-view div.calendar").fullCalendar('refetchEvents');
             return false;
 
             if (!checkUserRoleRights()) {
@@ -8799,7 +8797,7 @@ function loadCalendartemp(calenderType, calenderData, resourceData, resColumns, 
     var calendarOptions = $.extend({}, defaultOptions, myOptions);
     $('#list-view div.calendar').fullCalendar(calendarOptions);
 
-    
+
 
 
     //new FullCalendar.Calendar($('#list-view div.calendar'), calendarOptions);
@@ -9673,10 +9671,10 @@ function loadCalendarold1(calenderType, calenderData, resourceData, resColumns, 
         activitiesCategory = '0';
     var overlapField = basicDetails.formData.overlapField; // value of activity radioButton field   (for overlap)
     var calendarOptions = '';
- 
+
     // managing resource ordering  data .
     var _ColumnResults = [];
- 
+
     var tagify = "";
 
     var defaultOptions = {
@@ -10943,7 +10941,7 @@ function loadCalendarold1(calenderType, calenderData, resourceData, resColumns, 
         }
     };
     var calendarOptions = $.extend({}, defaultOptions, myOptions);
-   // $('#agenda-view div.calendar').fullCalendar(calendarOptions);
+    // $('#agenda-view div.calendar').fullCalendar(calendarOptions);
     if ($scopeVar != undefined)
         if ($scopeVar.ySelection != 0) {
             if ($scopeVar.formDetailsDataInfo != null)
@@ -11921,7 +11919,7 @@ function loadCalendarold1(calenderType, calenderData, resourceData, resColumns, 
         resources: resourceData,
         allDaySlot: true
     };
-   
+
     countLoader = 0;
     calendarOptions = $.extend({}, defaultOptions, resourceOptions, myOptions2);
     //$('#vertical-resource-view div.calendar').fullCalendar(calendarOptions);
@@ -13028,7 +13026,7 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
                         });
                         _associatedCustomFormIdsTemp = formIdTemp;
                         if ($scope.ySelection != undefined)
-                        var exists = _.findIndex(_associatedFormIDsTemp, function (item) { return item == $scope.ySelection.toString() });
+                            var exists = _.findIndex(_associatedFormIDsTemp, function (item) { return item == $scope.ySelection.toString() });
                         var lblColor = undefined;
                         var customLocationTitle = "";
                         if (exists >= 0) {
@@ -13149,20 +13147,20 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
             }
             var $scope = angular.element($("#calendar")).scope();
             if ($scope.formDetailsDataInfo != undefined)
-            if ($scope.formDetailsDataInfo.otherFormIsShow != null && $scope.formDetailsDataInfo.otherFormIsShow == true) {
+                if ($scope.formDetailsDataInfo.otherFormIsShow != null && $scope.formDetailsDataInfo.otherFormIsShow == true) {
 
-                if (event.customFourthTitle != null && event.customFourthTitle != "") {
-                    element.append(
-                        $('<div>', {
-                            class: 'fc-content fcTime', "id": event.Id + "_Time"
+                    if (event.customFourthTitle != null && event.customFourthTitle != "") {
+                        element.append(
+                            $('<div>', {
+                                class: 'fc-content fcTime', "id": event.Id + "_Time"
 
-                        }).append(
-                            $('<small>', { class: 'time', "title": "" }).text(event.customFourthTitle)
-                        )
-                    );
-                    rowTooltipDisplay += event.customFourthTitle + " <br/> "
+                            }).append(
+                                $('<small>', { class: 'time', "title": "" }).text(event.customFourthTitle)
+                            )
+                        );
+                        rowTooltipDisplay += event.customFourthTitle + " <br/> "
+                    }
                 }
-            }
             $scope.counterLoader = undefined;
             table.append("<div class='div-flex'>" + rowRecord + "</div>");
             var basicDetails = window["EventBasicDetail"];
@@ -13174,20 +13172,20 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
             table.append("<div class='btn-box'>" + actionRow + "</div>");
             table.append('<div class="div-flex div-list-bar"></div>');
             if ($scope.listTabulator != undefined)
-            if ($scope.listTabulator.length > 0) {
-                table.append(`<div class="div-flex div-list">
+                if ($scope.listTabulator.length > 0) {
+                    table.append(`<div class="div-flex div-list">
                             <div class="d-flex justify-content-between align-items-center p-0">
                                 <h5 class="list-title mb-0" id="tabuList"></h5>
                                 <div class="d-block">
                                     <div id="addTransactionRecord" class="edit-event-student cursor-pointer d-inline-block"><i class="fa fa-plus"></i></div> <div id="tabuListLink" class="edit-event-student mr-0 ml-1 cursor-pointer d-inline-block"  title="Edit"><i class="fa fa-pencil"></i></div> </div>  </div>   <ul id="tabuListUl">  </ul></div>`);
-            }
-            else {
-                table.append(`<div class="div-flex div-list">
+                }
+                else {
+                    table.append(`<div class="div-flex div-list">
                             <div class="d-flex justify-content-between align-items-center p-0">
                                 <h5 class="list-title mb-0" id="tabuList"></h5>
                                 <div class="d-block">
                                     <div id="addTransactionRecord" class="edit-event-student cursor-pointer d-inline-block"><i class="fa fa-plus"></i></div>  </div>  </div>   <ul id="tabuListUl">  </ul></div>`);
-            }
+                }
             let $fcContent = element.find(".fc-content").detach(),
                 $resize = element.find(".fc-resizer").detach();
             element.attr('title', rowTooltipTitleDisplay + "  " + rowTooltipDisplay);
@@ -13207,13 +13205,13 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
 
             })
                 .css({
-                background: "rgb(255, 255, 255)",
-                borderColor: "#aaa",
-                padding: 2,
-                borderRadius: 5,
-                //min-height: 44,
-                "z-index": 1
-            })
+                    background: "rgb(255, 255, 255)",
+                    borderColor: "#aaa",
+                    padding: 2,
+                    borderRadius: 5,
+                    //min-height: 44,
+                    "z-index": 1
+                })
                 .droppable({
                     drop: function (event, ui) {
                     },
@@ -14875,8 +14873,8 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
 function replaceColumn(namecol) {
     var col = namecol;
     if (col != "") {
-        if (col == "end") {          
-            col = "[" + col + "]";         
+        if (col == "end") {
+            col = "[" + col + "]";
         } if (col != undefined)
             if (col.includes('-'))
                 col = col.replace('-', '_');
@@ -14904,7 +14902,7 @@ function checkIfCalenderControl(formId) {
             data: "{'action':12,'formId':" + formId + "}",
             contentType: "application/json",
             datatype: "json",
-            success: function (data) {         
+            success: function (data) {
                 if (parseInt(data[0].isCalendar) == 1) {
                     flag = true;
                     $('#form-records').hide();
@@ -14948,7 +14946,7 @@ function showQR() {
         logoHeight: 80, // height. default is automatic height
         logoBackgroundColor: 'rgb(0, 0, 0, 0)', // Logo backgroud color, Invalid when `logBgTransparent` is true; default is '#ffffff'
         logoBackgroundTransparent: true,
-    });  
+    });
 }
 function quickSignUp(reqType) {
 
@@ -14991,19 +14989,19 @@ function quickSignUp(reqType) {
         success: function (data) {
             var respData = data;
             if (respData.res == 1) {
-                if (reqType == "signUp") {   
+                if (reqType == "signUp") {
                 }
                 if (reqType == "anonymous") {
                     respData.reqType = "anonymous";
                 }
                 localStorage.setItem("detail", JSON.stringify(respData));
-               
+
                 setTimeout(function () {
                     var $scope = angular.element($("main .card.card-default")).scope();
                     if ($scope.isEmbedUrl) {
                         $scope.$emit("afterAnonymousRegistration");
                     }
-                },180);
+                }, 180);
                 location.reload(true);
             }
             else {
@@ -15026,8 +15024,8 @@ function quickLogin() {
         data: JSON.stringify(param),
         contentType: "application/json",
         datatype: "json",
-        success: function (data) {         
-            if (data.res == 1) {            
+        success: function (data) {
+            if (data.res == 1) {
                 localStorage.setItem("detail", JSON.stringify(data));
                 location.reload(true);
             }
@@ -15039,7 +15037,7 @@ function quickLogin() {
 }
 function checkPass() {
     var check_password = $('#check_form_password').val();
-    var id = $('#check_form_password').data('id');    
+    var id = $('#check_form_password').data('id');
     var formId = $('#hdnfFomId').val();
     var editable = JSON.parse(localStorage.getItem('detail'));
     var formObj = editable.varifiedForms;
@@ -15052,11 +15050,11 @@ function checkPass() {
             editable.varifiedForms = arr;
             localStorage.setItem('detail', JSON.stringify(editable));
         }
-        else {       
+        else {
             var varifiedForms = formObj;
             var isFound = false;
-            $.each(varifiedForms, function (key, value) {           
-                var output1 = formId in value;     
+            $.each(varifiedForms, function (key, value) {
+                var output1 = formId in value;
                 if (output1 == true && value[formId].toString() == check_password.toString()) {
                     alert('matched');
                     isFound = true;
@@ -15066,13 +15064,13 @@ function checkPass() {
                     isFound = true;
                 }
                 else
-                    isFound = false;       
+                    isFound = false;
             });
             if (!isFound) {
                 var arrParam = {};
                 arrParam[formId] = check_password;
                 varifiedForms.push(arrParam);
-            }         
+            }
             editable.varifiedForms = varifiedForms;
             localStorage.setItem('detail', JSON.stringify(editable));
         }
@@ -15231,7 +15229,7 @@ function checkColumn(text) {
 }
 function SubmitApprovalData(obj, arrMaster) {
     var check_password = $('#check_form_password').val();
-    var id = $('#check_form_password').data('id'); 
+    var id = $('#check_form_password').data('id');
     var formId = $('#hdnfFomId').val();
     var editable = JSON.parse(localStorage.getItem('detail'));
     var formObj = editable.varifiedForms;
@@ -15278,7 +15276,7 @@ function setWindowScreenSize(paramSize) {
                 custom_w = custom_settings[0]['width'];
                 custom_h = custom_settings[0]['height'];
                 custom_X = custom_settings[0]['x'];
-                custom_Y = custom_settings[0]['y'];     
+                custom_Y = custom_settings[0]['y'];
             }
         }
     }
@@ -15316,7 +15314,7 @@ function IsJsonString(str) {
     return true;
 }
 
-function removeColumns(formid,columns) {
+function removeColumns(formid, columns) {
     removeActionButtion(formid);
     var removeColumnsFormid = [2240, 2242, 2267];
     var removeColumnName = ['Edit'];
@@ -15347,10 +15345,10 @@ function addNewColumns(formid, columns) {
     switch (formid) {
         case 208491: {
             columns = columns.filter(x => x.title != "Edit");
-           columns.unshift({
-               title: "Edit", formatter: function (cell, formatter) {
-                   return `<a href='#/contract/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
-               }, download: false, width: 100, field: "Edit", headerSort: false
+            columns.unshift({
+                title: "Edit", formatter: function (cell, formatter) {
+                    return `<a href='#/contract/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
+                }, download: false, width: 100, field: "Edit", headerSort: false
             });
         }
             break;
@@ -15373,7 +15371,7 @@ function addNewColumns(formid, columns) {
         }
             break;
     }
-    
+
 
     return columns;
 
@@ -15407,7 +15405,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
     }
 
     if (formid == 208501) {
-        if(isEdit){
+        if (isEdit) {
             let addRecordEle = $('#btnAddRecord_tabulator_Contact_Template_Items');
             addRecordEle.attr("data-bs-toggle", "modal");
             addRecordEle.attr("data-bs-target", "#tblItemListModal");
@@ -15426,7 +15424,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
             //});
             $(targ).tab('show')
 
-            
+
 
             var iframes = document.getElementById("frame-" + targ.replace("#", ""));
             resizeIFrameToFitContent(iframes);
@@ -15439,17 +15437,17 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
     if (formid == 208491) {
-        
+
         let addRecordEle = $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation');
         addRecordEle.attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom()");
-        addRecordEle.attr("data-bs-toggle","modal");
-        addRecordEle.attr("data-bs-target","#tbltemplateModal");
+        addRecordEle.attr("data-bs-toggle", "modal");
+        addRecordEle.attr("data-bs-target", "#tbltemplateModal");
 
 
         var term_el = $('.border-Terms_Condition')[0];
         $('#Contract_Ref').attr("readonly", true);
         $('#Contract_Ref').attr("disabled", true);
-        
+
 
         //Basic info
         $($('ul#pills-tab1 li')[0]).find("a").html("Basic info");
@@ -15469,7 +15467,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
         const newTabContent = document.createElement("div");
-        newTabContent.classList.add("tab-pane","fade");
+        newTabContent.classList.add("tab-pane", "fade");
         newTabContent.id = "pills-home-1-3";
 
         const newTabContent2 = document.createElement("div");
@@ -15580,11 +15578,17 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
     }
 
+    if (formid == 208484) {
 
-    
+        $("#Role_Id").attr("onchange", "togglSpecialityeRoleBased(this)")
+        console.log(scope);
+        togglSpecialityeRoleBased($("#Role_Id"), scope.formDataInfo.Role_Id_Id);
+
+    }
+
 
     if (ticketOtherformlist.find(x => x == formid)) {
-        
+
         var cname = getParameterByName('cname');
         var value = getParameterByName('value');
         var ele = $('#' + cname);
@@ -15601,8 +15605,24 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 }
 
+function togglSpecialityeRoleBased(element, currentRole = null) {
+
+    var roles = $(element).val();
+
+    if (currentRole != null)
+        roles = currentRole;
+
+    if (roles.includes('4')) {
+        $(".border-Speciality").show();
+    } else {
+        $(".border-Speciality").hide();
+        $(".border-Speciality input").val("")
+    }
+
+}
+
 function makeReadOnly() {
-    
+
     $('#customFormNew input,select,textarea').each(function (i, v) {
         if ($(this).is('select')) {
             let name = $(this).attr("name");
@@ -15633,7 +15653,7 @@ function makeReadOnly() {
 }
 
 var ticketOtherformlist = [208506, 208508, 208509, 208517, 208510, 208511, 208512, 208513, 208514, 208518, 208519];
-function newListModify(formid, newList,isEdit) {
+function newListModify(formid, newList, isEdit) {
 
     if (ticketOtherformlist.find(x => x == formid)) {
 
@@ -15660,7 +15680,7 @@ function newListModify(formid, newList,isEdit) {
 
 function resizeIFrameToFitContent(iFrame) {
     //iFrame.width  = iFrame.contentWindow.document.body.scrollWidth;
-    
+
     iFrame.height = iFrame?.contentWindow.document.body?.scrollHeight;
 }
 

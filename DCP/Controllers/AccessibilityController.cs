@@ -45,6 +45,9 @@ namespace MOODIES_CARE.Controllers
                 customRoles = user.Data["Role_Id"];
             }
 
+            if (customRoles.Contains(','))
+                customRoles = customRoles.Split(',')[0];
+
             var result = await adminService.GetPermissionsViewData(customRoles);
             return Json(result);
         }
