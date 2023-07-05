@@ -1011,7 +1011,7 @@ function MenuChkBoxClick(event) {
 
     // mark list item as isUpdated
     permissionList.find(x => x.Id == Id).IsUpdated = true;
-
+    debugger;
     let check1 = $("label[myattribute=" + Id + "_Add] input").is(":checked")
     let check2 = $("label[myattribute=" + Id + "_Update] input").is(":checked")
     let check3 = $("label[myattribute=" + Id + "_Delete] input").is(":checked")
@@ -1025,13 +1025,14 @@ function MenuChkBoxClick(event) {
 
     if ($("label[myattribute=" + $(event).attr("myattribute") + "] input").is(":checked")) {
 
-        if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
-            if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
-                permissionList.find(x => x.Id == Id).Permissions = action;
-            } else {
+        if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
+            permissionList.find(x => x.Id == Id).Permissions = action;
+        } else {
+            if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
                 permissionList.find(x => x.Id == Id).Permissions += "," + action;
             }
         }
+
     } else {
 
         if (permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
@@ -1050,7 +1051,6 @@ function MenuChkBoxClick(event) {
                         }
                     }
                 }
-
 
             } else {
                 permissionList.find(x => x.Id == Id).Permissions = "";

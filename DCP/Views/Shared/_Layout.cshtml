@@ -5,6 +5,7 @@
     string token = DateTime.Now.ToString("ddMMyyyyHHmmssffffff");
 
     UserIdentity userIdentity = new UserIdentity();
+    string currentRole = userIdentity.GetRole();
 }
 <!doctype html>
 <html lang="en">
@@ -118,7 +119,7 @@
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
 
     <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
-    <input type="text" style="display:none;" id="txtCurrentRole" value="@userIdentity.Role" />
+    <input type="text" style="display:none;" id="txtCurrentRole" value="@currentRole" />
     
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <div class="favicon-loader-overlay active" ng-show="IND_loading" loaderAttribute="IND_loading">
@@ -568,7 +569,7 @@
                             <img src='@User.GetClaimValue("Profile_picture")' onerror="this.src = '../Content/assets/images/avatars/avatar-1.png'" class="user-img" alt="" />
                             <div class="d-none d-sm-block">
                                 <p class="user-name mb-0">@User.Identity.Name</p>
-                                <small class="mb-0 dropdown-user-designation">@userIdentity.Role</small>
+                                <small class="mb-0 dropdown-user-designation">@currentRole</small>
                             </div>
                         </div>
                     </a>
@@ -637,10 +638,17 @@
                 width: 100%;
                 float: left;
                 position: fixed;
+                left: 260px;
                 bottom: 0;
                 background-color: white;
                 padding: 15px 0px;
                 box-shadow: 4px 4px 4px 7px rgba(0, 0, 0, 0.15);
+            }
+
+            @@media screen and (max-width: 600px){
+                .footer {
+                    left: 0px;
+                }
             }
             
             .owl-carousel, .owl-carousel .owl-item{
@@ -651,7 +659,7 @@
         <aside class="sidebar-wrapper" data-simplebar="true">
 
             <ul id="menu" class="hide">
-                @if (userIdentity.Role.Contains("Operator"))
+                @if (currentRole.Contains("Operator"))
                 {
                     <li class="" id="OperatorDashboard">
                         <a href="/#/OperatorDasboard">
@@ -904,7 +912,7 @@
     <script src="~/Scripts/myscript/controller/allController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/adminController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
-    <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/FormEntryController.js"></script>
     
     <script src="~/Scripts/myscript/controller/ContractEntryController.js?token=@token"></script>
 
