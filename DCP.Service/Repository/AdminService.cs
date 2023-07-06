@@ -303,6 +303,29 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
+        public async Task<AddUpdateDelete> updateClientref(string Customer_No, int id)
+        {
+            try
+            {
+                string sqlQuery = $@"update Client_Master_1924 set Customer_No='{Customer_No}' where Id={id}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
         public async Task<AddUpdateDelete> updateTicketNo(string ticketno, int id)
         {
             try

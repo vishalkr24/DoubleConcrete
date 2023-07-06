@@ -109,7 +109,9 @@
         .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
             background: #ffffff;
             color: #0075BC;
-            border-bottom: 2px solid #0075BC
+            border-bottom: 2px solid #0075BC;
+            border-radius: 0;
+            font-weight: bold;
         }
     </style>
 
@@ -119,7 +121,7 @@
 
     <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
     <input type="text" style="display:none;" id="txtCurrentRole" value="@userIdentity.Role" />
-    
+
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <div class="favicon-loader-overlay active" ng-show="IND_loading" loaderAttribute="IND_loading">
         <div class="favicon-loader">
@@ -573,15 +575,15 @@
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="#/form/UpdateProfile/208484/6a848210bb60/@userIdentity.GetUserId()?popup=1">
+                                <div class="d-flex align-items-center">
+                                    <div class=""><i class="bi bi-person-fill"></i></div>
+                                    <div class="ms-3"><span>Profile</span></div>
+                                </div>
+                            </a>
+                        </li>
                         @*<li>
-                                <a class="dropdown-item" href="pages-user-profile.html">
-                                    <div class="d-flex align-items-center">
-                                        <div class=""><i class="bi bi-person-fill"></i></div>
-                                        <div class="ms-3"><span>Profile</span></div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li>
                                 <a class="dropdown-item" href="#">
                                     <div class="d-flex align-items-center">
                                         <div class=""><i class="bi bi-gear-fill"></i></div>
@@ -615,6 +617,7 @@
                             </li>
                             <li><hr class="dropdown-divider"></li>*@
                         <li>
+                        <li>
                             <form id="LogoutForm" method="post" action="/Account/Logout">
                                 <a class="dropdown-item" href="javascript:void(0);" oncontextmenu="return false;" onclick="document.getElementById('LogoutForm').submit();">
                                     <div class="d-flex align-items-center">
@@ -630,9 +633,9 @@
                 </div>
             </nav>
         </header>
-        
+
         <style>
-            
+
             .footer {
                 width: 100%;
                 float: left;
@@ -642,11 +645,10 @@
                 padding: 15px 0px;
                 box-shadow: 4px 4px 4px 7px rgba(0, 0, 0, 0.15);
             }
-            
-            .owl-carousel, .owl-carousel .owl-item{
-                position:unset;
-            }
 
+            .owl-carousel, .owl-carousel .owl-item {
+                position: unset;
+            }
         </style>
         <aside class="sidebar-wrapper" data-simplebar="true">
 
@@ -905,7 +907,7 @@
     <script src="~/Scripts/myscript/controller/adminController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
-    
+
     <script src="~/Scripts/myscript/controller/ContractEntryController.js?token=@token"></script>
 
 

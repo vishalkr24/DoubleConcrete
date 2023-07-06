@@ -182,269 +182,284 @@
         height: 58px;
         padding: 7px;
     }
+    .Ticketinfo{
+        max-width:10%
+    }
 
 </style>
 
 
+<div ng-controller="GetTicketDetailsController">
+
+    <div class="page-header">
+        <div class="row align-items-end">
+            <div class="col-sm mb-2 mb-sm-0">
 
 
-<div class="page-header">
-    <div class="row align-items-end">
-        <div class="col-sm mb-2 mb-sm-0">
-            <!--<nav aria-label="breadcrumb">
-                <ol class="breadcrumb breadcrumb-no-gutter">
-                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#/home">Home</a></li>
-                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#/form/records/{{formDetailsDataInfo.formId}}">{{formDetailsDataInfo.title}}</a></li>
-                    <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">Cerate</li>
-                    <li class="breadcrumb-item active" aria-current="page" ng-if="isEdit">Edit</li>
-                </ol>
-            </nav>-->
+                <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
 
-            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Ticket Details</h5></div>
-                <div class="ps-3">
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb mb-0 p-0">
-                            <li class="breadcrumb-item">
-                                <a href="#/OperatorDasboard"><i class="bx bx-home-alt"></i></a>
-                            </li>
-                            <li class="breadcrumb-item" aria-current="page"> <a href="#/OperatorDasboard"> Dashboard</a></li>
-                            <!--<li class="breadcrumb-item active" aria-current="page">Ticket #:{{ticketNo}}</li>-->
-                            
-                        </ol>
-                    </nav>
+                    <div class="ps-3">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0 p-0">
+                                <li class="breadcrumb-item">
+                                    <a href="#/OperatorDasboard"><i class="bx bx-home-alt"></i></a>
+                                </li>
+
+                                <li class="breadcrumb-item active" aria-current="page">Ticket Details</li>
+                                <li class="breadcrumb-item" aria-current="page">Ticket #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
+
+                            </ol>
+                        </nav>
+                    </div>
+
                 </div>
 
+
+
+
+
             </div>
-
-
-            <!--<h5 class="page-header-title ms-2">{{formDetailsDataInfo.title}}</h5>-->
-
 
         </div>
-        <!-- End Col -->
-        <!-- End Col -->
+        <!-- End Row -->
     </div>
-    <!-- End Row -->
-</div>
 
 
-<div class="card card-default">
-    
-    <div class="card-body">
-        <div class="row">
-            <div ng-repeat="m_nm in macros">
-                <a class="btn btn-primary" ng-click="ExcecuteMacro(m_nm)">
-                    <i class="fa fa-plus ">
-                    </i> <span class="action-name">{{m_nm}}</span>
-                </a>
-            </div>
+    <div class="card card-default">
 
+        <div class="card-body">
+            <div class="row">
+                <!--<div ng-repeat="m_nm in macros">
+                    <a class="btn btn-primary" ng-click="ExcecuteMacro(m_nm)">
+                        <i class="fa fa-plus ">
+                        </i> <span class="action-name">{{m_nm}}</span>
+                    </a>
+                </div>-->
 
-            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
-                <!--<ul class="nav nav-tabs" role="tablist" ng-show="pageLength>1">
-                    <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
-                </ul>-->
-                <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
-                    </li>
-                    <!--<li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-photos-tab" data-bs-toggle="pill" data-bs-target="#pills-photos" type="button" role="tab" aria-controls="pills-photos" aria-selected="false">Photos</button>
-                    </li>-->
-
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">Operator</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">Operator report</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">Claim form</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">Gas refill</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">Repair</button>
-                    </li>
-                </ul>
-
-
-                <div class="tab-content" id="pills-tabContent">
-
-                    <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
-
-                        <!--<iframe id="frame-pills-basic-info-tab" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{basicInfoUrl}}"></iframe>-->
-
-                        <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
-                        <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
-
-                            <!--{{myForm.$valid}}-->
-                            <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
-
-                            <div ng-bind-html="htmlContentData | to_trustedControl"></div>
-
-                        </form>
-
-                    </div>
-                    <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="TicketEntryCtrl">
-
-                        
-                        <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
+                <div class="card border shadow-none">
+                    <div class="card-header py-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-12 col-lg-6">
+                                <!--<h5 class="mb-0">Company Name, Inc</h5>-->
+                            </div>
+                            <div class="col-12 col-lg-6 text-md-end">                                
+                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> Claim Ticket </button>
+                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
+                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
 
                             </div>
-                            <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
                         </div>
+                    </div>
+                    <div class="card-header py-2 bg-light">
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="">
 
-                        <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                    <address class="m-t-5 m-b-5">
+                                        <strong class="text-inverse">Start Date</strong>
+                                        <br>{{TicketDetails.Start_Date}}
+                                    </address>
                                 </div>
 
                             </div>
-                            <br />
-                            <div class="content">
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html?v=5'"></div>
+                            <div class="col-sm-2">
+                                <div class="">
+
+                                    <address class="m-t-5 m-b-5">
+                                        <strong class="text-inverse">Contract #</strong>
+                                        <br>{{TicketDetails.Contract_Ref}}
+                                    </address>
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="">
+
+                                    <div class=""><b>Site name</b></div>
+                                    <div class="invoice-detail">
+                                        {{TicketDetails.Site_location}}<br>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-sm-2">
+                                <div class="">
 
-
-                            <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
-                        </div>
-
-                        <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
-                        </div>
-
-
-
-
-
-                        <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
-
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
-
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
-                            <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                    <div class=""><b>Status</b></div>
+                                    <div class="invoice-detail">
+                                        {{TicketDetails.Status}}<br>
+                                    </div>
                                 </div>
                             </div>
-                            <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
-                        </div>
-                        <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-                            </div>
-                            <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
                         </div>
                     </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
+                                <!--<ul class="nav nav-tabs" role="tablist" ng-show="pageLength>1">
+                                    <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
+                                </ul>-->
+                                <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
+                                    </li>
+                                    <!--<li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-photos-tab" data-bs-toggle="pill" data-bs-target="#pills-photos" type="button" role="tab" aria-controls="pills-photos" aria-selected="false">Photos</button>
+                                    </li>-->
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">Operator</button>
+                                    </li>
+                                    <!--<li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
+                                    </li>-->
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">Operator report</button>
+                                    </li>
+                                    <!--<li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
+                                    </li>-->
+                                    <!--<li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
+                                    </li>-->
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">Claim form</button>
+                                    </li>
+                                    <!--<li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">Gas refill</button>
+                                    </li>-->
+                                    <!--<li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">Repair</button>
+                                    </li>-->
+                                </ul>
+
+
+                                <div class="tab-content" id="pills-tabContent">
+
+                                    <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
+
+                                        <!--<iframe id="frame-pills-basic-info-tab" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{basicInfoUrl}}"></iframe>-->
+
+                                        <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
+                                        <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
+
+                                            <!--{{myForm.$valid}}-->
+                                           
+                                            <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
+
+                                            <div ng-bind-html="htmlContentData | to_trustedControl"></div>
+
+                                        </form>
+
+                                    </div>
+                                    <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="OperatorTicketViewController">
+
+
+                                        <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
+                                            
+                                            <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
+                                        </div>
+
+                                        <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
+                                            
+                                            <br />
+                                            <div class="content">
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html?v=5'"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
+                                        </div>
+
+                                        <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
+                                            
+                                            <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
+                                        </div>
+
+
+
+
+
+                                        <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
+                                            
+                                            <iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
+                                            
+                                            <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
+                                            
+                                            <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
+                                            
+                                            <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
+                                            
+                                            <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
+
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
+                                            
+                                            <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
+
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
+                                            
+                                            <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
+                                            
+                                            <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
+                                            
+                                            <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+
+                        <div class="row bg-light align-items-center m-0">
+                            <div class="col col-auto p-4">
+                                <p class="mb-0">Claim Status</p>
+                                <h4 class="mb-0">N/A</h4>
+                            </div>
+
+                        </div><!--end row-->
+
+
+                    </div>
+
+
                 </div>
+
+
 
 
 
             </div>
         </div>
     </div>
+
 </div>
-
-
 
 
 <!--<link href="../../fg-assets/css/bootstrap.min.css" rel="stylesheet" />-->
@@ -475,23 +490,7 @@
         $(document).ready(function () {
             $('[data-toggle="tooltip"]').tooltip();
         });
-        //setTimeout(function () {
-        //    var inputTest = localStorage.getItem('objectToPass');
-        //    console.log(inputTest, 'inputTest');
-        //    var mapDiv = localStorage.getItem('mapDiv');
-        //    $("#" + mapDiv).val(inputTest);
-        //    document.getElementsByName(mapDiv)[0].value = inputTest;
-        //    console.log(mapDiv, 'mapDiv');
-        //    localStorage.removeItem('objectToPass');
-
-        //}, 2000);
-        // document.getElementsByName(mapDiv)[0].value = inputTest;
-        //$('#form-table').tabulator({ document.getElementsByName(mapDiv)[0].value  = inputTest;
-        //    height: '60%',
-        //    layout: "fitDataFill",
-        //    selectable: $("input[name=multiple_records]").val() !== '1' ? true : 1
-        //});
-        // var uploadPath = "", popupTabulator, tabulators;
+        
         $(".delete-tabulator-row-hard").click(function (event) {
             event.preventDefault();
             var tabulatorID = $(this).data('tabulator');
@@ -711,140 +710,6 @@
 
 <!---Queue Model popup after saving-->
 
-<style>
-    #printThis .tm-val {
-        display: inline-block;
-        vertical-align: bottom;
-        padding: 0px 7px;
-        border-radius: 2px;
-    }
-
-    #printThis .tm-name {
-        font-weight: 600;
-        padding: 0 7px;
-        display: inline-block;
-        vertical-align: bottom;
-        font-size: 16px;
-    }
-
-
-    /*   TOGGLE CHECKBOX*/
-
-
-
-    .toggle-button-cover {
-        display: table-cell;
-        position: relative;
-        width: 200px;
-        height: auto;
-        box-sizing: border-box;
-    }
-
-    .toggleButton-cover {
-        height: auto;
-        margin: 20px;
-        background-color: #fff;
-        box-shadow: 0 10px 20px -8px #c5d6d6;
-        border-radius: 4px;
-    }
-
-        .toggleButton-cover:before {
-            counter-increment: button-counter;
-            content: counter(button-counter);
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            color: #d7e3e3;
-            font-size: 12px;
-            line-height: 1;
-            padding: 5px;
-        }
-
-    .toggleButton-cover,
-    .knobs,
-    .layer {
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-    }
-
-    .toggleButton {
-        position: relative;
-        top: 50%;
-        width: 74px;
-        height: 36px;
-        margin: -20px auto 0 auto;
-        overflow: hidden;
-    }
-
-        .toggleButton.r,
-        .toggleButton.r .layer {
-            border-radius: 100px;
-        }
-
-        .toggleButton.b2 {
-            border-radius: 2px;
-        }
-
-    .checkbox {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        margin: 0;
-        opacity: 0;
-        cursor: pointer;
-        z-index: 3;
-    }
-
-    .knobs {
-        z-index: 2;
-    }
-
-    .layer {
-        width: 100%;
-        background-color: #ebf7fc;
-        transition: 0.3s ease all;
-        z-index: 1;
-    }
-
-    /* Button 1 */
-    .button_toggle .knobs:before {
-        content: "on";
-        position: absolute;
-        top: 4px;
-        left: 4px;
-        width: 20px;
-        height: 10px;
-        color: #fff;
-        font-size: 10px;
-        font-weight: bold;
-        text-align: center;
-        line-height: 1;
-        padding: 9px 4px;
-        background-color: #03a9f4;
-        border-radius: 50%;
-        transition: 0.3s cubic-bezier(0.18, 0.89, 0.35, 1.15) all;
-    }
-
-    .button_toggle .checkbox:checked + .knobs:before {
-        content: "off";
-        left: 42px;
-        background-color: #f44336;
-    }
-
-    .button_toggle .checkbox:checked ~ .layer {
-        background-color: #fcebeb;
-    }
-
-    .button_toggle .knobs,
-    .button_toggle .knobs:before,
-    .button_toggle .layer {
-        transition: 0.3s ease all;
-    }
-</style>
 <script>
     //document.getElementById("printTicket").onclick = function () {
     //    printElement(document.getElementById("printThis"));
@@ -886,67 +751,8 @@
 
 
 </script>
-<script type="text/ng-template" id="autogenerateModelUp.html">
 
 
-
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content bg-light ticket-container">
-            <div class="jss3726" ng-include="'bg-svg.html'"></div>
-
-            <div class="modal-body" id="printThis">
-                <p><span class="tm-name">Current Position:</span><span id="model-current-position" class="tm-val">    {{autoGeneratedIdTemp.currentposition}}</span></p>
-                <br>
-                <p><span class="tm-name">User Name:</span><span class="tm-val">{{userDetail.name}}</span></p>
-                <p><span class="tm-name">Current Time:</span><span class="tm-val">{{currentDateTime | date:'yyyy-MM-dd hh:mm a'}}</span></p>
-                <br>
-                <p>
-                    <span class="tm-name">Your Number:</span><span class="tm-val" style="background-color: yellowgreen">
-                        {{autoGeneratedIdTemp.oldId}}
-                    </span>
-                </p>
-            </div>
-            <div class="modal-footer">
-                <a ui-sref="queueRecords({topicId:importFormSettings.topicId})" class="btn btn-primary pull-left">
-                    <i class="fa fa-caret-left" aria-hidden="true"></i> Go back to Summary
-                </a>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="insertNewRecordQueue()"><i class="fa fa-plus" aria-hidden="true"></i> Insert another record</button>
-                <button type="button" class="btn btn-primary" id="printTicket" onclick="printElement();angular.element(this).scope().insertNewRecordQueue()"><i class="fa fa-print" aria-hidden="true"></i> Print</button>
-            </div>
-
-        </div>
-    </div>
-</script>
-
-<script type="text/ng-template" id="payment.html">
-
-
-
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content bg-light ticket-container">
-            <div class="jss3726" ng-include="'bg-svg.html'"></div>
-
-            <div class="modal-body" id="printThis">
-                <p><span class="tm-name">Payment Amount:</span><span id="model-current-position" class="tm-val">    {{amount}} {{paypal_currency}}</span></p>
-                <br>
-                <p><span class="tm-name">Payment Method:</span><span class="tm-val">PayPal</span></p>
-                <!--<p><span class="tm-name">Current Time:</span><span class="tm-val">{{currentDateTime | date:'yyyy-MM-dd hh:mm a'}}</span></p>-->
-            </div>
-            <div class="modal-footer">
-                la
-                t
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="proceedtoPay(importFormSettings.formId,rec_id,amount,paypal_id,paypal_currency)"><i class="fa fa-credit-card" aria-hidden="true"></i> Proceed</button>
-
-                <!-- <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="proceedtoPay(importFormSettings.formId,rec_id,amount)"><i class="fa fa-credit-card" aria-hidden="true"></i> Proceed</button> -->
-                <a ui-sref="records({formId:importFormSettings.formId})" class="btn btn-primary pull-left">
-                    <i class="fa" aria-hidden="true"></i> Cancel
-                </a>
-                <!--<button type="button" class="btn btn-primary" id="printTicket" onclick="printElement();angular.element(this).scope().insertNewRecordQueue()"><i class="fa fa-print" aria-hidden="true"></i> Print</button>-->
-            </div>
-
-        </div>
-    </div>
-</script>
 
 <style>
     .tabulator-footer {

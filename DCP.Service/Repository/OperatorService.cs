@@ -54,23 +54,81 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
-       
-
-        
-
-        
-
-        
-        
-
-       
 
 
+        public async Task<AddUpdateDelete> GetTicketDetails(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                                        Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
+                                        Ticket.Site_location 
+                                        from Ticket_Master_1926 Ticket
+                                             inner join Contract_1922 Cont on 
+	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
 
-      
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
 
-      
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
 
-      
+
+        public async Task<AddUpdateDelete> ClaimTicket(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                                        Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
+                                        Ticket.Site_location 
+                                        from Ticket_Master_1926 Ticket
+                                             inner join Contract_1922 Cont on 
+	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
