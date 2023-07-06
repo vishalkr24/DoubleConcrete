@@ -4,9 +4,34 @@
     'use strict';
     FormGeneratorApp.controller('ContractEntryController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $scope.CopyCurrentContract = function () {
+            $scope.ContractId = $stateParams.Id;
+            
+            swal({
+                icon: "info",
+                title: "Warning!",
+                text: "You are about to copy this contract. Are you sure you want to copy the contract?"
+            }).then(function (confirm) {
 
+                if (confirm) {
+                    adminService.postAsync('Admin/CopyContract/', { ContractId: $scope.ContractId }).then(function (response) {
+                        if (response.data.Status) {
+                            swal({
+                                icon: "success",
+                                title: "Success!",
+                                text: "Contract Copied Successfully!"
+                            }).then(function () {
+                                window.location.href = "/Home/Index#/form/records/208491";
+                            });
+                            
+                        }
+                        
+                    });
+                }
 
+            })
 
+        }
 
         $scope.insertRecordsIntoOneManyCustom = function () {
             //var temp = {};
@@ -21,7 +46,6 @@
 
             //$scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true, '', '&refField=Contract_Id&refValue=' + $stateParams.Id);
             //alert('Hello');
-
 
             var tblItemModel = document.getElementById('tblItemModel');
             var tbltemplateModal = document.getElementById('tbltemplateModal');
@@ -769,7 +793,6 @@
 
         } else {
             $("#ticket-no-area").hide();
-
         }
 
     });
@@ -1011,7 +1034,7 @@ function MenuChkBoxClick(event) {
 
     // mark list item as isUpdated
     permissionList.find(x => x.Id == Id).IsUpdated = true;
-
+    debugger;
     let check1 = $("label[myattribute=" + Id + "_Add] input").is(":checked")
     let check2 = $("label[myattribute=" + Id + "_Update] input").is(":checked")
     let check3 = $("label[myattribute=" + Id + "_Delete] input").is(":checked")
@@ -1025,13 +1048,14 @@ function MenuChkBoxClick(event) {
 
     if ($("label[myattribute=" + $(event).attr("myattribute") + "] input").is(":checked")) {
 
-        if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
-            if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
-                permissionList.find(x => x.Id == Id).Permissions = action;
-            } else {
+        if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
+            permissionList.find(x => x.Id == Id).Permissions = action;
+        } else {
+            if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
                 permissionList.find(x => x.Id == Id).Permissions += "," + action;
             }
         }
+
     } else {
 
         if (permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
@@ -1050,7 +1074,6 @@ function MenuChkBoxClick(event) {
                         }
                     }
                 }
-
 
             } else {
                 permissionList.find(x => x.Id == Id).Permissions = "";

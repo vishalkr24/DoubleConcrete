@@ -16,13 +16,43 @@ namespace DCP.Security
             if (identity == null)
                 return;
 
-            // check for existing claim and remove it
+            // Check For Existing Claim and Remove It
             var existingClaim = identity.FindFirst(key);
             if (existingClaim != null)
                 identity.RemoveClaim(existingClaim);
 
-            // add new claim
+            // Add New Claim
             identity.AddClaim(new Claim(key, value));
+
+            var authenticationManager = HttpContext.Current.GetOwinContext().Authentication;
+            authenticationManager.AuthenticationResponseGrant = new AuthenticationResponseGrant(new ClaimsPrincipal(identity), new AuthenticationProperties() { IsPersistent = true });
+        }
+
+        public static void AddUpdateClaimRole(this IPrincipal currentPrincipal, string key, string value)
+        {
+            var identity = currentPrincipal.Identity as ClaimsIdentity;
+            if (identity == null)
+                return;
+
+            // Check For Existing Claim and Remove It
+            var existingClaim = identity.FindAll(key);
+
+
+            if (existingClaim != null)
+            {
+                foreach(var r in existingClaim) {
+                    identity.RemoveClaim(r);
+                }
+            } 
+
+            // Add New Claim
+            foreach (var r in value.Split(',')) {
+                identity.AddClaim(new Claim(key, r));
+            }
+
+            
+            
+
             var authenticationManager = HttpContext.Current.GetOwinContext().Authentication;
             authenticationManager.AuthenticationResponseGrant = new AuthenticationResponseGrant(new ClaimsPrincipal(identity), new AuthenticationProperties() { IsPersistent = true });
         }

@@ -10,7 +10,7 @@ using System.Web;
 
 namespace DCP.Service.Repository
 {
-    public class UserIdentity:IUserIdentity
+    public class UserIdentity : IUserIdentity
     {
         public string UserName { get { return HttpContext.Current.User.Identity.Name; } }
 
@@ -33,9 +33,20 @@ namespace DCP.Service.Repository
         {
             var identity = (System.Security.Claims.ClaimsIdentity)HttpContext.Current.User.Identity;
             IEnumerable<System.Security.Claims.Claim> claims = identity.Claims;
-            string UID = claims.Where(x => x.Type == ClaimTypes.Role).FirstOrDefault().Value;
+            string UID = string.Join(",",claims.Where(x => x.Type == ClaimTypes.Role).Select(x=>x.Value).ToList());
             return UID;
         }
+
+        //public string UpdateClaimRole(string newRole)
+        //{
+        //    var identity = (System.Security.Claims.ClaimsIdentity)HttpContext.Current.User.Identity;
+        //    IEnumerable<System.Security.Claims.Claim> claims = identity.Claims;
+        //    identity.RemoveClaim(identity.Claims.FirstOrDefault(x => x.Type == ClaimTypes.Role));
+        //    identity.AddClaim(new Claim(ClaimTypes.Role, newRole));
+            
+        //    return "Success";
+        //}
+
         public string GetEmail()
         {
             var identity = (System.Security.Claims.ClaimsIdentity)HttpContext.Current.User.Identity;

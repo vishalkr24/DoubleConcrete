@@ -15601,8 +15601,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
     if (checkOnlyReadAccess(formid)) {
         makeReadOnly();
     }
-
-
 }
 
 function togglSpecialityeRoleBased(element, currentRole = null) {

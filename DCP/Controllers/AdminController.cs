@@ -54,6 +54,13 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> CopyContract(string ContractId)
+        {
+            var result = await adminService.CopyContract(ContractId);
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)
         {
 
