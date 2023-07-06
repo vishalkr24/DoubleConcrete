@@ -108,6 +108,93 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> CopyContract(string ContractId)
+        {
+            try
+            {
+                int newContractId = 0;
+                string sqlQuery = $@"select * from Contract_1922 where Id = '{ContractId}'";
+                var currentContract = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                Form_DataTable dataTable = new Form_DataTable();
+                dataTable.action = (int)FormAction.Save;
+                dataTable.formId = (int)FormSetting.ContractForm;
+                dataTable.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(currentContract.FirstOrDefault());
+                dataTable.formGroupKey = Guid.NewGuid().ToString();
+
+                var formResult = (await formAPIRepository.GeneratedFormData(dataTable)).Data;
+
+                if (formResult.res == 1)
+                {
+                    newContractId = formResult.Id;
+                    string newContractNo = "CR" + newContractId.ToString().PadLeft(5, '0');
+
+                    var query = "update Contract_1922 set Contract_Ref = '" + newContractNo + "' where Id='" + newContractId + "';";
+                    var tempResult = await sqlFunction.ExecuteSqlCommandQuery(query);
+                }
+
+                if (newContractId > 0)
+                {
+                    
+                    GenerateDynamicFormData reqRecord = new GenerateDynamicFormData()
+                    {
+                        action = 32,
+                        formId = (int)FormSetting.ContractQuotationForm,
+                        filter = new FilterDTO() { field = "Contract_Id", type = "=", value = ContractId.ToString() }
+                    };
+                    var templatesItemsResult = (await formAPIRepository.GetFormRecordList(reqRecord)).Data;
+                    if (templatesItemsResult.data == null || templatesItemsResult.data.Count() == 0)
+                    {
+                        return new AddUpdateDelete() { Status = false, Message = "Template items not found" };
+                    }
+
+                    var templatesItems = templatesItemsResult.data;
+
+                    List<string> requestList = new List<string>();
+                    List<string> formGroupKeyListTemp = new List<string>();
+                    
+                    templatesItems.ForEach(template =>
+                    {
+                        var excludeColumns = AppSettings.exclude_columns;
+                        IDictionary<string, object> temp = new Dictionary<string, object>();
+                        foreach (var key in template.Keys)
+                        {
+                            if (!excludeColumns.Any(x => x == key))
+                            {
+                                temp[key] = template[key];
+                            }
+                        }
+                        temp.Remove("Contract_Id");
+                        temp.Add("Contract_Id", newContractId);
+
+                        requestList.Add(CustomMethods.ConvertDicToNameValuePair(temp));
+                        formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                    });
+
+                    Form_DataTable request = new Form_DataTable();
+                    request.action = (int)FormAction.Save;
+                    request.formId = (int)FormSetting.ContractQuotationForm;
+                    request.MasterFormId = (int)FormSetting.ContractForm;
+                    request.IsMaxOneRecordPerUser = false;
+                    request.MasterFormRow = newContractId.ToString();
+                    request.formfieldDataListTempList = requestList.ToArray();
+                    request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                    var formResult2 = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                    return new AddUpdateDelete() { Status = true, Message = "Success" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Failed" };
+                }
+                
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
         public async Task<AddUpdateDelete> GetAccessibilityData(string role)
         {
             try
@@ -125,7 +212,7 @@ namespace DCP.Service.Repository
                     {
                         role += "'" + tempSplit[i] + "', ";
                     }
-                    
+
                 }
 
                 string sqlQuery = $@"select am.*, pm.Form_Id from Page_Accessibility_Master_1957 am
@@ -379,6 +466,7 @@ namespace DCP.Service.Repository
                 {
                     return new AddUpdateDelete() { Status = false, Message = "Template items not found" };
                 }
+
                 var templatesItems = templatesItemsResult.data;
 
                 List<string> requestList = new List<string>();

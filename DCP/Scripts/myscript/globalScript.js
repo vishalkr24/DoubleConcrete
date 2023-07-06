@@ -25,10 +25,7 @@ function getCurrentUserId() {
 
 function checkAccess(formId, access) {
     var check = false;
-    if (formId == 208498) {
-        debugger;
-    }
-    
+    debugger;
     var accessData = getAccessibilityData().result;
     
     if (accessData.Data.find(x => x.Form_Id == formId) != undefined) {
@@ -45,24 +42,26 @@ function checkAccess(formId, access) {
 
 function checkOnlyReadAccess(formId) {
     var check = false;
-    if (formId == 208498) {
-        debugger;
-    }
     
+    debugger;
     var accessData = getAccessibilityData().result;
     var currentForm = accessData.Data.filter(x => x.Form_Id == formId);
+    var temp = [];
+    
     if (currentForm != undefined) {
-
         if (currentForm.length > 0) {
             for (var i = 0; i < currentForm.length; i++) {
-                if (currentForm[i].Permissions.includes("Read") && !currentForm[i].Permissions.includes("Update")) {
-                    check = true;
-                    break;
-                }
+                temp += currentForm[i].Permissions + ",";
             }
         }
-        
     }
+    debugger;
+    if (temp.includes("Read") && !temp.includes("Update")) {
+        check = true;
+    } else {
+        check = false;
+    }
+
     return check;
 }
 

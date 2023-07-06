@@ -65,12 +65,14 @@ $(function() {
 
 
 	$(document).ready(function() {
-		$(window).on("scroll", function() {
+		$(window).on("scroll", function () {
 			$(this).scrollTop() > 300 ? $(".back-to-top").fadeIn() : $(".back-to-top").fadeOut()
-		}), $(".back-to-top").on("click", function() {
+		});
+
+		$(".back-to-top").on("click", function () {
 			return $("html, body").animate({
 				scrollTop: 0
-			}, 600), !1
+			}, 0)
 		})
 	})
 
