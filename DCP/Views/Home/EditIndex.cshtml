@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewBag.Title = "EditIndex";
+}
+@*<style>
+    aside.sidebar-wrapper {
+        display: none !important;
+    }
+
+    main.page-content {
+        margin-left: 0 !important;
+    }
+
+    nav[aria-label="breadcrumb"] {
+        display: none !important;
+    }
+
+    .toggle-icon {
+        display: none !important;
+    }
+
+    form#LogoutForm {
+        display: none !important;
+    }
+
+    footer.footer {
+        display: none !important;
+    }
+ </style>*@
+<script>
+    $(document).ready(function () {
+
+        setTimeout(function () {
+            $('aside.sidebar-wrapper').css('display', 'none');
+            $('main.page-content').css('margin-left', '0');
+            $('#breadcrumb').css('display', 'none');
+            $('.toggle-icon').css('display', 'none');
+            $('form#LogoutForm').css('display', 'none');
+            $('footer.footer').css('display', 'none');
+        }, 100);
+        
+
+    });
+</script>

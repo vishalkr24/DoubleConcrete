@@ -18,6 +18,9 @@
                 getBaseUrl: function () {
                     return this.baseUrl;
                 },
+                getEditBaseUrl: function () {
+                    return this.baseUrl+"Home/EditIndex";
+                },
                 getCurrentEndPointUrl: function () {
                     return this.endpoint;
                 },

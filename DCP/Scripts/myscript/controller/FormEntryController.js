@@ -4834,33 +4834,34 @@
             var params = windowParams();
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
+            var EditbaseUrl = mainService.getEditBaseUrl();
             var isEdit = isEdit;
             if (isEdit && isLocally != true) {
 
-                newWindow = window.open(baseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + '/0?popup=1', 'example', params, true);
+                newWindow = window.open(EditbaseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + '/0?popup=1', 'example', params, true);
             }
             else if (angular.isDefined(isTab) && isTab == true) {
-                newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+                newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
             }
             else if (angular.isDefined(isLocally) && isLocally == true) {
                 //console.log(isLocally, 'isLocally')
                 if (localStorage.getItem("tabulatorOnetomany-" + formId) == null) {
                     if (isEdit)
-                        newWindow = window.open(baseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=2" + extraParam, 'example', params, true);
+                        newWindow = window.open(EditbaseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=2" + extraParam, 'example', params, true);
                     else {
                         if (extraParam) {
-                            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+                            newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
                         } else {
-                            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+                            newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
                         }
                     }
                 } else {
                     var url = "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=3";
-                    newWindow = window.open(baseUrl + url, 'example', params, true);
+                    newWindow = window.open(EditbaseUrl + url, 'example', params, true);
                 }
             }
             else {
-                newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=1', 'example', params, true);
+                newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=1', 'example', params, true);
             }
             newWindow.focus();
             var timer = setInterval(function () {
