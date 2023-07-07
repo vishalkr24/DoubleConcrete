@@ -15520,6 +15520,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
     }
 
 
+    if (formid == 208493) {
+        $('#Customer_No').attr("readonly", true);
+        $('#Customer_No').attr("disabled", true);
+    }
+
+
     if (formid == 208504) {
 
         tinymce.remove();
@@ -15601,8 +15607,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
     if (checkOnlyReadAccess(formid)) {
         makeReadOnly();
     }
-
-
 }
 
 function togglSpecialityeRoleBased(element, currentRole = null) {
@@ -15702,6 +15706,13 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
     if (formid == 208495) {
         return "TicketFormEntry";
     }
+
+    if (formid == 208493) {
+        return "ClientFormEntry";
+    }
+
+
+
     return "GeneratedFormData";
 }
 

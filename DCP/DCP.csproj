@@ -3104,6 +3104,7 @@
     <Content Include="Templates\contract\itemtemplates_entry.html" />
     <Content Include="Templates\contract\Ticket_remarks_and_photo.html" />
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
+    <Content Include="Templates\Operator\UpdateProfile.html" />
     <Content Include="Templates\SalesPerson\dashboard.html" />
     <Content Include="Templates\SalesPerson\ViewTicket.html" />
     <Content Include="Templates\SalesPerson\WorkHistory.html" />

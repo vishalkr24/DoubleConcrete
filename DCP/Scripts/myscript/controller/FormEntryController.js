@@ -2117,6 +2117,7 @@
             //console.log('hi I am map');
         }
         $scope.bindUpdateControlsNew = function () {
+            debugger;
             var isCheckBoxGroup = false;
             $scope.formFieldsAll = [];
             _.each($scope.formFields, function (page) {
@@ -2282,7 +2283,13 @@
                                 var existsCon = _.findWhere($scope.formFieldsAll, { name: key });
                                 if (!DataService.isEmpty(existsCon)) {
                                     if (!DataService.isEmpty(existsCon.Referral_Form_Fields_Value)) {
-                                        $("#customFormNew :input[name=" + key + "]").val(tempDataForEdit[existsCon.name + "_" + existsCon.Referral_Form_Fields_Value]);
+                                        if (existsCon.multiple) {
+                                            var mul_value = tempDataForEdit[existsCon.name + "_" + existsCon.Referral_Form_Fields_Value]?.split(",");
+                                            $("#customFormNew :input[name=" + key + "]").val(mul_value);
+                                        }
+                                        else {
+                                            $("#customFormNew :input[name=" + key + "]").val(tempDataForEdit[existsCon.name + "_" + existsCon.Referral_Form_Fields_Value]);
+                                        }
                                     }
                                 }
                             }
@@ -6563,6 +6570,7 @@
                                             var param = {};
                                             param.formId = 0;
                                             param.action = 4;
+                                            
                                             //param.tabularId = dataParam.tabularId;
                                             //param.fieldName = dataParam.fieldName;
                                             //param.formGroupKey = dataParam.formGroupKey;
@@ -6746,8 +6754,8 @@
                                     $scope.manageOneToManyReferrenceFunction(exists, dataParam);
                                 }
                                 /* 
-             whatsapp notification sms func by SR078
-             */
+                                    whatsapp notification sms func by SR078
+                                */
                                 var Wparam = {};
                                 var roles = [];
                                 if (!DataService.isEmpty($scope.importFormSettings.NotifyOnAction) && $scope.importFormSettings.IsFreePlan == 0) {
@@ -7047,6 +7055,19 @@
                             //console.log(response.data[0]);
 
                             //console.log(formData);                     
+                        }
+
+                        if ($scope.currentFormId == 208484) {
+                            $.ajax({
+                                url: "/Account/UpdateRoleClaim",
+                                type: "POST",
+                                success: function () {
+
+                                },
+                                error: function () {
+
+                                }
+                            })
                         }
 
                     }

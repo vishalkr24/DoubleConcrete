@@ -135,6 +135,7 @@ namespace DCP.Controllers
             return Json(null);
         }
 
+
         [HttpPost]
         public async Task<ActionResult> TicketFormEntry(Form_DataTable data)
         {
@@ -167,6 +168,45 @@ namespace DCP.Controllers
             }
             return Json(null);
         }
+
+
+        [HttpPost]
+        public async Task<ActionResult> ClientFormEntry(Form_DataTable data)
+        {
+            if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
+            {
+                if (data.action == (int)FormAction.Save)
+                {
+                    data.formGroupKey = Guid.NewGuid().ToString();
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    string Customer_No = "";
+                    int ClientId = 0;
+                    if (result.res == 1)
+                    {
+                        ClientId = result.Id;
+                        Customer_No = "CL" + ClientId.ToString().PadLeft(5, '0');
+                        var updateOrderNoResult = await adminService.updateClientref(Customer_No, result.Id);
+
+                        if (updateOrderNoResult.Status)
+                        {
+                            return Json(result);
+                        }
+                    }
+                }
+                if (data.action == (int)FormAction.Update)
+                {
+
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    return Json(result);
+                }
+            }
+            return Json(null);
+        }
+
+
 
         [HttpPost]
         public async Task<ActionResult> manageTabulatorConfig(TabulatorConfigurationsDTO data)

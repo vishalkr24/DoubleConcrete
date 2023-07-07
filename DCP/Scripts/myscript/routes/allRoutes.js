@@ -2006,6 +2006,23 @@
 
                 }
             })
+            .state('UserProfile', {
+                onEnter: function ($window) { $window.document.title = "Edit Form entry"; },
+                url: '/form/UpdateProfile/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/UpdateProfile.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: '',
+                    parent: 'public'
+
+                }
+            })
+
             //
             .state('SalesPersonDasboard', {
                 url: '/SalesPersonDasboard',

@@ -4220,7 +4220,6 @@
             headers = removeColumns($scope.currentFormId, headers);
             headers = addNewColumns($scope.currentFormId, headers);
 
-
             $scope.hasUpdateAccess = checkAccess($stateParams.formId, "Update");
             if (!$scope.hasUpdateAccess) {
                 headers = customRemoveEditColumn($scope.currentFormId, headers);

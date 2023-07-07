@@ -1,4 +1,5 @@
-﻿using DCP.DTO.Contract;
+﻿using DCP.DTO.Common;
+using DCP.DTO.Contract;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using System;
@@ -49,6 +50,22 @@ namespace DCP.Controllers
         {
             var result = await OperatorService.GetOperatorNotification();
             return Json(result.Data);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetTicketDetails(int id)
+        {
+
+            var result = await OperatorService.GetTicketDetails(id);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> ClaimTicket(int id)
+        {
+
+            var result = await OperatorService.ClaimTicket(id);
+            return Json(result);
         }
 
     }
