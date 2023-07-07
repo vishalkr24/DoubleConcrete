@@ -3174,6 +3174,7 @@
     <Content Include="Views\Operator\Index.cshtml" />
     <Content Include="Views\Shared\_LayoutPwa.cshtml" />
     <Content Include="Views\Operator\workHistory.cshtml" />
+    <Content Include="Views\Home\EditIndex.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
