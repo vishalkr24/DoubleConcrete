@@ -821,9 +821,6 @@
 
         }
 
-        
-
-
 
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
@@ -1243,15 +1240,27 @@
 
     FormGeneratorApp.controller('GetTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
-        
         adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
-            var result = response.data.Data;
-            console.log(result, "TicketDetails");
             $scope.TicketDetails = response.data.Data[0];
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
         }); 
+        $scope.ClaimTiket = function () {
+            adminService.postAsync('Operator/ClaimTicket/' + $stateParams.Id, {}).then(function (response) {
+
+
+                //console.log(response,"response");
+
+                if (response.data.Status == true) {
+                    alert("Ticket claimed");
+                }
+                
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
 
     });
 

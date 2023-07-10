@@ -1978,7 +1978,7 @@
 
             }).state('ViewTicket', {
                 url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
-                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
                     'content': {
                         templateUrl: 'Templates/Operator/ViewTicket.html?token=' + uuid,
@@ -2042,7 +2042,7 @@
 
             }).state('ViewSalesPersionTicket', {
                 url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
-                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                onEnter: function ($window) { $window.document.title = "Ticket"; },
                 views: {
                     'content': {
                         templateUrl: 'Templates/SalesPerson/ViewTicket.html?token=' + uuid,
