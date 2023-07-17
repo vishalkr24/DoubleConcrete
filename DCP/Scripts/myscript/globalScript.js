@@ -25,7 +25,6 @@ function getCurrentUserId() {
 
 function checkAccess(formId, access) {
     var check = false;
-    debugger;
     var accessData = getAccessibilityData().result;
     
     if (accessData.Data.find(x => x.Form_Id == formId) != undefined) {
@@ -43,7 +42,6 @@ function checkAccess(formId, access) {
 function checkOnlyReadAccess(formId) {
     var check = false;
     
-    debugger;
     var accessData = getAccessibilityData().result;
     var currentForm = accessData.Data.filter(x => x.Form_Id == formId);
     var temp = [];
@@ -55,7 +53,6 @@ function checkOnlyReadAccess(formId) {
             }
         }
     }
-    debugger;
     if (temp.includes("Read") && !temp.includes("Update")) {
         check = true;
     } else {
@@ -266,7 +263,8 @@ function generateColumnFieldCustom(settings, index, name, value, cord, display_o
 var apiCalled = false;
 var apiCalledformId = 0;
 var formList = [];
-function bindReferrenceTableDropdown(postData, strName, name, required, display_only, coordinate, worksheet, value,select2) {
+function bindReferrenceTableDropdown(postData, strName, name, required, display_only, coordinate, worksheet, value, select2) {
+    
     var param = {};
     var customField = "";
     param.action = 3;

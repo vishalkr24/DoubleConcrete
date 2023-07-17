@@ -75,7 +75,7 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GeneratedFormData(Form_DataTable data)
         {
-            if (data.formId== 208484)
+            if (data.formId== 208484 && (data.action==1 || data.action==2))
             {
                
                 var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);

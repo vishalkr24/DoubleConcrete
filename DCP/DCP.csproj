@@ -338,6 +338,7 @@
     <Content Include="Content\NestedListUI\js\ui-nested-lists.js" />
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
     <Content Include="fg-newAssets\Loader.png" />
+    <Content Include="Scripts\myscript\modification.js" />
     <Content Include="Templates\admin\permissions.html" />
     <Content Include="pwa\css\mediaquery.css" />
     <Content Include="pwa\css\style.css" />
@@ -3121,6 +3122,7 @@
     <Content Include="Templates\formgenerator\democalenderRecordsTemp.html" />
     <Content Include="Templates\Operator\WorkHistory.html" />
     <Content Include="Templates\Operator\ViewTicket.html" />
+    <Content Include="Templates\TicketTemplate\OrderDetails.html" />
     <Content Include="Templates\TicketTemplate\TicketRecords.html" />
     <Content Include="Templates\TicketTemplate\TicketEntry.html" />
     <Content Include="Templates\formgenerator\MultitabformEntryPage.html" />
