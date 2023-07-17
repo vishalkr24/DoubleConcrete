@@ -669,6 +669,13 @@ namespace DCP.Service.Repository
             return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList(int pumpType)
+        {
+
+            string sqlString = $@"select *from Machine_master_1925 where Pump_Type='{pumpType}'";
+            var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+            return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
+        }
         #endregion
     }
 }

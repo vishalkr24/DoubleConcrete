@@ -1937,7 +1937,12 @@
                                 if (isVarified == true && $scope.QRstring == false) {
 
                                     if (isSubscriptionVarified) {
-                                        $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
+
+
+                                        $timeout(function () {
+                                            $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
+                                        }, 150);
+                                        
                                         //console.log($scope.htmlContentData,"g");
                                         var temp = [];
                                         temp.push({});
@@ -2117,7 +2122,6 @@
             //console.log('hi I am map');
         }
         $scope.bindUpdateControlsNew = function () {
-            debugger;
             var isCheckBoxGroup = false;
             $scope.formFieldsAll = [];
             _.each($scope.formFields, function (page) {
@@ -2409,6 +2413,8 @@
             //        $(this).prop("checked", false);
             //    });
             //}
+
+            EditDataModify($scope.currentFormId);
 
         };
         Object.size = function (obj) {
@@ -4462,8 +4468,13 @@
             localStorage.setItem("insertReferrence", JSON.stringify(temp));
             var freshEntryformGroupKeyTemp = create_UUID();
             localStorage.setItem("formGroupKey" + formId, freshEntryformGroupKeyTemp);
-
-            $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true);
+            var extraParams = GetChildFormParams($scope.currentFormId, $stateParams.Id);
+            if (extraParams) {
+                $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true, undefined, extraParams);
+            } else {
+                $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true);
+            }
+            
         };
 
         function bindTColumnHeaderTabulator(formDetails, isExpend, isEdit) {
