@@ -4,9 +4,34 @@
     'use strict';
     FormGeneratorApp.controller('ContractEntryController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $scope.CopyCurrentContract = function () {
+            $scope.ContractId = $stateParams.Id;
+            
+            swal({
+                icon: "info",
+                title: "Warning!",
+                text: "You are about to copy this contract. Are you sure you want to copy the contract?"
+            }).then(function (confirm) {
 
+                if (confirm) {
+                    adminService.postAsync('Admin/CopyContract/', { ContractId: $scope.ContractId }).then(function (response) {
+                        if (response.data.Status) {
+                            swal({
+                                icon: "success",
+                                title: "Success!",
+                                text: "Contract Copied Successfully!"
+                            }).then(function () {
+                                window.location.href = "/Home/Index#/form/records/208491";
+                            });
+                            
+                        }
+                        
+                    });
+                }
 
+            })
 
+        }
 
         $scope.insertRecordsIntoOneManyCustom = function () {
             //var temp = {};
@@ -21,7 +46,6 @@
 
             //$scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true, '', '&refField=Contract_Id&refValue=' + $stateParams.Id);
             //alert('Hello');
-
 
             var tblItemModel = document.getElementById('tblItemModel');
             var tbltemplateModal = document.getElementById('tbltemplateModal');
@@ -188,6 +212,54 @@
             var myModal = bootstrap.Modal.getInstance(tblTermsConditionModal);
             myModal.hide();
         };
+
+        $scope.OpenContactPersons = function () {
+           
+           
+
+
+            var customer = $('#Customer_Company').val();
+            if (!(customer && customer != '' && customer != '0')) {
+                alert('Please select Customer');
+                return;
+            }
+            $scope.BindContactPerson(customer);
+        };
+
+
+        $scope.BindContactPerson = function (customerId) {
+            $rootScope.$emit("ShowLoading");
+            var data = { action: 32, formid: 208525, filter: { "field": "Client_Id", "type": "=", "value": customerId } };
+            $scope.ContactPersonList = [];
+            adminService.postAsync('FormAPI/GetFormRecordList', data).then(function (response) {
+                $rootScope.$emit("HideLoading");
+                var result = response.data;
+                if (Array.isArray(result.data)) {
+                    $scope.ContactPersonList = result.data;
+                } else {
+                    $scope.ContactPersonList = [];
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+        $scope.AddContactPerson = function (item) {
+
+            var tblContactPerson = document.getElementById('tblContactPerson');
+
+            var tblContactPersonModal = bootstrap.Modal.getInstance(tblContactPerson);
+
+            $('#Customer_Contact_Person_Name').val(item.Contact_Person_Name);
+            $('#Contact_Phone_Number').val(item.Contact_Person_Tel);
+            $('#Contact_Person_Email').val(item.Contact_Person_Email);
+
+            tblContactPersonModal.hide();
+
+        }
+
     });
 
     FormGeneratorApp.controller('ItemstemplatesCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
@@ -341,7 +413,7 @@
     FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.CurrentIFrame = "";
-        $rootScope.$emit("ShowLoading");
+        //$rootScope.$emit("ShowLoading");
         if (!DataService.isEmpty($stateParams.Id)) {
             $scope.isEdit = true;
         } else {
@@ -751,25 +823,14 @@
         }
 
         $scope.getUserAccessibility();
-        let t = setInterval(function () {
-            $rootScope.$emit("ShowLoading");
-        }, 100);
+        
         
         if ($scope.isEdit) {
             $scope.ticketNo = String("00000" + $stateParams.Id).slice(-5);
             $("#ticket-no-area").show();
-
             $scope.BindOtherFormDetails($stateParams.Id);
-
-            setTimeout(function () {
-                t = clearInterval(t);
-                $("div[loaderAttribute=IND_loading]").removeClass("active");
-                $rootScope.$emit("HideLoading");
-            }, 3000);
-
         } else {
             $("#ticket-no-area").hide();
-
         }
 
     });
@@ -1478,7 +1539,7 @@ function MenuChkBoxClick(event) {
 
     // mark list item as isUpdated
     permissionList.find(x => x.Id == Id).IsUpdated = true;
-
+    debugger;
     let check1 = $("label[myattribute=" + Id + "_Add] input").is(":checked")
     let check2 = $("label[myattribute=" + Id + "_Update] input").is(":checked")
     let check3 = $("label[myattribute=" + Id + "_Delete] input").is(":checked")
@@ -1492,13 +1553,14 @@ function MenuChkBoxClick(event) {
 
     if ($("label[myattribute=" + $(event).attr("myattribute") + "] input").is(":checked")) {
 
-        if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
-            if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
-                permissionList.find(x => x.Id == Id).Permissions = action;
-            } else {
+        if (permissionList.find(x => x.Id == Id).Permissions == null || permissionList.find(x => x.Id == Id).Permissions == "") {
+            permissionList.find(x => x.Id == Id).Permissions = action;
+        } else {
+            if (!permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
                 permissionList.find(x => x.Id == Id).Permissions += "," + action;
             }
         }
+
     } else {
 
         if (permissionList.find(x => x.Id == Id).Permissions.includes(action)) {
@@ -1517,7 +1579,6 @@ function MenuChkBoxClick(event) {
                         }
                     }
                 }
-
 
             } else {
                 permissionList.find(x => x.Id == Id).Permissions = "";

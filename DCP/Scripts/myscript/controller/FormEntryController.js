@@ -1937,7 +1937,12 @@
                                 if (isVarified == true && $scope.QRstring == false) {
 
                                     if (isSubscriptionVarified) {
-                                        $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
+
+
+                                        $timeout(function () {
+                                            $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
+                                        }, 150);
+                                        
                                         //console.log($scope.htmlContentData,"g");
                                         var temp = [];
                                         temp.push({});
@@ -2282,7 +2287,13 @@
                                 var existsCon = _.findWhere($scope.formFieldsAll, { name: key });
                                 if (!DataService.isEmpty(existsCon)) {
                                     if (!DataService.isEmpty(existsCon.Referral_Form_Fields_Value)) {
-                                        $("#customFormNew :input[name=" + key + "]").val(tempDataForEdit[existsCon.name + "_" + existsCon.Referral_Form_Fields_Value]);
+                                        if (existsCon.multiple) {
+                                            var mul_value = tempDataForEdit[existsCon.name + "_" + existsCon.Referral_Form_Fields_Value]?.split(",");
+                                            $("#customFormNew :input[name=" + key + "]").val(mul_value);
+                                        }
+                                        else {
+                                            $("#customFormNew :input[name=" + key + "]").val(tempDataForEdit[existsCon.name + "_" + existsCon.Referral_Form_Fields_Value]);
+                                        }
                                     }
                                 }
                             }
@@ -2402,6 +2413,8 @@
             //        $(this).prop("checked", false);
             //    });
             //}
+
+            EditDataModify($scope.currentFormId);
 
         };
         Object.size = function (obj) {
@@ -4455,8 +4468,13 @@
             localStorage.setItem("insertReferrence", JSON.stringify(temp));
             var freshEntryformGroupKeyTemp = create_UUID();
             localStorage.setItem("formGroupKey" + formId, freshEntryformGroupKeyTemp);
-
-            $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true);
+            var extraParams = GetChildFormParams($scope.currentFormId, $stateParams.Id);
+            if (extraParams) {
+                $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true, undefined, extraParams);
+            } else {
+                $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true);
+            }
+            
         };
 
         function bindTColumnHeaderTabulator(formDetails, isExpend, isEdit) {
@@ -4834,33 +4852,34 @@
             var params = windowParams();
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
+            var EditbaseUrl = mainService.getEditBaseUrl();
             var isEdit = isEdit;
             if (isEdit && isLocally != true) {
 
-                newWindow = window.open(baseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + '/0?popup=1', 'example', params, true);
+                newWindow = window.open(EditbaseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + '/0?popup=1', 'example', params, true);
             }
             else if (angular.isDefined(isTab) && isTab == true) {
-                newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+                newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
             }
             else if (angular.isDefined(isLocally) && isLocally == true) {
                 //console.log(isLocally, 'isLocally')
                 if (localStorage.getItem("tabulatorOnetomany-" + formId) == null) {
                     if (isEdit)
-                        newWindow = window.open(baseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=2" + extraParam, 'example', params, true);
+                        newWindow = window.open(EditbaseUrl + "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=2" + extraParam, 'example', params, true);
                     else {
                         if (extraParam) {
-                            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+                            newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
                         } else {
-                            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
+                            newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=2', 'example', params, true);
                         }
                     }
                 } else {
                     var url = "#/form/editEntry/" + formId + "/" + formGroupKey + "/" + fieldName + "?popup=3";
-                    newWindow = window.open(baseUrl + url, 'example', params, true);
+                    newWindow = window.open(EditbaseUrl + url, 'example', params, true);
                 }
             }
             else {
-                newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=1', 'example', params, true);
+                newWindow = window.open(EditbaseUrl + "#/form/saveEntry/" + formId + '?popup=1', 'example', params, true);
             }
             newWindow.focus();
             var timer = setInterval(function () {
@@ -6562,6 +6581,7 @@
                                             var param = {};
                                             param.formId = 0;
                                             param.action = 4;
+                                            
                                             //param.tabularId = dataParam.tabularId;
                                             //param.fieldName = dataParam.fieldName;
                                             //param.formGroupKey = dataParam.formGroupKey;
@@ -6745,8 +6765,8 @@
                                     $scope.manageOneToManyReferrenceFunction(exists, dataParam);
                                 }
                                 /* 
-             whatsapp notification sms func by SR078
-             */
+                                    whatsapp notification sms func by SR078
+                                */
                                 var Wparam = {};
                                 var roles = [];
                                 if (!DataService.isEmpty($scope.importFormSettings.NotifyOnAction) && $scope.importFormSettings.IsFreePlan == 0) {
@@ -7046,6 +7066,19 @@
                             //console.log(response.data[0]);
 
                             //console.log(formData);                     
+                        }
+
+                        if ($scope.currentFormId == 208484) {
+                            $.ajax({
+                                url: "/Account/UpdateRoleClaim",
+                                type: "POST",
+                                success: function () {
+
+                                },
+                                error: function () {
+
+                                }
+                            })
                         }
 
                     }

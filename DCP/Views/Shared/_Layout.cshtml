@@ -5,6 +5,7 @@
     string token = DateTime.Now.ToString("ddMMyyyyHHmmssffffff");
 
     UserIdentity userIdentity = new UserIdentity();
+    string currentRole = userIdentity.GetRole();
 }
 <!doctype html>
 <html lang="en">
@@ -50,6 +51,7 @@
     <link href="~/Content/assets/owl/owl.theme.default.min.css" rel="stylesheet" />
     <link href="~/Content/NestedListUI/jquery.nestable.min.css" rel="stylesheet" />
     <link href="~/Content/NestedListUI/nestable.cleanui.css" rel="stylesheet" />
+    <link href="~/fg-assets/bootstrap-select/bootstrap-select.css" rel="stylesheet" />
     <title>DCP</title>
 
     <script>
@@ -115,12 +117,23 @@
         }
     </style>
 
+
+    <!--plugins-->
+    <script src="~/Content/assets/js/jquery.min.js"></script>
+
 </head>
 
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl   footer-offset" ng-app="FormGeneratorApp" ng-controller="IndexController">
 
     <input type="text" style="display:none;" id="txtCurrentUserId" value="@User.Identity.Name" />
+
     <input type="text" style="display:none;" id="txtCurrentRole" value="@userIdentity.Role" />
+
+
+
+    <input type="text" style="display:none;" id="txtCurrentRole" value="@currentRole" />
+
+
 
     <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
     <div class="favicon-loader-overlay active" ng-show="IND_loading" loaderAttribute="IND_loading">
@@ -570,7 +583,7 @@
                             <img src='@User.GetClaimValue("Profile_picture")' onerror="this.src = '../Content/assets/images/avatars/avatar-1.png'" class="user-img" alt="" />
                             <div class="d-none d-sm-block">
                                 <p class="user-name mb-0">@User.Identity.Name</p>
-                                <small class="mb-0 dropdown-user-designation">@userIdentity.Role</small>
+                                <small class="mb-0 dropdown-user-designation">@currentRole</small>
                             </div>
                         </div>
                     </a>
@@ -640,20 +653,34 @@
                 width: 100%;
                 float: left;
                 position: fixed;
+                left: 260px;
                 bottom: 0;
                 background-color: white;
                 padding: 15px 0px;
                 box-shadow: 4px 4px 4px 7px rgba(0, 0, 0, 0.15);
             }
 
+
+
+            @@media screen and (max-width: 600px) {
+                .footer {
+                    left: 0px;
+                }
+            }
+
             .owl-carousel, .owl-carousel .owl-item {
                 position: unset;
             }
+
+
+                .owl-carousel, .owl-carousel .owl-item {
+                    position: unset;
+                }
         </style>
         <aside class="sidebar-wrapper" data-simplebar="true">
 
             <ul id="menu" class="hide">
-                @if (userIdentity.Role.Contains("Operator"))
+                @if (currentRole.Contains("Operator"))
                 {
                     <li class="" id="OperatorDashboard">
                         <a href="/#/OperatorDasboard">
@@ -866,8 +893,7 @@
     <!--end wrapper-->
     <!-- Bootstrap bundle JS -->
     <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
-    <!--plugins-->
-    <script src="~/Content/assets/js/jquery.min.js"></script>
+
 
     <script src="~/Content/assets/plugins/simplebar/js/simplebar.min.js"></script>
     <script src="~/Content/assets/plugins/metismenu/js/metisMenu.min.js"></script>
@@ -891,6 +917,7 @@
     <script src="~/Scripts/jquery.blockUI/jquery.blockUI.min.js"></script>
     <script src="~/Scripts/myscript/globalScript.js"></script>
     <script src="~/Scripts/myscript/commonFunctions.js?token=@token"></script>
+    <script src="~/Scripts/myscript/modification.js?token=@token"></script>
     <script src="~/Scripts/scripts.js"></script>
     <script type="text/javascript" src="~/Content/angular.js/angular.min.js"></script>
     <script src="~/Content/angular-messages/angular-messages.js"></script>
@@ -906,7 +933,14 @@
     <script src="~/Scripts/myscript/controller/allController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/adminController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
+
     <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
+
+
+
+    <script src="~/Scripts/myscript/controller/FormEntryController.js"></script>
+
+
 
     <script src="~/Scripts/myscript/controller/ContractEntryController.js?token=@token"></script>
 
@@ -927,7 +961,9 @@
     <script src="~/Content/assets/owl/owl.carousel.js"></script>
     <script src="~/Content/NestedListUI/js/jquery.nestable.js"></script>
     <script src="~/Content/NestedListUI/js/ui-nested-lists.js"></script>
-
+    <script src="~/fg-assets/select2/select2.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta2/js/bootstrap-select.min.js"></script>
+    
     <script>
         (function () {
             window.onload = function () {

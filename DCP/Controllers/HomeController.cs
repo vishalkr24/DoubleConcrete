@@ -42,7 +42,46 @@ namespace DCP.Controllers
             }
             else
             {
-               return RedirectToAction("Login", "Account");
+                Session.Clear();
+                Session.RemoveAll();
+                Session.Abandon();
+                TempData.Clear();
+                if (HttpContext != null)
+                {
+                    HttpContext.Request.Cookies.Clear();
+                }
+
+                HttpContext.GetOwinContext().Authentication.SignOut();
+                return RedirectToAction("Login", "Account");
+            }
+        }
+
+        public async Task<ActionResult> EditIndex()
+        {
+            var loginresult = await adminService.GetUser(User.Identity.Name);
+
+            if (loginresult.Status)
+            {
+                var loguser = loginresult.Data as IDictionary<string, object>;
+
+                var userPic = !string.IsNullOrEmpty(loguser["Profile_picture"]?.ToString()) ? loguser["Profile_picture"]?.ToString() : AppSettings.default_image;
+
+                User.AddUpdateClaim("Profile_picture", userPic);
+                return View();
+            }
+            else
+            {
+                Session.Clear();
+                Session.RemoveAll();
+                Session.Abandon();
+                TempData.Clear();
+                if (HttpContext != null)
+                {
+                    HttpContext.Request.Cookies.Clear();
+                }
+
+                HttpContext.GetOwinContext().Authentication.SignOut();
+                return RedirectToAction("Login", "Account");
             }
         }
 

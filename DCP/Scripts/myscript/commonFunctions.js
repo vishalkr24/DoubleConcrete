@@ -15305,6 +15305,7 @@ function setWindowScreenSize(paramSize) {
     return params;
 }
 
+
 function IsJsonString(str) {
     try {
         JSON.parse(str);
@@ -15768,3 +15769,4 @@ function groupbyTabulator(formid, tabulatorId) {
     }
 
 }
+

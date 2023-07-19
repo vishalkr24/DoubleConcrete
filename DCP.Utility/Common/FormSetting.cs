@@ -27,9 +27,14 @@ namespace DCP.Utility.Common
 
     public enum FormRole
     {
-        MOODIES_USER = 3,
-        COUNSELLOR = 2,
-        Admin = 1,
-        GuestUser = 4
+        Admin=1,
+        Sales_person=2,
+        Customer=3,
+        Operator = 4,
+        Part_time = 5,
+        Delivery_driver = 6,
+        Trailer_driver = 7,
+        Gas_station = 8,
+        Maintenance_shop = 9
     }
 }

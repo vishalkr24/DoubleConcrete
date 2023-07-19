@@ -54,6 +54,13 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> CopyContract(string ContractId)
+        {
+            var result = await adminService.CopyContract(ContractId);
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)
         {
 
@@ -66,6 +73,36 @@ namespace DCP.Controllers
         {
 
             var result = await adminService.GetTicketOtherFormDetails(id);
+            return Json(result);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetMachineList(int pumpType)
+        {
+
+            var result = await adminService.GetMachineList(pumpType);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetAllSalesPerson()
+        {
+            var result = await authService.GetAllUser(FormRole.Sales_person);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetAllOperators()
+        {
+            var result = await authService.GetAllUser(FormRole.Operator);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetAllPartTimeUsers()
+        {
+            var result = await authService.GetAllUser(FormRole.Part_time);
             return Json(result);
         }
 

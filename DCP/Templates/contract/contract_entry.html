@@ -250,12 +250,12 @@
                         <div class="col-md-12">
                             <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> Submit </button>
                             <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Save </button>
-                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
+                            <button type="button" id="button_copy_contract" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
                         </div>
                     </div>
-                    <div ng-controller="ContractEntryController">
+                    <div ng-controller="ContractEntryController" id="ContactEntryControllerScope">
                         <div ng-bind-html="htmlContentData | to_trustedControl"></div>
-                        <ng-include src="'Templates/contract/Quotation_templdate_list.html?v=5'"></ng-include>
+                        <ng-include src="'Templates/contract/Quotation_templdate_list.html?v=6'"></ng-include>
                     </div>
                  
                 </form>
@@ -263,16 +263,6 @@
         </div>
     </div>
 </div>
-
-
-
-
-
-
-
-
-
-
 
 <div id="tabulatorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
     <div class="modal-dialog modal-lg" role="document">
@@ -358,6 +348,11 @@
 <script src="Scripts/jquery.cascadingdropdown.min.js"></script>
 <!--<script src="fg-assets/easy-autocomplete/jquery.easy-autocomplete.min.js"></script>-->
 <script>
+
+    $(document).on("click", "#button_copy_contract", function () {
+        angular.element($("#ContactEntryControllerScope")).scope().CopyCurrentContract();
+    })
+
     $(document).ready(function () {
         $(document).ready(function () {
             $('[data-toggle="tooltip"]').tooltip();
