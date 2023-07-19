@@ -18,6 +18,7 @@ using DCP.DTO.Common;
 using Swashbuckle.Swagger;
 
 using Newtonsoft.Json.Linq;
+using DocumentFormat.OpenXml.Spreadsheet;
 
 
 namespace DCP.Controllers
@@ -205,6 +206,61 @@ namespace DCP.Controllers
             }
             return Json(null);
         }
+
+
+        [HttpPost]
+        public async Task<ActionResult> UserFormEntry(Form_DataTable data)
+        {
+            if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
+            {
+
+
+                var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
+
+                foreach (var item in formFieldsDataFrom)
+                {
+                    var name = item.name;
+                    if (name == "Password_Hash")
+                    {
+                        item.value = Aes256CbcEncrypter.Encrypt(item.value);
+                    }
+                }
+
+                var ObjData = JsonConvert.SerializeObject(formFieldsDataFrom);
+
+                data.formfieldDataListTemp = ObjData;
+
+                if (data.action == (int)FormAction.Save)
+                {
+                    data.formGroupKey = Guid.NewGuid().ToString();
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    string Staff_Id = "";
+                    int UserId = 0;
+                    if (result.res == 1)
+                    {
+                        UserId = result.Id;
+                        Staff_Id = "DCP" + UserId.ToString().PadLeft(5, '0');
+                        var updateOrderNoResult = await adminService.updateUserStaffId(Staff_Id, result.Id);
+
+                        if (updateOrderNoResult.Status)
+                        {
+                            return Json(result);
+                        }
+                    }
+                }
+                if (data.action == (int)FormAction.Update)
+                {
+
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    return Json(result);
+                }
+            }
+            return Json(null);
+        }
+
 
 
 
