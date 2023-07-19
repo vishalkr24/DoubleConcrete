@@ -15525,6 +15525,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         $('#Customer_No').attr("disabled", true);
     }
 
+    if (formid == 208484) {
+        $('#Staff_Id').attr("readonly", true);
+        $('#Staff_Id').attr("disabled", true);
+    }
+
 
     if (formid == 208504) {
 
@@ -15713,6 +15718,12 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
         return "ClientFormEntry";
     }
 
+    if (formid == 208484) {
+        return "UserFormEntry";
+    }
+
+
+    
 
 
     return "GeneratedFormData";
