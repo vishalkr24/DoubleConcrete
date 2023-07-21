@@ -65,10 +65,10 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> ClaimTicket(int id)
+        public async Task<ActionResult> ClaimTicketParttime(int id)
         {
 
-            var result = await OperatorService.ClaimTicket(id);
+            var result = await OperatorService.ClaimTicketParttime(id);
             return Json(result);
         }
 

@@ -111,7 +111,7 @@ namespace DCP.Controllers
 
                 if (user["Role_Name"].ToString() == "Part-time")
                 {
-                    return Redirect("/#/Home");
+                    return Redirect("/#/PartTimeDasboard");
                 }
 
                 if (user["Role_Name"].ToString() == "Sales person/ Logistic department (ticket creator)")

@@ -1990,6 +1990,20 @@
                     parent: 'home'
                 }
             })
+            .state('ViewClientEndorse', {
+                url: '/ClientEndorse/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/ClientEndorse.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
             .state('OperatorWorkHistory', {
                 url: '/form/OperatorWorkHistory/:formId?check',
                 onEnter: function ($window) { $window.document.title = "Records"; },
@@ -2090,7 +2104,7 @@
 
             })
             .state('ParttimeViewTicket', {
-                url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                url: '/Partimeticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
                     'content': {

@@ -522,7 +522,7 @@
                 $scope.remarksPermit = $rootScope.permissions.filter(x => x.Form_Id == "208510");
                 if ($scope.remarksPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
-
+                        
                         for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
                             result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
                         }
@@ -807,6 +807,8 @@
         };
 
 
+        
+
         $scope.CustomId = '';
         $scope.CustomEdit = false;
 
@@ -962,6 +964,9 @@
                     if ($scope.remarksPermit.find(x => x.Permissions.includes("Read"))) {
                         $scope.remarksList = result.ticketRemarksMasterDetails;
                     }
+
+                    //console.log(result.ticketRemarksMasterDetails, "ff");
+                    //console.log($scope.remarksList, "fdfdfff");
                 }
 
 
@@ -985,7 +990,7 @@
                                                                 </div>
                                                             </a>
                                                             <div class="pro-text">
-                                                                <div class="p1">Username</div>
+                                                                <div class="p1">${result.ticketPhotoMasterDetails[i].Created_User_Id}</div>
                                                                 <div class="p2">${moment(result.ticketPhotoMasterDetails[i].created_at).format("YYYY-MM-DD")}</div>
                                                                 <div class="p3">${moment(result.ticketPhotoMasterDetails[i].created_at).format("hh:mm a")}</div>
                                                             </div>
@@ -1235,6 +1240,30 @@
         };
 
 
+
+        $scope.ClientEndorse = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+            var params = windowParams();
+
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+                    clearInterval(timer);
+                    $scope.BindOtherFormDetails($stateParams.Id);
+                }
+
+            }, 500);
+        };
+
+
+
+
+
+
         $scope.CustomId = '';
         $scope.CustomEdit = false;
 
@@ -1249,6 +1278,13 @@
             $scope.entryPageCustom(208511, false, null, "Photos", "&cname=Ticket_Id&value=" + $stateParams.Id);
 
         }
+
+        $scope.openClientEndorseForm = function () {
+
+            $scope.ClientEndorse(208530, false, null, "Client endorse");
+
+        }   
+
 
         $scope.getUserAccessibility();
         let t = setInterval(function () {
@@ -1276,6 +1312,10 @@
     });
 
 
+   
+
+
+
     FormGeneratorApp.controller('GetTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
         adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
@@ -1294,6 +1334,23 @@
                     alert("Ticket claimed");
                 }
                 
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.ClaimTiketParttimeUser = function () {            
+            adminService.postAsync('PartTimeUser/ClaimTicketParttime/' + $stateParams.Id, {}).then(function (response) {
+
+
+                //console.log(response,"response");
+
+                if (response.data.Status == true) {
+                    alert("Ticket claimed");
+                }
+
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
