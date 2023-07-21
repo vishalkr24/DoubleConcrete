@@ -31,6 +31,7 @@ namespace DCP.Service.Repository
 
        
 
+
         public async Task<AddUpdateDelete> GetOperatorNotification()
         {
             try
@@ -54,6 +55,7 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
 
 
         public async Task<AddUpdateDelete> GetTicketDetails(int Id)
@@ -83,6 +85,7 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
 
 
         public async Task<AddUpdateDelete> ClaimTicket(int Id)
