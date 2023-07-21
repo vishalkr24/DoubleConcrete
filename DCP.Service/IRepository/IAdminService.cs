@@ -33,5 +33,7 @@ namespace DCP.Service.IRepository
 
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList(int pumpType);
 
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketPipeDetailsList(int id);
+
     }
 }

@@ -412,7 +412,7 @@ FormGeneratorApp.controller('DashboardController', function ($scope, $http, $tim
         $rootScope.$emit("HideLoading");
     });
 
-    if ($("#txtCurrentRole").val().includes("Operator")) {
+    if ($("#txtCurrentRole").val()?.includes("Operator")) {
         $state.go("OperatorDasboard");
     }
 

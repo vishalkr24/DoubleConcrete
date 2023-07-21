@@ -2071,6 +2071,7 @@
                 }
             })
 
+
             //PartTime
             .state('PartTimeDasboard', {
                 url: '/PartTimeDasboard',
@@ -2173,6 +2174,7 @@
             
 
 
+
             //pernssion manager
                 .state('permissionsManagement', {
                     url: '/admin/permissions',
@@ -2187,7 +2189,36 @@
                         label: 'Permissions',
                         parent: 'home'
                     }
+                }).state('orderDetailsEntry', {
+                    url: '/order-details/entry/:formId?popup&check&cname&value',
+                    onEnter: function ($window) { $window.document.title = "payment-history"; },
+                    views: {
+                        'content': {
+                            templateUrl: 'Templates/TicketTemplate/OrderDetails.html?token=' + uuid,
+                            controller: 'FormEntryController'
+                        }
+                    },
+                    ncyBreadcrumb: {
+                        label: 'Contract',
+                        parent: 'home'
+                    }
                 })
+            .state('orderDetailsEdit', {
+                url: '/order-details/edit/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "payment-history"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TicketTemplate/OrderDetails.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
+
 
 
     }]);

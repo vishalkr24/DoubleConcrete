@@ -478,13 +478,13 @@
                             var orderDetails = result.orderDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
-                            $scope.OrderUrl = `/Template/Index/#/form/editEntry/${orderDetails.formID}/${orderDetails.formGroupKey}/${orderDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
+                            $scope.OrderUrl = `/Template/Index/#/order-details/edit/${orderDetails.formID}/${orderDetails.formGroupKey}/${orderDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
                         }
                     } else {
                         if ($scope.orderPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
-                            $scope.OrderUrl = "/Template/Index/#/form/saveEntry/208506?cname=Ticket_Id&value=" + $stateParams.Id;
+                            $scope.OrderUrl = "/Template/Index/#/order-details/entry/208506?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
                     }
                 }
@@ -518,7 +518,6 @@
                 // for ticket remarks data
                 $scope.CanAddRemarks = false;
                 $scope.remarksList = null;
-                debugger;
                 $scope.remarksPermit = $rootScope.permissions.filter(x => x.Form_Id == "208510");
                 if ($scope.remarksPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
@@ -945,7 +944,6 @@
                 // for ticket remarks data
                 $scope.CanAddRemarks = false;
                 $scope.remarksList = null;
-                debugger;
                 $scope.remarksPermit = $rootScope.permissions.filter(x => x.Form_Id == "208510");
                 if ($scope.remarksPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
@@ -1505,6 +1503,197 @@
         $scope.bindPermissions(true);
     });
 
+
+    FormGeneratorApp.controller('OrderDetailsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        var table;
+        $scope.insertRecordsIntoOneManyCustom = function () {
+
+
+            var tbltemplateModal = document.getElementById('tbltemplateModal');
+
+            var myModal = bootstrap.Modal.getInstance(tbltemplateModal);
+
+            $scope.BindQuotationList();
+
+        };
+
+        $scope.AddQuotationtemp = function (id) {
+            var data = { TemplateId: id, ContractId: $scope.rowId };
+            $rootScope.$emit("ShowLoading");
+            adminService.postAsync("Admin/AddContractQuotatationItems", data).then(function (response) {
+                $rootScope.$emit("HideLoading");
+                var result = response.data;
+                if (result.Status) {
+                    notifierService.notifyMessage('success', 'Contract Quotation', result.Message);
+
+                } else {
+                    notifierService.notifyMessage('error', 'failed', result.Message);
+                }
+
+                $scope.RebindItemList();
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+                $scope.RebindItemList();
+            });
+        }
+
+        $scope.SaveQuotation = function () {
+
+            var selectedRows = table.getSelectedRows();
+            var rowData = [];
+            selectedRows.forEach(x => rowData.push(x._row.data));
+            alert(rowData.length);
+            
+        };
+
+
+        $scope.RebindItemList = function () {
+
+            var param = {};
+            param.action = 4;
+            var fieldName = "Tabulator_Contract_Quotation";
+            param.fieldName = fieldName;
+            param.tabularId = "formGeneratorTabulator" + fieldName;
+
+
+            param.formGroupKey = angular.copy(localStorage.getItem("formGroupKey" + $scope.currentFormId));
+
+
+            param.formId = 0;
+            var listAllFields = [];
+            angular.forEach($scope.formFields, function (pageData, pageKey) {
+                angular.forEach(pageData, function (item, key) {
+                    listAllFields.push(item);
+                });
+            });
+
+
+            var tabularId = param.fieldName;
+            var exists = _.findWhere(listAllFields, { name: tabularId });
+            if (!DataService.isEmpty(exists)) {
+                param.formId = exists.reference_form;
+                fieldName = tabularId;
+            }
+            param.formGroupKeyTemp = angular.copy(param.formGroupKey);
+            param.isFormGroupKey = true;
+            $scope.bindOneToManyControl(param, param.tabularId, fieldName);
+
+            var tbltemplateModal = document.getElementById('tbltemplateModal');
+
+            var myModal = bootstrap.Modal.getInstance(tbltemplateModal);
+            myModal.hide();
+        }
+
+        $scope.BindQuotationList = function (id) {
+
+            $rootScope.$emit("ShowLoading");
+            var ticketid = $('#Ticket_Id').val();
+            var columns = [
+                {
+                    title: 'Work Item Group', field: 'Work_item_Group'
+                },
+                { title: 'Item Number', field: 'Item_number' },
+                { title: 'Item Description', field: 'Item_description' },
+                { title: 'Description 2', field: 'Description_2' },
+                { title: 'Item Type', field: 'Item_type' },
+                { title: 'Price', field: 'Price' },
+                { title: 'Discount', field: 'Discount' }
+            ];
+
+             table = new Tabulator('#quotation-item_list',
+                {
+                    ajaxURL: BASE_URL + 'Admin/GetTicketPipeDetailsList/' + ticketid,
+                    ajaxResponse: function (url, params, response) {
+
+                        $rootScope.$emit("HideLoading");
+                        if (response) {
+                            return response.Data;
+                        } else {
+                            return [];
+                        }
+                    },
+                    ajaxParams: {},
+                    ajaxConfig: "POST",
+                    ajaxContentType: "json",
+                    height: "500px",
+                    layout: "fitColumns",
+                    placeholder: "No Data Available",
+                    columns: columns,
+                    //pagination: "local",
+                    //paginationSize: 100,
+                    selectable: true
+                });
+        };
+        
+        $scope.addTermConditionTemp = function (id) {
+
+            var item = $scope.TermsConditionList.find(x => x.Id == id);
+            //$('p#Terms_Condition').html('');
+            //$('p#Terms_Condition').html(item?.Terms_And_Condition_Temp);
+
+            var editorInstance = tinymce.get('Terms_Condition');
+            editorInstance.setContent(item?.Terms_And_Condition_Temp);
+
+
+
+            var tblTermsConditionModal = document.getElementById('tblTermsConditionModal');
+
+            var myModal = bootstrap.Modal.getInstance(tblTermsConditionModal);
+            myModal.hide();
+        };
+
+        $scope.OpenContactPersons = function () {
+
+
+
+
+            var customer = $('#Customer_Company').val();
+            if (!(customer && customer != '' && customer != '0')) {
+                alert('Please select Customer');
+                return;
+            }
+            $scope.BindContactPerson(customer);
+        };
+
+        $scope.BindContactPerson = function (customerId) {
+            $rootScope.$emit("ShowLoading");
+            var data = { action: 32, formid: 208525, filter: { "field": "Client_Id", "type": "=", "value": customerId } };
+            $scope.ContactPersonList = [];
+            adminService.postAsync('FormAPI/GetFormRecordList', data).then(function (response) {
+                $rootScope.$emit("HideLoading");
+                var result = response.data;
+                if (Array.isArray(result.data)) {
+                    $scope.ContactPersonList = result.data;
+                } else {
+                    $scope.ContactPersonList = [];
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+        $scope.AddContactPerson = function (item) {
+
+            var tblContactPerson = document.getElementById('tblContactPerson');
+
+            var tblContactPersonModal = bootstrap.Modal.getInstance(tblContactPerson);
+
+            $('#Customer_Contact_Person_Name').val(item.Contact_Person_Name);
+            $('#Contact_Phone_Number').val(item.Contact_Person_Tel);
+            $('#Contact_Person_Email').val(item.Contact_Person_Email);
+
+            tblContactPersonModal.hide();
+
+        }
+    });
+
+
+
 }(FormGeneratorApp));
 
 function bindPermissions() {
@@ -1539,7 +1728,6 @@ function MenuChkBoxClick(event) {
 
     // mark list item as isUpdated
     permissionList.find(x => x.Id == Id).IsUpdated = true;
-    debugger;
     let check1 = $("label[myattribute=" + Id + "_Add] input").is(":checked")
     let check2 = $("label[myattribute=" + Id + "_Update] input").is(":checked")
     let check3 = $("label[myattribute=" + Id + "_Delete] input").is(":checked")
@@ -1569,7 +1757,6 @@ function MenuChkBoxClick(event) {
                 var tempPermits = permissionList.find(x => x.Id == Id).Permissions.split(',')
 
                 permissionList.find(x => x.Id == Id).Permissions = "";
-                debugger;
                 for (var i = 0; i < tempPermits.length; i++) {
                     if (!(tempPermits[i] == $(event).attr("myattribute").split('_')[1])) {
                         if (i == tempPermits.length - 1) {

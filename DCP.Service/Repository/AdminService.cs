@@ -702,6 +702,20 @@ namespace DCP.Service.Repository
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
             return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
         }
+
+
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketPipeDetailsList(int id)
+        {
+
+            string sqlString = $@"
+                                    select cont_q.* from Contract_Quotation_1931   cont_q
+                                    join Contract_1922 cont on cont_q.Contract_Id=cont.Id
+                                    join Ticket_Master_1926 ticket on cont.Id=ticket.Contract_No
+                                    where ticket.Id={id}";
+            var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+            return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
+        }
         #endregion
     }
 }
