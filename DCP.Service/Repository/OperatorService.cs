@@ -35,7 +35,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,Ticket.Site_location from Ticket_Master_1926 Ticket
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -62,7 +62,7 @@ namespace DCP.Service.Repository
             {
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
                                         Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
-                                        Ticket.Site_location 
+                                        Cont.Site_Name  
                                         from Ticket_Master_1926 Ticket
                                              inner join Contract_1922 Cont on 
 	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
