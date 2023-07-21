@@ -29,5 +29,6 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> AddItemsmasterTemplate(AddItemMasterTotemplateModel data);
         Task<AddUpdateDelete> updateClientref(string Customer_No, int id);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList(int pumpType);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketPipeDetailsList(int id);
     }
 }

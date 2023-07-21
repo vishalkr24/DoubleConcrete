@@ -3123,6 +3123,7 @@
     <Content Include="Templates\Operator\WorkHistory.html" />
     <Content Include="Templates\Operator\ViewTicket.html" />
     <Content Include="Templates\TicketTemplate\OrderDetails.html" />
+    <Content Include="Templates\TicketTemplate\pipe_details.html" />
     <Content Include="Templates\TicketTemplate\TicketRecords.html" />
     <Content Include="Templates\TicketTemplate\TicketEntry.html" />
     <Content Include="Templates\formgenerator\MultitabformEntryPage.html" />

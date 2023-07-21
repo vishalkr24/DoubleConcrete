@@ -305,10 +305,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
     if (formid == 208506) {
 
-    
-        var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump","header_SkyPump"];
 
+        var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump"];
 
+        //hide category changes apply fields 
         $.each(hiddenField, function (i, v) {
             $('.border-' + v).hide();
         });
@@ -318,36 +318,46 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
         $('#Pump_number').empty();
         $('#Pump_number').append('<option value="">Pump number</option>');
-      
 
+
+
+        //pump category change 
         $('#Pump_category').change(function () {
 
-            debugger;
-                var id = $(this).val();
-                var text = $('#Pump_category option:selected').text();
+            var id = $(this).val();
+            var text = $('#Pump_category option:selected').text();
+            $('#Pump_number').val();
 
-              
-                if (id && id != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: BASE_URL + "Admin/GetMachineList?pumpType=" + id,
-                        contentType: "application/json",
-                        datatype: "json",
-                        success: function (response) {
-                            var result = response.Data;
-                            //SalesPersonList = result;
-                            $('#Pump_number').empty();
-                            $('#Pump_number').append('<option value="">Pump number</option>');
-                            result.forEach(x => {
-                                $('#Pump_number').append(`<option value="${x.Id}">${x.Pump_Number}</option>`);
-                            });
-                        },
-                        error: function (err) {
-                            console.log('Bind pump number dropdown error');
+            if (id && id != '') {
+                $.ajax({
+                    type: "POST",
+                    url: BASE_URL + "Admin/GetMachineList?pumpType=" + id,
+                    contentType: "application/json",
+                    datatype: "json",
+                    success: function (response) {
+                        var result = response.Data;
+                        //SalesPersonList = result;
+                        $('#Pump_number').empty();
+                        $('#Pump_number').append('<option value="">Pump number</option>');
+                        result.forEach(x => {
+                            $('#Pump_number').append(`<option value="${x.Id}">${x.Pump_Number}</option>`);
+                        });
+
+
+                        if (isEdit) {
+
+                            var item = $('#Pump_category').data('reference');
+
+                            $('#Pump_number').val(item);
+
                         }
-                    });
+                    },
+                    error: function (err) {
+                        console.log('Bind pump number dropdown error');
+                    }
+                });
 
-                }
+            }
 
             if (text.trim() == "Floor pump") {
                 $('.border-Pump_Type_Details').show();
@@ -360,8 +370,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                 $('.border-From_floor').hide();
                 $('.border-To_floor').hide();
 
-                }
-                else if (text.trim() == "Sky pump") {
+            }
+            else if (text.trim() == "Sky pump") {
                 $('.border-Pump_Type_Details').show();
                 $('.border-Line_Pump').show();
                 $('.border-header_SkyPump').show();
@@ -371,17 +381,17 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                 $('.border-From_floor').show();
                 $('.border-To_floor').show();
                 $('.border-Movement').hide();
-                } else {
-                    $.each(hiddenField, function (i, v) {
-                        $('.border-' + v).hide();
-                    });
+            } else {
+                $.each(hiddenField, function (i, v) {
+                    $('.border-' + v).hide();
+                });
 
-                }
+            }
 
-            });
+        });
 
 
-
+        // get all operators
         $.ajax({
             type: "POST",
             url: BASE_URL + "Admin/GetAllOperators",
@@ -401,24 +411,51 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
             }
         });
 
+
+        // bind part time users
+        if (!isEdit) {
+            ReferenceDropDown.PartTimeUsers().then(function (response) {
+                var result = response.Data;
+                $('#Part_time_pipe_fixer_name').empty();
+                $('#Part_time_pipe_fixer_name').append('<option value="">Select Part Time</option>');
+                result?.forEach(x => {
+                    $('#Part_time_pipe_fixer_name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+                });
+                $('#Part_time_pipe_fixer_name').selectpicker({});
+            });
+        }
+
+
+        //bind trailer driver
         $.ajax({
             type: "POST",
-            url: BASE_URL + "Admin/GetAllPartTimeUsers",
+            url: BASE_URL + "Admin/GetAllTrailerDriver",
             contentType: "application/json",
             datatype: "json",
             success: function (response) {
                 var result = response.Data;
                 //SalesPersonList = result;
-                $('#Operator_Name').empty();
-                $('#Operator_Name').append('<option value="">Select Operator</option>');
+                $('#Trailer_driver').empty();
+                $('#Trailer_driver').append('<option value="">Select</option>');
                 result.forEach(x => {
-                    $('#Operator_Name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+                    $('#Trailer_driver').append(`<option value="${x.Id}">${x.English_Name}</option>`);
                 });
             },
             error: function (err) {
-                console.log('Bind operator dropdown error');
+                console.log('Bind pump number dropdown error');
             }
         });
+
+
+
+        //
+        if (isEdit) {
+            let addRecordEle = $('#btnAddRecord_tabulator_tabulator_1687260747150');
+            addRecordEle.attr("data-bs-toggle", "modal");
+            addRecordEle.attr("data-bs-target", "#tbltemplateModal");
+            addRecordEle.attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom(208502,'Contact_Template_Items')");
+        }
+
 
     }
 
@@ -644,7 +681,9 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
         window.location.reload();
     }
 
-    if (formid == 208491 || formid == 208501 || formid == 208495 || formid == 208506 || formid == 208508) {
+    var formids = [208491, 208501, 208495, 208506, 208508];
+
+    if (formids.find(x => x == formid)) {
 
         if (isEdit) {
             location.reload();
@@ -656,7 +695,10 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
             } else if (formid == 208495) {
                 $state.go("ticketedit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
-            else if (formid == 208506 || formid == 208508) {
+            else if (formid == 208506) {
+                $state.go("orderDetailsEdit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
+            }
+            else if (formid == 208508) {
                 $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else {
@@ -686,7 +728,7 @@ function GetChildFormParams(formid, id) {
     return undefined;
 }
 
-function EditDataModify(formid) {
+function EditDataModify(formid, tempEditData, isEdit) {
     if (formid == 208491) {
         debugger;
         var pass_opt = $('input[name="Password_Option"]:checked').val();
@@ -696,4 +738,77 @@ function EditDataModify(formid) {
             $('#Text_password').attr('disabled', true).val('');
         }
     }
+
+
+    if (formid == 208506) {
+        $('#Pump_category').trigger("change");
+        var Pump_number = tempEditData['Pump_number'];
+        var Part_time_pipe_fixer_name = tempEditData['Part_time_pipe_fixer_name'];
+        $('#Pump_category').attr('data-reference', Pump_number);
+
+
+
+        ReferenceDropDown.PartTimeUsers().then(function (response) {
+            var result = response.Data;
+            $('#Part_time_pipe_fixer_name').empty();
+            $('#Part_time_pipe_fixer_name').append('<option value="">Select Part Time</option>');
+            result?.forEach(x => {
+                $('#Part_time_pipe_fixer_name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+            });
+            $('#Part_time_pipe_fixer_name').selectpicker({});
+
+            if (Array.isArray(Part_time_pipe_fixer_name)) {
+
+                $('#Part_time_pipe_fixer_name').val(item2);
+
+                $('#Part_time_pipe_fixer_name').selectpicker('refresh');
+
+            } else if (Part_time_pipe_fixer_name && Part_time_pipe_fixer_name.split(',').length > 0) {
+
+                var item2 = [];
+                Part_time_pipe_fixer_name.split(',').forEach(x => item2.push(x));
+
+                $('#Part_time_pipe_fixer_name').val(item2);
+
+                $('#Part_time_pipe_fixer_name').selectpicker('refresh');
+            } else {
+                if (isNumeric(Part_time_pipe_fixer_name)) {
+
+                    var item2 = [Part_time_pipe_fixer_name];
+                    $('#Part_time_pipe_fixer_name').val(item2);
+
+                    $('#Part_time_pipe_fixer_name').selectpicker('refresh');
+                }
+            }
+
+
+        });
+    }
 }
+
+function isNumeric(str) {
+    if (typeof str != "string") return false // we only process strings!  
+    return !isNaN(str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
+        !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
+}
+
+
+
+var ReferenceDropDown = {
+
+    PartTimeUsers: function () {
+        return new Promise(function (resolve, reject) {
+            $.ajax({
+                type: "POST",
+                url: BASE_URL + "Admin/GetAllPartTimeUsers",
+                contentType: "application/json",
+                datatype: "json",
+                success: function (data) {
+                    resolve(data);
+                }
+            });
+        });
+
+    }
+
+};

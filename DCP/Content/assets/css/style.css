@@ -426,7 +426,7 @@ a {
 
 .footer {
 	position: absolute;
-	left: 260px;
+	/*left: 260px;*/
 	right: 0;
 	bottom: -743px;
 	padding: 0.7rem;

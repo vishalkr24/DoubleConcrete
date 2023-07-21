@@ -653,7 +653,7 @@
                 width: 100%;
                 float: left;
                 position: fixed;
-                left: 260px;
+            /*    left: 260px;*/
                 bottom: 0;
                 background-color: white;
                 padding: 15px 0px;
@@ -803,6 +803,16 @@
 
                 </li>
 
+                <li id="TrailerMaster">
+                    <a href="/Home/Index#/form/records/208513">
+                        <div class="parent-icon">
+                            <i class="fadeIn animated bx bx-wrench"></i>
+                        </div>
+                        <div class="menu-title">Trailer Master</div>
+                    </a>
+
+                </li>
+
                 <li id="RepairTransaction">
                     <a href="/Home/Index#/form/records/208499">
                         <div class="parent-icon">
@@ -812,6 +822,7 @@
                     </a>
 
                 </li>
+
 
                 <li class="" id="ItemMaster">
                     <a href="javascript:;" class="has-arrow" aria-expanded="false">
@@ -1164,6 +1175,23 @@
                     }
                     $("#RepairTransaction").hide();
                 }
+
+
+                // trailer master access
+                if (access.Data.find(x => x.Form_Id == "208513")) {
+                    $("#TrailerMaster").show();
+
+                    if (window.location.href.includes("208513")) {
+                        $("#TrailerMaster").addClass("mm-active");
+                    }
+                } else {
+                    if (window.location.href.includes("208513")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#TrailerMaster").hide();
+                }
+
+
 
                 // Item master access
                 if (access.Data.find(x => x.Form_Id == "208520")) {

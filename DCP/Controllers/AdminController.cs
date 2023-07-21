@@ -106,6 +106,23 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> GetAllTrailerDriver()
+        {
+            var result = await authService.GetAllUser(FormRole.Trailer_driver);
+            return Json(result);
+        }
+
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetTicketPipeDetailsList(int id)
+        {
+            var result = await adminService.GetTicketPipeDetailsList(id);
+            return Json(result);
+        }
+
+
 
     }
 }

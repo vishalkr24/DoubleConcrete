@@ -1939,9 +1939,7 @@
                                     if (isSubscriptionVarified) {
 
 
-                                        $timeout(function () {
-                                            $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
-                                        }, 150);
+                                        $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
                                         
                                         //console.log($scope.htmlContentData,"g");
                                         var temp = [];
@@ -2414,7 +2412,7 @@
             //    });
             //}
 
-            EditDataModify($scope.currentFormId);
+            EditDataModify($scope.currentFormId, tempDataForEdit, $scope.isEdit);
 
         };
         Object.size = function (obj) {
@@ -7024,14 +7022,7 @@
                                     notifierService.notifyMessage('success', 'FormEntry', exists.Message);
                                     $timeout(function () {
                                         //
-                                        if ($scope.importFormSettings.recordAccessSecurity.max_one_record_per_user == true) {
-                                            window.history.back();
-                                        }
-                                        else {
-
-                                            AfterSubmitSuccess($scope.currentFormId, $scope.isEdit, exists, $state);
-                                            //location.reload();
-                                        }
+                                        AfterSubmitSuccess($scope.currentFormId, $scope.isEdit, exists, $state);
 
                                     }, 1000);
                                 }
