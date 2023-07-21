@@ -2070,6 +2070,111 @@
 
                 }
             })
+
+
+            //PartTime
+            .state('PartTimeDasboard', {
+                url: '/PartTimeDasboard',
+                onEnter: function ($window) { $window.document.title = "Dasboard"; },
+                abstract: false,
+
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/PartTimeuser/dashboard.html?token=' + uuid,
+                        controller: 'OperatorDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'PartTimeDasboard',
+                    parent: ''
+                }
+
+            })
+            .state('ParttimeViewTicket', {
+                url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/PartTimeuser/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('PartTimeWorkHistory', {
+                url: '/form/OperatorWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/PartTimeuser/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
+            
+
+
+            ////DeliveryDriver
+
+            .state('DeliveryDriverDasboard', {
+                url: '/DeliveryDriverDasboard',
+                onEnter: function ($window) { $window.document.title = "Dasboard"; },
+                abstract: false,
+
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/dashboard.html?token=' + uuid,
+                        controller: 'OperatorDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'OperatorDasboard',
+                    parent: ''
+                }
+
+            }).state('DeliveryDriverViewTicket', {
+                url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('DeliveryDriverWorkHistory', {
+                url: '/form/PartTimeWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
+            
+
+
+
             //pernssion manager
                 .state('permissionsManagement', {
                     url: '/admin/permissions',

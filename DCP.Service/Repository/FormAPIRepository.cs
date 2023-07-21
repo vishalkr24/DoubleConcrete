@@ -235,7 +235,7 @@ namespace DCP.Service.Repository
                     var result = JsonConvert.DeserializeObject<List<FormTable>>(response.Content);
                     if (result != null)
                     {
-                        if (data.formId == 208484 && data.action == 6)
+                        if (data.formId == 208484 && data.action == 6 && result[0].FormDataToOneListDynamic !=null)
                         {
                             var fromdata = result[0].FormDataToOneListDynamic[0];
 

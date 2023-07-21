@@ -298,6 +298,7 @@
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\FormAPIController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\PartTimeUserController.cs" />
     <Compile Include="Controllers\OperatorController.cs" />
     <Compile Include="Controllers\SalesPersionController.cs" />
     <Compile Include="Controllers\TemplateController.cs" />
@@ -3105,6 +3106,14 @@
     <Content Include="Templates\contract\itemtemplates_entry.html" />
     <Content Include="Templates\contract\Ticket_remarks_and_photo.html" />
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
+    <Content Include="Templates\DeliveryDriver\dashboard.html" />
+    <Content Include="Templates\DeliveryDriver\UpdateProfile.html" />
+    <Content Include="Templates\DeliveryDriver\ViewTicket.html" />
+    <Content Include="Templates\DeliveryDriver\WorkHistory.html" />
+    <Content Include="Templates\PartTimeuser\dashboard.html" />
+    <Content Include="Templates\PartTimeuser\UpdateProfile.html" />
+    <Content Include="Templates\PartTimeuser\ViewTicket.html" />
+    <Content Include="Templates\PartTimeuser\WorkHistory.html" />
     <Content Include="Templates\Operator\UpdateProfile.html" />
     <Content Include="Templates\SalesPerson\dashboard.html" />
     <Content Include="Templates\SalesPerson\ViewTicket.html" />
