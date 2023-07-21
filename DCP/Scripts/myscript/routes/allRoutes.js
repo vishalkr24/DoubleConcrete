@@ -2073,7 +2073,7 @@
 
             //PartTime
             .state('PartTimeDasboard', {
-                url: '/OperatorDasboard',
+                url: '/PartTimeDasboard',
                 onEnter: function ($window) { $window.document.title = "Dasboard"; },
                 abstract: false,
 
@@ -2084,11 +2084,12 @@
                     }
                 },
                 ncyBreadcrumb: {
-                    label: 'OperatorDasboard',
+                    label: 'PartTimeDasboard',
                     parent: ''
                 }
 
-            }).state('ViewTicket', {
+            })
+            .state('ParttimeViewTicket', {
                 url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
@@ -2118,25 +2119,10 @@
 
                 }
             })
-            .state('UserProfile', {
-                onEnter: function ($window) { $window.document.title = "Edit Form entry"; },
-                url: '/form/UpdateProfile/:formId/:formGroupKey/:Id?popup&check&cname&value',
-                cache: false,
-                views: {
-                    'content': {
-                        templateUrl: 'Templates/PartTimeuser/UpdateProfile.html?token=' + uuid,
-                        controller: 'FormEntryController'
-                    }
-                },
-                ncyBreadcrumb: {
-                    label: '',
-                    parent: 'public'
-
-                }
-            })
+            
 
 
-            //DeliveryDriver
+            ////DeliveryDriver
 
             .state('DeliveryDriverDasboard', {
                 url: '/DeliveryDriverDasboard',
@@ -2154,7 +2140,7 @@
                     parent: ''
                 }
 
-            }).state('ViewTicket', {
+            }).state('DeliveryDriverViewTicket', {
                 url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
@@ -2168,7 +2154,7 @@
                     parent: 'home'
                 }
             })
-            .state('PartTimeWorkHistory', {
+            .state('DeliveryDriverWorkHistory', {
                 url: '/form/PartTimeWorkHistory/:formId?check',
                 onEnter: function ($window) { $window.document.title = "Records"; },
                 cache: false,
@@ -2184,23 +2170,7 @@
 
                 }
             })
-            .state('UserProfile', {
-                onEnter: function ($window) { $window.document.title = "Edit Form entry"; },
-                url: '/form/UpdateProfile/:formId/:formGroupKey/:Id?popup&check&cname&value',
-                cache: false,
-                views: {
-                    'content': {
-                        templateUrl: 'Templates/DeliveryDriver/UpdateProfile.html?token=' + uuid,
-                        controller: 'FormEntryController'
-                    }
-                },
-                ncyBreadcrumb: {
-                    label: '',
-                    parent: 'public'
-
-                }
-            })
-
+            
 
 
             //pernssion manager

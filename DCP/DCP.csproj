@@ -298,6 +298,7 @@
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\FormAPIController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\PartTimeUserController.cs" />
     <Compile Include="Controllers\OperatorController.cs" />
     <Compile Include="Controllers\SalesPersionController.cs" />
     <Compile Include="Controllers\TemplateController.cs" />
