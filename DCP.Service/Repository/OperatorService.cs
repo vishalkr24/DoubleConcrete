@@ -110,6 +110,28 @@ namespace DCP.Service.Repository
         }
 
 
+        public async Task<AddUpdateDelete> ClaimTicketParttime(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"insert  into Part_time_user_work_history_1970 
+                           (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,ApprovalStatus,Date,Contract_Num,Site_Name,Status,created_at,updated_at,created_by,updated_by)
+                           Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
 
 
 

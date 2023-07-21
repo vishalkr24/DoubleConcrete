@@ -15,5 +15,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetOperatorNotification();
         Task<AddUpdateDelete> GetTicketDetails(int Id);
         Task<AddUpdateDelete> ClaimTicket(int Id);
+
+        Task<AddUpdateDelete> ClaimTicketParttime(int Id);
     }
 }
