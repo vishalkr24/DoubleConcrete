@@ -546,7 +546,6 @@ namespace DCP.Service.Repository
         }
 
 
-
         public async Task<AddUpdateDelete> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)
         {
 
@@ -586,6 +585,9 @@ namespace DCP.Service.Repository
                     temp.Add("Item_Description", template["Item_description"]);
                     temp.Add("Work_Item_Group", template["Item_type"]);
                     temp.Add("Item_Type", template["Item_type"]);
+                    temp.Add("Item_Day_Rate", template["Item_Day_Rate"]);
+                    temp.Add("Item_Month_Rate", template["Item_Month_Rate"]);
+                    temp.Add("Item_Unit_Rate", template["Item_Unit_Rate"]);
                     temp.Add("Price", 0);
                     temp.Add("Discount", 0);
 
@@ -595,6 +597,7 @@ namespace DCP.Service.Repository
 
 
                 Form_DataTable request = new Form_DataTable();
+                request.userId = (int)FormSetting.CreateBy;
                 request.action = (int)FormAction.Save;
                 request.formId = (int)FormSetting.ContractTemplatesItemsForm;
                 request.MasterFormId = (int)FormSetting.ItemsTemplateForm;
@@ -606,6 +609,108 @@ namespace DCP.Service.Repository
 
                 if (formResult.res == 1)
                 {
+                   
+
+
+
+                    return new AddUpdateDelete() { Status = true, Message = formResult.Message };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = formResult.Message };
+                }
+
+
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+
+        }
+
+
+        public async Task<AddUpdateDelete> AddOrderPipeDetails(AddPipeDetailsModel data)
+        {
+
+            try
+            {
+                List<IDictionary<string, object>> jsonList = new List<IDictionary<string, object>>();
+                try
+                {
+
+                    jsonList = JsonConvert.DeserializeObject<List<IDictionary<string, object>>>(data.RequestData);
+                }
+                catch (Exception ex)
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest };
+                }
+                //Quotation_Temp_Id
+                var templatesItems = jsonList;
+
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+                templatesItems.ForEach(template =>
+                {
+                    IDictionary<string, object> temp = new Dictionary<string, object>();
+
+                    temp.Add("Order_Details_Id", data.Order_Details_Id);
+                    temp.Add("Item_name", template["Item_number"]);
+                    temp.Add("Item_category", template["Item_type"]);
+                    temp.Add("Day_rate", template["Item_Day_Rate"]);
+                    temp.Add("Month_rate", template["Item_Month_Rate"]);
+                    temp.Add("Quantity","0");
+                    temp.Add("UM", template["Item_Unit"]);
+                    temp.Add("Discount", template["Discount"]);
+
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(temp));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+
+                Form_DataTable request = new Form_DataTable();
+                request.userId = (int)FormSetting.CreateBy;
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.OrderPipeDetailsForm;
+                request.MasterFormId = (int)FormSetting.OrderDetailsForm;
+                request.IsMaxOneRecordPerUser = false;
+                request.MasterFormRow = data.Order_Details_Id.ToString();
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                if (formResult.res == 1)
+                {
+                    string sqlString = $@"select *from Pipe_details_1942 where Order_Details_Id={data.Order_Details_Id}";
+
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+                    if (result.Count() > 0) {
+
+
+                        var OneToManyFormReferrenceList = result.Select(x => new OneToManyFormReferrenceDTO() {
+                            MasterformId= (int)FormSetting.OrderPipeDetailsForm,
+                            formGroupKey= data.formGroupKey,
+                            reference_formId= ((int)FormSetting.OrderPipeDetailsForm).ToString(),
+                            reference_form_recId= Convert.ToInt32(x["Id"])
+                        }).ToList();
+
+                        OneToManyFormReferrenceDTO oneToMany = new OneToManyFormReferrenceDTO()
+                        {
+                            isOneToManyFormType = false,
+                            isOneToManyType = true,
+                            action = 1,
+                            formId = (int)FormSetting.OrderPipeDetailsForm,
+                            created_by = (int)FormSetting.CreateBy,
+                            updated_by = (int)FormSetting.CreateBy,
+                            formGroupKey = data.formGroupKey,
+                            MasterformId = (int)FormSetting.OrderDetailsForm,
+                            OneToManyFormReferrenceList = OneToManyFormReferrenceList
+                        };
+                        var result2= await formAPIRepository.ManageOneToManyReferrence(oneToMany);
+                    }
+
                     return new AddUpdateDelete() { Status = true, Message = formResult.Message };
                 }
                 else

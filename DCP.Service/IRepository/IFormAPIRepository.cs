@@ -26,5 +26,6 @@ namespace DCP.Service.IRepository
         Task<formDataHeadersList> getReferralFormFieldsAndData(Form_DataTable data);
         Task<AddUpdateDelete<IEnumerable<OneToManyFormReferrenceDTO>>> ManageOneToManyReferrence(OneToManyFormReferrenceDTO data);
         Task<AddUpdateDelete<GenerateDynamicFormData>> BulkGeneratedFormData(Form_DataTable data);
+        Task<IEnumerable<Form_Data_OnetomanyTempDTO>> ManageTabOneToMany(Form_Data_OnetomanyTempDTO data);
     }
 }

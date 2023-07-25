@@ -4433,11 +4433,12 @@
                 param.Id = $scope.rowId;
             mainService.getReferralFormFieldsAndData("getReferralFormFieldsAndData", param)
                 .then(function (response) {
-
+                    
                     $scope.allReferrenceData = response.data;
                     $scope.formDataTabulatorTempWithoutGroupBy = $scope.allReferrenceData.formDataListNew;
 
                     var finalArray = [];
+
                     bindTabulatorColumnsHeader($scope.allReferrenceData.formDataHeaders, param.tabularId, param.formId, param.fieldName);
 
 
@@ -5394,6 +5395,9 @@
 
                 }
             });
+
+
+            finalArray= OnetoManyTabulatorHeader($scope.currentFormId, finalArray);
 
             //});
 

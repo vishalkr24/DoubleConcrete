@@ -450,7 +450,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
         //
         if (isEdit) {
-            let addRecordEle = $('#btnAddRecord_tabulator_tabulator_1687260747150');
+            let addRecordEle = $('#btnAddRecord_tabulator_PipeDetails_Tabulator');
             addRecordEle.attr("data-bs-toggle", "modal");
             addRecordEle.attr("data-bs-target", "#tbltemplateModal");
             addRecordEle.attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom(208502,'Contact_Template_Items')");
@@ -812,3 +812,21 @@ var ReferenceDropDown = {
     }
 
 };
+
+
+function OnetoManyTabulatorHeader(formid,columns) {
+
+
+    if (formid == 208506) {
+        if (columns.find(x => x.field == "Quantity")) {
+
+            var index = columns.findIndex(x => x.field == "Quantity");
+            var col = columns[index];
+            col.editor = "number";
+            columns[index] = col;
+        }
+        columns = columns.filter(x => x.field != 'editRow');
+    }
+    return columns;
+
+}
