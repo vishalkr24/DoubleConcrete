@@ -15,18 +15,14 @@
             <div style="padding:20px;">
 
                 <div class="remark" ng-repeat="remark in remarksList">
-                    <div class="col-sm-12" style=" padding: 7px; margin: 2px; border-bottom: 2px solid #c9bebe; width: 34%;">
-                        <div class="col">
-                            <div class="">
+                    <div class="" style=" padding: 7px; margin: 2px; border-bottom: 2px solid #c9bebe;">                        
                                 
                                 <small>{{remark.Created_User_Id}} {{remark.created_at}}</small>
-                                <address class="m-t-5 m-b-5">
-                                    <strong class="text-inverse">{{remark.Ticket_Remarks}}</strong><br>
+                                <div class="m-t-5 m-b-5">                                    
+                                    <p class="" style="font-weight:700;">{{remark.Ticket_Remarks}}</p><br>
                                     <a href="{{remark.Remarks_File}}" download target="_blank" style="border:1px solid lightgrey; padding:2px 4px; border-radius:3px;"><i class="bi bi-file-earmark-arrow-down" style="font-size: 16px;"></i> {{remark.Remarks_File_Type}} file</a>
-
-                                </address>
-                            </div>
-                        </div>
+                                        
+                                </div>                        
                     </div>
                 </div>
 

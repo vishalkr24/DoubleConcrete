@@ -1245,8 +1245,8 @@
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
 
-            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
-
+            newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
+            //Index#/ClientEndorse/208530?Id=14
             newWindow.focus();
             var timer = setInterval(function () {
                 if (newWindow.closed) {
@@ -1278,9 +1278,7 @@
         }
 
         $scope.openClientEndorseForm = function () {
-
-            $scope.ClientEndorse(208530, false, null, "Client endorse");
-
+            $scope.ClientEndorse(208530, false, null, "Client endorse","&Id="+ $stateParams.Id);
         }   
 
 
