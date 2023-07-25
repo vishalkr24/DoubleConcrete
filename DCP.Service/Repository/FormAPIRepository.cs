@@ -664,5 +664,36 @@ namespace DCP.Service.Repository
                 return null;
             }
         }
+
+
+
+        public async Task<IEnumerable<Form_Data_OnetomanyTempDTO>> ManageTabOneToMany(Form_Data_OnetomanyTempDTO data)
+        {
+            try
+            {
+                var request = new RestRequest("api/FormAPI/ManageTabOneToMany", Method.Post) { RequestFormat = DataFormat.Json };
+                request.AddBody(data);
+                request.AddHeader("content-type", "application/json");
+                var response = await _client.ExecuteAsync(request);
+                if (response.Content != null)
+                {
+                    var result = JsonConvert.DeserializeObject<IEnumerable<Form_Data_OnetomanyTempDTO>>(response.Content);
+                    if (result != null)
+                    {
+                        return result;
+                    }
+                }
+                else
+                {
+                    return new List<Form_Data_OnetomanyTempDTO>();
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                return new List<Form_Data_OnetomanyTempDTO>();
+            }
+        }
+
     }
 }

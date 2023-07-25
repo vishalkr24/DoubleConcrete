@@ -54,6 +54,12 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> ManageTabOneToMany(Form_Data_OnetomanyTempDTO data)
+        {
+            return Json(await formAPIRepository.ManageTabOneToMany(data));
+        }
+
+        [HttpPost]
         public async Task<ActionResult> ManageFormMultitab(FormTable data)
         {
             return Json((await formAPIRepository.ManageForm(data)).Data);

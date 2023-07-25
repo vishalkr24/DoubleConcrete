@@ -13,7 +13,10 @@ namespace DCP.Utility.Common
         ContractForm= 208491,
         ContractTemplatesItemsForm= 208502,
         ItemsTemplateForm= 208501,
-        PageAccessibilityMaster = 208522
+        PageAccessibilityMaster = 208522,
+        OrderPipeDetailsForm= 208507,
+        OrderDetailsForm= 208506,
+        CreateBy= 30314
     }
 
     public enum FormAction

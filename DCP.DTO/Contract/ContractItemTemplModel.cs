@@ -14,5 +14,13 @@ namespace DCP.DTO.Contract
     public class AddItemMasterTotemplateModel {
         public string RequestData { get; set; }
         public int TemplateId { get; set; }
+        
+    }
+
+    public class AddPipeDetailsModel
+    {
+        public string RequestData { get; set; }
+        public int Order_Details_Id { get; set; }
+        public string formGroupKey { get; set; }
     }
 }
