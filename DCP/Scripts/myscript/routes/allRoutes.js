@@ -1991,7 +1991,8 @@
                 }
             })
             .state('ViewClientEndorse', {
-                url: '/ClientEndorse/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                //url: '/ClientEndorse/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                url: '/ClientEndorse/:formId?popup&Id&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
                     'content': {
@@ -2138,6 +2139,9 @@
 
 
             ////DeliveryDriver
+
+
+
 
             .state('DeliveryDriverDasboard', {
                 url: '/DeliveryDriverDasboard',
