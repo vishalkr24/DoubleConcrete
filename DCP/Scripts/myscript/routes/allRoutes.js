@@ -2235,6 +2235,21 @@
                     parent: 'home'
                 }
             })
+            .state('dcpcalendar', {
+                url: '/dcp/calendar',
+                onEnter: function ($window) { $window.document.title = "calendar"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/calendar/index.html?token=' + uuid,
+                        controller: 'dcpCalendarController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
 
 
 

@@ -179,6 +179,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         });
 
 
+        $('#button_SiteContactPerson').attr("type", "button");
+
+        $('#button_SiteContactPerson').attr("onclick", "angular.element(this).scope().OpenSiteContactPersons()");
+
+        $('#button_SiteContactPerson').attr("data-bs-toggle", "modal").attr("data-bs-target", "#tblSiteContactPerson");
     }
 
 
@@ -198,28 +203,28 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
         //Basic info
         $($('ul#pills-tab1 li')[0]).find("a").html("Basic info");
-        var element = $('ul#pills-tab1 li')[1];
+        var element = $('ul#pills-tab1 li')[2];
         let new_element = element.cloneNode(true);
         let new_element2 = element.cloneNode(true);
-        $(new_element).find("a").attr("id", "pills-home-tab-1-3");
-        $(new_element).find("a").attr("data-bs-target", "#pills-home-1-3");
+        $(new_element).find("a").attr("id", "pills-home-tab-1-4");
+        $(new_element).find("a").attr("data-bs-target", "#pills-home-1-4");
         $(new_element).find("a").html("Terms&Condition");
         $('ul#pills-tab1').append(new_element);
 
 
-        $(new_element2).find("a").attr("id", "pills-home-tab-1-4");
-        $(new_element2).find("a").attr("data-bs-target", "#pills-home-1-4");
+        $(new_element2).find("a").attr("id", "pills-home-tab-1-5");
+        $(new_element2).find("a").attr("data-bs-target", "#pills-home-1-5");
         $(new_element2).find("a").html("Materials");
         $('ul#pills-tab1').append(new_element2);
 
 
         const newTabContent = document.createElement("div");
         newTabContent.classList.add("tab-pane", "fade");
-        newTabContent.id = "pills-home-1-3";
+        newTabContent.id = "pills-home-1-4";
 
         const newTabContent2 = document.createElement("div");
         newTabContent2.classList.add("tab-pane", "fade");
-        newTabContent2.id = "pills-home-1-4";
+        newTabContent2.id = "pills-home-1-5";
 
 
         var clone_term_el = $(term_el).clone();
@@ -319,6 +324,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         $('#Pump_number').empty();
         $('#Pump_number').append('<option value="">Pump number</option>');
 
+        $('#Operator_Name').empty();
+        $('#Operator_Name').append('<option value="">Prefer Operator</option>');
+
 
 
         //pump category change 
@@ -349,7 +357,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                             var item = $('#Pump_category').data('reference');
 
                             $('#Pump_number').val(item);
-
+                            $('#Pump_number').change();
                         }
                     },
                     error: function (err) {
@@ -390,26 +398,41 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
         });
 
+        
+        $('#Pump_number').change(function () {
+            var id = $(this).val();
+            if (id && id != '' && id != '0') {
+                // get all operators
+                $.ajax({
+                    type: "POST",
+                    url: BASE_URL + "Admin/GetMachinePreperOperatorList?machineId="+id,
+                    contentType: "application/json",
+                    datatype: "json",
+                    success: function (response) {
+                        var result = response.Data;
+                        //SalesPersonList = result;
+                        $('#Operator_Name').empty();
+                        $('#Operator_Name').append('<option value="">Select Operator</option>');
+                        result.forEach(x => {
+                            $('#Operator_Name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+                        });
 
-        // get all operators
-        $.ajax({
-            type: "POST",
-            url: BASE_URL + "Admin/GetAllOperators",
-            contentType: "application/json",
-            datatype: "json",
-            success: function (response) {
-                var result = response.Data;
-                //SalesPersonList = result;
-                $('#Operator_Name').empty();
-                $('#Operator_Name').append('<option value="">Select Operator</option>');
-                result.forEach(x => {
-                    $('#Operator_Name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+
+                        if (isEdit) {
+                            var item = $('#Pump_category').data('reference-2');
+                            $('#Operator_Name').val(item);
+                        }
+
+
+                    },
+                    error: function (err) {
+                        console.log('Bind operator dropdown error');
+                    }
                 });
-            },
-            error: function (err) {
-                console.log('Bind operator dropdown error');
             }
-        });
+
+        })
+        
 
 
         // bind part time users
@@ -457,7 +480,29 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         }
 
 
+
+       
+
+
+
     }
+
+
+    if (formid == 208494) {
+        if (!isEdit) {
+            ReferenceDropDown.OperatorsUsers().then(function (response) {
+                var result = response.Data;
+                $('#Prefer_Operator').empty();
+                $('#Prefer_Operator').append('<option value="">Select Operator</option>');
+                result?.forEach(x => {
+                    $('#Prefer_Operator').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+                });
+                $('#Prefer_Operator').selectpicker({});
+            });
+        }
+    }
+
+
 
     if (formid == 208500) {
         $('.border-Contract_Id').hide();
@@ -473,8 +518,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
     if (formid == 208493) {
         $('#Customer_No').attr("readonly", true);
         $('#Customer_No').attr("disabled", true);
-
-
     }
 
 
@@ -566,7 +609,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
     }
 }
 
-var childForms = [208525];
+var childForms = [208525, 208535];
 
 function togglSpecialityeRoleBased(element, currentRole = null) {
 
@@ -676,10 +719,9 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
 }
 
 function AfterSubmitSuccess(formid, isEdit, response, $state) {
-
-    if (ticketOtherformlist.find(x => x == formid)) {
-        window.location.reload();
-    }
+    //if (ticketOtherformlist.find(x => x == formid)) {
+    //    window.location.reload();
+    //}
 
     var formids = [208491, 208501, 208495, 208506, 208508];
 
@@ -715,7 +757,9 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
 
 function groupbyTabulator(formid, tabulatorId) {
     if (formid == "208491") {
-        window["tabulators"][tabulatorId].setGroupBy("Work_Item_Group");
+        if (tabulatorId =="formGeneratorTabulatorTabulator_Contract_Quotation") {
+            window["tabulators"][tabulatorId].setGroupBy("Work_Item_Group");
+        }
     }
 
 }
@@ -725,12 +769,16 @@ function GetChildFormParams(formid, id) {
     if (formid == 208493) {
         return "&cname=Client_Id&value=" + id;
     }
+
+    if (formid == 208491) {
+        return "&cname=Contract_Id&value=" + id;
+    }
+
     return undefined;
 }
 
 function EditDataModify(formid, tempEditData, isEdit) {
     if (formid == 208491) {
-        debugger;
         var pass_opt = $('input[name="Password_Option"]:checked').val();
         if (pass_opt.toLowerCase() == 'yes') {
             $('#Text_password').removeAttr("disabled");
@@ -743,8 +791,10 @@ function EditDataModify(formid, tempEditData, isEdit) {
     if (formid == 208506) {
         $('#Pump_category').trigger("change");
         var Pump_number = tempEditData['Pump_number'];
+        var Operator_Name = tempEditData['Operator_Name'];
         var Part_time_pipe_fixer_name = tempEditData['Part_time_pipe_fixer_name'];
         $('#Pump_category').attr('data-reference', Pump_number);
+        $('#Pump_category').attr('data-reference-2', Operator_Name);
 
 
 
@@ -784,6 +834,45 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
         });
     }
+
+    if (formid == 208494) {
+        var Prefer_Operator = tempEditData['Prefer_Operator'];
+        ReferenceDropDown.PartTimeUsers().then(function (response) {
+            var result = response.Data;
+            $('#Prefer_Operator').empty();
+            $('#Prefer_Operator').append('<option value="">Select Operator</option>');
+            result?.forEach(x => {
+                $('#Prefer_Operator').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+            });
+            $('#Prefer_Operator').selectpicker({});
+
+            if (Array.isArray(Prefer_Operator)) {
+
+                $('#Prefer_Operator').val(item2);
+
+                $('#Prefer_Operator').selectpicker('refresh');
+
+            } else if (Prefer_Operator && Prefer_Operator.split(',').length > 0) {
+
+                var item2 = [];
+                Prefer_Operator.split(',').forEach(x => item2.push(x));
+
+                $('#Prefer_Operator').val(item2);
+
+                $('#Prefer_Operator').selectpicker('refresh');
+            } else {
+                if (isNumeric(Prefer_Operator)) {
+
+                    var item2 = [Prefer_Operator];
+                    $('#Prefer_Operator').val(item2);
+
+                    $('#Prefer_Operator').selectpicker('refresh');
+                }
+            }
+
+
+        });
+    }
 }
 
 function isNumeric(str) {
@@ -801,6 +890,20 @@ var ReferenceDropDown = {
             $.ajax({
                 type: "POST",
                 url: BASE_URL + "Admin/GetAllPartTimeUsers",
+                contentType: "application/json",
+                datatype: "json",
+                success: function (data) {
+                    resolve(data);
+                }
+            });
+        });
+
+    },
+    OperatorsUsers: function () {
+        return new Promise(function (resolve, reject) {
+            $.ajax({
+                type: "POST",
+                url: BASE_URL + "Admin/GetAllOperators",
                 contentType: "application/json",
                 datatype: "json",
                 success: function (data) {
