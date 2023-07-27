@@ -287,7 +287,6 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
-    <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="App_Start\UnityConfig.cs" />
     <Compile Include="App_Start\UnityMvcActivator.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
@@ -339,6 +338,7 @@
     <Content Include="Content\NestedListUI\js\ui-nested-lists.js" />
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
     <Content Include="fg-newAssets\Loader.png" />
+    <Content Include="Scripts\myscript\controller\dcpCalendarController.js" />
     <Content Include="Scripts\myscript\modification.js" />
     <Content Include="Templates\admin\permissions.html" />
     <Content Include="pwa\css\mediaquery.css" />
@@ -3101,6 +3101,10 @@
     <Content Include="Templates\admin\schedule.html" />
     <Content Include="Templates\admin\transaction.html" />
     <Content Include="Templates\breadcrumbs.html" />
+    <Content Include="Templates\calendar\index.html" />
+    <Content Include="Templates\calendar\machineview.html" />
+    <Content Include="Templates\calendar\siteview.html" />
+    <Content Include="Templates\calendar\staffview.html" />
     <Content Include="Templates\contract\contract_entry.html" />
     <Content Include="Templates\contract\itemsList.html" />
     <Content Include="Templates\contract\itemtemplates_entry.html" />
@@ -3134,6 +3138,7 @@
     <Content Include="Templates\Operator\ViewTicket.html" />
     <Content Include="Templates\TicketTemplate\OrderDetails.html" />
     <Content Include="Templates\TicketTemplate\pipe_details.html" />
+    <Content Include="Templates\TicketTemplate\SiteContactPerson.html" />
     <Content Include="Templates\TicketTemplate\TicketRecords.html" />
     <Content Include="Templates\TicketTemplate\TicketEntry.html" />
     <Content Include="Templates\formgenerator\MultitabformEntryPage.html" />
