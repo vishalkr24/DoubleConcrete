@@ -68,5 +68,16 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetEndorseFormDetails(int id)
+        {
+
+            var result = await OperatorService.GetEndorseFormDetails(id);
+            return Json(result);
+        }
+
+
     }
 }
