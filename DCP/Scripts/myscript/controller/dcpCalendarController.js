@@ -169,7 +169,7 @@
         $scope.getStaffResource = function () {
 
             $rootScope.$emit("ShowLoading");
-            adminService.postAsync("Admin/GetCalendarStaffList", {}).then(function (response) {
+            adminService.postAsync("Admin/GetStaffCalendarResourceList", {}).then(function (response) {
 
                 $rootScope.$emit("HideLoading");
                 $scope.AllStaff = [];

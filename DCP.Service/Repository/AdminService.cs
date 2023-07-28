@@ -903,66 +903,6 @@ namespace DCP.Service.Repository
             }
         }
 
-
-
-        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarTicketDetails(CalendarTicketRequestModal data)
-        {
-
-            try
-            {
-                string sqlString = $@"
-                                    select ticket.*,t_order.Trailer_driver TD_Id,t_order.Operator_Name OP_Id,t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
-                                    operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
-                                    trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
-                                    p_type.Pump_Type,machine_master.Pump_Number,
-                                    STUFF(
-                                        (
-                                            SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
-                                            FROM  UsersMaster_1938 u 
-	                                		join District_Master_1966 d on u.Address_District=d.Id
-                                            WHERE ',' + t_order.Part_time_pipe_fixer_name + ',' LIKE '%,' + CAST(u.Id AS VARCHAR) + ',%'
-                                            FOR XML PATH('')
-                                        ), 1, 2, '') AS part_time_users
-                                    from Ticket_Master_1926 ticket
-                                    join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
-                                    left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
-                                    left join District_Master_1966 operator_dist on operator.Address_District=operator_dist.Id
-                                    left join UsersMaster_1938 trailer_d on t_order.Trailer_driver=trailer_d.Id
-                                    left join District_Master_1966 trailer_d_dist on trailer_d.Address_District=trailer_d_dist.Id
-                                    left join Pump_type_1927 p_type on t_order.Pump_category=p_type.Id
-                                    left join Machine_master_1925 machine_master on t_order.Pump_number=machine_master.Id
-                                    where CONVERT(VARCHAR,  ticket.[Start_Date], 23)='{data.startDate}'";
-                var result = await sqlFunction.ExecuteSqlQuery(sqlString);
-
-
-                if (result.Count() > 0)
-                {
-
-                    result.ForEach(x =>
-                    {
-
-                        if (!string.IsNullOrEmpty(x["part_time_users"]?.ToString()))
-                        {
-
-                            string part_time_users = x["part_time_users"].ToString();
-
-                            var part_time_users_list = part_time_users.Split(',');
-                            x.Add("part_time_users_list", part_time_users_list);
-                        }
-                        else
-                        {
-                            x.Add("part_time_users_list", new List<object>());
-                        }
-                    });
-                }
-                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
-            }
-            catch (Exception ex)
-            {
-                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
-            }
-        }
-
         #endregion
     }
 }
