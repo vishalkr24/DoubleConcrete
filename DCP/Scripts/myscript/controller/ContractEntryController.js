@@ -1245,7 +1245,9 @@
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
 
-            newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            location.href = baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params;
+           // newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
             //Index#/ClientEndorse/208530?Id=14
             newWindow.focus();
             var timer = setInterval(function () {
@@ -1306,6 +1308,7 @@
         }
 
     });
+
 
     FormGeneratorApp.controller('GetTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");

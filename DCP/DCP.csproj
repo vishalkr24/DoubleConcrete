@@ -3114,7 +3114,9 @@
     <Content Include="Templates\DeliveryDriver\UpdateProfile.html" />
     <Content Include="Templates\DeliveryDriver\ViewTicket.html" />
     <Content Include="Templates\DeliveryDriver\WorkHistory.html" />
-    <Content Include="Templates\Operator\ClientEndorse.html" />
+    <Content Include="Templates\Operator\ClientEndorseTemplate.html" />
+    <Content Include="Templates\Operator\ClientEndorseQR.html" />
+    <Content Include="Templates\Operator\formEntryPage.html" />
     <Content Include="Templates\PartTimeuser\dashboard.html" />
     <Content Include="Templates\PartTimeuser\UpdateProfile.html" />
     <Content Include="Templates\PartTimeuser\ViewTicket.html" />

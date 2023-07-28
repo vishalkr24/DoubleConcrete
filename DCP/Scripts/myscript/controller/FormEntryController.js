@@ -1,7 +1,7 @@
 ﻿(function () {
     'use strict';
     FormGeneratorApp.controller('FormEntryController', function ($scope, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
-
+  
         function showFooter(type) {
             if (!DataService.isEmpty(type.column_calculation))
                 return type.column_calculation;

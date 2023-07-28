@@ -17,5 +17,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> ClaimTicket(int Id);
 
         Task<AddUpdateDelete> ClaimTicketParttime(int Id);
+
+        Task<IDictionary<string, object>> GetEndorseFormDetails(int id);
     }
 }

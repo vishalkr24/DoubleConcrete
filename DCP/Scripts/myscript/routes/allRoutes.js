@@ -1991,12 +1991,12 @@
                 }
             })
             .state('ViewClientEndorse', {
-                //url: '/ClientEndorse/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
                 url: '/ClientEndorse/:formId?popup&Id&check&cname&value',
-                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/Operator/ClientEndorse.html?token=' + uuid,
+                        templateUrl: 'Templates/Operator/ClientEndorseTemplate.html?token=' + uuid,
+                       
                         controller: 'FormEntryController'
                     }
                 },
@@ -2005,6 +2005,26 @@
                     parent: 'home'
                 }
             })
+            .state('ClientEndorseQRCode', {
+                url: '/ClientEndorseQRCode/:formId?popup&Id&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Client Endorse QR"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/ClientEndorseQR.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
+
+            
+
+
+
             .state('OperatorWorkHistory', {
                 url: '/form/OperatorWorkHistory/:formId?check',
                 onEnter: function ($window) { $window.document.title = "Records"; },

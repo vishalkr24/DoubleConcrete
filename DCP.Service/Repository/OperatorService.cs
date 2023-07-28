@@ -64,7 +64,7 @@ namespace DCP.Service.Repository
             {
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
                                         Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
-                                        Cont.Site_Name  
+                                        Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time  
                                         from Ticket_Master_1926 Ticket
                                              inner join Contract_1922 Cont on 
 	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
@@ -129,6 +129,18 @@ namespace DCP.Service.Repository
 
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
+        }
+
+
+
+        public async Task<IDictionary<string, object>> GetEndorseFormDetails(int id)
+        {
+            string sqlString = $@"select *from Client_Endorse_1965 where Id=1";
+
+            var ClientEndorse = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            return new { ClientEndorse }.ToDictionary();
         }
 
 
