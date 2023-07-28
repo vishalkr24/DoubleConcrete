@@ -20,18 +20,20 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
 using System.Web.UI.WebControls;
 using System.Web.Helpers;
 using Newtonsoft.Json.Linq;
+using Pathoschild.Http.Client.Internal;
 
 namespace DCP.Service.Repository
 {
     public class FormAPIRepository : IFormAPIRepository
     {
-
+        private readonly ISqlFunction sqlFunction;
         private readonly RestClient _client;
         private readonly string _url = ConfigurationManager.AppSettings["webapibaseurl"];
 
-        public FormAPIRepository()
+        public FormAPIRepository(ISqlFunction sqlFunction)
         {
             _client = new RestClient(_url);
+            this.sqlFunction = sqlFunction;
 
         }
 
@@ -127,7 +129,59 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete<GenerateDynamicFormData>() { Status = false, Message = ex.Message };
             }
         }
-        
+
+
+        public async Task<AddUpdateDelete<GenerateDynamicFormData>> ClientEndorseFormData(Form_DataTable data)
+        {
+            try
+            {
+                  var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
+
+
+                string sqlQuery = $@"select Text_password from Contract_1922 where Id=28";
+
+                var resultg = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                foreach (var item in formFieldsDataFrom)
+                    {
+                        var name = item.name;
+                        if (name == "Client_password" && item.value == "")
+                        {
+                            return new AddUpdateDelete<GenerateDynamicFormData>() { Status = false, Message = "Client Password was not correct !" };
+                        }
+                    }
+
+                  
+                    var request = new RestRequest("api/FormAPI/GeneratedFormData", Method.Post) { RequestFormat = DataFormat.Json };
+                    request.AddBody(data);
+                    request.AddHeader("content-type", "application/json");
+                    var response = await _client.ExecuteAsync(request);
+                    if (response.Content != null)
+                    {
+                        var result = JsonConvert.DeserializeObject<GenerateDynamicFormData>(response.Content);
+                        if (result != null)
+                        {
+                            return new AddUpdateDelete<GenerateDynamicFormData>() { Status = true, Message = AppMessage.Success, Data = result };
+                        }
+                        else
+                        {
+                            return new AddUpdateDelete<GenerateDynamicFormData>() { Status = false, Message = AppMessage.NotFound };
+                        }
+                    }
+                    else
+                    {
+                        return new AddUpdateDelete<GenerateDynamicFormData>() { Status = false, Message = response.ErrorMessage };
+                    }
+                
+                
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<GenerateDynamicFormData>() { Status = false, Message = ex.Message };
+            }
+        }
+
         public async Task<AddUpdateDelete<GenerateDynamicFormData>> BulkGeneratedFormData(Form_DataTable data)
         {
             try

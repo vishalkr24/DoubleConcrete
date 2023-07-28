@@ -71,6 +71,24 @@ namespace DCP.Controllers
 
 
         [HttpPost]
+        public async Task<ActionResult> OperationStart(int id)
+        {
+
+            var result = await OperatorService.OperationStrat(id);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> OperationFnish(int id)
+        {
+            var result = await OperatorService.OperationFnish(id);
+            return Json(result);
+        }
+
+        
+
+
+        [HttpPost]
         public async Task<ActionResult> GetEndorseFormDetails(int id)
         {
 

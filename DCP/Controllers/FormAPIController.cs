@@ -215,6 +215,31 @@ namespace DCP.Controllers
 
 
         [HttpPost]
+        public async Task<ActionResult> ClientEndorse(Form_DataTable data)
+        {
+            if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
+            {
+                if (data.action == (int)FormAction.Save)
+                {
+                    data.formGroupKey = Guid.NewGuid().ToString();
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    var result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
+                    
+                }
+                if (data.action == (int)FormAction.Update)
+                {
+
+
+                    var result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
+                    return Json(result);
+                }
+            }
+            return Json(null);
+        }
+
+
+        [HttpPost]
         public async Task<ActionResult> UserFormEntry(Form_DataTable data)
         {
             if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))

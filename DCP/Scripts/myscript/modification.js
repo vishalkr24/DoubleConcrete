@@ -713,7 +713,9 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
         return "ClientFormEntry";
     }
 
-
+    if (formid == 208530) {
+        return "ClientEndorse";
+    }
 
     return "GeneratedFormData";
 }

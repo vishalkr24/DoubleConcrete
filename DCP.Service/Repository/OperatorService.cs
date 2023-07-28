@@ -110,6 +110,43 @@ namespace DCP.Service.Repository
         }
 
 
+
+        public async Task<AddUpdateDelete> OperationStrat(int Id)
+        {
+            try
+            {
+                string time = DateTime.Now.ToString("HH:mm");
+                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_Start_Time='{time}' where Id={Id}";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> OperationFnish(int Id)
+        {
+            try
+            {
+                string time = DateTime.Now.ToString("HH:mm");
+                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}' where Id={Id}";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
         public async Task<AddUpdateDelete> ClaimTicketParttime(int Id)
         {
             try
