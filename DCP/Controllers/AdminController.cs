@@ -189,5 +189,14 @@ namespace DCP.Controllers
         }
 
 
+        [HttpPost]
+        public async Task<ActionResult> GetStaffCalendarResourceList()
+        {
+            var users = await authService.GetAllUser(FormRole.Operator, FormRole.Part_time,FormRole.Trailer_driver);
+            return Json(new AddUpdateDelete() { Status = true, Data = users });
+        }
+
+
+
     }
 }

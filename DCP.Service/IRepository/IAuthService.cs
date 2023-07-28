@@ -14,5 +14,6 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<IDictionary<string, object>>> GetUser(string email, string password, bool isToken=false);
 
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllUser(FormRole formRole);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllUser(params FormRole[] formRoles);
     }
 }
