@@ -27,5 +27,6 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<IEnumerable<OneToManyFormReferrenceDTO>>> ManageOneToManyReferrence(OneToManyFormReferrenceDTO data);
         Task<AddUpdateDelete<GenerateDynamicFormData>> BulkGeneratedFormData(Form_DataTable data);
         Task<IEnumerable<Form_Data_OnetomanyTempDTO>> ManageTabOneToMany(Form_Data_OnetomanyTempDTO data);
+        Task<AddUpdateDelete<GenerateDynamicFormData>> ClientEndorseFormData(Form_DataTable data);
     }
 }

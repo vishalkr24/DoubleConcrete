@@ -1351,6 +1351,34 @@
             });
         };
 
+
+        $scope.OperationStart = function () {
+            adminService.postAsync('Operator/OperationStart/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+                    location.reload();
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.OperationFnish = function () {
+            adminService.postAsync('Operator/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+                    location.reload();
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+        
+
+
     });
 
     FormGeneratorApp.controller('PermissionsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {

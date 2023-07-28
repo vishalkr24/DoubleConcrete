@@ -387,11 +387,93 @@
 
 
                                         <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
+                                            <div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
+                                                <div class="row">
+                                                    <div class="row align-items-center g-3">
+                                                        <div class="col-12 col-lg-6">
+                                                        </div>
+                                                        <div class="col-12 col-lg-6 text-md-end">
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStart()">Start</button>
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationFnish()">Finish</button>                                                            
+                                                            <button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Operator name</strong>
+                                                                <br>RR
+                                                            </address>
+                                                        </div>                                                        
+                                                    </div>
 
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Operator Phone</strong>
+                                                                <br>754434
+                                                            </address>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Time start</strong>
+                                                                <br>{{TicketDetails.Start_Time}}
+                                                            </address>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Time end</strong>
+                                                                <br>{{TicketDetails.End_Time}}
+                                                            </address>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Operation start</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Operation end</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_start" value="{{TicketDetails.Operation_End_Time}}" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                                 
+                                                            
+                                                            </address>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                            </div>
                                             <iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
-                                            <button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">
-                                                Client endorse
-                                            </button>
+                                            
 
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
@@ -417,6 +499,33 @@
 
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
+                                            
+                                            <div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Time Start</strong>
+                                                                <br>{{TicketDetails.Start_Time}}
+                                                            </address>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Time end</strong>
+                                                                <br>{{TicketDetails.End_Time}}
+                                                            </address>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    
+                                                </div>
+                                            </div>                                                  
                                             
                                             <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
                                         </div>
