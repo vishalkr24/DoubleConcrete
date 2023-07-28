@@ -292,9 +292,10 @@
 
                             <!--{{myForm.$valid}}-->
                             <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
-                            <div ng-bind-html="htmlContentData | to_trustedControl"></div>
-
-                            
+                            <div ng-controller="TicketEntryFormCtr">
+                                <div ng-bind-html="htmlContentData | to_trustedControl"></div>
+                                <div ng-include src="'Templates/TicketTemplate/SiteContactPerson.html?v=5'"></div>
+                            </div>
                         </form>
                     </div>
                     <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="TicketEntryCtrl">

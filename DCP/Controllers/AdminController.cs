@@ -18,6 +18,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
 using DCP.DTO.Contract;
+using DCP.DTO.Calendar;
 
 namespace DCP.Controllers
 {
@@ -92,6 +93,13 @@ namespace DCP.Controllers
             var result = await adminService.GetMachineList(pumpType);
             return Json(result);
         }
+        [HttpPost]
+        public async Task<ActionResult> GetMachinePreperOperatorList(int machineId)
+        {
+
+            var result = await adminService.GetMachinePreperOperatorList(machineId);
+            return Json(result);
+        }
 
         [HttpPost]
         public async Task<ActionResult> GetAllSalesPerson()
@@ -130,6 +138,55 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> GetCalendarTicketDetails(CalendarTicketRequestModal data) {
+            if (ModelState.IsValid) {
+                return Json(await adminService.GetCalendarTicketDetails(data));
+            }
+            return Json(new AddUpdateDelete() { Status=false,Message=AppMessage.InvaidRequest});
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetAllMachineList()
+        {
+            var result = await adminService.GetMachineList();
+            return Json(result);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetCalendarStaffList()
+        {
+            var operatorList = await authService.GetAllUser(FormRole.Operator);
+            var partTimeUsersList = await authService.GetAllUser(FormRole.Part_time);
+            var trailerDriverList = await authService.GetAllUser(FormRole.Trailer_driver);
+
+            List<IDictionary<string,object>> users= new List<IDictionary<string,object>>();
+            if (operatorList.Status) {
+
+                operatorList.Data.ForEach(x => x.Add("Role_Type", FormRole.Operator.ToString()));
+                users.AddRange(operatorList.Data);
+                
+            
+            }
+            if (partTimeUsersList.Status)
+            {
+                partTimeUsersList.Data.ForEach(x => x.Add("Role_Type", FormRole.Part_time.ToString()));
+                users.AddRange(partTimeUsersList.Data);
+                
+            }
+
+            if (trailerDriverList.Status)
+            {
+                trailerDriverList.Data.ForEach(x => x.Add("Role_Type", FormRole.Trailer_driver.ToString()));
+                users.AddRange(trailerDriverList.Data);
+                
+            }
+
+            
+            return Json(new AddUpdateDelete() { Status=true,Data=users});
+        }
 
 
     }

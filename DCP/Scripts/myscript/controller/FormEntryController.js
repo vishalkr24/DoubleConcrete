@@ -4408,7 +4408,7 @@
             //    '<div class="clearfix"></div><div class="col-sm-12"><input type="hidden" name="linked_record_key" value="linked_record_key"> <input type="hidden" name="reference_form" value="' + fieldData.reference_form + '"> <input type="hidden" name="oneToMany-' + fieldData.reference_form + '" value="' + param.formId + '">  <input type="hidden" name="one_to_many_form" value="' + $scope.currentFormId + '">' +
             //    '<div class="table-responsive"><div id=' + tabularId + '></div></div> </div></div>';
         }
-
+        
         $scope.bindOneToManyControl = function (paramTemp, tabularId, name) {
             var param = {};
             param = paramTemp;
@@ -4428,7 +4428,6 @@
             param.parentID = $scope.currentFormId;
             param.fieldName = name;
             param.Id = 0;
-            
             if (!DataService.isEmpty($scope.rowId))
                 param.Id = $scope.rowId;
             mainService.getReferralFormFieldsAndData("getReferralFormFieldsAndData", param)
@@ -4437,14 +4436,24 @@
                     $scope.allReferrenceData = response.data;
                     $scope.formDataTabulatorTempWithoutGroupBy = $scope.allReferrenceData.formDataListNew;
 
+                    if ($scope.allReferrenceData?.formDataListNew?.length > 0) {
+                        $scope.allReferrenceData.formDataListNew.forEach(x => x.tabularId = param.tabularId);
+                    }
+                    window["tabulators" + param.tabularId] = $scope.allReferrenceData.formDataListNew;
+
                     var finalArray = [];
 
                     bindTabulatorColumnsHeader($scope.allReferrenceData.formDataHeaders, param.tabularId, param.formId, param.fieldName);
 
 
                     setTimeout(function () {
-                        if (!DataService.isEmpty(window["tabulators"]))
-                            window["tabulators"][param.tabularId].setData($scope.allReferrenceData.formDataListNew);
+                        if (!DataService.isEmpty(window["tabulators"])) {
+                            //var filldata = [];
+                            //if ($scope.allReferrenceData?.formDataListNew?.length > 0) {
+                            //    filldata=$scope.allReferrenceData.formDataListNew.filter(x => x.tabularId == param.tabularId);
+                            //}
+                            window["tabulators"][param.tabularId].setData(window["tabulators" + param.tabularId]);
+                        }
                         setTabulatorCalc(param.tabularId);
 
                         groupbyTabulator($scope.currentFormId, param.tabularId);
@@ -5306,6 +5315,7 @@
             console.log('cell-editCheckRow')
         }
         function bindTabulatorColumnsHeader(formDetails, tabularId, formId, fieldName) {
+            finalArray = [];
             var fieldNameTemp = angular.copy(fieldName);
             // angular.forEach(formDetails, function (pageData, pageKey) {
             angular.forEach(formDetails, function (item, key) {

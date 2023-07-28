@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DCP.DTO.Contract;
+using DCP.DTO.Calendar;
 
 namespace DCP.Service.IRepository
 {
@@ -32,9 +33,11 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> updateUserStaffId(string Staff_Id, int id);
 
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList(int pumpType);
-
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList();
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketPipeDetailsList(int id);
         Task<AddUpdateDelete> AddOrderPipeDetails(AddPipeDetailsModel data);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachinePreperOperatorList(int machineId);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarTicketDetails(CalendarTicketRequestModal data);
 
     }
 }

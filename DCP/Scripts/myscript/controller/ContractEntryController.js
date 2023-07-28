@@ -1310,8 +1310,6 @@
     });
 
 
-
-
     FormGeneratorApp.controller('GetTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
         adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
@@ -1685,6 +1683,56 @@
                     selectable: true
                 });
         };
+    });
+
+
+    FormGeneratorApp.controller('TicketEntryFormCtr', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+
+        $scope.OpenSiteContactPersons = function () {
+            var contractId = $('#Contract_No').val();
+            if (!(contractId && contractId != '' && contractId != '0')) {
+                alert('Please select Customer');
+                return;
+            }
+
+
+            $scope.BindSiteContactPerson(contractId);
+        };
+
+        $scope.SiteContactPersonList = [];
+
+        $scope.BindSiteContactPerson = function (contractId) {
+            $rootScope.$emit("ShowLoading");
+            var data = { action: 32, formid: 208535, filter: { "field": "Contract_Id", "type": "=", "value": contractId } };
+            $scope.SiteContactPersonList = [];
+            adminService.postAsync('FormAPI/GetFormRecordList', data).then(function (response) {
+                $rootScope.$emit("HideLoading");
+                var result = response.data;
+                if (Array.isArray(result.data)) {
+                    $scope.SiteContactPersonList = result.data;
+                } else {
+                    $scope.SiteContactPersonList = [];
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.AddSiteContactPerson = function (item) {
+            $('#Site_Contact_Person').val(item.Site_Cont_PName);
+            $('#Site_Contact_Phone').val(item.Site_Cont_PPhone);
+            $('#Site_Contact_Email').val(item.Site_Cont_PEmail);
+            $('#Site_Contact_Fax').val(item.Site_Cont_PFax);
+
+            var tblSiteContactPerson = document.getElementById('tblSiteContactPerson');
+            var tblSiteContactPersonModal = bootstrap.Modal.getInstance(tblSiteContactPerson);
+            tblSiteContactPersonModal.hide();
+        }
+
     });
 
 
