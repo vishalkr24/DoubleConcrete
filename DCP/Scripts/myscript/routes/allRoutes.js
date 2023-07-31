@@ -2171,7 +2171,7 @@
                 views: {
                     'content': {
                         templateUrl: 'Templates/DeliveryDriver/dashboard.html?token=' + uuid,
-                        controller: 'OperatorDashboardController'
+                        controller: 'DeliveryDriverDasboardController'
                     }
                 },
                 ncyBreadcrumb: {
@@ -2180,7 +2180,7 @@
                 }
 
             }).state('DeliveryDriverViewTicket', {
-                url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                url: '/Driverticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
                     'content': {
@@ -2209,7 +2209,201 @@
 
                 }
             })
+
+
+            // Gais Station
+            .state('GaisStationDriverDasboard', {
+                url: '/GaisStationDasboard',
+                onEnter: function ($window) { $window.document.title = "Dasboard"; },
+                abstract: false,
+
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/GaisStation/dashboard.html?token=' + uuid,
+                        controller: 'OperatorDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'TrailerDasboard',
+                    parent: ''
+                }
+
+            }).state('GaisStationViewTicket', {
+                url: '/GaisStation/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/GaisStation/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('GaisStationWorkHistory', {
+                url: '/form/GaisStationWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/GaisStation/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
+
+            // trailer
+            .state('TrailerDriverDasboard', {
+                url: '/TraileryDriverDasboard',
+                onEnter: function ($window) { $window.document.title = "Dasboard"; },
+                abstract: false,
+
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TrailerDriver/dashboard.html?token=' + uuid,
+                        controller: 'TrailerDriverDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'TrailerDasboard',
+                    parent: ''
+                }
+
+            }).state('TrailerDriverViewTicket', {
+                url: '/Trailer/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TrailerDriver/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('TrailerDriverWorkHistory', {
+                url: '/form/TrailerWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TrailerDriver/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
             
+
+            // RepairShop
+            .state('RepairShopDasboard', {
+                url: '/RepairShopDasboard',
+                onEnter: function ($window) { $window.document.title = "Dasboard"; },
+                abstract: false,
+
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/RepairShop/dashboard.html?token=' + uuid,
+                        controller: 'OperatorDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'RepairShopDasboard',
+                    parent: ''
+                }
+
+            }).state('RepairShopViewTicket', {
+                url: '/RepairShop/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/RepairShop/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('RepairShopWorkHistory', {
+                url: '/form/RepairShopWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/RepairShop/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
+
+
+            // Customer
+            .state('CustomerDasboard', {
+                url: '/CustomerDasboard',
+                onEnter: function ($window) { $window.document.title = "Dasboard"; },
+                abstract: false,
+
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TrailerDriver/dashboard.html?token=' + uuid,
+                        controller: 'OperatorDashboardController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'CustomerDasboard',
+                    parent: ''
+                }
+
+            }).state('CustomerViewTicket', {
+                url: '/Customer/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Ticket details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TrailerDriver/ViewTicket.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('CustomerWorkHistory', {
+                url: '/form/CustomerWorkHistory/:formId?check',
+                onEnter: function ($window) { $window.document.title = "Records"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TrailerDriver/WorkHistory.html?token=' + uuid,
+                        controller: 'FormRecordsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
 
 
 

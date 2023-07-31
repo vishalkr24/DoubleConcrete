@@ -92,16 +92,16 @@ namespace DCP.Controllers
 
                 if (user["Role_Name"].ToString() == "Delivery driver")
                 {
-                    return Redirect("/#/Home");
+                    return Redirect("/#/DeliveryDriverDasboard");
                 }
                 if (user["Role_Name"].ToString() == "Gas station")
                 {
-                    return Redirect("/#/Home");
+                    return Redirect("/#/GaisStationDasboard");
                 }
 
                 if (user["Role_Name"].ToString() == "Maintenance shop")
                 {
-                    return Redirect("/#/Home");
+                    return Redirect("/#/RepairShopDasboard");
                 }
 
                 if (user["Role_Name"].ToString() == "Operator")
@@ -121,7 +121,7 @@ namespace DCP.Controllers
 
                 if (user["Role_Name"].ToString() == "Trailer driver")
                 {
-                    return Redirect("/#/Home");
+                    return Redirect("/#/TraileryDriverDasboard");
                 }
 
                 else
