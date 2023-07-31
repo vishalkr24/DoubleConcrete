@@ -685,10 +685,11 @@ a {
 /* Page Content */
 
 .page-content {
-    margin-left: 260px;
-    margin-top: 60px;
-    padding: 1.5rem 1.5rem 2.5rem 1.5rem;
-    transition: all .2s;
+	margin-left: 260px;
+	margin-top: 60px;
+	margin-bottom: 60px;
+	padding: 1.5rem 1.5rem 2.5rem 1.5rem;
+	transition: all .2s;
 }
 
 
@@ -1857,7 +1858,22 @@ a {
 
 
   @media screen and (max-width:767px) {
-
+	.page-content {
+		margin-left: 0px;
+		padding: 10px 8px;
+	}
+	div#tabs ul#pills-tab {
+		display: flex;
+		flex-wrap: nowrap;
+		overflow-x: scroll;
+	}
+	div#tabs ul#pills-tab li.nav-item {
+		display: inline-flex !important;
+		min-width: 129px;
+	}
+		div#tabs ul#pills-tab li.nav-item .form-group {
+			padding: 0px 8px !important;
+		}
 	.top-header .navbar .dropdown-menu::after {
 		display: none
 	}
