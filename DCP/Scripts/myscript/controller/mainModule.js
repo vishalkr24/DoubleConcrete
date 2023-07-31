@@ -434,6 +434,40 @@ FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $ht
 });
 
 
+FormGeneratorApp.controller('DeliveryDriverDasboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $("#OperatorDashboard").addClass("mm-active");
+    $rootScope.$emit("ShowLoading");
+    adminService.postAsync('DeliveryDriver/GetOperatorDashboardInfo/', {}).then(function (res) {
+        $scope.dashboardInfo = res.data;
+        $scope.dashboardNotificationCount = res.data.count;
+        console.log($scope.dashboardInfo);
+        console.log($scope.dashboardNotificationCount);
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+});
+
+FormGeneratorApp.controller('TrailerDriverDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $("#OperatorDashboard").addClass("mm-active");
+    $rootScope.$emit("ShowLoading");
+    adminService.postAsync('TrailerDriver/GetOperatorDashboardInfo/', {}).then(function (res) {
+        $scope.dashboardInfo = res.data;
+        $scope.dashboardNotificationCount = res.data.count;
+        console.log($scope.dashboardInfo);
+        console.log($scope.dashboardNotificationCount);
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+});
+
+
+
+
+
 FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
     $rootScope.$emit("ShowLoading");
     adminService.postAsync('SalesPersion/GetSalesPersionDashboardInfo/', {}).then(function (res) {
