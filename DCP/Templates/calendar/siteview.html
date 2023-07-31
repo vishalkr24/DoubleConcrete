@@ -6,6 +6,7 @@
         <table class="table table-bordered" id="tableTicketDetails">
             <thead class="bg-light">
                 <tr>
+                    <th>Ticket no</th>
                     <th>Site name</th>
                     <th>Site location</th>
                     <th>Pump category</th>
@@ -17,16 +18,17 @@
             </thead>
             <tbody>
                 <tr ng-if="TicketDetailsList.length==0">
-                    <td colspan="7" style="text-align:center">No Record</td>
+                    <td colspan="8" style="text-align:center">No Record</td>
                 </tr>
                 <tr ng-repeat="item in TicketDetailsList">
+                    <td> {{item.Ticket_No}}</td>
                     <td> {{item.Site_Name}}</td>
                     <td>{{item.Site_Address}}</td>
                     <td>{{item.Pump_Type}}</td>
-                    <td class="drop-pump-machine"><label class="badge" ng-if="item.Pump_Number_Id && item.Pump_Number_Id!=''" ng-style="{'background-color':lableColor.Pump_Machine}">{{item.Pump_Number}}</label></td>
-                    <td class="drop-operator"><label class="badge" ng-if="item.OP_Id && item.OP_Id!=''" ng-style="{'background-color':lableColor.Operator}">{{item.OP_Name_En}}-{{item.OP_Name_Chi}} ({{item.OP_Dist_Name}})</label></td>
-                    <td class="drop-workres"><label class="badge me-1" ng-repeat="item2 in item.part_time_users_list" ng-style="{'background-color':lableColor.Workers}">{{item2}} </label> </td>
-                    <td class="drop-trailer"><label class="badge" ng-if="item.TD_Id && item.TD_Id!=''" ng-style="{'background-color':lableColor.Trailer}">{{item.TD_Name_En}}-{{item.TD_Name_Chi}} ({{item.TD_Dist_Name}})</label></td>
+                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="pump-machine" class="drop-pump-machine"><label class="badge" ng-if="item.Pump_Number_Id && item.Pump_Number_Id!=''" ng-style="{'background-color':lableColor.Pump_Machine}">{{item.Pump_Number}}</label></td>
+                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="operator" class="drop-operator"><label class="badge" ng-if="item.OP_Id && item.OP_Id!=''" ng-style="{'background-color':lableColor.Operator}">{{item.OP_Name_En}}-{{item.OP_Name_Chi}} ({{item.OP_Dist_Name}})</label></td>
+                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="workres" class="drop-workres"><label class="badge me-1" ng-repeat="item2 in item.part_time_users_list" ng-style="{'background-color':lableColor.Workers}">{{item2}} </label> </td>
+                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="trailer" class="drop-trailer"><label class="badge" ng-if="item.TD_Id && item.TD_Id!=''" ng-style="{'background-color':lableColor.Trailer}">{{item.TD_Name_En}}-{{item.TD_Name_Chi}} ({{item.TD_Dist_Name}})</label></td>
                 </tr>
             </tbody>
         </table>
