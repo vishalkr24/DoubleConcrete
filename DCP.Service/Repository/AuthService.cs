@@ -119,8 +119,9 @@ namespace DCP.Service.Repository
             string sqlString = $@"select distinct u.*,STUFF((SELECT ',' + R.Role_Name FROM RoleMaster_1940 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
                                         FROM dbo.SplitString(u.Role_Id, ',')) FOR XML PATH('') ) ,1,1,'') as Role_Name,d.District_Name  from UsersMaster_1938 u 
                                         left join District_Master_1966 d on u.Address_District=d.Id 
-                                        where 
-										CONCAT(',', CAST(u.Role_Id AS VARCHAR(100)), ',') like '%'+CONCAT(',','{roleIds}', ',')+'%'";
+										WHERE EXISTS (SELECT 1
+                                FROM dbo.SplitString(u.Role_Id, ',') AS roles
+                                WHERE CAST(roles.Item AS INTEGER) IN ({roleIds}))";
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
             return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
         }

@@ -14,6 +14,7 @@ using System.Reflection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using DCP.DTO.Calendar;
+using static Microsoft.IO.RecyclableMemoryStreamManager;
 
 namespace DCP.Service.Repository
 {
@@ -506,7 +507,14 @@ namespace DCP.Service.Repository
                     {
                         if (!excludeColumns.Any(x => x == key))
                         {
-                            temp[key] = template[key];
+                            if (key == "Item_Type" && template.Keys.Any(x=>x== key + "_Id"))
+                            {
+                                temp[key] = template[key+"_Id"];
+                            }
+                            else {
+                                temp[key] = template[key];
+                            }
+                            
                         }
                     }
                     temp.Add("Contract_Id", data.ContractId);
@@ -584,8 +592,16 @@ namespace DCP.Service.Repository
                     temp.Add("Quotation_Temp_Id", data.TemplateId);
                     temp.Add("Item_Number", template["Item_number"]);
                     temp.Add("Item_Description", template["Item_description"]);
+
                     temp.Add("Work_Item_Group", template["Item_type"]);
-                    temp.Add("Item_Type", template["Item_type"]);
+                    if (template.ContainsKey("Item_type_Id"))
+                    {
+                        temp.Add("Item_Type", template["Item_type_Id"]);
+                    }
+                    else {
+                        temp.Add("Item_Type", template["Item_type"]);
+                    }
+                    
                     temp.Add("Item_Day_Rate", template["Item_Day_Rate"]);
                     temp.Add("Item_Month_Rate", template["Item_Month_Rate"]);
                     temp.Add("Item_Unit_Rate", template["Item_Unit_Rate"]);
@@ -824,7 +840,7 @@ namespace DCP.Service.Repository
                                     SELECT TRIM(tuple) AS operator_id
                                     FROM dbo.split_string((SELECT Prefer_Operator FROM Machine_master_1925 WHERE Id = {machineId}), ',')
                                 )
-                                SELECT * ,d.District_Name
+                                SELECT u.* ,d.District_Name
                                 FROM UsersMaster_1938 u
                                 left join District_Master_1966 d on u.Address_District=d.Id 
                                 WHERE u.Id IN (SELECT operator_id FROM MachineOperators);";
@@ -902,6 +918,213 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
             }
         }
+
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerMachineView(CalendarPerMachineRequestModal data)
+        {
+
+            try
+            {
+                string sqlString = $@"
+                                     select distinct ticket.*,ticket.Id id,ticket.[Start_Date] [start],ticket.Site_Name+' <br/>'+ticket.Ticket_No title,t_order.Trailer_driver TD_Id,t_order.Operator_Name OP_Id,t_order.Pump_category Pump_Cat_Id,t_order.Pump_number resourceId, 
+                                    operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
+                                    trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
+                                    p_type.Pump_Type,machine_master.Pump_Number,
+                                    STUFF(
+                                        (
+                                            SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
+                                            FROM  UsersMaster_1938 u 
+	                                		join District_Master_1966 d on u.Address_District=d.Id
+                                            WHERE ',' + t_order.Part_time_pipe_fixer_name + ',' LIKE '%,' + CAST(u.Id AS VARCHAR) + ',%'
+                                            FOR XML PATH('')
+                                        ), 1, 2, '') AS part_time_users
+                                    from Ticket_Master_1926 ticket
+                                    join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
+                                    left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
+                                    left join District_Master_1966 operator_dist on operator.Address_District=operator_dist.Id
+                                    left join UsersMaster_1938 trailer_d on t_order.Trailer_driver=trailer_d.Id
+                                    left join District_Master_1966 trailer_d_dist on trailer_d.Address_District=trailer_d_dist.Id
+                                    left join Pump_type_1927 p_type on t_order.Pump_category=p_type.Id
+                                    left join Machine_master_1925 machine_master on t_order.Pump_number=machine_master.Id
+                                    where CONVERT(VARCHAR,  ticket.[Start_Date], 23)>='{data.startDate}' and
+									CONVERT(VARCHAR,  ticket.[Start_Date], 23)<'{data.endDate}'";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+
+                if (result.Count() > 0)
+                {
+
+                    result.ForEach(x =>
+                    {
+
+                        if (!string.IsNullOrEmpty(x["part_time_users"]?.ToString()))
+                        {
+
+                            string part_time_users = x["part_time_users"].ToString();
+
+                            var part_time_users_list = part_time_users.Split(',');
+                            x.Add("part_time_users_list", part_time_users_list);
+                        }
+                        else
+                        {
+                            x.Add("part_time_users_list", new List<object>());
+                        }
+                    });
+                }
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerStaffView(CalendarPerMachineRequestModal data)
+        {
+
+            try
+            {
+                string sqlString = $@"
+                                     select distinct ticket.*,ticket.Id id,ticket.[Start_Date] [start],ticket.Site_Name+' <br/>'+ticket.Ticket_No title,t_order.Trailer_driver TD_Id,t_order.Operator_Name OP_Id,t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                    operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
+                                    trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
+                                    p_type.Pump_Type,machine_master.Pump_Number,t_order.Part_time_pipe_fixer_name,
+                                    STUFF(
+                                        (
+                                            SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
+                                            FROM  UsersMaster_1938 u 
+	                                		join District_Master_1966 d on u.Address_District=d.Id
+                                            WHERE ',' + t_order.Part_time_pipe_fixer_name + ',' LIKE '%,' + CAST(u.Id AS VARCHAR) + ',%'
+                                            FOR XML PATH('')
+                                        ), 1, 2, '') AS part_time_users
+                                    from Ticket_Master_1926 ticket
+                                    join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
+                                    left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
+                                    left join District_Master_1966 operator_dist on operator.Address_District=operator_dist.Id
+                                    left join UsersMaster_1938 trailer_d on t_order.Trailer_driver=trailer_d.Id
+                                    left join District_Master_1966 trailer_d_dist on trailer_d.Address_District=trailer_d_dist.Id
+                                    left join Pump_type_1927 p_type on t_order.Pump_category=p_type.Id
+                                    left join Machine_master_1925 machine_master on t_order.Pump_number=machine_master.Id
+                                    where CONVERT(VARCHAR,  ticket.[Start_Date], 23)>='{data.startDate}' and
+									CONVERT(VARCHAR,  ticket.[Start_Date], 23)<'{data.endDate}'";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+
+                List<IDictionary<string, object>> events = new List<IDictionary<string, object>>();
+                if (result.Count() > 0)
+                {
+
+                    var trailerDriverList = result.Where(x => x["TD_Id"] != null && !string.IsNullOrEmpty(x["TD_Id"].ToString())).Select(x => new StaffCalendarData { userId= x["TD_Id"].ToString(), EventId = Convert.ToInt32(x["Id"]) }).ToList();
+                    var operatorList = result.Where(x => x["OP_Id"] != null && !string.IsNullOrEmpty(x["OP_Id"].ToString())).Select(x => new StaffCalendarData { userId = x["OP_Id"].ToString(), EventId = Convert.ToInt32(x["Id"]) }).ToList();
+                    var partTimeList=new List<StaffCalendarData>();
+
+                    result.ForEach(x =>
+                    {
+                        if (!string.IsNullOrEmpty(x["part_time_users"]?.ToString()))
+                        {
+                            string part_time_users = x["part_time_users"].ToString();
+                            var part_time_users_list = part_time_users.Split(',');
+                            x.Add("part_time_users_list", part_time_users_list);
+
+                            var Part_time_pipe_fixer_Ids = x["Part_time_pipe_fixer_name"].ToString().Split(',');
+
+                            Part_time_pipe_fixer_Ids.ToList().ForEach(y => partTimeList.Add(new StaffCalendarData { userId = y, EventId = Convert.ToInt32(x["Id"]) }));
+                        }
+                        else
+                        {
+                            x.Add("part_time_users_list", new List<object>());
+                        }
+                    });
+                    var allUsers=new List<StaffCalendarData>();
+                    allUsers.AddRange(partTimeList);
+                    allUsers.AddRange(trailerDriverList);
+                    allUsers.AddRange(operatorList);
+                    allUsers = allUsers.Distinct().ToList();
+
+
+                    allUsers.ForEach(x =>
+                    {
+                        var eventdetails = result.Where(y => y["Id"].ToString() == x.EventId.ToString()).FirstOrDefault();
+                        var e = new { 
+                        title= eventdetails["title"],
+                        resourceId = x.userId,
+                        start= eventdetails["start"]+"T00:00:00",
+                        end= eventdetails["start"] + "T00:00:00",
+                        details= eventdetails
+                        }.ToDictionary();
+
+                        events.Add(e);
+                    });
+
+
+
+
+                }
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = events };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> updateDispatch(CalendarDispatch data) {
+
+
+            string sqlString = $@"select *from Ticket_Master_1926 where Ticket_No='{data.ticket}'";
+
+            var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+            if (result.Count() > 0) {
+
+                var ticketId = result.FirstOrDefault()["Id"];
+
+                if (data.type == "pump-machine") {
+
+                    sqlString = $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}' where Ticket_Id='{ticketId}'";
+
+                    var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                    if (updateResult > 0) {
+                        return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                    }
+                    return new AddUpdateDelete() { Status = false, Message = "not found" };
+                }
+
+                if (data.type == "operator")
+                {
+
+                    sqlString = $@"update Ticket_Order_Details_1941 set Operator_Name='{data.id}' where Ticket_Id='{ticketId}'";
+
+                    var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                    if (updateResult > 0)
+                    {
+                        return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                    }
+                    return new AddUpdateDelete() { Status = false, Message = "not found" };
+                }
+                
+                if (data.type == "trailer")
+                {
+
+                    sqlString = $@"update Ticket_Order_Details_1941 set Trailer_driver='{data.id}' where Ticket_Id='{ticketId}'";
+
+                    var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                    if (updateResult > 0)
+                    {
+                        return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                    }
+                    return new AddUpdateDelete() { Status = false, Message = "not found" };
+                }
+
+
+                return new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest };
+
+            }
+            return new AddUpdateDelete() { Status = false, Message = "Ticket not found" };
+        }
+
 
         #endregion
     }

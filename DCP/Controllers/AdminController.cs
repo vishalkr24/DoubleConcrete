@@ -101,6 +101,16 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+
+        [HttpPost]
+        public async Task<ActionResult> updateDispatch(CalendarDispatch data)
+        {
+
+            var result = await adminService.updateDispatch(data);
+            return Json(result);
+        }
+
+
         [HttpPost]
         public async Task<ActionResult> GetAllSalesPerson()
         {
@@ -144,6 +154,27 @@ namespace DCP.Controllers
                 return Json(await adminService.GetCalendarTicketDetails(data));
             }
             return Json(new AddUpdateDelete() { Status=false,Message=AppMessage.InvaidRequest});
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetCalendarPerMachineView(CalendarPerMachineRequestModal data)
+        {
+            if (ModelState.IsValid)
+            {
+                return Json(await adminService.GetCalendarPerMachineView(data));
+            }
+            return Json(new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest });
+        }
+        
+        
+        [HttpPost]
+        public async Task<ActionResult> GetCalendarPerStaffView(CalendarPerMachineRequestModal data)
+        {
+            if (ModelState.IsValid)
+            {
+                return Json(await adminService.GetCalendarPerStaffView(data));
+            }
+            return Json(new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest });
         }
 
 
@@ -193,7 +224,7 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetStaffCalendarResourceList()
         {
             var users = await authService.GetAllUser(FormRole.Operator, FormRole.Part_time,FormRole.Trailer_driver);
-            return Json(new AddUpdateDelete() { Status = true, Data = users });
+            return Json(new AddUpdateDelete() { Status = true, Data = users.Data });
         }
 
 

@@ -11,6 +11,26 @@ namespace DCP.DTO.Calendar
     {
         [Required]
         public string startDate { get; set; }
+    }
 
+    public class CalendarPerMachineRequestModal
+    {
+        [Required]
+        public string startDate { get; set; }
+        [Required]
+        public string endDate { get; set; }
+
+    }
+    public class StaffCalendarData {
+
+        public string userId { get; set; }
+        public int EventId { get; set; }
+    }
+
+    public class CalendarDispatch
+    {
+        public string type { get; set; }
+        public int id { get; set; }
+        public string ticket { get; set; }
     }
 }

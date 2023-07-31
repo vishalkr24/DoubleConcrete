@@ -24,6 +24,331 @@
 
 </style>
 
+<style>
+    .fc-timeline .fc-body .fc-scroller {
+        height: 500px !important;
+    }
+    /*Agenda & Timeline Source event design*/
+    .fc-event-container .fc-timeline-event .fc-content:nth-of-type(1),
+    .fc-event-container .fc-time-grid-event .fc-content:nth-of-type(1),
+    .fc-event-container .fc-day-grid-event .fc-content:nth-of-type(1) {
+        margin-top: 0px;
+    }
+
+    .fc-event-container .fc-timeline-event .fc-content,
+    .fc-event-container .fc-time-grid-event .fc-content,
+    .fc-event-container .fc-day-grid-event .fc-content {
+        margin-top: 3px;
+        margin-bottom: 0px;
+        padding: 0px 8px;
+    }
+
+        .fc-event-container .fc-timeline-event .fc-content .fc-title,
+        .fc-event-container .fc-time-grid-event .fc-content .fc-title,
+        .fc-event-container .fc-day-grid-event .fc-content .fc-title {
+           /* font-size: 16px;*/
+            font-family: Arial;
+        }
+
+        .fc-event-container .fc-timeline-event .fc-content:nth-last-of-type(1),
+        .fc-event-container .fc-time-grid-event .fc-content:nth-last-of-type(1),
+        .fc-event-container .fc-day-grid-event .fc-content:nth-last-of-type(1) {
+            margin-bottom: 0px;
+        }
+
+    .fc th {
+        text-align: center;
+        font-weight: 400;
+        font-family: 'Montserrat-bold';
+        font-size: 80%;
+    }
+
+    .fc button {
+        font-family: 'Montserrat';
+    }
+
+    .ui-widget .ui-widget, .calendar {
+        font-family: 'Montserrat' !important;
+    }
+
+    #vertical-resource-view .fc-view-container {
+        overflow-x: scroll;
+    }
+
+
+    #vertical-resource-view .fc-view.fc-agendaDay-view.fc-agenda-view {
+        width: 100%;
+    }
+    /* **For 2 day view** */
+    #vertical-resource-view .fc-view.fc-agendaTwoDays-view.fc-agenda-view {
+        width: 500%;
+    }
+
+    #vertical-resource-view .fc-view.fc-agendaThreeDays-view.fc-agenda-view {
+        width: 600%;
+    }
+
+    #vertical-resource-view .fc-view.fc-agendaWeek-view.fc-agenda-view {
+        width: 1500%;
+    }
+    /*end*/
+
+    .lightbox {
+        display: none;
+    }
+
+    .popover {
+        z-index: 99;
+    }
+
+    .ui-state-highlight,
+    .ui-widget-content .ui-state-highlight {
+        border: 1px solid #72c3ec !important;
+        background: #e9f3fc url(images/ui-bg_highlight-soft_25_ffef8f_1x100.png) 50% top repeat-x !important;
+    }
+
+    .fa-sm {
+        font-size: 12px;
+    }
+
+    .titleContainer,
+    .popoverSelect {
+        display: flex;
+        align-items: center;
+    }
+
+    .sidebar ul li a {
+        color: #3e246b !important;
+    }
+
+    .customTitle {
+        background: rgb(255, 255, 255);
+        border-color: #aaa;
+        padding: 2px;
+        border-radius: 5px;
+        z-index: 1;
+    }
+
+    .btn.btn-outline-success {
+        color: #3e246b;
+        border: 1px solid #3e246b;
+        background-color: transparent;
+    }
+
+        .btn.btn-outline-success:hover {
+            background-color: #3e246b !important;
+            color: #fff;
+        }
+
+    .btn-group > .btn-group:not(:first-child) > .btn,
+    .btn-group > .btn:not(:first-child) {
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        margin-right: 0px;
+    }
+
+    .btn-group > .btn-group:not(:last-child) > .btn,
+    .btn-group > .btn:not(:last-child):not(.dropdown-toggle) {
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .fc-listYear-view tr.fc-list-item,
+    .fc-listMonth-view tr.fc-list-item,
+    .fc-listWeek-view tr.fc-list-item,
+    .fc-listDay-view tr.fc-list-item {
+        background: #e2e2e2 !important;
+        margin-bottom: 10px;
+        display: flex;
+        margin: 3px;
+    }
+
+    #list-view table.fc-list-table tr .fc-content {
+        margin: 3px;
+        margin-top: 10px;
+        margin-bottom: 4px;
+    }
+
+    .fc-content.fcTime .fc-content {
+        color: #fff;
+        padding: 0px 5px;
+        margin: 3px 3px 3px;
+    }
+
+    .fc-content.fcTime small.time {
+        color: #7b7b7b;
+    }
+
+    .fc-content.fcTime {
+        margin: 7px 0px !important;
+    }
+
+    .breadcrumbUi.row {
+        margin-left: -20px !important;
+    }
+
+    .custom-br {
+        font-size: 14px;
+        font-style: italic;
+        font-family: Roboto;
+        font-weight: 500;
+        letter-spacing: .2px;
+    }
+
+    .course-click {
+        transition: all linear .3s;
+        cursor: pointer;
+    }
+
+        .course-click.right {
+            transform: rotate(90deg);
+        }
+
+
+
+    .modal-dialog-slideout {
+        min-height: 100%;
+        margin: 0 0 0 auto;
+        background: #fff;
+    }
+
+    .modal.fade {
+        padding-right: 0px !important;
+    }
+
+        .modal.fade .modal-dialog.modal-dialog-slideout {
+            -webkit-transform: translate(100%,0)scale(1);
+            transform: translate(100%,0)scale(1);
+        }
+
+        .modal.fade.show .modal-dialog.modal-dialog-slideout {
+            -webkit-transform: translate(0,0);
+            transform: translate(0,0);
+            display: flex;
+            align-items: stretch;
+            -webkit-box-align: stretch;
+            height: 100%;
+        }
+
+            .modal.fade.show .modal-dialog.modal-dialog-slideout .modal-body {
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+    .modal-dialog-slideout .modal-content {
+        border: 0;
+    }
+
+    .modal-dialog-slideout .modal-header, .modal-dialog-slideout .modal-footer {
+        height: 69px;
+        display: block;
+    }
+
+        .modal-dialog-slideout .modal-header h5 {
+            float: left;
+        }
+
+    .fc-event-container .fc-timeline-event .fc-content:nth-of-type(1), .fc-event-container .fc-time-grid-event .fc-content:nth-of-type(1), .fc-event-container .fc-day-grid-event .fc-content:nth-of-type(1) {
+        display: none;
+    }
+
+    #agenda-view .fc-event-container .fc-timeline-event .fc-content .fc-title, #agenda-view .fc-event-container .fc-time-grid-event .fc-content .fc-title,
+    #agenda-view .fc-event-container .fc-day-grid-event .fc-content .fc-title {
+       /* font-size: 12px;*/
+    }
+
+    #agenda-view .fc-event-container .fc-timeline-event .fc-content, #agenda-view .fc-event-container .fc-time-grid-event .fc-content,
+    #agenda-view .fc-event-container .fc-day-grid-event .fc-content {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding-right: 30px !important;
+    }
+
+        #agenda-view .fc-event-container .fc-timeline-event .fc-content, #agenda-view .fc-event-container .fc-time-grid-event .fc-content,
+        #agenda-view .fc-event-container .fc-day-grid-event .fc-content .fc-customtime {
+            position: absolute;
+            right: 1px;
+            top: 4px;
+            font-size: 12px;
+        }
+
+    #vertical-resource-view .fc table {
+        table-layout: auto;
+    }
+
+    #vertical-resource-view .fc-view > table {
+        min-width: 0;
+        width: auto;
+    }
+
+    #vertical-resource-view .fc-axis {
+        min-width: 100px; /*the width of times column*/
+        width: 100px; /*the width of times column*/
+    }
+
+    #vertical-resource-view .fc-day, .fc-resource-cell, .fc-content-col {
+        min-width: 350px;
+        width: 100%;
+    }
+
+    div#calendar .fc-timeline .fc-body .fc-scroller {
+        height: auto !important;
+    }
+
+    .modalscrollable {
+        overflow-y: auto;
+        max-height: 500px;
+        min-height: 500px;
+    }
+
+
+
+
+    /* Important part */
+    /*.modal-dialog {
+        overflow-y: initial !important
+    }
+
+    .modal-body {
+        height: 80vh;
+        overflow-y: auto;
+    }*/
+
+    .modalscrollable {
+        overflow-y: auto;
+        max-height: 500px;
+        min-height: 500px;
+    }
+
+
+    /* Important part */
+    /*.modal-dialog {
+        overflow-y: initial !important
+    }
+    .modal-body {
+        height: 80vh;
+        overflow-y: auto;
+    }*/
+    div#calendar .fc-timeline .fc-body .fc-scroller {
+        height: auto !important;
+        min-height: 400px;
+    }
+
+    .menu-icon_box {
+        display: inline-block;
+        height: 25px;
+        position: relative;
+        text-align: left;
+        width: 25px;
+    }
+
+    .Hideleftmenu {
+        padding: 56px 0px 0;
+        margin-left: -20px;
+        position: relative;
+    }
+</style>
 <div class="page-header">
     <div class="row align-items-end">
         <div class="col-sm mb-2 mb-sm-0">
@@ -59,8 +384,8 @@
                     </div>
                     <div class="col-auto">
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="button-addon2">
-                            <button class="btn btn-outline-primary" type="button" id="button-addon2">Filter</button>
+                            <input type="text" class="form-control" placeholder="Search" ng-model="searchText" aria-label="Search" aria-describedby="button-addon2">
+                            <button class="btn btn-outline-primary" type="button" ng-click="applyFilter()" id="button-addon2">Filter</button>
                         </div>
                     </div>
                     <div class="col-auto">
@@ -74,9 +399,13 @@
 
                     <div class="col-auto">
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Filter by selected day" aria-label="Filter by selected day" aria-describedby="button-addon3">
-                            <button class="btn btn-outline-primary" type="button" id="button-addon3">Search</button>
+                            <input type="text" class="form-control" id="date-filter" ng-model="filterDate" placeholder="Filter by selected day" aria-label="Filter by selected day" aria-describedby="button-addon3">
+                            <button class="btn btn-outline-primary" ng-click="changeFilter()" type="button" id="button-addon3">Search</button>
                         </div>
+                    </div>
+
+                    <div class="col-5">
+                        <button class="btn btn-primary float-end" type="button" id="button-addon4">Dispatch All</button>
                     </div>
                 </form>
             </div>
@@ -84,8 +413,8 @@
 
         <div class="row mt-2">
             <div class="col-md-12" id="lablelist">
-                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" ng-style="{'background-color':item.colorCode}" ng-repeat="item in labelList">{{item.Pump_Number}}</label>
-                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484'" ng-style="{'background-color':item.colorCode}" ng-repeat="item in labelList">{{item.English_Name}} ({{item.District_Name}})</label>
+                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.Pump_Number}}</label>
+                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.English_Name}} ({{item.District_Name}})</label>
             </div>
         </div>
     </div>
@@ -97,24 +426,26 @@
             <div class="col-md-12">
                 <nav>
                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                        <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Per Site</button>
-                        <button class="nav-link" id="nav-profile-tab" ng-click="getMachineResource()" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Per machine</button>
-                        <button class="nav-link" id="nav-contact-tab" ng-click="getStaffResource()" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Per staff</button>
+                        <button class="nav-link active" id="nav-site-tab" data-bs-toggle="tab" data-bs-target="#nav-site" type="button" role="tab" aria-controls="nav-site" aria-selected="true">Per Site</button>
+                        <button class="nav-link" id="nav-machine-tab" ng-click="getMachineResource()" data-bs-toggle="tab" data-bs-target="#nav-machine" type="button" role="tab" aria-controls="nav-machine" aria-selected="false">Per machine</button>
+                        <button class="nav-link" id="nav-staff-tab" ng-click="getStaffResource()" data-bs-toggle="tab" data-bs-target="#nav-staff" type="button" role="tab" aria-controls="nav-staff" aria-selected="false">Per staff</button>
                     </div>
                 </nav>
                 <div class="tab-content" id="nav-tabContent">
-                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+
+
+                    <div class="tab-pane fade show active" id="nav-site" role="tabpanel" aria-labelledby="nav-site-tab">
 
                         <div ng-include src="'Templates/calendar/siteview.html?v=5'"></div>
 
                     </div>
-                    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                    <div class="tab-pane fade" id="nav-machine" role="tabpanel" aria-labelledby="nav-machine-tab">
 
 
                         <div ng-include src="'Templates/calendar/machineview.html?v=1'"></div>
 
                     </div>
-                    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">
+                    <div class="tab-pane fade" id="nav-staff" role="tabpanel" aria-labelledby="nav-staff-tab">
 
                         <div ng-include src="'Templates/calendar/staffview.html?v=1'"></div>
                     </div>
@@ -124,3 +455,58 @@
     </div>
 </div>
 
+<div class="modal fade" id="dispacthModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="dispacthModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dispacthModalLabel">Dispatch</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ng-click="ChangeMaster()"></button>
+            </div>
+            <div class="modal-body">
+                
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>Site name</label>
+                            <div class="fw-bold fs-5">{{Sitename}}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-12" ng-if="dragType=='operator'">
+                        <div class="form-group">
+                            <label>Operator</label>
+                            <div class="fw-bold fs-5">{{dragText}}</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12" ng-if="dragType=='pump-machine'">
+                        <div class="form-group">
+                            <label>Pump Machine</label>
+                            <div class="fw-bold fs-5">{{dragText}}</div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-12" ng-if="dragType=='trailer'">
+                        <div class="form-group">
+                            <label>Trailer</label>
+                            <div class="fw-bold fs-5">{{dragText}}</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12" ng-if="dragType=='workres'">
+                        <div class="form-group">
+                            <label>Workers</label>
+                            <div class="fw-bold fs-5">{{dragText}}</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" ng-click="ChangeMaster()">Close</button>
+                <button type="button" class="btn btn-primary" ng-click="Disptach()">Dispatch</button>
+            </div>
+        </div>
+    </div>
+</div>

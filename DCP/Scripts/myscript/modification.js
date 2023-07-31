@@ -837,7 +837,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
     if (formid == 208494) {
         var Prefer_Operator = tempEditData['Prefer_Operator'];
-        ReferenceDropDown.PartTimeUsers().then(function (response) {
+        ReferenceDropDown.OperatorsUsers().then(function (response) {
             var result = response.Data;
             $('#Prefer_Operator').empty();
             $('#Prefer_Operator').append('<option value="">Select Operator</option>');
