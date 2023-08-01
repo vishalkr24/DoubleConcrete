@@ -217,6 +217,7 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> ClientEndorse(Form_DataTable data)
         {
+            GenerateDynamicFormData result = null;
             if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
             {
                 if (data.action == (int)FormAction.Save)
@@ -224,18 +225,18 @@ namespace DCP.Controllers
                     data.formGroupKey = Guid.NewGuid().ToString();
                     var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
 
-                    var result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
+                     result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
                     
                 }
                 if (data.action == (int)FormAction.Update)
                 {
 
 
-                    var result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
+                     result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
                     return Json(result);
                 }
             }
-            return Json(null);
+            return Json(result);
         }
 
 
