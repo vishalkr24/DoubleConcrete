@@ -13,6 +13,7 @@ using DCP.DTO.Contract;
 using System.Reflection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 
 namespace DCP.Service.Repository
 {
@@ -20,6 +21,7 @@ namespace DCP.Service.Repository
     {
         private readonly ISqlFunction sqlFunction;
         private readonly IFormAPIRepository formAPIRepository;
+        private dynamic time;
 
         public OperatorService(ISqlFunction sqlFunction,IFormAPIRepository formAPIRepository)
         {
@@ -119,12 +121,11 @@ namespace DCP.Service.Repository
                 string sqlQuery = $@"update  Ticket_Master_1926 set Operation_Start_Time='{time}' where Id={Id}";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-
             }
             catch (Exception ex)
             {
 
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+                return new AddUpdateDelete() { Status = false, Message = ex.Message, Data= time };
             }
         }
 
@@ -136,7 +137,7 @@ namespace DCP.Service.Repository
                 string time = DateTime.Now.ToString("HH:mm");
                 string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}' where Id={Id}";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success ,Data = time };
 
             }
             catch (Exception ex)
