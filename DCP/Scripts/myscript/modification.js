@@ -631,14 +631,17 @@ function makeReadOnly() {
 
     $('#customFormNew input,select,textarea').each(function (i, v) {
         if ($(this).is('select')) {
-            let name = $(this).attr("name");
-            let value = $(this).find('option:selected').text();
-            let id = $(this).attr("id");
+            //let name = $(this).attr("name");
+            //let value = $(this).find('option:selected').text();
+            //let id = $(this).attr("id");
 
-            $(this).closest('div').append("<input type='text' class='form-control' readonly id='" + id + "_text' value='" + value + "' name='" + name + "_text' />");
+            //$(this).closest('div').append("<input type='text' class='form-control' readonly id='" + id + "_text' value='" + value + "' name='" + name + "_text' />");
 
-            $(this).hide();
-            $('[data-id="' + name + '"]').hide();
+            //$(this).hide();
+            //$('[data-id="' + name + '"]').hide();
+
+
+
         }
         if ($(this).is('input [type="radio"]').length > 0) {
             $(this).prop('disabled', true);
@@ -725,7 +728,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
     //    window.location.reload();
     //}
 
-    var formids = [208491, 208501, 208495, 208506, 208508];
+    var formids = [208491, 208501, 208495, 208506, 208508, 208512, 208517, 208530, 208518, 208513, 208519];
 
     if (formids.find(x => x == formid)) {
 
@@ -742,7 +745,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
             else if (formid == 208506) {
                 $state.go("orderDetailsEdit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
-            else if (formid == 208508) {
+            else if (formid == 208508 || formid == 208512 || formid == 208517 || formid == 208530 || formid == 208518 || formid == 208513 || formid == 208519) {
                 $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else {
