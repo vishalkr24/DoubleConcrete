@@ -324,7 +324,42 @@
     padding: 10px 5px 10px;
 }
 
-.btn.btn-success.selected {
+
+.btn-DCPBasic {
+    border: 0px solid transparent;
+    -webkit-box-shadow: 0 0 0 transparent !important;
+    box-shadow: 0 0 0 transparent;
+    color: black;
+    background-color: #a8b7c0;
+    width: 120px;
+    padding: 10px 5px 10px;
+    border: 1px solid;
+}
+
+    .btn-DCPBasic:hover {
+        background-color: #202055;
+        color: #fff;
+        border: 1px solid;
+        padding: 12px 10px 12px;
+    }
+
+.btn-DCPsuccess {
+    border: 0px solid transparent;
+    -webkit-box-shadow: 0 0 0 transparent !important;
+    box-shadow: 0 0 0 transparent;
+    color: black;
+    background-color: #0075BC;
+    width: 120px;    
+    border: 1px solid;
+}
+
+    .btn-DCPsuccess:hover {
+        background-color: #202055;
+        color: #fff;
+        border: 1px solid;
+        padding: 12px 10px 12px;
+    }
+    .btn.btn-success.selected {
  /* border: 0px solid transparent !important;*/
   -webkit-box-shadow: 0 0 0 transparent !important;
           box-shadow: 0 0 0 transparent !important;

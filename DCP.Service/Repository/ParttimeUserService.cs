@@ -1,0 +1,304 @@
+﻿using Dapper;
+using FormGeneratorDTOs.DTOs;
+using DCP.DTO.Common;
+using DCP.Service.IRepository;
+using DCP.Utility.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Mvc;
+using DCP.DTO.Contract;
+using System.Reflection;
+using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
+using DCP.DTO.PartTime;
+
+namespace DCP.Service.Repository
+{
+    public class ParttimeUserService : IParttimeUserService
+    {
+        private readonly ISqlFunction sqlFunction;
+        private readonly IFormAPIRepository formAPIRepository;
+        private dynamic time;
+
+        public ParttimeUserService(ISqlFunction sqlFunction,IFormAPIRepository formAPIRepository)
+        {
+            this.sqlFunction = sqlFunction;
+            this.formAPIRepository = formAPIRepository;
+        }
+
+        
+
+       
+
+
+        public async Task<AddUpdateDelete> GetOperatorNotification()
+        {
+            try
+            {
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
+                                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+        public async Task<AddUpdateDelete> GetTicketDetails(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                                Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
+                                Cont.Site_Name ,od.Part_time_start,od.Part_time_end 
+                                from Ticket_Master_1926 Ticket
+                                inner join Contract_1922 Cont on  
+                                Ticket.Contract_No=cont.Id
+                                inner join Ticket_Order_Details_1941 od  on od.Ticket_Id=Ticket.Id
+                                 where Ticket.Id={Id}";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetParttimedetailsbyTicketId(int Id, int userId)
+        {
+            try
+            {
+                string sqlQuery = $@"select Td.Part_time_start,Td.Part_time_end,pt.Part_time_start as Part_time_OperationStart,pt.Part_time_end as Part_time_OperationEnd,
+                                        pt.Part_time_pipe_fixer_name,pt.Part_time_remarks,pt.Id
+                                        from Ticket_Order_Details_1941 Td
+                                        left join  Ticket_part_time_1944 pt on pt.Ticket_Id=Td.Ticket_Id
+                                        where td.Ticket_Id={Id} and pt.Created_User_Id={userId}";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+        public async Task<AddUpdateDelete> ClaimTicket(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"insert  into Operator_Work_History_1959 
+                           (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,ApprovalStatus,Work_Date,Contract_Num,Site_Name,Status,created_at,updated_at,created_by,updated_by)
+                           Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                
+                
+               return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+        public async Task<AddUpdateDelete> OperationStrat(int TicketId,int userId)
+        {
+            try
+            {
+
+                string sqlString = $@"select Id from Ticket_part_time_1944 where Ticket_Id={TicketId} and Created_User_Id={userId}";
+
+                var ClientEndorse = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+                if(ClientEndorse != null && ClientEndorse["Id"].ToString() != "")
+                {
+                    
+                        string time = DateTime.Now.ToString("hh:mm tt");
+                        int Id = int.Parse(ClientEndorse["Id"].ToString());
+                        string sqlQuery = $@"update  Ticket_part_time_1944 set Part_time_start='{time}' where Id={Id}";
+                        var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                        return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
+                    
+                }
+                
+                else
+                {
+                    string time = DateTime.Now.ToString("hh:mm tt");  
+
+                    string sqlQuery = $@"insert into Ticket_part_time_1944 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,Created_User_Id,Updated_User_Id,Ticket_Id,Part_time_start) 
+                                        values('01722624aa60','208509','30314',0,0,0,0,0,GETDATE(),GETDATE(),{userId},{userId},{TicketId},'{time}')";
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
+                }
+
+               
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> OperationFnish(int Id,int userId)
+        {
+            try
+            {
+                string sqlString = $@"select Id from Ticket_part_time_1944 where Ticket_Id={Id} and Created_User_Id={userId}";
+
+                var ClientEndorse = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+                if (ClientEndorse != null && ClientEndorse["Id"].ToString() != "")
+                {
+                    int Ids = int.Parse(ClientEndorse["Id"].ToString());
+                    string time = DateTime.Now.ToString("hh:mm tt");
+                    string sqlQuery = $@"update  Ticket_part_time_1944 set Part_time_end='{time}' where Id={Ids}";
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Operation did not started yet !" };
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+        public async Task<AddUpdateDelete> SavePartTimeData(ParttimeData data,int userId )
+        {
+            try
+            {
+
+                string sqlString = $@"select Id from Ticket_part_time_1944 where Ticket_Id={data.TicketId} and Created_User_Id={userId}";
+
+                var ClientEndorse = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+                if (ClientEndorse["Id"].ToString() != "")
+                {
+                    string time = DateTime.Now.ToString("hh:mm tt");
+                    int Id = int.Parse(ClientEndorse["Id"].ToString());
+                    string sqlQuery = $@"update  Ticket_part_time_1944 set Part_time_pipe_fixer_name='{data.Part_time_pipe_fixer_name}',Status='Finished',Part_time_remarks='{data.Part_time_remarks}' where Id={Id}";
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
+                }
+                else
+                { 
+                    return new AddUpdateDelete() { Status = true, Message = "this operation is not started or finished !", Data = time };
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+
+
+        public async Task<AddUpdateDelete> ClaimTicketParttime(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"insert  into Part_time_user_work_history_1970 
+                           (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,ApprovalStatus,Date,Contract_Num,Site_Name,Status,created_at,updated_at,created_by,updated_by)
+                           Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+        public async Task<IDictionary<string, object>> GetEndorseFormDetails(int id)
+        {
+            string sqlString = $@"select *from Client_Endorse_1965 where Id=1";
+
+            var ClientEndorse = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            return new { ClientEndorse }.ToDictionary();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+}

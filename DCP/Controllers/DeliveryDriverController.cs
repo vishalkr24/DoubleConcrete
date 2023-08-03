@@ -1,5 +1,6 @@
 ﻿using DCP.DTO.Common;
 using DCP.DTO.Contract;
+using DCP.DTO.DeliveryDriver;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using System;
@@ -60,41 +61,44 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+
+
         [HttpPost]
-        public async Task<ActionResult> ClaimTicket(int id)
+        public async Task<ActionResult> GetdeliveryItemsByTicketId(int id)
         {
 
-            var result = await DeliveryDriverService.ClaimTicket(id);
+            var result = await DeliveryDriverService.GetdeliveryItems(id);
             return Json(result);
         }
 
 
 
         [HttpPost]
-        public async Task<ActionResult> OperationStart(int id)
+        public async Task<ActionResult> GetReturnItemsByTicketId(int id)
         {
 
-            var result = await DeliveryDriverService.OperationStrat(id);
+            var result = await DeliveryDriverService.GetdeliveryItems(id);
             return Json(result);
         }
-
-        [HttpPost]
-        public async Task<ActionResult> OperationFnish(int id)
-        {
-            var result = await DeliveryDriverService.OperationFnish(id);
-            return Json(result);
-        }
-
-        
 
 
         [HttpPost]
-        public async Task<ActionResult> GetEndorseFormDetails(int id)
+        public async Task<ActionResult> SaveDeilivery(DeliveryItems items)
         {
 
-            var result = await DeliveryDriverService.GetEndorseFormDetails(id);
+            var result = await DeliveryDriverService.SaveDeliveryItems(items);
             return Json(result);
         }
+
+
+        [HttpPost]
+        public async Task<ActionResult> SaveReturnItems(DeliveryItems items)
+        {
+
+            var result = await DeliveryDriverService.SaveReturnItems(items);
+            return Json(result);
+        }
+
 
 
     }

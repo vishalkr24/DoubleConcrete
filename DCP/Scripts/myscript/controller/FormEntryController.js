@@ -6762,8 +6762,11 @@
                 dataParam.created_at = moment(dataParam.created_at).format('YYYY-MM-DD HH:mm:ss');
                 dataParam.updated_at = moment(dataParam.updated_at).format('YYYY-MM-DD HH:mm:ss');
             }
-
+            
             var generatedFormDataLink = GetGeneratedFormDataUrl($scope.currentFormId, $scope.isEdit);
+
+            
+
 
             mainService.manageGeneratedFormData(generatedFormDataLink, dataParam)
                 .then(function (response) {

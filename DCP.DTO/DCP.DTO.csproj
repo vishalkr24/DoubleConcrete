@@ -52,7 +52,9 @@
     <Compile Include="Common\AddUpdateDelete.cs" />
     <Compile Include="Common\AppMessage.cs" />
     <Compile Include="Contract\ContractItemTemplModel.cs" />
+    <Compile Include="DeliveryDriver\DeliveryItems.cs" />
     <Compile Include="FormAPI\GetFormRecordListResponseModel.cs" />
+    <Compile Include="PartTime\ParttimeData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

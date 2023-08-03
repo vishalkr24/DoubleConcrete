@@ -110,6 +110,10 @@ FormGeneratorApp.run(function ($rootScope, $templateCache, notifierService, $q, 
 FormGeneratorApp.controller('IndexController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, CookiesPersistenceService, notifierService, translationService) {
     var breadCrumb;
     //Functions
+
+
+
+
     
     if (localStorage.getItem("globalLang") == null || localStorage.getItem("globalLang") =="") {
         localStorage.setItem('globalLang', '1');
@@ -414,6 +418,14 @@ FormGeneratorApp.controller('DashboardController', function ($scope, $http, $tim
 
     if ($("#txtCurrentRole").val()?.includes("Operator")) {
         $state.go("OperatorDasboard");
+    }
+
+    if ($("#txtCurrentRole").val()?.includes("Part-time")) {
+        $state.go("PartTimeDasboard");
+    }
+
+    if ($("#txtCurrentRole").val()?.includes("Delivery driver")) {
+        $state.go("DeliveryDriverDasboard");
     }
 
 });
