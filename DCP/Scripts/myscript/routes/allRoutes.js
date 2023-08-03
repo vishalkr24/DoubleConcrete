@@ -2180,7 +2180,7 @@
                 }
 
             }).state('DeliveryDriverViewTicket', {
-                url: '/Driverticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                url: '/DriveryDriverticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
                     'content': {

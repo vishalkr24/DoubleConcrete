@@ -1198,6 +1198,29 @@
                     }
                 }
 
+                ////Client endorse
+                //$scope.Client_endorse = $rootScope.permissions.filter(x => x.Form_Id == "208530");
+                //if ($scope.Client_endorse != undefined) {
+                //    if (!DataService.isEmpty(result.repairFormMasterDetails)) {
+
+                //        if ($scope.Client_endorse.find(x => x.Permissions.includes("Update")) || $scope.Client_endorse.find(x => x.Permissions.includes("Read"))) {
+                //            var repairFormMasterDetails = result.repairFormMasterDetails;
+                //            $scope.CustomEdit = true;
+                //            $scope.CustomId = $stateParams.Id;
+                //            $scope.repairFormUrl = `/Template/Index/#/form/editEntry/${repairFormMasterDetails.formID}/${repairFormMasterDetails.formGroupKey}/${repairFormMasterDetails.Id}?popup=1`;
+                //        }
+
+                //    } else {
+
+                //        if ($scope.Client_endorse.find(x => x.Permissions.includes("Add"))) {
+                //            $scope.CustomEdit = true;
+                //            $scope.CustomId = $stateParams.Id;
+                //            $scope.repairFormUrl = "/Template/Index/#/form/saveEntry/208530?cname=Ticket_Id&value=" + $stateParams.Id;
+                //        }
+
+                //    }
+                //}
+
 
 
                 setTimeout(function () {
@@ -1355,7 +1378,10 @@
         $scope.OperationStart = function () {
             adminService.postAsync('Operator/OperationStart/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
-                    location.reload();
+                    
+                    $("#Operaton_start").val(response.data.Data);
+                    notifierService.notifyMessage('success', 'success', 'Operation started !');
+                    
                 }
 
             }, function (err) {
@@ -1368,7 +1394,8 @@
         $scope.OperationFnish = function () {
             adminService.postAsync('Operator/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
-                    location.reload();
+                    $("#Operaton_End").val(response.data.Data);
+                    notifierService.notifyMessage('success', 'success', 'Operation finished !');
                 }
 
             }, function (err) {
@@ -1380,6 +1407,168 @@
 
 
     });
+
+
+
+    FormGeneratorApp.controller('GetTicketDetailsPartTimeController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        $rootScope.$emit("ShowLoading");
+        adminService.postAsync('PartTimeUser/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+            $scope.TicketDetails = response.data.Data[0];
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+
+        adminService.postAsync('PartTimeUser/GetParttimedetailsbyTicketId/' + $stateParams.Id, {}).then(function (response) {
+            $scope.PartTimeUserDetails = response.data.Data[0];
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+        $scope.OperationStart = function () {
+            adminService.postAsync('PartTimeUser/OperationStart/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+
+                    $("#Operaton_start").val(response.data.Data);
+                    $("#button_Start").hide();
+                    $("#button_End").Show();
+                    notifierService.notifyMessage('success', 'success', 'Operation started !');
+
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.OperationFnish = function () {
+            adminService.postAsync('PartTimeUser/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+                    $("#Operaton_End").val(response.data.Data);
+                    $("#button_End").hide();
+                    notifierService.notifyMessage('success', 'success', 'Operation finished !');
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+
+        $scope.SavePartTimeData = function () {           
+            console.log($scope.PartTimeUserDetails, "fdata");
+
+            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId:$stateParams.Id, Part_time_pipe_fixer_name: $("#Part_time_pipe_fixer_name").val(), Part_time_remarks: $("#Part_time_remarks").val() };
+
+            adminService.postAsync('PartTimeUser/SaveParttimeData',data).then(function (response) {
+                if (response.data.Status == true) {                    
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+
+    });
+
+
+
+    FormGeneratorApp.controller('PipeDeliveryReturnConroller', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        $rootScope.$emit("ShowLoading");
+        adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+            $scope.TicketDetails = response.data.Data[0];
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+        adminService.postAsync('DeliveryDriver/GetdeliveryItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
+            $scope.DeliverItem = response.data.Data;
+            console.log(response.data.Data,"Items");
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+        $scope.ClaimTiket = function () {
+            adminService.postAsync('Operator/ClaimTicket/' + $stateParams.Id, {}).then(function (response) {
+
+
+                //console.log(response,"response");
+
+                if (response.data.Status == true) {
+                    alert("Ticket claimed");
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.ClaimTiketParttimeUser = function () {
+            adminService.postAsync('PartTimeUser/ClaimTicketParttime/' + $stateParams.Id, {}).then(function (response) {
+
+
+                //console.log(response,"response");
+
+                if (response.data.Status == true) {
+                    alert("Ticket claimed");
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.OperationStart = function () {
+            adminService.postAsync('Operator/OperationStart/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+
+                    $("#Operaton_start").val(response.data.Data);
+                    notifierService.notifyMessage('success', 'success', 'Operation started !');
+
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.OperationFnish = function () {
+            adminService.postAsync('Operator/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+                    $("#Operaton_End").val(response.data.Data);
+                    notifierService.notifyMessage('success', 'success', 'Operation finished !');
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+
+    });
+
+
+
+
 
     FormGeneratorApp.controller('PermissionsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
         $scope.hasUpdatePermit = true;

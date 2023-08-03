@@ -205,6 +205,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="IRepository\IDeliveryDriverService.cs" />
+    <Compile Include="IRepository\IParttimeUserService.cs" />
     <Compile Include="IRepository\ITrailerDriverService.cs" />
     <Compile Include="IRepository\IGaisStationService.cs" />
     <Compile Include="IRepository\ICustomerService.cs" />
@@ -220,6 +221,7 @@
     <Compile Include="Repository\CustomerService.cs" />
     <Compile Include="Repository\GaisStationService.cs" />
     <Compile Include="Repository\DeliveryDriverService.cs" />
+    <Compile Include="Repository\ParttimeUserService.cs" />
     <Compile Include="Repository\TrailerDriverService.cs" />
     <Compile Include="Repository\RepairShopService.cs" />
     <Compile Include="Repository\SalesPersonService.cs" />

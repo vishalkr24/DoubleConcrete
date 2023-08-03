@@ -117,15 +117,16 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string time = DateTime.Now.ToString("HH:mm");
+                string time = DateTime.Now.ToString("hh:mm tt");
+                //string time = DateTime.Now.ToString("HH:mm");
                 string sqlQuery = $@"update  Ticket_Master_1926 set Operation_Start_Time='{time}' where Id={Id}";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
             }
             catch (Exception ex)
             {
 
-                return new AddUpdateDelete() { Status = false, Message = ex.Message, Data= time };
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
 
@@ -134,7 +135,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string time = DateTime.Now.ToString("HH:mm");
+                string time = DateTime.Now.ToString("hh:mm tt");
                 string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}' where Id={Id}";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success ,Data = time };

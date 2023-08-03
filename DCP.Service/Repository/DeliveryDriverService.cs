@@ -13,6 +13,7 @@ using DCP.DTO.Contract;
 using System.Reflection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
+using DCP.DTO.DeliveryDriver;
 
 namespace DCP.Service.Repository
 {
@@ -62,9 +63,11 @@ namespace DCP.Service.Repository
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
                                         Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
                                         Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time  
-                                        from Ticket_Master_1926 Ticket
-                                             inner join Contract_1922 Cont on 
-	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
+                                        ,td.Pipe_delivery_date,td.Pipe_return_date
+										from Ticket_Master_1926 Ticket
+                                        inner join Contract_1922 Cont on Ticket.Contract_No=cont.Id 
+										left join Ticket_Order_Details_1941 td on td.Ticket_Id=Ticket.Id
+										where Ticket.Id={Id}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -83,74 +86,11 @@ namespace DCP.Service.Repository
             }
         }
 
-
-
-        public async Task<AddUpdateDelete> ClaimTicket(int Id)
+        public async Task<AddUpdateDelete> SaveDeliveryItems(DeliveryItems items)
         {
             try
             {
-                string sqlQuery = $@"insert  into Operator_Work_History_1959 
-                           (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,ApprovalStatus,Work_Date,Contract_Num,Site_Name,Status,created_at,updated_at,created_by,updated_by)
-                           Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
-
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                
-                
-               return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-                
-            }
-            catch (Exception ex)
-            {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
-            }
-        }
-
-
-
-        public async Task<AddUpdateDelete> OperationStrat(int Id)
-        {
-            try
-            {
-                string time = DateTime.Now.ToString("HH:mm");
-                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_Start_Time='{time}' where Id={Id}";
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-
-            }
-            catch (Exception ex)
-            {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
-            }
-        }
-
-
-        public async Task<AddUpdateDelete> OperationFnish(int Id)
-        {
-            try
-            {
-                string time = DateTime.Now.ToString("HH:mm");
-                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}' where Id={Id}";
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-
-            }
-            catch (Exception ex)
-            {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
-            }
-        }
-
-
-        public async Task<AddUpdateDelete> ClaimTicketParttime(int Id)
-        {
-            try
-            {
-                string sqlQuery = $@"insert  into Part_time_user_work_history_1970 
-                           (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,ApprovalStatus,Date,Contract_Num,Site_Name,Status,created_at,updated_at,created_by,updated_by)
-                           Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
+                string sqlQuery = $@"";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -164,6 +104,72 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
+
+        public async Task<AddUpdateDelete> SaveReturnItems(DeliveryItems items)
+        {
+            try
+            {
+                string sqlQuery = $@"";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetdeliveryItems(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"select pod.Id,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,pod.Item_name,pod.Quantity,(pod.Quantity -isnull(pd.Delivered_Quantity,0)) as QuantityRemains, isnull(pd.Delivered_Quantity,0) as QuantityDelivered  from Pipe_details_1942 pod 
+                                        left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
+                                        where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data= result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetReturnItems(int Id)
+        {
+            try
+            {
+                string sqlQuery = $@"select pod.Id,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,pod.Item_name,pod.Quantity,(pod.Quantity -isnull(pd.Delivered_Quantity,0)) as QuantityRemains, isnull(pd.Delivered_Quantity,0) as QuantityDelivered  from Pipe_details_1942 pod 
+                                        left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
+                                        where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
 
 
 

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DCP.DTO.Contract;
+using DCP.DTO.DeliveryDriver;
 
 namespace DCP.Service.IRepository
 {
@@ -14,13 +15,10 @@ namespace DCP.Service.IRepository
         
         Task<AddUpdateDelete> GetOperatorNotification();
         Task<AddUpdateDelete> GetTicketDetails(int Id);
-        Task<AddUpdateDelete> ClaimTicket(int Id);
 
-        Task<AddUpdateDelete> ClaimTicketParttime(int Id);
-
-        Task<IDictionary<string, object>> GetEndorseFormDetails(int id);
-
-         Task<AddUpdateDelete> OperationStrat(int Id);
-        Task<AddUpdateDelete> OperationFnish(int Id);
+        Task<AddUpdateDelete> GetdeliveryItems(int Id);
+        Task<AddUpdateDelete> GetReturnItems(int Id);
+        Task<AddUpdateDelete> SaveDeliveryItems(DeliveryItems items);
+        Task<AddUpdateDelete> SaveReturnItems(DeliveryItems items);
     }
 }

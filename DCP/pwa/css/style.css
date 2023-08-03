@@ -90,10 +90,9 @@ p.no-bor {
 .table>thead>tr>th {
     text-align: center;
 }
-.table>thead>tr>th span
- {
-    color: #f8656a;
-}
+    .table > thead > tr > th span {
+        color: #202055;
+    }
 .table>thead>tr
 {
     background: #e0f6fe;

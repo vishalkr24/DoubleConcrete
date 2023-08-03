@@ -1,10 +1,12 @@
 ﻿using DCP.DTO.Common;
 using DCP.DTO.Contract;
+using DCP.DTO.PartTime;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
@@ -17,17 +19,17 @@ namespace DCP.Controllers
 
 
         private readonly IAuthService authService;
-        private readonly IOperatorService OperatorService;
+        private readonly IParttimeUserService ParttimeUserService;
         private readonly IFormAPIRepository formAPIRepository;
 
 
 
         // GET: Admin
-        public PartTimeUserController(IAuthService authService, IOperatorService OperatorService, IFormAPIRepository formAPIRepository)
+        public PartTimeUserController(IAuthService authService, IParttimeUserService ParttimeUserService, IFormAPIRepository formAPIRepository)
         {
 
             this.authService = authService;
-            this.OperatorService = OperatorService;
+            this.ParttimeUserService = ParttimeUserService;
             this.formAPIRepository = formAPIRepository;
 
         }
@@ -52,25 +54,70 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<JsonResult> GetOperatorDashboardInfo()
         {
-            var result = await OperatorService.GetOperatorNotification();
+            var result = await ParttimeUserService.GetOperatorNotification();
             return Json(result.Data);
         }
 
         [HttpPost]
         public async Task<ActionResult> GetTicketDetails(int id)
-        {
-
-            var result = await OperatorService.GetTicketDetails(id);
+        {            
+            var result = await ParttimeUserService.GetTicketDetails(id);
             return Json(result);
         }
+
+        [HttpPost]
+        public async Task<ActionResult> GetParttimedetailsbyTicketId(int id)
+        {
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await ParttimeUserService.GetParttimedetailsbyTicketId(id , identity);
+            return Json(result);
+        }
+
 
         [HttpPost]
         public async Task<ActionResult> ClaimTicketParttime(int id)
         {
 
-            var result = await OperatorService.ClaimTicketParttime(id);
+            var result = await ParttimeUserService.ClaimTicketParttime(id);
             return Json(result);
         }
 
+
+
+
+        [HttpPost]
+        public async Task<ActionResult> OperationStart(int id)
+        {
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await ParttimeUserService.OperationStrat(id, identity);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> OperationFnish(int id)
+        {
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await ParttimeUserService.OperationFnish(id, identity);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> SaveParttimeData(ParttimeData Data)
+        {
+           
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await ParttimeUserService.SavePartTimeData(Data, identity);
+            return Json(result);
+        }
+
+
+
+
+        
+        
     }
 }
