@@ -3423,10 +3423,25 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
     display: flex !important;
   }
 }
-
+.form-check-input[type=radio] {
+    margin-right: 10px;
+}
 @media only screen and (max-width: 768px) {
+    form#customFormNew .col-md-12 button {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    div#Page1 ul#pills-tab1 li a {
+        white-space: nowrap;
+    }
+
+    div#Page1 ul#pills-tab1 {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: scroll;
+    }
   .mp-0 {
-    padding: 0px !important;
+    padding: 15px !important;
   }
   .mmb-0 {
     margin-bottom: 0px !important;
