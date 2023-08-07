@@ -3434,11 +3434,19 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
     div#Page1 ul#pills-tab1 li a {
         white-space: nowrap;
     }
-
+    div#pills-home-1-2 .borderSet {
+        padding: 0px !important;
+    }
+    .tab-content .tab-pane.active {
+        display: block !important;
+    }
     div#Page1 ul#pills-tab1 {
         display: flex;
         flex-wrap: nowrap;
         overflow-x: scroll;
+        z-index: 9;
+        position: relative;
+        width: 100%;
     }
   .mp-0 {
     padding: 15px !important;
