@@ -381,7 +381,7 @@
                                                             <h3>Pipe Details</h3>
                                                         </div>
                                                         <div class="sale-detail">
-                                                            <table class="table table-bordered">
+                                                            <table class="table table-bordered" id="Delivery">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
@@ -397,14 +397,16 @@
                                                                             <span class="d-block">Order Delivered</span>
                                                                         </th>
                                                                         <th>
+                                                                            <span class="d-block">Quantity remaining</span>
+                                                                        </th>
+                                                                        <th>
                                                                             <span class="d-block">Quantity this round</span>
                                                                         </th>
                                                                         <th>
                                                                             <span class="d-block">UOM</span>
                                                                         </th>
                                                                     </tr>
-                                                                </thead>
-                                                               
+                                                                </thead>                                                                
                                                                 <tbody ng-repeat="item in DeliverItem">
                                                                     <tr>
                                                                         <td>
@@ -420,10 +422,16 @@
                                                                             <span>{{item.QuantityDelivered}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span><input type="text" /></span>
+                                                                            <span>{{item.QuantityRemains}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>UOM</span>
+                                                                            <input type="hidden" value="{{item.PipeId}}" />
+                                                                            <input type="hidden" value="{{item.DeliveryId}}" />
+                                                                            <input type="hidden" value="{{item.OrderItem_Id}}" />
+                                                                            <input type="text" id="EQ{{$index+1 }}" ng-change="ChaeckQuantity(myValue,item.QuantityRemains,$index+1)" ng-model="myValue" />
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.UM}}</span>
                                                                         </td>
                                                                     </tr>
 
@@ -434,7 +442,7 @@
                                                     </div>
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">Cancel</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-DCPsuccess">Save</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-DCPsuccess"  onclick="angular.element(this).scope().SaveDelivery()">Save</button>
                                                     </div>
                                                     
                                                 </div>
@@ -445,10 +453,12 @@
                                         <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
                                             <div class="container">
                                                 <div class="row">
+                                                    <div class="col-sm-9">
+                                                    </div>
                                                     <div class="col-sm-3">
-                                                        <label style="display: block;text-align: left;!important" class="pull-left" for="Pipe_delivery_date">Return date</label>
+                                                        <label style="display: block; text-align: left !important; font-weight: bold;"  class="pull-left" for="Pipe_delivery_date">Return date</label>
                                                         <div class="input-group date Pipe_delivery_date" style="width :%">
-                                                            <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" disabled type="text" placeholder="" value="">
+                                                            <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" value="{{TicketDetails.Pipe_return_date}}" disabled type="text" placeholder="" value="">
                                                             <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
                                                         </div>
                                                     </div>
@@ -459,7 +469,7 @@
                                                             <h3>Pipe Details</h3>
                                                         </div>
                                                         <div class="sale-detail">
-                                                            <table class="table table-bordered">
+                                                            <table class="table table-bordered" id="Return">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
@@ -475,38 +485,53 @@
                                                                             <span class="d-block">Total return</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">return this round</span>
+                                                                            <span class="d-block">Total remaining</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">Return this round</span>
                                                                         </th>
                                                                         <th>
                                                                             <span class="d-block">UOM</span>
                                                                         </th>
                                                                     </tr>
-                                                                </thead>
-                                                                <tbody>
+                                                                </thead>                                                               
+                                                                <tbody ng-repeat="itemR in ReturnItem">
                                                                     <tr>
                                                                         <td>
-                                                                            <span>1</span>
+                                                                            <span>{{$index+1 }}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>1m x pipe</span>
+                                                                            <span>{{itemR.Item_name}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>20</span>
+                                                                            <span>{{itemR.Delivered_Quantity}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>10</span>
+                                                                            <span>{{itemR.Returned_Quantity}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span><input type="text" /></span>
+                                                                            <span>{{itemR.QuantityRemains}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>unit</span>
+                                                                            <input type="hidden" value="{{itemR.PipeId}}" />
+                                                                            <input type="hidden" value="{{itemR.DeliveryId}}" />
+                                                                            <input type="hidden" value="{{itemR.OrderItem_Id}}" />
+                                                                            <input type="text" id="RQ{{$index+1 }}" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.QuantityRemains,$index+1)" ng-model="ReturningValue" />
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{itemR.UM}}</span>
                                                                         </td>
                                                                     </tr>
 
                                                                 </tbody>
                                                             </table>
                                                         </div>
+                                                    </div>
+                                                
+                                                    <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">Cancel</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">Save</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" >Client endorse</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -522,13 +547,7 @@
                             </div>
                         </div>
 
-                        <div class="row bg-light align-items-center m-0">
-                            <div class="col col-auto p-4">
-                                <p class="mb-0">Claim Status</p>
-                                <h4 class="mb-0">N/A</h4>
-                            </div>
-
-                        </div><!--end row-->
+                       
 
 
                     </div>

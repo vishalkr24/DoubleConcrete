@@ -331,33 +331,31 @@
     box-shadow: 0 0 0 transparent;
     color: black;
     background-color: #a8b7c0;
-    width: 120px;
-    padding: 10px 5px 10px;
+    width: 120px;   
     border: 1px solid;
 }
 
     .btn-DCPBasic:hover {
         background-color: #202055;
         color: #fff;
-        border: 1px solid;
-        padding: 12px 10px 12px;
+        
     }
 
 .btn-DCPsuccess {
     border: 0px solid transparent;
     -webkit-box-shadow: 0 0 0 transparent !important;
     box-shadow: 0 0 0 transparent;
-    color: black;
+    color: #fff;
     background-color: #0075BC;
-    width: 120px;    
+    width: 120px;
     border: 1px solid;
 }
 
     .btn-DCPsuccess:hover {
         background-color: #202055;
         color: #fff;
+        width: 120px;
         border: 1px solid;
-        padding: 12px 10px 12px;
     }
     .btn.btn-success.selected {
  /* border: 0px solid transparent !important;*/
@@ -370,8 +368,26 @@
         color: #fff;
     }
 
+
+.btn-DCPinfo {
+    border: 0px solid transparent;
+    -webkit-box-shadow: 0 0 0 transparent !important;
+    box-shadow: 0 0 0 transparent;
+    color: #fff;
+    background-color: #202055;
+    width: 120px;
+    border: 1px solid;
+}
+
+    .btn-DCPinfo:hover {
+        background-color: #6565c5 !important;
+        color: #fff;
+    }
+
+
+
 .btn.btn-success:focus, .btn.btn-success:active {
-  background-color: #3E246B;
+    background-color: #3E246B;
 }
 
 .btn.btn-lg {
