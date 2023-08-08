@@ -4431,8 +4431,7 @@
             if (!DataService.isEmpty($scope.rowId))
                 param.Id = $scope.rowId;
             mainService.getReferralFormFieldsAndData("getReferralFormFieldsAndData", param)
-                .then(function (response) {
-                    debugger;
+                .then(function (response) {                  
                     $scope.allReferrenceData = response.data;
                     $scope.formDataTabulatorTempWithoutGroupBy = $scope.allReferrenceData.formDataListNew;
 

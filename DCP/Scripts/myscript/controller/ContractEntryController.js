@@ -1485,6 +1485,7 @@
 
     FormGeneratorApp.controller('PipeDeliveryReturnConroller', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
+
         adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
             $scope.TicketDetails = response.data.Data[0];
         }, function (err) {
@@ -1494,77 +1495,94 @@
 
         adminService.postAsync('DeliveryDriver/GetdeliveryItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
             $scope.DeliverItem = response.data.Data;
-            console.log(response.data.Data,"Items");
+            console.log(response.data.Data,"DeliverItem");
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
         });
-        $scope.ClaimTiket = function () {
-            adminService.postAsync('Operator/ClaimTicket/' + $stateParams.Id, {}).then(function (response) {
+
+        adminService.postAsync('DeliveryDriver/GetReturnItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
+            $scope.ReturnItem = response.data.Data;
+           
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
 
 
-                //console.log(response,"response");
+        $scope.ChaeckQuantity = function (myValue,RemaingQuantity,index) {  
+            if (parseInt(myValue) > parseInt(RemaingQuantity)) {
+                notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
+                
+                $("#EQ" + index).val('');
+            }
+        };
 
+        $scope.ChaeckQuantityReturn = function (ReturningValue, RemaingQuantity, index) {            
+            if (parseInt(ReturningValue) > parseInt(RemaingQuantity)) {
+                notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
+                $("#RQ" + index).val('');
+            }
+        };
+
+
+        $scope.SaveDelivery = function () { 
+            var orderArr = [];
+            orderArr.length = 0;
+            $.each($("#Delivery tbody tr"), function () {
+                orderArr.push({                     
+                   /* data: $(this).find("td:eq(4)").html(),*/
+                    //data0: $(this).find("td:eq(4) input[type='text']").val(),                   
+                    ItemId: $(this).find("input:eq(0)").val(),
+                    ItemsDeliveryId: $(this).find("input:eq(1)").val(),
+                    OrderItem_Id: $(this).find("input:eq(2)").val(),
+                    DeliveryQuantity: $(this).find("input:eq(3)").val()                    
+                });
+            });           
+            //console.log(orderArr,"orderArr");
+            var data = { TicketId: $stateParams.Id, Itemms: orderArr };
+            adminService.postAsync('DeliveryDriver/SaveDeilivery', data).then(function (response) {
                 if (response.data.Status == true) {
-                    alert("Ticket claimed");
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
                 }
-
-            }, function (err) {
+            }, function (err) {                                                                                                                                                                     
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
             });
         };
 
 
-        $scope.ClaimTiketParttimeUser = function () {
-            adminService.postAsync('PartTimeUser/ClaimTicketParttime/' + $stateParams.Id, {}).then(function (response) {
 
-
-                //console.log(response,"response");
-
+        $scope.SaveReturn = function () {
+            var orderArr = [];
+            orderArr.length = 0;
+           
+            $.each($("#Return tbody tr"), function () {
+                orderArr.push({
+                    /* data: $(this).find("td:eq(4)").html(),*/
+                    //data0: $(this).find("td:eq(4) input[type='text']").val(),                   
+                    ItemId: $(this).find("input:eq(0)").val(),
+                    ItemsDeliveryId: $(this).find("input:eq(1)").val(),
+                    OrderItem_Id: $(this).find("input:eq(2)").val(),
+                    Returned_Quantity: $(this).find("input:eq(3)").val()
+                });
+            });
+            //console.log(orderArr,"orderArr");
+            var data = { TicketId: $stateParams.Id, Itemms: orderArr };
+            adminService.postAsync('DeliveryDriver/SaveReturnItems', data).then(function (response) {
                 if (response.data.Status == true) {
-                    alert("Ticket claimed");
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
                 }
-
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
             });
         };
-
-
-        $scope.OperationStart = function () {
-            adminService.postAsync('Operator/OperationStart/' + $stateParams.Id, {}).then(function (response) {
-                if (response.data.Status == true) {
-
-                    $("#Operaton_start").val(response.data.Data);
-                    notifierService.notifyMessage('success', 'success', 'Operation started !');
-
-                }
-
-            }, function (err) {
-                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
-            });
-        };
-
-
-        $scope.OperationFnish = function () {
-            adminService.postAsync('Operator/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
-                if (response.data.Status == true) {
-                    $("#Operaton_End").val(response.data.Data);
-                    notifierService.notifyMessage('success', 'success', 'Operation finished !');
-                }
-
-            }, function (err) {
-                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
-            });
-        };
-
 
 
     });
+
+    
 
 
 

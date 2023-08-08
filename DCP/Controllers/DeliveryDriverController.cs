@@ -77,7 +77,7 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetReturnItemsByTicketId(int id)
         {
 
-            var result = await DeliveryDriverService.GetdeliveryItems(id);
+            var result = await DeliveryDriverService.GetReturnItems(id);
             return Json(result);
         }
 
@@ -92,7 +92,7 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult> SaveReturnItems(DeliveryItems items)
+        public async Task<ActionResult> SaveReturnItems(ReturnItems items)
         {
 
             var result = await DeliveryDriverService.SaveReturnItems(items);

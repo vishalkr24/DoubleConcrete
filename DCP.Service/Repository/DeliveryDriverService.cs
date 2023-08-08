@@ -90,9 +90,26 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"";
+                for (int i =0; i < items.Itemms.Count(); i++ )
+                {
+                    string sqlQuery = "";
+                    if (items.Itemms[i].ItemsDeliveryId > 0)
+                    {
+                         sqlQuery = $@"update Pipe_delivery_1974 set Delivered_Quantity=(select (Delivered_Quantity+{items.Itemms[i].DeliveryQuantity}) from Pipe_delivery_1974 where Id={items.Itemms[i].ItemsDeliveryId})  where Id={items.Itemms[i].ItemsDeliveryId}";
 
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                    }
+                    else
+                    {
+                         sqlQuery = $@"insert into Pipe_delivery_1974 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,OrderItem_Id,Delivered_Quantity)
+                                    values('3a617440b824','208538','30314','0','0','0','0','1','0',GETDATE(),GETDATE(),{items.Itemms[i].ItemId},{items.Itemms[i].DeliveryQuantity})";
+
+                    }
+
+
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                }
+
+                
 
 
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
@@ -106,13 +123,25 @@ namespace DCP.Service.Repository
         }
 
 
-        public async Task<AddUpdateDelete> SaveReturnItems(DeliveryItems items)
+       
+
+        public async Task<AddUpdateDelete> SaveReturnItems(ReturnItems items)
         {
             try
             {
-                string sqlQuery = $@"";
+                for (int i = 0; i < items.Itemms.Count(); i++)
+                {
+                    string sqlQuery = "";
+                    if (items.Itemms[i].ItemsDeliveryId > 0)
+                    {
+                        sqlQuery = $@"update Pipe_delivery_1974 set Returned_Quantity=(select (isnull(Returned_Quantity,0)+{items.Itemms[i].Returned_Quantity}) from Pipe_delivery_1974 where Id={items.Itemms[i].ItemsDeliveryId})  where Id={items.Itemms[i].ItemsDeliveryId}";
 
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                    }  
+
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                }
+
+
 
 
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
@@ -124,15 +153,19 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
+
+
 
 
         public async Task<AddUpdateDelete> GetdeliveryItems(int Id)
         {
             try
             {
-                string sqlQuery = $@"select pod.Id,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,pod.Item_name,pod.Quantity,(pod.Quantity -isnull(pd.Delivered_Quantity,0)) as QuantityRemains, isnull(pd.Delivered_Quantity,0) as QuantityDelivered  from Pipe_details_1942 pod 
-                                        left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
-                                        where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
+                string sqlQuery = $@"select pod.Id as PipeId,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,pod.Item_name,pod.Quantity,(pod.Quantity -isnull(pd.Delivered_Quantity,0)) as QuantityRemains, isnull(pd.Delivered_Quantity,0) as QuantityDelivered,pod.UM  
+                                    from Pipe_details_1942 pod 
+                                    left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
+                                    where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -152,14 +185,17 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select pod.Id,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,pod.Item_name,pod.Quantity,(pod.Quantity -isnull(pd.Delivered_Quantity,0)) as QuantityRemains, isnull(pd.Delivered_Quantity,0) as QuantityDelivered  from Pipe_details_1942 pod 
-                                        left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
-                                        where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
+                string sqlQuery = $@"select pod.Id as PipeId,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,
+                            pod.Item_name,isnull(pd.Delivered_Quantity,0)as Delivered_Quantity,(isnull(pd.Delivered_Quantity,0)-isnull(pd.Returned_Quantity,0)) as QuantityRemains,
+                            isnull(pd.Returned_Quantity,0) as Returned_Quantity ,pod.UM
+                            from Pipe_details_1942 pod 
+                            left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
+                            where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={14})";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
 
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
 
             }
             catch (Exception ex)
