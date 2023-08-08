@@ -85,6 +85,14 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> GetTicketHeaderData(int id)
+        {
+
+            var result = await adminService.getHeaderData(id);
+            return Json(result);
+        }
+
 
         [HttpPost]
         public async Task<ActionResult> GetMachineList(int pumpType)

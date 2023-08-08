@@ -433,6 +433,14 @@
 
         }
 
+        $scope.getHeaderData = function (id) {
+            
+            adminService.postAsync('Admin/GetTicketHeaderData/' + id, {}).then(function (response) {
+                $scope.headerDetails = response.data.header;
+                $scope.ticketNo = response.data.header.TicketNo;
+            });
+        }
+
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
 
@@ -492,21 +500,21 @@
 
                 // for operator details
                 $scope.operatorPermit = $rootScope.permissions.filter(x => x.Form_Id == "208508");
+                $scope.currentOperatorDetails = {
+                    OperatorName: "a",
+                    OperatorPhone: "b",
+                    TimeStart: "c",
+                    TimeEnd: "d",
+                    OperationStart: "e",
+                    OperationEnd: "f",
+                    StoneQuantity: "g",
+                    NumberOfPartTime: "h"
+                };
+
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorDetails)) {
-                        if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
-                            var operatorDetails = result.operatorDetails;
-                            $scope.OperatorName = result.operatorDetails.Operator_name;
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
-                        }
-
-                    } else {
-                        if ($scope.operatorPermit.find(x => x.Permissions.includes("Add"))) {
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
+                        if ($scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
+                            $scope.currentOperatorDetails = result.operatorDetails;
                         }
 
                     }
@@ -601,24 +609,23 @@
 
                 // for part time Master Details
                 $scope.partTimePermit = $rootScope.permissions.filter(x => x.Form_Id == "208509");
+                $scope.currentPartTimeDetails = {
+                    OperatorName: "",
+                    OperatorPhone: "",
+                    PartTimeFixerName: "",
+                    PartTimeList: []
+                }
                 if ($scope.partTimePermit != undefined) {
 
                     if (!DataService.isEmpty(result.partTimeMasterDetails)) {
-                        if ($scope.partTimePermit.find(x => x.Permissions.includes("Update")) || $scope.partTimePermit.find(x => x.Permissions.includes("Read"))) {
-                            var partTimeMasterDetails = result.partTimeMasterDetails;
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.partTimeUrl = `/Template/Index/#/form/editEntry/${partTimeMasterDetails.formID}/${partTimeMasterDetails.formGroupKey}/${partTimeMasterDetails.Id}?popup=1`;
-                        }
-
-                    } else {
-                        if ($scope.partTimePermit.find(x => x.Permissions.includes("Add"))) {
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.partTimeUrl = "/Template/Index/#/form/saveEntry/208509?cname=Ticket_Id&value=" + $stateParams.Id;
+                        if ($scope.partTimePermit.find(x => x.Permissions.includes("Read"))) {
+                            debugger;
+                            $scope.currentPartTimeDetails.OperatorName = result.partTimeMasterDetails[0].OperatorName
+                            $scope.currentPartTimeDetails.OperatorPhone = result.partTimeMasterDetails[0].OperatorPhone
+                            $scope.currentPartTimeDetails.PartTimeFixerName = result.partTimeMasterDetails[0].PartTimeFixerName
+                            $scope.currentPartTimeDetails.PartTimeList = result.partTimeMasterDetails
                         }
                     }
-
                 }
 
 
@@ -650,20 +657,20 @@
 
                 // for trailer Details
                 $scope.trailerPermit = $rootScope.permissions.filter(x => x.Form_Id == "208513");
+                $scope.currentTrailerDetails = {
+                    Trailer: "",
+                    DriverPhone: "",
+                    TrailerRemarks: "",
+                    TrailerStartPoint: "",
+                    TrailerEndPoint: "",
+                    TrailerParkAddress: "",
+                    Status: ""
+                };
+
                 if ($scope.trailerPermit != undefined) {
                     if (!DataService.isEmpty(result.trailerMasterDetails)) {
-                        if ($scope.trailerPermit.find(x => x.Permissions.includes("Update")) || $scope.trailerPermit.find(x => x.Permissions.includes("Read"))) {
-                            var trailerMasterDetails = result.trailerMasterDetails;
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.trailerUrl = `/Template/Index/#/form/editEntry/${trailerMasterDetails.formID}/${trailerMasterDetails.formGroupKey}/${trailerMasterDetails.Id}?popup=1`;
-                        }
-
-                    } else {
-                        if ($scope.trailerPermit.find(x => x.Permissions.includes("Add"))) {
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.trailerUrl = "/Template/Index/#/form/saveEntry/208513?cname=Ticket_Id&value=" + $stateParams.Id;
+                        if ($scope.trailerPermit.find(x => x.Permissions.includes("Read"))) {
+                            $scope.currentTrailerDetails = result.trailerMasterDetails;
                         }
 
                     }
@@ -721,24 +728,17 @@
 
                 // for gas refill form
                 $scope.gasRefillPermit = $rootScope.permissions.filter(x => x.Form_Id == "208518");
+                $scope.currentGasDetails = {
+                    GasRefillDate: "",
+                    GasRequestDate: "",
+                    OilQuantity: "",
+                    OilCarNumber: "",
+                    MeterReading: "",
+                    Status: ""
+                }
                 if ($scope.gasRefillPermit != undefined) {
                     if (!DataService.isEmpty(result.gasRefillFormMasterDetails)) {
-
-                        if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Update")) || $scope.gasRefillPermit.find(x => x.Permissions.includes("Read"))) {
-                            var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.gasRefillFormUrl = `/Template/Index/#/form/editEntry/${gasRefillFormMasterDetails.formID}/${gasRefillFormMasterDetails.formGroupKey}/${gasRefillFormMasterDetails.Id}?popup=1`;
-                        }
-
-                    } else {
-                        
-                        if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Add"))) {
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.gasRefillFormUrl = "/Template/Index/#/form/saveEntry/208518?cname=Ticket_Id&value=" + $stateParams.Id;
-                        }
-
+                        $scope.currentGasDetails = result.gasRefillFormMasterDetails;
                     }
                 }
 
@@ -827,7 +827,8 @@
         
         
         if ($scope.isEdit) {
-            $scope.ticketNo = String("00000" + $stateParams.Id).slice(-5);
+            /*$scope.ticketNo = String("00000" + ).slice(-5);*/
+            $scope.getHeaderData($stateParams.Id);
             $("#ticket-no-area").show();
             $scope.BindOtherFormDetails($stateParams.Id);
         } else {
