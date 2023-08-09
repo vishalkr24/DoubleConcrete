@@ -1,0 +1,86 @@
+﻿<div class="row" style="margin: auto 15px;">
+
+    <div class="col-lg-12 mt-4" style="margin-left:8px;">
+
+        <div style="width:100%; padding:8px;">
+            <h4>Return</h4>
+        </div>
+        <br />
+        <div class="row" style="padding-left: 8px;">
+            <div class="col-md-3">
+                <label class="operator-label">Return Date</label>
+                <div class="operator-detail">
+                    <span id="lblOperatorName">{{pipeReturnDate}}</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="operator-label">Status</label>
+                <div class="operator-detail">
+                    <span id="lblOperatorName">{{ReturnStatus}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="sale-detail">
+                    <table class="table table-bordered" id="Return">
+                        <thead>
+                            <tr style="background: #e0f6fe; color: #202055 ">
+                                <th>
+                                    <span class="d-block">SKU #</span>
+                                </th>
+                                <th>
+                                    <span class="d-block">Item Name</span>
+                                </th>
+                                <th>
+                                    <span class="d-block">Total amount</span>
+                                </th>
+                                <th>
+                                    <span class="d-block">Total return</span>
+                                </th>
+                                <th>
+                                    <span class="d-block">Total remaining</span>
+                                </th>
+                                <!--<th>
+                                    <span class="d-block">Return this round</span>
+                                </th>-->
+                                <th>
+                                    <span class="d-block">U/M</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody ng-repeat="itemR in ReturnItem">
+                            <tr>
+                                <td>
+                                    <span>{{$index+1 }}</span>
+                                </td>
+                                <td>
+                                    <span>{{itemR.Item_name}}</span>
+                                </td>
+                                <td>
+                                    <span>{{itemR.TotalDelivered}}</span>
+                                </td>
+                                <td>
+                                    <span>{{itemR.TotalReturned}}</span>
+                                </td>
+                                <td>
+                                    <span>{{itemR.Remaining}}</span>
+                                </td>
+                                <!--<td>
+                                    1
+                                </td>-->
+                                <td>
+                                    <span>{{itemR.UM}}</span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

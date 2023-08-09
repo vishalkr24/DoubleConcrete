@@ -82,6 +82,60 @@ function removeActionButtion(formid) {
 
 }
 
+function BindContracts(id) {
+    $('#Contract_No').empty();
+    $("#Contract_No").append(`<option value="0">select</option>`);
+    if (id && id != '' && id != '0') {
+
+        $.ajax({
+            type: "POST",
+            url: BASE_URL + "FormAPI/GetFormRecordList",
+            contentType: "application/json",
+            data: JSON.stringify({
+                "action": 32,
+                "formId": 208491,
+                "filter": { "field": "f.Customer_Company", "type": "=", "value": id }
+            }),
+            datatype: "json",
+            success: function (response) {
+                console.log(response);
+
+                if (Array.isArray(response?.data) && response.data.length > 0) {
+
+                    var result = response.data;
+                    var selectField = ['Contract_No'];
+                    console.log(result);
+                    for (var i = 0; i < result.length; i++) {
+                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                    }
+
+                    //$.each(result, function (key, value) {
+                    //    if (selectField.find(x => x == key)) {
+                    //        $('#' + key).val(result[key + "_Id"]);
+                    //    }
+                    //    else if (radioField.find(x => x == key)) {
+                    //        if (value) {
+                    //            $('input:radio[name="' + key + '"]').filter('[value="' + value + '"]').attr('checked', true);
+                    //        } else {
+                    //            $('input:radio[name="' + key + '"]').removeAttr('checked');
+                    //        }
+                    //    }
+                    //    else {
+                    //        $('#' + key).val(value);
+                    //    }
+                    //});
+
+                }
+
+
+            },
+            error: function (err) {
+                console.log('Bind operator dropdown error');
+            }
+        });
+    }
+}
+
 function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
@@ -127,6 +181,20 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         $('#Ticket_No').attr("readonly", true);
         $('#Ticket_No').attr("disabled", true);
 
+        $('#Contract_No').empty();
+        $("#Contract_No").append(`<option value="0">select</option>`);
+        setTimeout(function () {
+            BindContracts($("#Customer_Company option:selected").val());
+        }, 500)
+
+        
+
+        $("#Customer_Company").change(function () {
+            var id = $(this).val();
+            BindContracts(id);
+        });
+
+        
 
         $('#Contract_No').change(function () {
 
@@ -151,7 +219,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                             var radioField = ['Cement_Mortar_Alternate', 'Towing', 'Whole_Day', 'Include_Oil'];
                             $.each(result, function (key, value) {
                                 if (selectField.find(x => x == key)) {
-                                    $('#' + key).val(result[key + "_Id"]);
+                                    //$('#' + key).val(result[key + "_Id"]);
                                 }
                                 else if (radioField.find(x => x == key)) {
                                     if (value) {
@@ -241,8 +309,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         $("#" + newTabContent.id).append(`<div class="form-group"><button type="button" data-bs-target="#tblTermsConditionModal" data-bs-toggle="modal" onclick="angular.element(this).scope().showTermsTemplist()" class="btn btn-outline-primary">Select from template</button></div>`);
         $("#" + newTabContent.id).append(clone_term_el);
 
-
-
         var s = document.createElement('script');
         s.type = 'text/javascript';
         var code = cloneScript.text();
@@ -274,7 +340,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                 var result = response.Data;
                 SalesPersonList = result;
                 $('#Sales_Person').empty();
-                $('#Sales_Person').append('<option value="">Select Seles Person</option>');
+                $('#Sales_Person').append('<option value="">Select Sales Person</option>');
                 result.forEach(x => {
                     $('#Sales_Person').append(`<option value="${x.Id}">${x.English_Name}</option>`);
                 });
