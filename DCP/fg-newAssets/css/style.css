@@ -3442,6 +3442,7 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
 .form-check-input[type=radio] {
     margin-right: 10px;
 }
+
 @media only screen and (max-width: 768px) {
     form#customFormNew .col-md-12 button {
         width: 100%;
