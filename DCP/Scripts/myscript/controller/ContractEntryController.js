@@ -756,6 +756,7 @@
 
 
                 setTimeout(function () {
+                    debugger;
                     var iframes = document.querySelectorAll("iframe");
                     for (var i = 0; i < iframes.length; i++) {
                         resizeIFrameToFitContent(iframes[i]);
