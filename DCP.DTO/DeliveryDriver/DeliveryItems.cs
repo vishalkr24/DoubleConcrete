@@ -16,10 +16,11 @@ namespace DCP.DTO.DeliveryDriver
     public class Itemms
     {
 
-        public int ItemsDeliveryId { get; set; }
+        
         public int ItemId { get; set; }
-        public int OrderItem_Id { get; set; }
-        public int DeliveryQuantity { get; set; }
+        public int Quantity { get; set; }
+        
+       
     }
 
     public class ReturnItems
@@ -31,10 +32,8 @@ namespace DCP.DTO.DeliveryDriver
     public class ReturnItemms
     {
 
-        public int ItemsDeliveryId { get; set; }
         public int ItemId { get; set; }
-        public int OrderItem_Id { get; set; }
-        public int Returned_Quantity { get; set; }
+        public int Quantity { get; set; }
     }
 
 
