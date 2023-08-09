@@ -242,19 +242,18 @@
                             <div class="col-12 col-lg-6">
                                 <!--<h5 class="mb-0">Company Name, Inc</h5>-->
                             </div>
-                            <div class="col-12 col-lg-6 text-md-end">                                
+                            <!--<div class="col-12 col-lg-6 text-md-end">                                
                                 <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiket()"> Claim Ticket </button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
 
-                            </div>
+                            </div>-->
                         </div>
                     </div>
                     <div class="card-header py-2 bg-light">
                         <div class="row">
                             <div class="col-sm-2">
-                                <div class="">
-
+                                <div class="">                                   
                                     <address class="m-t-5 m-b-5">
                                         <strong class="text-inverse">Start Date</strong>
                                         <br>{{TicketDetails.Start_Date}}
@@ -276,7 +275,7 @@
 
                                     <div class=""><b>Site name</b></div>
                                     <div class="invoice-detail">
-                                        {{TicketDetails.Site_location}}<br>
+                                        {{TicketDetails.Site_Name}}<br>
                                     </div>
                                 </div>
                             </div>
@@ -436,6 +435,8 @@
 
 
 <!--<link href="../../fg-assets/css/bootstrap.min.css" rel="stylesheet" />-->
+
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.js"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.css" rel="stylesheet" />

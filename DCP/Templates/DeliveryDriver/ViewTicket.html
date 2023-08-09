@@ -365,12 +365,12 @@
                                         <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
                                             <div class="container">
                                                 <div class="row">
-                                                    <div class="col-sm-9">
+                                                    <div class="col-sm-8">
                                                         </div>
-                                                    <div class="col-sm-3">
+                                                    <div class="col-sm-4">
                                                         <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">Delivery date</label>
                                                         <div class="input-group date Pipe_delivery_date" style="width :%">
-                                                            <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" value="{{TicketDetails.Pipe_delivery_date}}" disabled type="text" placeholder="" value="">
+                                                            <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date"   type="text" placeholder="" value="">
                                                             <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
                                                         </div>
                                                     </div>
@@ -416,19 +416,17 @@
                                                                             <span>{{item.Item_name}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>{{item.Quantity}}</span>
+                                                                            <span>{{item.OrderQuantity}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>{{item.QuantityDelivered}}</span>
+                                                                            <span>{{item.Totaldelivery}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>{{item.QuantityRemains}}</span>
+                                                                            <span>{{item.Remaining}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <input type="hidden" value="{{item.PipeId}}" />
-                                                                            <input type="hidden" value="{{item.DeliveryId}}" />
-                                                                            <input type="hidden" value="{{item.OrderItem_Id}}" />
-                                                                            <input type="text" id="EQ{{$index+1 }}" ng-change="ChaeckQuantity(myValue,item.QuantityRemains,$index+1)" ng-model="myValue" />
+                                                                            <input type="hidden" value="{{item.Id}}" />                                                                            
+                                                                            <input type="text" id="EQ{{$index+1 }}" ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
                                                                         </td>
                                                                         <td>
                                                                             <span>{{item.UM}}</span>
@@ -456,9 +454,9 @@
                                                     <div class="col-sm-9">
                                                     </div>
                                                     <div class="col-sm-3">
-                                                        <label style="display: block; text-align: left !important; font-weight: bold;"  class="pull-left" for="Pipe_delivery_date">Return date</label>
-                                                        <div class="input-group date Pipe_delivery_date" style="width :%">
-                                                            <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" value="{{TicketDetails.Pipe_return_date}}" disabled type="text" placeholder="" value="">
+                                                        <label style="display: block; text-align: left !important; font-weight: bold;"  class="pull-left" for="Pipe_Return_date">Return date</label>
+                                                        <div class="input-group date Pipe_Return_date" style="width :%">
+                                                            <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date"   type="text" placeholder="" value="">
                                                             <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
                                                         </div>
                                                     </div>
@@ -504,19 +502,17 @@
                                                                             <span>{{itemR.Item_name}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>{{itemR.Delivered_Quantity}}</span>
+                                                                            <span>{{itemR.TotalDelivered}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>{{itemR.Returned_Quantity}}</span>
+                                                                            <span>{{itemR.TotalReturned}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>{{itemR.QuantityRemains}}</span>
+                                                                            <span>{{itemR.Remaining}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <input type="hidden" value="{{itemR.PipeId}}" />
-                                                                            <input type="hidden" value="{{itemR.DeliveryId}}" />
-                                                                            <input type="hidden" value="{{itemR.OrderItem_Id}}" />
-                                                                            <input type="text" id="RQ{{$index+1 }}" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.QuantityRemains,$index+1)" ng-model="ReturningValue" />
+                                                                            <input type="hidden" value="{{itemR.Id}}" />
+                                                                            <input type="text" id="RQ{{$index+1 }}" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.Remaining,$index+1)" ng-model="ReturningValue" />
                                                                         </td>
                                                                         <td>
                                                                             <span>{{itemR.UM}}</span>

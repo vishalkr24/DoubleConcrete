@@ -83,19 +83,19 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult> SaveDeilivery(DeliveryItems items)
+        public async Task<ActionResult> SaveDeilivery(DeliveryItems items ,DateTime date)
         {
 
-            var result = await DeliveryDriverService.SaveDeliveryItems(items);
+            var result = await DeliveryDriverService.SaveDeliveryItems(items,date);
             return Json(result);
         }
 
 
         [HttpPost]
-        public async Task<ActionResult> SaveReturnItems(ReturnItems items)
+        public async Task<ActionResult> SaveReturnItems(ReturnItems items, DateTime date)
         {
 
-            var result = await DeliveryDriverService.SaveReturnItems(items);
+            var result = await DeliveryDriverService.SaveReturnItems(items,date);
             return Json(result);
         }
 

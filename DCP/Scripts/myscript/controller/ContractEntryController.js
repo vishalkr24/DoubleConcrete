@@ -1511,6 +1511,39 @@
         });
 
 
+        $("#Pipe_delivery_date").datetimepicker({
+            format: "yyyy-mm-dd",
+            assumeNearbyYear: true,
+            autoclose: true,
+            todayBtn: true,
+            todayHighlight: true,
+            //weekStart: '1',
+            minView: 2,
+            viewMode: 'days',
+            pickerPosition: "bottom-left"
+        }).on('changeDate', function (e) {
+            // Revalidate the date field
+            $('#customForm').formValidation('revalidateField', "Pipe_delivery_date");
+        });
+
+
+        $("#Pipe_Return_date").datetimepicker({
+            format: "yyyy-mm-dd",
+            assumeNearbyYear: true,
+            autoclose: true,
+            todayBtn: true,
+            todayHighlight: true,
+            //weekStart: '1',
+            minView: 2,
+            viewMode: 'days',
+            pickerPosition: "bottom-left"
+        }).on('changeDate', function (e) {
+            // Revalidate the date field
+            $('#customForm').formValidation('revalidateField', "Pipe_Return_date");
+        });
+
+
+
         $scope.ChaeckQuantity = function (myValue,RemaingQuantity,index) {  
             if (parseInt(myValue) > parseInt(RemaingQuantity)) {
                 notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
@@ -1530,18 +1563,19 @@
         $scope.SaveDelivery = function () { 
             var orderArr = [];
             orderArr.length = 0;
+            if ($("#Pipe_delivery_date").val() =="") {
+                notifierService.notifyMessage('warning', 'warning', 'Please enter Delivery date !');
+                return false;
+            }
+
             $.each($("#Delivery tbody tr"), function () {
-                orderArr.push({                     
-                   /* data: $(this).find("td:eq(4)").html(),*/
-                    //data0: $(this).find("td:eq(4) input[type='text']").val(),                   
+                orderArr.push({    
                     ItemId: $(this).find("input:eq(0)").val(),
-                    ItemsDeliveryId: $(this).find("input:eq(1)").val(),
-                    OrderItem_Id: $(this).find("input:eq(2)").val(),
-                    DeliveryQuantity: $(this).find("input:eq(3)").val()                    
+                    Quantity: $(this).find("input:eq(1)").val()                                      
                 });
             });           
-            //console.log(orderArr,"orderArr");
-            var data = { TicketId: $stateParams.Id, Itemms: orderArr };
+            
+            var data = { TicketId: $stateParams.Id, Itemms: orderArr, date: $("#Pipe_delivery_date").val() };
             adminService.postAsync('DeliveryDriver/SaveDeilivery', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
@@ -1557,19 +1591,22 @@
         $scope.SaveReturn = function () {
             var orderArr = [];
             orderArr.length = 0;
-           
+
+            if ($("#Pipe_Return_date").val() == "") {
+                notifierService.notifyMessage('warning', 'warning', 'Please enter Return date !');
+                return false;
+            }
+
+
             $.each($("#Return tbody tr"), function () {
-                orderArr.push({
-                    /* data: $(this).find("td:eq(4)").html(),*/
-                    //data0: $(this).find("td:eq(4) input[type='text']").val(),                   
+                orderArr.push({                                      
                     ItemId: $(this).find("input:eq(0)").val(),
-                    ItemsDeliveryId: $(this).find("input:eq(1)").val(),
-                    OrderItem_Id: $(this).find("input:eq(2)").val(),
-                    Returned_Quantity: $(this).find("input:eq(3)").val()
+                    Quantity: $(this).find("input:eq(1)").val()
+                    
                 });
             });
-            //console.log(orderArr,"orderArr");
-            var data = { TicketId: $stateParams.Id, Itemms: orderArr };
+            console.log(orderArr,"orderArr");
+            var data = { TicketId: $stateParams.Id, Itemms: orderArr, Date: $("#Pipe_Return_date").val() };
             adminService.postAsync('DeliveryDriver/SaveReturnItems', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
