@@ -99,10 +99,14 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Contact Person</h5>
+                
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-
+                <div style="margin-bottom: 24px;" class="text-right">
+                    <button class="btn btn-primary" style="float:right;" ng-click="AddNewContactPerson()">Add Contact Person</button>
+                </div>
+                
                 <table class="table w-100 table-bordered">
                     <thead style="background: #E6F7FF; ">
                         <tr>
@@ -120,7 +124,7 @@
                         </tr>
                         <tr ng-repeat="item in ContactPersonList">
                             <td>
-                                <button type="button" class="btn btn-primary" ng-click="AddContactPerson(item)">Add</button>
+                                <button type="button" class="btn btn-primary" ng-click="AddContactPerson(item)">Select</button>
                             </td>
                             <td>
                                 {{item.Contact_Person_Name}}

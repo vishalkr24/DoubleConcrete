@@ -185,7 +185,39 @@
 </style>
 
 
+<style>
+    .operator-label {
+        color: #0075BC;
+        padding-bottom: 6px;
+        font-size: 16px;
+    }
 
+    .header-label {
+        color: #0075BC;
+        padding-bottom: 3px;
+        font-size: 16px;
+    }
+
+    .operator-detail {
+        color: #2b2b2b;
+        padding-bottom: 20px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .header-detail {
+        color: #2b2b2b;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .part-time-box {
+        margin-bottom: 16px;
+        border: 1px solid #0075BC;
+        padding: 20px;
+        font-size: 16px;
+    }
+</style>
 
 
 <div class="page-header">
@@ -200,7 +232,7 @@
                                 <a href="#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page"> <a href="#/form/records/{{formDetailsDataInfo.formId}}"> {{formDetailsDataInfo.title}}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">Cerate</li>
+                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">Create</li>
                             <li class="breadcrumb-item active" aria-current="page" ng-if="isEdit">Edit</li>
                         </ol>
                     </nav>
@@ -236,28 +268,61 @@
 
             </div>
             <div id="tabs" class="col-sm-12 col-lg-12 text-left">
-                <!--<ul class="nav nav-tabs" role="tablist" ng-show="pageLength>1">
-            <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
-        </ul>-->
-
+               
                 <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
                 <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
 
                     <!--{{myForm.$valid}}-->
                     <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
 
-                    <div class="row m-3">
-                        <div class="col-md-12">
+                    <div class="row m-3" ng-controller="ContractHeaderController">
+                        <div class="col-lg-2" ng-if="isEdit">
+                            <label class="header-label">Contract #</label>
+                            <div class="header-detail">
+                                <span id="lblOperatorName">{{contractHeaderDetails.Contract_Ref}}</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-2" ng-if="isEdit">
+                            <label class="header-label">Company name</label>
+                            <div class="header-detail">
+                                <span id="lblOperatorName">{{contractHeaderDetails.Customer_Name}}</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-2" ng-if="isEdit">
+                            <label class="header-label">Site name</label>
+                            <div class="header-detail">
+                                <span id="lblOperatorName">{{contractHeaderDetails.Site_Name}}</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-2" ng-if="isEdit">
+                            <label class="header-label">Status</label>
+                            <div class="header-detail">
+                                <select class="form-control" id="ContractStatusSelector">
+                                    <option>Draft</option>
+                                    <option>Submitted</option>
+                                    <option>Completed</option>
+                                    <option>Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4" ng-if="isEdit">
+                            <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> Submit </button>
+                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Save </button>
+                            <button type="button" id="button_copy_contract" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
+                        </div>
+                        <div class="col-md-12" ng-if="!isEdit">
                             <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> Submit </button>
                             <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Save </button>
                             <button type="button" id="button_copy_contract" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
                         </div>
                     </div>
+                    <hr ng-if="isEdit" />
                     <div ng-controller="ContractEntryController" id="ContactEntryControllerScope">
                         <div ng-bind-html="htmlContentData | to_trustedControl"></div>
                         <ng-include src="'Templates/contract/Quotation_templdate_list.html?v=6'"></ng-include>
                     </div>
-                 
+
                 </form>
             </div>
         </div>

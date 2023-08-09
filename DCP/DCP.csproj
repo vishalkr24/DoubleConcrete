@@ -3123,6 +3123,8 @@
     <Content Include="Templates\GaisStation\UpdateProfile.html" />
     <Content Include="Templates\GaisStation\ViewTicket.html" />
     <Content Include="Templates\GaisStation\WorkHistory.html" />
+    <Content Include="Templates\TicketTemplate\Ticket_return_details.html" />
+    <Content Include="Templates\TicketTemplate\Ticket_delivery_details.html" />
     <Content Include="Templates\TicketTemplate\Ticket_claim_form.html" />
     <Content Include="Templates\TicketTemplate\Ticket_repair.html" />
     <Content Include="Templates\TicketTemplate\Ticket_gas_refill.html" />

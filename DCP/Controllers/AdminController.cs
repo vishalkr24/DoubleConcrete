@@ -62,6 +62,20 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetSingleContract(string ContractId)
+        {
+            var result = await adminService.GetSingleContract(ContractId);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> UpdateContractStatus(string ContractId, string Status)
+        {
+            var result = await adminService.UpdateContractStatus(ContractId, Status);
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)
         {
 

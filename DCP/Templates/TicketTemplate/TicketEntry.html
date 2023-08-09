@@ -446,13 +446,27 @@
                             <!--<iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
-                            
-                            <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_delivery_details.html?v=5'"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>-->
 
                         </div>
                         <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
-                           
-                            <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_return_details.html?v=5'"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>-->
 
                         </div>
                         <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">

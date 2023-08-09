@@ -6,7 +6,7 @@
 
         $scope.CopyCurrentContract = function () {
             $scope.ContractId = $stateParams.Id;
-            
+
             swal({
                 icon: "info",
                 title: "Warning!",
@@ -23,9 +23,9 @@
                             }).then(function () {
                                 window.location.href = "/Home/Index#/form/records/208491";
                             });
-                            
+
                         }
-                        
+
                     });
                 }
 
@@ -33,6 +33,15 @@
 
         }
 
+        $scope.bindContractHeader = function () {
+            adminService.postAsync('Admin/GetSingleContract/', { ContractId: $stateParams.Id }).then(function (response) {
+                console.log(response.data.Data)
+                $scope.contractHeaderDetails = response.data.Data;
+                $("#ContractStatusSelector").val(response.data.Data.Current_Status)
+            });
+
+        }
+        $scope.bindContractHeader();
         $scope.insertRecordsIntoOneManyCustom = function () {
             //var temp = {};
             //temp.formId = formId;
@@ -213,9 +222,23 @@
             myModal.hide();
         };
 
+        $scope.AddNewContactPerson = function () {
+            var customer = $('#Customer_Company').val();
+            var params = windowParams();
+            $scope.newWindow = window.open(BASE_URL + "/Home/EditIndex#/form/saveEntry/208525?popup=2&cname=Client_Id&value=" + customer, 'example', params, true);
+
+            $scope.newWindow.focus();
+            var timer = setInterval(function () {
+                if ($scope.newWindow.closed) {
+                    clearInterval(timer);
+                    $scope.BindContactPerson(customer);
+                }
+            }, 500);
+        }
+
         $scope.OpenContactPersons = function () {
-           
-           
+
+
 
 
             var customer = $('#Customer_Company').val();
@@ -259,6 +282,39 @@
             tblContactPersonModal.hide();
 
         }
+
+    });
+
+    FormGeneratorApp.controller('ContractHeaderController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        $scope.bindContractHeader = function () {
+            adminService.postAsync('Admin/GetSingleContract/', { ContractId: $stateParams.Id }).then(function (response) {
+                console.log(response.data.Data)
+                $scope.contractHeaderDetails = response.data.Data;
+                document.getElementById("ContractStatusSelector").value = $scope.contractHeaderDetails.Contract_Status;
+            });
+
+        }
+
+        $(document).on("change", "#ContractStatusSelector", function () {
+
+            var StatusValue = $("#ContractStatusSelector option:selected").val();
+
+            adminService.postAsync('Admin/UpdateContractStatus/', { ContractId: $stateParams.Id, Status: StatusValue }).then(function (response) {
+                if (response.data.Status) {
+                    swal({
+                        icon: "Success",
+                        title: "Status Updated Successfully!",
+                        buttons: {
+                            confirm: "Okay"
+                        }
+                    })
+                }
+            });
+
+        })
+
+        $scope.bindContractHeader();
 
     });
 
@@ -434,7 +490,7 @@
         }
 
         $scope.getHeaderData = function (id) {
-            
+
             adminService.postAsync('Admin/GetTicketHeaderData/' + id, {}).then(function (response) {
                 $scope.headerDetails = response.data.header;
                 $scope.ticketNo = response.data.header.TicketNo;
@@ -442,7 +498,7 @@
         }
 
         $scope.BindOtherFormDetails = function (id) {
-            $rootScope.$emit("ShowLoading");
+            //$rootScope.$emit("ShowLoading");
 
             adminService.postAsync('Admin/GetTicketOtherFormDetails/' + id, {}).then(function (response) {
                 $scope.OperatorName = "";
@@ -529,7 +585,7 @@
                 $scope.remarksPermit = $rootScope.permissions.filter(x => x.Form_Id == "208510");
                 if ($scope.remarksPermit != undefined) {
                     if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
-                        
+
                         for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
                             result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
                         }
@@ -557,11 +613,16 @@
 
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
+                                var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
+                                debugger;
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+                                    imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
+                                }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
                                                         <div class="item-inner">
                                                             <a href="${result.ticketPhotoMasterDetails[i].Ticket_Media}" target="_blank">
                                                                 <div class="pro-im">
-                                                                    <img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">
+                                                                    ${imgTag}
                                                                 </div>
                                                             </a>
                                                             <div class="pro-text">
@@ -571,6 +632,7 @@
                                                             </div>
                                                         </div>
                                                     </div>`);
+
 
                             }
                             $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
@@ -682,21 +744,20 @@
                 $scope.deliveryPermit = $rootScope.permissions.filter(x => x.Form_Id == "208514");
                 if ($scope.deliveryPermit != undefined) {
                     if (!DataService.isEmpty(result.deliveryMasterDetails)) {
-                        if ($scope.deliveryPermit.find(x => x.Permissions.includes("Update")) || $scope.deliveryPermit.find(x => x.Permissions.includes("Read"))) {
-                            var deliveryMasterDetails = result.deliveryMasterDetails;
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.deliveryUrl = `/Template/Index/#/form/editEntry/${deliveryMasterDetails.formID}/${deliveryMasterDetails.formGroupKey}/${deliveryMasterDetails.Id}?popup=1`;
-                        }
+                        if ($scope.deliveryPermit.find(x => x.Permissions.includes("Read"))) {
+                            $scope.pipeDeliveryDate = result.orderDetails.Pipe_delivery_date;
+                            $scope.DeliverItem = result.deliveryMasterDetails;
 
-                    } else {
-                        if ($scope.deliveryPermit.find(x => x.Permissions.includes("Add"))) {
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.deliveryUrl = "/Template/Index/#/form/saveEntry/208514?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
 
                     }
+                }
+
+
+                // for return Details
+                if (!DataService.isEmpty(result.returnMasterDetails)) {
+                    $scope.pipeReturnDate = result.orderDetails.Pipe_return_date;
+                    $scope.ReturnItem = result.returnMasterDetails;
                 }
 
 
@@ -761,11 +822,11 @@
                     for (var i = 0; i < iframes.length; i++) {
                         resizeIFrameToFitContent(iframes[i]);
                     }
-                    
+
                 }, 3000);
 
 
-                
+
 
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -778,22 +839,21 @@
             var params = windowParams();
 
             var newWindow = {};
-            var baseUrl = mainService.getBaseUrl();
 
-            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+            newWindow = window.open(window.document.baseURI + "home/editIndex#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
 
             newWindow.focus();
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                    $scope.BindOtherFormDetails($stateParams.Id);                    
+                    $scope.BindOtherFormDetails($stateParams.Id);
                 }
 
             }, 500);
         };
 
 
-        
+
 
         $scope.CustomId = '';
         $scope.CustomEdit = false;
@@ -811,8 +871,8 @@
         }
 
         $scope.getUserAccessibility();
-        
-        
+
+
         if ($scope.isEdit) {
             /*$scope.ticketNo = String("00000" + ).slice(-5);*/
             $scope.getHeaderData($stateParams.Id);
@@ -856,8 +916,6 @@
                 $scope.OperatorName = "";
 
                 var result = response.data;
-
-                console.log(result,"result");
 
                 // for basic Info details
                 $scope.ticketPermit = $rootScope.permissions.filter(x => x.Form_Id == "208495");
@@ -968,11 +1026,16 @@
 
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
+                                var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
+                                debugger;
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+                                    imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
+                                }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
                                                         <div class="item-inner">
                                                             <a href="${result.ticketPhotoMasterDetails[i].Ticket_Media}" target="_blank">
                                                                 <div class="pro-im">
-                                                                    <img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">
+                                                                    ${imgTag}
                                                                 </div>
                                                             </a>
                                                             <div class="pro-text">
@@ -1186,31 +1249,6 @@
                     }
                 }
 
-                ////Client endorse
-                //$scope.Client_endorse = $rootScope.permissions.filter(x => x.Form_Id == "208530");
-                //if ($scope.Client_endorse != undefined) {
-                //    if (!DataService.isEmpty(result.repairFormMasterDetails)) {
-
-                //        if ($scope.Client_endorse.find(x => x.Permissions.includes("Update")) || $scope.Client_endorse.find(x => x.Permissions.includes("Read"))) {
-                //            var repairFormMasterDetails = result.repairFormMasterDetails;
-                //            $scope.CustomEdit = true;
-                //            $scope.CustomId = $stateParams.Id;
-                //            $scope.repairFormUrl = `/Template/Index/#/form/editEntry/${repairFormMasterDetails.formID}/${repairFormMasterDetails.formGroupKey}/${repairFormMasterDetails.Id}?popup=1`;
-                //        }
-
-                //    } else {
-
-                //        if ($scope.Client_endorse.find(x => x.Permissions.includes("Add"))) {
-                //            $scope.CustomEdit = true;
-                //            $scope.CustomId = $stateParams.Id;
-                //            $scope.repairFormUrl = "/Template/Index/#/form/saveEntry/208530?cname=Ticket_Id&value=" + $stateParams.Id;
-                //        }
-
-                //    }
-                //}
-
-
-
                 setTimeout(function () {
                     var iframes = document.querySelectorAll("iframe");
                     for (var i = 0; i < iframes.length; i++) {
@@ -1242,7 +1280,7 @@
                 if (newWindow.closed) {
                     clearInterval(timer);
                     $scope.BindOtherFormDetails($stateParams.Id);
-                    
+                    $rootScope.$emit("HideLoading");
                 }
 
             }, 500);
@@ -1258,7 +1296,7 @@
 
 
             location.href = baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params;
-           // newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
+            // newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
             //Index#/ClientEndorse/208530?Id=14
             newWindow.focus();
             var timer = setInterval(function () {
@@ -1291,8 +1329,8 @@
         }
 
         $scope.openClientEndorseForm = function () {
-            $scope.ClientEndorse(208530, false, null, "Client endorse","&Id="+ $stateParams.Id);
-        }   
+            $scope.ClientEndorse(208530, false, null, "Client endorse", "&Id=" + $stateParams.Id);
+        }
 
 
         $scope.getUserAccessibility();
@@ -1305,7 +1343,7 @@
             $("#ticket-no-area").show();
 
             $scope.BindOtherFormDetails($stateParams.Id);
-            
+
 
             setTimeout(function () {
                 t = clearInterval(t);
@@ -1328,7 +1366,7 @@
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
-        }); 
+        });
         $scope.ClaimTiket = function () {
             adminService.postAsync('Operator/ClaimTicket/' + $stateParams.Id, {}).then(function (response) {
 
@@ -1338,7 +1376,7 @@
                 if (response.data.Status == true) {
                     alert("Ticket claimed");
                 }
-                
+
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
@@ -1346,7 +1384,7 @@
         };
 
 
-        $scope.ClaimTiketParttimeUser = function () {            
+        $scope.ClaimTiketParttimeUser = function () {
             adminService.postAsync('PartTimeUser/ClaimTicketParttime/' + $stateParams.Id, {}).then(function (response) {
 
 
@@ -1366,10 +1404,10 @@
         $scope.OperationStart = function () {
             adminService.postAsync('Operator/OperationStart/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
-                    
+
                     $("#Operaton_start").val(response.data.Data);
                     notifierService.notifyMessage('success', 'success', 'Operation started !');
-                    
+
                 }
 
             }, function (err) {
@@ -1391,7 +1429,7 @@
                 $rootScope.$emit("HideLoading");
             });
         };
-        
+
 
 
     });
@@ -1449,13 +1487,13 @@
 
 
 
-        $scope.SavePartTimeData = function () {           
+        $scope.SavePartTimeData = function () {
             console.log($scope.PartTimeUserDetails, "fdata");
 
-            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId:$stateParams.Id, Part_time_pipe_fixer_name: $("#Part_time_pipe_fixer_name").val(), Part_time_remarks: $("#Part_time_remarks").val() };
+            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_pipe_fixer_name: $("#Part_time_pipe_fixer_name").val(), Part_time_remarks: $("#Part_time_remarks").val() };
 
-            adminService.postAsync('PartTimeUser/SaveParttimeData',data).then(function (response) {
-                if (response.data.Status == true) {                    
+            adminService.postAsync('PartTimeUser/SaveParttimeData', data).then(function (response) {
+                if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
                 }
 
@@ -1483,7 +1521,7 @@
 
         adminService.postAsync('DeliveryDriver/GetdeliveryItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
             $scope.DeliverItem = response.data.Data;
-            console.log(response.data.Data,"DeliverItem");
+            console.log(response.data.Data, "DeliverItem");
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
@@ -1491,7 +1529,7 @@
 
         adminService.postAsync('DeliveryDriver/GetReturnItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
             $scope.ReturnItem = response.data.Data;
-           
+
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
@@ -1531,15 +1569,15 @@
 
 
 
-        $scope.ChaeckQuantity = function (myValue,RemaingQuantity,index) {  
+        $scope.ChaeckQuantity = function (myValue, RemaingQuantity, index) {
             if (parseInt(myValue) > parseInt(RemaingQuantity)) {
                 notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
-                
+
                 $("#EQ" + index).val('');
             }
         };
 
-        $scope.ChaeckQuantityReturn = function (ReturningValue, RemaingQuantity, index) {            
+        $scope.ChaeckQuantityReturn = function (ReturningValue, RemaingQuantity, index) {
             if (parseInt(ReturningValue) > parseInt(RemaingQuantity)) {
                 notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
                 $("#RQ" + index).val('');
@@ -1547,27 +1585,27 @@
         };
 
 
-        $scope.SaveDelivery = function () { 
+        $scope.SaveDelivery = function () {
             var orderArr = [];
             orderArr.length = 0;
-            if ($("#Pipe_delivery_date").val() =="") {
+            if ($("#Pipe_delivery_date").val() == "") {
                 notifierService.notifyMessage('warning', 'warning', 'Please enter Delivery date !');
                 return false;
             }
 
             $.each($("#Delivery tbody tr"), function () {
-                orderArr.push({    
+                orderArr.push({
                     ItemId: $(this).find("input:eq(0)").val(),
-                    Quantity: $(this).find("input:eq(1)").val()                                      
+                    Quantity: $(this).find("input:eq(1)").val()
                 });
-            });           
-            
+            });
+
             var data = { TicketId: $stateParams.Id, Itemms: orderArr, date: $("#Pipe_delivery_date").val() };
             adminService.postAsync('DeliveryDriver/SaveDeilivery', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
                 }
-            }, function (err) {                                                                                                                                                                     
+            }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
             });
@@ -1586,13 +1624,13 @@
 
 
             $.each($("#Return tbody tr"), function () {
-                orderArr.push({                                      
+                orderArr.push({
                     ItemId: $(this).find("input:eq(0)").val(),
                     Quantity: $(this).find("input:eq(1)").val()
-                    
+
                 });
             });
-            console.log(orderArr,"orderArr");
+            console.log(orderArr, "orderArr");
             var data = { TicketId: $stateParams.Id, Itemms: orderArr, Date: $("#Pipe_Return_date").val() };
             adminService.postAsync('DeliveryDriver/SaveReturnItems', data).then(function (response) {
                 if (response.data.Status == true) {
@@ -1607,7 +1645,7 @@
 
     });
 
-    
+
 
 
 
@@ -1919,7 +1957,7 @@
                 { title: 'Discount', field: 'Discount' }
             ];
 
-             table = new Tabulator('#quotation-item_list',
+            table = new Tabulator('#quotation-item_list',
                 {
                     ajaxURL: BASE_URL + 'Admin/GetTicketPipeDetailsList/' + ticketid,
                     ajaxResponse: function (url, params, response) {
