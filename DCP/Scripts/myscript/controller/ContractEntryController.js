@@ -706,19 +706,12 @@
                 if ($scope.claimPermit != undefined) {
                     if (!DataService.isEmpty(result.claimFormMasterDetails)) {
 
-                        if ($scope.claimPermit.find(x => x.Permissions.includes("Update")) || $scope.claimPermit.find(x => x.Permissions.includes("Read"))) {
-                            var claimFormMasterDetails = result.claimFormMasterDetails;
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.claimFormUrl = `/Template/Index/#/form/editEntry/${claimFormMasterDetails.formID}/${claimFormMasterDetails.formGroupKey}/${claimFormMasterDetails.Id}?popup=1`;
-                        }
-
-                    } else {
-
-                        if ($scope.claimPermit.find(x => x.Permissions.includes("Add"))) {
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.claimFormUrl = "/Template/Index/#/form/saveEntry/208517?cname=Ticket_Id&value=" + $stateParams.Id + "&popup=2";
+                        if ($scope.claimPermit.find(x => x.Permissions.includes("Read"))) {
+                            $scope.currentClaimFormDetails = result.claimFormMasterDetails;
+                            //var claimFormMasterDetails = result.claimFormMasterDetails;
+                            //$scope.CustomEdit = true;
+                            //$scope.CustomId = $stateParams.Id;
+                            //$scope.claimFormUrl = `/Template/Index/#/form/editEntry/${claimFormMasterDetails.formID}/${claimFormMasterDetails.formGroupKey}/${claimFormMasterDetails.Id}?popup=1`;
                         }
 
                     }
@@ -749,19 +742,12 @@
                 if ($scope.repairPermit != undefined) {
                     if (!DataService.isEmpty(result.repairFormMasterDetails)) {
 
-                        if ($scope.repairPermit.find(x => x.Permissions.includes("Update")) || $scope.repairPermit.find(x=>x.Permissions.includes("Read"))) {
-                            var repairFormMasterDetails = result.repairFormMasterDetails;
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.repairFormUrl = `/Template/Index/#/form/editEntry/${repairFormMasterDetails.formID}/${repairFormMasterDetails.formGroupKey}/${repairFormMasterDetails.Id}?popup=1`;
-                        }
-
-                    } else {
-
-                        if ($scope.repairPermit.find(x => x.Permissions.includes("Add")) ) {
-                            $scope.CustomEdit = true;
-                            $scope.CustomId = $stateParams.Id;
-                            $scope.repairFormUrl = "/Template/Index/#/form/saveEntry/208519?cname=Ticket_Id&value=" + $stateParams.Id;
+                        if ($scope.repairPermit.find(x => x.Permissions.includes("Read"))) {
+                            $scope.currentRepairDetails = result.repairFormMasterDetails;
+                            //var repairFormMasterDetails = result.repairFormMasterDetails;
+                            //$scope.CustomEdit = true;
+                            //$scope.CustomId = $stateParams.Id;
+                            //$scope.repairFormUrl = `/Template/Index/#/form/editEntry/${repairFormMasterDetails.formID}/${repairFormMasterDetails.formGroupKey}/${repairFormMasterDetails.Id}?popup=1`;
                         }
 
                     }

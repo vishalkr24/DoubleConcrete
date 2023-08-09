@@ -456,8 +456,16 @@
 
                         </div>
                         <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
-                            
-                            <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_claim_form.html?v=5'"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--<iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
                             <br />
@@ -472,8 +480,15 @@
                             <!--<iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
-                            
-                            <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_repair.html?v=5'"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>-->
                         </div>
                     </div>
                 </div>
