@@ -99,11 +99,19 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+
         [HttpPost]
-        public async Task<ActionResult> GetTicketHeaderData(int id)
+        public async Task<ActionResult> GetContractHeaderData(int id)
         {
 
             var result = await adminService.getHeaderData(id);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetContractMaterials(string ContractId, bool filterByContactPerson = false)
+        {
+            var result = await adminService.GetContractMaterials(ContractId, filterByContactPerson);
             return Json(result);
         }
 

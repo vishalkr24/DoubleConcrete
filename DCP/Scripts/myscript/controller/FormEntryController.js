@@ -10,9 +10,11 @@
         }
         var arrowImage = function (cell, formatterParams) {
             var filename = cell.getValue();
+
             if (!DataService.isEmpty(filename) && filename != "null") {
                 filename = filename.replace('~', '');
             }
+
             if (!DataService.isEmpty(filename) && filename != "null") {
                 var ext = filename.substr(filename.lastIndexOf('.') + 1);
                 if (ext == "jpg" || ext == "jpeg" || ext == "png") {

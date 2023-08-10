@@ -880,7 +880,10 @@ namespace DCP.Service.Repository
             var ticketRemarksMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"select *from [Ticket_Photo_Master_1946] where Ticket_Id={id} order by created_at desc";
+            sqlString = $@"select f.*, user_m.English_Name from [Ticket_Photo_Master_1946] f
+                            left join UsersMaster_1938 user_m on user_m.User_Name = f.Created_User_Id
+                            where Ticket_Id={id}
+                            order by f.created_at desc";
 
             var ticketPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
@@ -915,6 +918,41 @@ namespace DCP.Service.Repository
             var header = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
             
             return new { header }.ToDictionary();
+        }
+
+        public async Task<IDictionary<string, object>> GetContractMaterials(string ContractId, bool filterByContactPerson = false)
+        {
+            
+            string sqlString = $@"select pipe_det.Item_name, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM, sum(pipe_det.Quantity) as 'Quantity', sum(case when pipe_del.Type ='Delivery' then pipe_del.Quantity else 0 end) 'TotalDelivery'
+                                    , sum(case when pipe_del.Type ='Return' then pipe_del.Quantity else 0 end) 'TotalReturn'
+                                    , '0' as 'Balance'
+                                    , '0' as 'BilledQuantity'
+                                    from Pipe_details_1942 pipe_det 
+                                    join Ticket_Order_Details_1941 ord on ord.Id = pipe_det.Order_Details_Id
+                                    join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
+                                    join Contract_1922 contract_m on contract_m.Id = ticket.Contract_No
+                                    left join Pipe_delivery_1974 pipe_del on pipe_del.OrderItem_Id = pipe_det.Id
+                                    where contract_m.Id = {ContractId}
+                                    group by  pipe_det.Item_name, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM";
+
+            if (filterByContactPerson)
+            {
+                sqlString = $@"select pipe_det.Item_name, ticket.Site_Contact_Person, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM, sum(pipe_det.Quantity) as 'Quantity', sum(case when pipe_del.Type ='Delivery' then pipe_del.Quantity else 0 end) 'TotalDelivery'
+                                , sum(case when pipe_del.Type ='Return' then pipe_del.Quantity else 0 end) 'TotalReturn'
+                                , '0' as 'Balance'
+                                , '0' as 'BilledQuantity'
+                                from Pipe_details_1942 pipe_det 
+                                join Ticket_Order_Details_1941 ord on ord.Id = pipe_det.Order_Details_Id
+                                join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
+                                join Contract_1922 contract_m on contract_m.Id = ticket.Contract_No
+                                left join Pipe_delivery_1974 pipe_del on pipe_del.OrderItem_Id = pipe_det.Id
+                                where contract_m.Id = {ContractId}
+                                group by  pipe_det.Item_name, ticket.Site_Contact_Person, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM";
+            }
+
+            var Data = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+            return new { Data }.ToDictionary();
         }
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList()

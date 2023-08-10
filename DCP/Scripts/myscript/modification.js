@@ -136,6 +136,14 @@ function BindContracts(id) {
     }
 }
 
+$(document).on("change", "#ContractStatusSelector", function () {
+
+    var StatusValue = $("#ContractStatusSelector option:selected").val();
+
+    $("#Contract_Status").val(StatusValue);
+
+})
+
 function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
@@ -263,6 +271,25 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         addRecordEle.attr("data-bs-toggle", "modal");
         addRecordEle.attr("data-bs-target", "#tbltemplateModal");
 
+        if ($("#IsEditChecker").val() == 'true') {
+            $("option[value=Draft]").prop("disabled", true);
+            $("#ContractStatusSelector").append(`<option>Wait for Sign</option>`);
+            $("#ContractStatusSelector").append(`<option>Signed</option>`);
+            $("#ContractStatusSelector").append(`<option>In Progress</option>`);
+            $("#ContractStatusSelector").append(`<option>Cancelled</option>`);
+            $("#ContractStatusSelector").append(`<option>Completed</option>`);
+
+            setTimeout(function () {
+                if (document.getElementById("Contract_Status").value == "Draft") {
+                    document.getElementById("Contract_Status").value = "Wait for Sign";
+                }
+            }, 1000);
+
+            $("#button_save").prop("disabled", true)
+        } else {
+            $("#Contract_Status").val("Draft");
+            $("#button_submit").prop("disabled", true)
+        }
 
         var term_el = $('.border-Terms_Condition')[0];
         $('#Contract_Ref').attr("readonly", true);
@@ -308,6 +335,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         $('#pills-tabContent').append(newTabContent2);
         $("#" + newTabContent.id).append(`<div class="form-group"><button type="button" data-bs-target="#tblTermsConditionModal" data-bs-toggle="modal" onclick="angular.element(this).scope().showTermsTemplist()" class="btn btn-outline-primary">Select from template</button></div>`);
         $("#" + newTabContent.id).append(clone_term_el);
+
 
         var s = document.createElement('script');
         s.type = 'text/javascript';

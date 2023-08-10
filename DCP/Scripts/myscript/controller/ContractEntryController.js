@@ -33,15 +33,268 @@
 
         }
 
+        
         $scope.bindContractHeader = function () {
-            adminService.postAsync('Admin/GetSingleContract/', { ContractId: $stateParams.Id }).then(function (response) {
+
+            if ($stateParams.Id != undefined) {
+                adminService.postAsync('Admin/GetSingleContract/', { ContractId: $stateParams.Id }).then(function (response) {
+                    $scope.contractHeaderDetails = response.data.Data;
+                });
+            }
+        }
+        $scope.bindContractHeader();
+
+
+        $scope.bindMaterials = function () {
+            $("#pills-home-1-5").empty();
+            $("#pills-home-1-5").append(`<div class="row">
+
+                                        <div class="col-lg-12 mt-4" style="margin-left:8px;">
+<div style="width:100%; padding:8px;">
+            <h5>Item Balance</h5>
+        </div>
+                                            
+                                            <div class="row" style="padding-left: 8px;">
+                                                <div class="col-md-3">
+                                                    <label class="operator-label">From</label>
+                                                    <div class="operator-detail">
+                                                        <input type="date" class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="operator-label">To</label>
+                                                    <div class="operator-detail">
+                                                        <input type="date" class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="operator-label" style="height:28px;"></label>
+                                                    <div class="operator-detail">
+                                                        <button type="button" class="btn btn-primary">Go</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12"  style="margin-left:8px;">
+
+                                                    <div class="sale-detail" style="max-height: 400px; overflow-y: scroll;">
+                                                        <table class="table table-bordered" style="width:100%" id="Materials-1">
+                                                            <thead>
+                                                                <tr style="background: #e0f6fe; color: #202055 ">
+                                                                    <th>
+                                                                        <span class="d-block">SKU #</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Item Name</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Day Rate</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Month Rate</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">U/M</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Order Quantity</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Quantity Delivered</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Quantity Return</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Balance</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Billed Quantity</span>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row" style="margin-top: 32px;">
+
+                                        <div class="col-lg-12 mt-4" style="margin-left:8px;">
+<div style="width:100%; padding:8px;">
+            <h5>Item Balance by Claim Form</h5>
+        </div>
+                                            
+                                            <div class="row" style="padding-left: 8px;">
+                                                <div class="col-md-3">
+                                                    <label class="operator-label">From</label>
+                                                    <div class="operator-detail">
+                                                        <input type="date" class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="operator-label">To</label>
+                                                    <div class="operator-detail">
+                                                        <input type="date" class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="operator-label" style="height:28px;"></label>
+                                                    <div class="operator-detail">
+                                                        <button type="button" class="btn btn-primary">Go</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12"  style="margin-left:8px;">
+
+                                                    <div class="sale-detail" style="max-height: 400px; overflow-y: scroll;">
+                                                        <table class="table table-bordered" style="width:100%" id="Materials-2">
+                                                            <thead>
+                                                                <tr style="background: #e0f6fe; color: #202055 ">
+                                                                    <th>
+                                                                        <span class="d-block">SKU #</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Item Name</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Contact Person</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Day Rate</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Month Rate</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">U/M</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Order Quantity</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Quantity Delivered</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Quantity Return</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Balance</span>
+                                                                    </th>
+                                                                    <th>
+                                                                        <span class="d-block">Billed Quantity</span>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+`);
+
+            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: false }).then(function (response) {
                 console.log(response.data.Data)
-                $scope.contractHeaderDetails = response.data.Data;
-                $("#ContractStatusSelector").val(response.data.Data.Current_Status)
+                var data = response.data.Data;
+
+                for (var i = 0; i < data.length; i++) {
+                    $("#Materials-1 tbody").append(`<tr>
+                                                                    <td>
+                                                                        <span class="d-block">${(i + 1)}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Item_name}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Day_rate}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Month_rate}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].UM}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Quantity}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].TotalDelivery}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].TotalReturn}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Balance}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].BilledQuantity}</span>
+                                                                    </td>
+                                                                </tr>`);
+                }
+            });
+
+            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true }).then(function (response) {
+                console.log(response.data.Data)
+                var data = response.data.Data;
+
+                for (var i = 0; i < data.length; i++) {
+                    $("#Materials-2 tbody").append(`<tr>
+                                                                    <td>
+                                                                        <span class="d-block">${(i + 1)}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Item_name}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Site_Contact_Person}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Day_rate}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Month_rate}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].UM}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Quantity}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].TotalDelivery}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].TotalReturn}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].Balance}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span class="d-block">${data[i].BilledQuantity}</span>
+                                                                    </td>
+                                                                </tr>`);
+                }
             });
 
         }
-        $scope.bindContractHeader();
+
+        setTimeout(function () {
+            if ($scope.isEdit) {
+                $scope.bindMaterials();
+            }    
+        }, 1000);
+
         $scope.insertRecordsIntoOneManyCustom = function () {
             //var temp = {};
             //temp.formId = formId;
@@ -238,9 +491,6 @@
 
         $scope.OpenContactPersons = function () {
 
-
-
-
             var customer = $('#Customer_Company').val();
             if (!(customer && customer != '' && customer != '0')) {
                 alert('Please select Customer');
@@ -285,38 +535,6 @@
 
     });
 
-    FormGeneratorApp.controller('ContractHeaderController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-
-        $scope.bindContractHeader = function () {
-            adminService.postAsync('Admin/GetSingleContract/', { ContractId: $stateParams.Id }).then(function (response) {
-                console.log(response.data.Data)
-                $scope.contractHeaderDetails = response.data.Data;
-                document.getElementById("ContractStatusSelector").value = $scope.contractHeaderDetails.Contract_Status;
-            });
-
-        }
-
-        $(document).on("change", "#ContractStatusSelector", function () {
-
-            var StatusValue = $("#ContractStatusSelector option:selected").val();
-
-            adminService.postAsync('Admin/UpdateContractStatus/', { ContractId: $stateParams.Id, Status: StatusValue }).then(function (response) {
-                if (response.data.Status) {
-                    swal({
-                        icon: "Success",
-                        title: "Status Updated Successfully!",
-                        buttons: {
-                            confirm: "Okay"
-                        }
-                    })
-                }
-            });
-
-        })
-
-        $scope.bindContractHeader();
-
-    });
 
     FormGeneratorApp.controller('ItemstemplatesCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
@@ -491,7 +709,7 @@
 
         $scope.getHeaderData = function (id) {
 
-            adminService.postAsync('Admin/GetTicketHeaderData/' + id, {}).then(function (response) {
+            adminService.postAsync('Admin/GetContractHeaderData/' + id, {}).then(function (response) {
                 $scope.headerDetails = response.data.header;
                 $scope.ticketNo = response.data.header.TicketNo;
             });
@@ -526,9 +744,9 @@
                             $scope.CustomId = $stateParams.Id;
                             $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
                         }
-
                     }
 
+                   
 
                 }
 
@@ -551,6 +769,10 @@
                             $scope.OrderUrl = "/Template/Index/#/order-details/entry/208506?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
                     }
+                    setTimeout(function () {
+                        var iframe = document.getElementById("frame-pills-order-details");
+                        resizeIFrameToFitContent(iframe);
+                    }, 1500);
                 }
 
 
@@ -626,7 +848,7 @@
                                                                 </div>
                                                             </a>
                                                             <div class="pro-text">
-                                                                <div class="p1">Username</div>
+                                                                <div class="p1">${result.ticketPhotoMasterDetails[i].English_Name}</div>
                                                                 <div class="p2">${moment(result.ticketPhotoMasterDetails[i].created_at).format("YYYY-MM-DD")}</div>
                                                                 <div class="p3">${moment(result.ticketPhotoMasterDetails[i].created_at).format("hh:mm a")}</div>
                                                             </div>
@@ -713,6 +935,10 @@
 
                     }
 
+                    setTimeout(function () {
+                        var iframe = document.getElementById("frame-pills-operator-report");
+                        resizeIFrameToFitContent(iframe);
+                    }, 1500);
                 }
 
 
@@ -764,11 +990,21 @@
 
                 // for claim form
                 $scope.claimPermit = $rootScope.permissions.filter(x => x.Form_Id == "208517");
+                $scope.showReceiptButton = false;
+                $scope.showReceiptButton2 = false;
                 if ($scope.claimPermit != undefined) {
                     if (!DataService.isEmpty(result.claimFormMasterDetails)) {
 
                         if ($scope.claimPermit.find(x => x.Permissions.includes("Read"))) {
                             $scope.currentClaimFormDetails = result.claimFormMasterDetails;
+                            if (result.claimFormMasterDetails.Goway_amount_recipt != "" || result.claimFormMasterDetails.Goway_amount_recipt != null) {
+                                $scope.showReceiptButton = true;
+                            }
+
+                            if (result.claimFormMasterDetails.back_way_amount_recipt != "" || result.claimFormMasterDetails.back_way_amount_recipt != null) {
+                                $scope.showReceiptButton2 = true;
+                            }
+                            
                             //var claimFormMasterDetails = result.claimFormMasterDetails;
                             //$scope.CustomEdit = true;
                             //$scope.CustomId = $stateParams.Id;
@@ -814,8 +1050,6 @@
                     }
                 }
 
-
-
                 setTimeout(function () {
                     debugger;
                     var iframes = document.querySelectorAll("iframe");
@@ -824,9 +1058,6 @@
                     }
 
                 }, 3000);
-
-
-
 
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -844,6 +1075,7 @@
 
             newWindow.focus();
             var timer = setInterval(function () {
+
                 if (newWindow.closed) {
                     clearInterval(timer);
                     $scope.BindOtherFormDetails($stateParams.Id);

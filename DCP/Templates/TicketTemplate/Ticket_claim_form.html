@@ -37,13 +37,13 @@
             <div class="col-md-3">
                 <label class="operator-label">Go way amount</label>
                 <div class="operator-detail">
-                    <span id="lblOperatorName">{{currentClaimFormDetails.Go_way_amount}}</span> <a target="_blank" href="{{currentClaimFormDetails.Goway_amount_recipt}}"><button class="btn btn-primary" style="margin-left: 4rem">Receipt</button></a>
+                    <span id="lblOperatorName">{{currentClaimFormDetails.Go_way_amount}}</span> <a ng-if="showReceiptButton" target="_blank" href="{{currentClaimFormDetails.Goway_amount_recipt}}"><button class="btn btn-primary" style="margin-left: 4rem">Receipt</button></a>
                 </div>
             </div>
             <div class="col-md-3">
                 <label class="operator-label">Back way amount</label>
                 <div class="operator-detail">
-                    <span id="lblOperatorName">{{currentClaimFormDetails.Back_way_amount}}</span> <a target="_blank" href="{{currentClaimFormDetails.back_way_amount_recipt}}"><button class="btn btn-primary" style="margin-left: 4rem">Receipt</button></a>
+                    <span id="lblOperatorName">{{currentClaimFormDetails.Back_way_amount}}</span> <a ng-if="showReceiptButton2" target="_blank" href="{{currentClaimFormDetails.back_way_amount_recipt}}"><button class="btn btn-primary" style="margin-left: 4rem">Receipt</button></a>
                 </div>
             </div>
             <div class="col-md-3">
