@@ -67,7 +67,8 @@ namespace DCP.Service.Repository
             {
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
                                 Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
-                                Cont.Site_Name ,od.Part_time_start,od.Part_time_end 
+                                Cont.Site_Name ,od.Part_time_start,od.Part_time_end ,
+								(SELECT STUFF ( (   select ','+ English_Name +'('+ text_1688926847710+')' from UsersMaster_1938  us left join District_Master_1966 Dis on us.Address_District=Dis.Id where us.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(od.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ),1,1,'') )as Part_time_pipe_fixer_name 
                                 from Ticket_Master_1926 Ticket
                                 inner join Contract_1922 Cont on  
                                 Ticket.Contract_No=cont.Id
@@ -228,7 +229,7 @@ namespace DCP.Service.Repository
                 {
                     string time = DateTime.Now.ToString("hh:mm tt");
                     int Id = int.Parse(ClientEndorse["Id"].ToString());
-                    string sqlQuery = $@"update  Ticket_part_time_1944 set Part_time_pipe_fixer_name='{data.Part_time_pipe_fixer_name}',Status='Finished',Part_time_remarks='{data.Part_time_remarks}' where Id={Id}";
+                    string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished',Part_time_remarks='{data.Part_time_remarks}' where Id={Id}";
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
                 }
