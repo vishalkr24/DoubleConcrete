@@ -1464,7 +1464,7 @@
         $scope.SavePartTimeData = function () {           
             console.log($scope.PartTimeUserDetails, "fdata");
 
-            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId:$stateParams.Id, Part_time_pipe_fixer_name: $("#Part_time_pipe_fixer_name").val(), Part_time_remarks: $("#Part_time_remarks").val() };
+            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId:$stateParams.Id,  Part_time_remarks: $("#Part_time_remarks").val() };
 
             adminService.postAsync('PartTimeUser/SaveParttimeData',data).then(function (response) {
                 if (response.data.Status == true) {                    
