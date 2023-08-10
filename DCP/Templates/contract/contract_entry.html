@@ -263,65 +263,69 @@
             <div class="col-md-1">
 
             </div>
-           
+
             <div class="col-md-1">
 
             </div>
             <div id="tabs" class="col-sm-12 col-lg-12 text-left">
-               
+
                 <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
                 <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
 
                     <!--{{myForm.$valid}}-->
                     <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
-
-                    <div class="row m-3" ng-controller="ContractHeaderController">
-                        <div class="col-lg-2" ng-if="isEdit">
-                            <label class="header-label">Contract #</label>
-                            <div class="header-detail">
-                                <span id="lblOperatorName">{{contractHeaderDetails.Contract_Ref}}</span>
-                            </div>
-                        </div>
-                        <div class="col-lg-2" ng-if="isEdit">
-                            <label class="header-label">Company name</label>
-                            <div class="header-detail">
-                                <span id="lblOperatorName">{{contractHeaderDetails.Customer_Name}}</span>
-                            </div>
-                        </div>
-                        <div class="col-lg-2" ng-if="isEdit">
-                            <label class="header-label">Site name</label>
-                            <div class="header-detail">
-                                <span id="lblOperatorName">{{contractHeaderDetails.Site_Name}}</span>
-                            </div>
-                        </div>
-                        <div class="col-lg-2" ng-if="isEdit">
-                            <label class="header-label">Status</label>
-                            <div class="header-detail">
-                                <select class="form-control" id="ContractStatusSelector">
-                                    <option>Draft</option>
-                                    <option>Submitted</option>
-                                    <option>Completed</option>
-                                    <option>Cancelled</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4" ng-if="isEdit">
-                            <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> Submit </button>
-                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Save </button>
-                            <button type="button" id="button_copy_contract" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
-                        </div>
-                        <div class="col-md-12" ng-if="!isEdit">
-                            <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> Submit </button>
-                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Save </button>
-                            <button type="button" id="button_copy_contract" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
-                        </div>
-                    </div>
-                    <hr ng-if="isEdit" />
                     <div ng-controller="ContractEntryController" id="ContactEntryControllerScope">
-                        <div ng-bind-html="htmlContentData | to_trustedControl"></div>
-                        <ng-include src="'Templates/contract/Quotation_templdate_list.html?v=6'"></ng-include>
+                        <div class="row m-3">
+                            <div class="col-lg-2">
+                                <div ng-if="isEdit">
+                                    <label class="header-label">Contract #</label>
+                                    <div class="header-detail">
+                                        <span id="lblOperatorName">{{contractHeaderDetails.Contract_Ref}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <div ng-if="isEdit">
+                                    <label class="header-label">Company name</label>
+                                    <div class="header-detail">
+                                        <span id="lblOperatorName">{{contractHeaderDetails.Customer_Name}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <div ng-if="isEdit">
+                                    <label class="header-label">Site name</label>
+                                    <div class="header-detail">
+                                        <span id="lblOperatorName">{{contractHeaderDetails.Site_Name}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <label class="header-label">Status</label>
+                                <div class="header-detail">
+                                    <select class="form-control" id="ContractStatusSelector">
+                                        <option>Draft</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                            <input id="IsEditChecker" value="{{isEdit}}" style="display:none;" />
+                            <div class="col-md-4">
+                                <br />
+                                <div></div>
+                                <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> Submit </button>
+                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Save </button>
+                                <button type="button" id="button_copy_contract" ng-if="isEdit" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
+                            </div>
+
+                        </div>
+                        <hr />
+                        <div>
+                            <div ng-bind-html="htmlContentData | to_trustedControl"></div>
+                            <ng-include src="'Templates/contract/Quotation_templdate_list.html?v=6'"></ng-include>
+                        </div>
                     </div>
+                   
 
                 </form>
             </div>

@@ -21,7 +21,7 @@ namespace DCP.Service.IRepository
         #endregion
 
         Task<AddUpdateDelete> CopyContract(string ContractId);
-        Task<AddUpdateDelete> GetSingleContract(string ContractId); 
+        Task<AddUpdateDelete> GetSingleContract(string ContractId);
         Task<AddUpdateDelete> UpdateContractStatus(string ContractId, string Status);
         Task<AddUpdateDelete> GetAccessibilityData(string role);
         Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id);
@@ -31,7 +31,7 @@ namespace DCP.Service.IRepository
         Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id);
 
         Task<IDictionary<string, object>> getHeaderData(int TicketId);
-
+        Task<IDictionary<string, object>> GetContractMaterials(string ContractId, bool filterByContactPerson = false);
         Task<AddUpdateDelete> AddItemsmasterTemplate(AddItemMasterTotemplateModel data);
         Task<AddUpdateDelete> updateClientref(string Customer_No, int id);
 
