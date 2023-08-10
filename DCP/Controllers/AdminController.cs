@@ -62,6 +62,20 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetSingleContract(string ContractId)
+        {
+            var result = await adminService.GetSingleContract(ContractId);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> UpdateContractStatus(string ContractId, string Status)
+        {
+            var result = await adminService.UpdateContractStatus(ContractId, Status);
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)
         {
 
@@ -82,6 +96,14 @@ namespace DCP.Controllers
         {
 
             var result = await adminService.GetTicketOtherFormDetails(id);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetTicketHeaderData(int id)
+        {
+
+            var result = await adminService.getHeaderData(id);
             return Json(result);
         }
 

@@ -15,55 +15,22 @@
             <div style="padding:20px;">
 
                 <div class="remark" ng-repeat="remark in remarksList">
-                    <div class="" style=" padding: 7px; margin: 2px; border-bottom: 2px solid #c9bebe;">                        
-                                
-                                <small>{{remark.Created_User_Id}} {{remark.created_at}}</small>
-                                <div class="m-t-5 m-b-5">                                    
-                                    <p class="" style="font-weight:700;">{{remark.Ticket_Remarks}}</p><br>
-                                    <a href="{{remark.Remarks_File}}" download target="_blank" style="border:1px solid lightgrey; padding:2px 4px; border-radius:3px;"><i class="bi bi-file-earmark-arrow-down" style="font-size: 16px;"></i> {{remark.Remarks_File_Type}} file</a>
-                                        
-                                </div>                        
+                    <div class="" style=" padding: 7px; margin: 2px; border-bottom: 2px solid #c9bebe;">
+                        <small>{{remark.Created_User_Id}} {{remark.created_at}}</small>
+                        <div class="m-t-5 m-b-5">
+                            <p class="" style="font-weight:700;">{{remark.Ticket_Remarks}}</p>
+                            <a href="{{remark.Remarks_File}}" target="_blank"><img src="{{remark.Remarks_File}}" style="height:100px; width:100px;" /></a>
+                            <!--<a href="{{remark.Remarks_File}}" download target="_blank" style="border:1px solid lightgrey; padding:2px 4px; border-radius:3px;"><i class="bi bi-file-earmark-arrow-down" style="font-size: 16px;"></i> {{remark.Remarks_File_Type}} file</a>-->
+
+                        </div>
                     </div>
                 </div>
-
-
-
-
-
-
-
-
-
-
-                <!--<div class="remark" ng-repeat="remark in remarksList">
-        <label>{{OperatorName}} {{remark.created_at}}</label>-->
-                <!--<div class="col-sm-12">
-            <div class="" style="padding-left:32px;">
-                <address class="m-t-5 m-b-5">
-                    <strong class="text-inverse">{{remark.Ticket_Remarks}}</strong>
-                </address>
-            </div>
-        </div>-->
-                <!--<div style="font-weight:bold;">
-            <p style="padding-top:6px; margin-bottom:6px;" ng-if="remark.Remarks_File!='null'">
-                <a href="{{remark.Remarks_File}}" download target="_blank" style="border:1px solid lightgrey; padding:2px 4px; border-radius:3px;"><i class="bi bi-file-earmark-arrow-down" style="font-size: 16px;"></i> {{remark.Remarks_File_Type}} file</a>
-            </p>
-
-            <p>
-                {{remark.Ticket_Remarks}}
-            </p>
-
-        </div>
-
-    </div>-->
-
-
             </div>
 
         </div>
 
     </div>
-    
+
     <style>
 
         #owl-demo2 .pro-im {
@@ -73,15 +40,14 @@
             margin-bottom: 6px;
         }
 
-            #owl-demo2 .pro-im img {
-                max-height: 216px;
+            #owl-demo2 .pro-im img,video {
+                max-height: 200px;
                 max-width: 216px;
             }
-
     </style>
 
     <div class="col-lg-12 mt-4" style="margin-left:0px;">
-        
+
         <div>
 
             <div style="width:100%; padding:8px;">
@@ -101,7 +67,7 @@
     </div>
 
 </div>
-    <br />
+<br />
 
 
 

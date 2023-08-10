@@ -496,7 +496,7 @@
   color: #fff;
   margin-bottom: 20px;
 }
-.card-body {
+.card-default .card-body .card .card-body {
      padding: 0px; 
 }
 .banner-section .card .card-body {
@@ -3439,10 +3439,34 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
     display: flex !important;
   }
 }
+.form-check-input[type=radio] {
+    margin-right: 10px;
+}
 
 @media only screen and (max-width: 768px) {
+    form#customFormNew .col-md-12 button {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    div#Page1 ul#pills-tab1 li a {
+        white-space: nowrap;
+    }
+    div#pills-home-1-2 .borderSet {
+        padding: 0px !important;
+    }
+    .tab-content .tab-pane.active {
+        display: block !important;
+    }
+    div#Page1 ul#pills-tab1 {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: scroll;
+        z-index: 9;
+        position: relative;
+        width: 100%;
+    }
   .mp-0 {
-    padding: 0px !important;
+    padding: 15px !important;
   }
   .mmb-0 {
     margin-bottom: 0px !important;

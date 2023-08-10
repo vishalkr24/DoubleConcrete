@@ -182,10 +182,47 @@
         height: 58px;
         padding: 7px;
     }
-
+    @media screen and (max-width:768px) {
+        .tab-content .tab-pane.active {
+            display: block !important;
+        }
+    }
 </style>
 
+<style>
+    .operator-label {
+        color: #0075BC;
+        padding-bottom: 6px;
+        font-size: 16px;
+    }
 
+    .header-label {
+        color: #0075BC;
+        padding-bottom: 3px;
+        font-size: 16px;
+    }
+
+    .operator-detail {
+        color: #2b2b2b;
+        padding-bottom: 20px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .header-detail {
+        color: #2b2b2b;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .part-time-box {
+        margin-bottom: 16px;
+        border: 1px solid #0075BC;
+        padding: 20px;
+        font-size: 16px;
+    }
+
+</style>
 
 
 <div class="page-header">
@@ -233,6 +270,47 @@
     
     <div class="card-body">
         <div class="row">
+            <div class="col-lg-12" style="margin:1rem; margin-top:0.5rem; margin-bottom:1.2rem;" ng-controller="TicketEntryCtrl" ng-if="isEdit">
+                <div class="row">
+                    <div class="col-lg-2">
+                        <label class="header-label">Start Date</label>
+                        <div class="header-detail">
+                            <span id="lblOperatorName">{{headerDetails.StartDate}}</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="header-label">Contract #</label>
+                        <div class="header-detail">
+                            <span id="lblOperatorName">{{headerDetails.ContractNo}}</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="header-label">Ticket #</label>
+                        <div class="header-detail">
+                            <span id="lblOperatorName">{{ticketNo}}</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="header-label">Site Name</label>
+                        <div class="header-detail">
+                            <span id="lblOperatorName">{{headerDetails.SiteName}}</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-1">
+                        <label class="header-label">Status</label>
+                        <div class="header-detail">
+                            <span id="lblOperatorName">{{headerDetails.Status}}</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <label class="header-label"></label>
+                        <div class="header-detail">
+                            <!--<button class="btn btn-primary">Copy New</button>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr ng-if="isEdit"/>
             <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
                 <!--<ul class="nav nav-tabs" role="tablist" ng-show="pageLength>1">
                     <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
@@ -302,12 +380,7 @@
 
                         
                         <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
+                            
                             <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
                         </div>
 
@@ -331,99 +404,109 @@
                         </div>
 
                         <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
+                           
                             <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
                         </div>
 
-
-
-
-
                         <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_operator_details.html?v=5'"></div>
+                                    </div>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
+                            <!--<iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_part_time.html?v=5'"></div>
+                                    </div>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
+
+                            <!--<iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
-                                </div>
-
-                            </div>
+                            
                             <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
                         </div>
                         <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_trailer_report.html?v=5'"></div>
+                                    </div>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>
+
+                            <!--<iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_delivery_details.html?v=5'"></div>
+                                    </div>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
+                            <!--<iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>-->
 
                         </div>
                         <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_return_details.html?v=5'"></div>
+                                    </div>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
+                            <!--<iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>-->
 
                         </div>
                         <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_claim_form.html?v=5'"></div>
+                                    </div>
                                 </div>
-
                             </div>
-                            <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
+
+                            <!--<iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_gas_refill.html?v=5'"></div>
+                                    </div>
                                 </div>
                             </div>
-                            <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
+
+                            <!--<iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
-                            <div class="row" style="margin-left:0px;">
-                                <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                            <br />
+                            <div class="content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div ng-include src="'Templates/TicketTemplate/Ticket_repair.html?v=5'"></div>
+                                    </div>
                                 </div>
                             </div>
-                            <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
+                            <!--<iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>-->
                         </div>
                     </div>
                 </div>

@@ -1,0 +1,60 @@
+﻿
+
+<div class="row" style="margin: auto 15px;">
+
+    <div class="col-lg-12 mt-4" style="margin-left:8px;">
+
+        <div style="width:100%; padding:8px;">
+            <h4>Part Time</h4>
+        </div>
+        <br />
+        <div class="row" style="padding-left: 8px;">
+            <div class="col-md-3">
+                <label class="operator-label">Operator name</label>
+                <div class="operator-detail">
+                    <span id="lblOperatorName">{{currentPartTimeDetails.OperatorName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="operator-label">Operator phone</label>
+                <div class="operator-detail">
+                    <span id="lblOperatorName">{{currentPartTimeDetails.OperatorPhone}}</span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="operator-label">Part time pipe fixer name</label>
+                <div class="operator-detail">
+                    <span>{{currentPartTimeDetails.PartTimeFixerName}}</span>
+                </div>
+            </div>
+            <div class="col-md-12" ng-repeat="item in currentPartTimeDetails.PartTimeList">
+                <div class="part-time-box">
+                    <h5 style="margin-bottom:16px;"> {{item.row_num}}</h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="operator-label">Part Time Start</label>
+                            <div class="operator-detail">
+                                <span>{{item.Part_time_start}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="operator-label">Part Time End</label>
+                            <div class="operator-detail">
+                                <span>{{item.Part_time_end}}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="operator-label">Part Time Remarks</label>
+                            <div class="operator-detail" style="padding-bottom:6px;">
+                                <span>{{item.Part_time_remarks}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+
+</div>

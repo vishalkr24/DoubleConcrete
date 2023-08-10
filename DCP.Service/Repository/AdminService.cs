@@ -197,6 +197,53 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> GetSingleContract(string ContractId)
+        {
+            try
+            {
+                string sqlQuery = $@"select f.*, usr.Customer_Name from Contract_1922 f
+                                        join Client_Master_1924 usr on usr.Id = f.Customer_Company
+                                        where f.Id = {ContractId}";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> UpdateContractStatus(string ContractId, string Status)
+        {
+            try
+            {
+                string sqlQuery = $@"update Contract_1922 set Contract_Status = '{Status}' where Id = {ContractId}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success};
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+
+        }
+
         public async Task<AddUpdateDelete> GetAccessibilityData(string role)
         {
             try
@@ -754,7 +801,20 @@ namespace DCP.Service.Repository
             var orderDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select *from Operator_1943 where Ticket_Id={id}";
+            sqlString = $@"select usr.English_Name 'OperatorName', usr.Mobile_No 'OperatorPhone'
+                            , tckt.Start_Time 'TimeStart', tckt.End_Time 'TimeEnd'
+                            , tckt.Operation_Start_Time 'OperationStart', tckt.Operation_End_Time 'OperationEnd'
+                            , f.Number_of_part_time 'NumberOfPartTime', f.Stone_quantity 'StoneQuantity'
+
+                            ,STUFF((SELECT ', ' + R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
+                             FROM dbo.SplitString(f.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
+
+                            , STUFF((SELECT ', ' + prt.Part_time_remarks FROM Ticket_part_time_1944 AS prt FOR XML PATH('') ) ,1,1,'') 'PartTimeRemarks'
+
+                            from Ticket_Order_Details_1941 f
+                            join UsersMaster_1938 usr on usr.Id = f.Operator_Name
+                            join Ticket_Master_1926 tckt on tckt.Id = f.Ticket_Id
+                            where f.Ticket_Id = {id}";
 
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
@@ -764,14 +824,30 @@ namespace DCP.Service.Repository
             var ticketOperatorReportDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select *from [Trailer_Master_1948] where Ticket_Id={id}";
+            sqlString = $@"select f.Trailer_Start_Point 'TrailerStartPoint', f.Trailer_End_Point 'TrailerEndPoint', f.Trailer_Park_Address 'TrailerParkAddress', f.Status 'Status', trailer.Trailer_Name 'Trailer', um.Mobile_No 'DriverPhone', ord.Trailer_remark 'TrailerRemarks'
+                            from [Trailer_Master_1948] f
+                            join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
+                            join Trailer_1967 trailer on trailer.Id = f.Trailer_Id
+                            join UsersMaster_1938 um on um.Id = ord.Trailer_driver
+                            where f.Ticket_Id = {id}";
 
             var trailerMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select *from [Ticket_part_time_1944] where Ticket_Id={id}";
+            sqlString = $@"select 
+                            (select English_Name from UsersMaster_1938 where Id = f.Created_User_Id) 'row_num',
+                            f.*
+                            ,usr.English_Name 'OperatorName', usr.Mobile_No 'OperatorPhone'
+                            ,STUFF((SELECT ', ' + R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
+                             FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
 
-            var partTimeMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+                            from Ticket_part_time_1944 f
+                            join Ticket_Master_1926 tckt on tckt.Id = f.Ticket_Id
+                            join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
+                            join UsersMaster_1938 usr on usr.Id = ord.Operator_Name
+                            where tckt.Id = {id} order by f.created_at desc";
+
+            var partTimeMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
             sqlString = $@"select *from [Ticket_Operator_Report_1947] where Ticket_Id={id}";
@@ -784,9 +860,14 @@ namespace DCP.Service.Repository
             var ticketMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select *from [Ticket_Delivery_Master_1950] where Ticket_Id={id}";
+            sqlString = $@"select po.Id,po.Item_name,po.Quantity as OrderQuantity,po.UM,(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={id} and OrderItem_Id=po.Id and Type='Delivery') as Totaldelivery ,(po.Quantity-(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={id} and OrderItem_Id=po.Id and Type='Delivery')) as Remaining from Pipe_details_1942 po where po.Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={id})";
 
-            var deliveryMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+            var deliveryMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+
+            sqlString = $@"select po.Id,po.Item_name,po.Quantity as OrderQuantity,po.UM,(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={id} and OrderItem_Id=po.Id and Type='Delivery') as TotalDelivered,((select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={id} and OrderItem_Id=po.Id and Type='Delivery')-(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={id} and OrderItem_Id=po.Id and Type='Return')) as Remaining,(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={id} and OrderItem_Id=po.Id and Type='Return') as TotalReturned from Pipe_details_1942 po where po.Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={id})";
+
+            var returnMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
             sqlString = $@"select *from [Claim_form_1952] where Ticket_Id={id}";
@@ -804,7 +885,10 @@ namespace DCP.Service.Repository
             var ticketPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"select *from [Ticket_Gas_refill_1953] where Ticket_Id={id} order by created_at desc";
+            sqlString = $@"select f.Gais_refill_date 'GasRefillDate', f.Gais_request_date 'GasRequestDate', f.Oil_Quantity 'OilQuantity', f.Oil_car_number 'OilCarNumber', f.Meter_reading 'MeterReading', f.Status 'Status' 
+                            from [Ticket_Gas_refill_1953] f
+                            where Ticket_Id={id} 
+                            order by created_at desc";
 
             var gasRefillFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
@@ -814,7 +898,23 @@ namespace DCP.Service.Repository
             var repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
+            return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
+        }
+
+        public async Task<IDictionary<string, object>> getHeaderData(int TicketId)
+        {
+            string sqlString = $@"select f.Site_Name 'SiteName'
+                                    , f.Start_Date 'StartDate'
+                                    , f.Ticket_No 'TicketNo'
+                                    , contract_m.Contract_Ref 'ContractNo'
+                                    , f.Status
+                                    from Ticket_Master_1926 f
+                                    join Contract_1922 contract_m on contract_m.Id = f.Contract_No
+                                    where f.Id = {TicketId}";
+
+            var header = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+            
+            return new { header }.ToDictionary();
         }
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList()
