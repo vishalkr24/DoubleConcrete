@@ -9,7 +9,7 @@ using System.Web.Mvc;
 
 namespace DCP.Controllers
 {
-    public class SalesPersionController : Controller
+    public class SalesPersionController : BaseController
     {
 
         private readonly IAuthService authService;

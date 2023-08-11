@@ -18,7 +18,7 @@ namespace DCP.Controllers
 {
     //[MyAuthorize(Roles = "ADMIN")]
     [Authorize]
-    public class HomeController : Controller
+    public class HomeController : BaseController
     {
         private readonly IAdminService adminService;
         

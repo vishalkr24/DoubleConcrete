@@ -549,6 +549,7 @@
 
 
         };
+
         function customEntryElementsValidation() {
             // imageless captcha varification
             var $submit = $('#customFormNew').find('button.btn[type="submit"]');
@@ -1099,6 +1100,8 @@
 
         $scope.manageOneToManyReferrenceFunction = function (submitData, dataParam) {
             var param = {};
+            debugger;
+            alert();
             param.isOneToManyType = false;
             param.isOneToManyFormType = $scope.isOneToManyFormType;
             param.action = 1;
@@ -1208,6 +1211,7 @@
                     //$scope.mainOneToManyReferrenceFunction(param);
                 }
                 else {
+                    debugger;
                     if (param.OneToManyFormReferrenceList.length == 0) {
                         var temp = dataParam;
                         var temp = {};
@@ -1224,6 +1228,7 @@
                 }
             }
             else {
+                debugger;
                 if ($scope.saveTabulatorViewNew != true) {
                     if (!DataService.isEmpty(dataParam.listTemp)) {
                         var listTemp = JSON.parse(dataParam.listTemp);
@@ -6434,9 +6439,14 @@
 
 
                 if ($scope.listOfReferrenceFields.length > 0) {
+                    
                     param.formReferrenceFieldsList = JSON.stringify($scope.listOfReferrenceFields);
                     param.MasterFormId = $scope.listOfReferrenceFields[0].MasterFormID;
                     param.MasterFormRow = $scope.listOfReferrenceFields[0].MasterFormRow;
+
+                    if (param.formId == 208525) {
+                        param.MasterformId = 208493;
+                    }
                 }
 
 
@@ -6449,10 +6459,11 @@
 
                 param.formfieldDataListTemp = JSON.stringify(newList);
 
-
+                debugger;
                 if (!DataService.isEmpty(localStorage.getItem("insertReferrence"))) {
                     var temp1 = {};
                     temp1 = JSON.parse(localStorage.getItem("insertReferrence"));
+                    debugger;
                     if (!DataService.isEmpty(temp1.formGroupKey)) {
                         if (temp1.formId == $scope.importFormSettings.formId) {
                             param.MasterFormID = temp1.MasterFormID;
@@ -6626,6 +6637,7 @@
                         //$rootScope.$emit("HideLoading");
                     }
                     else {
+                        debugger;
                         var tempForm = JSON.parse(param.formfieldDataListTemp);
                         var list = _.filter(listAllFields, function (item) { return !DataService.isEmpty(item.Referral_Forms) });
                         if (list.length > 0) {
@@ -6649,6 +6661,9 @@
                                     }
                                 }
                             });
+                            debugger;
+                            
+
                             param.formfieldDataListTemp = JSON.stringify(tempForm);
                         }
 
@@ -6715,6 +6730,7 @@
                     //return false;
                     if ($scope.saveTabulatorViewNew == false)
                         $scope.saveTabulatorView = false;
+                    
                     GeneratedFormData(param);
                 }
             }, 180);
@@ -6766,18 +6782,19 @@
             
             var generatedFormDataLink = GetGeneratedFormDataUrl($scope.currentFormId, $scope.isEdit);
 
-            
-
+            dataParam = formGenerateDataAfterCall($scope.currentFormId, dataParam);
 
             mainService.manageGeneratedFormData(generatedFormDataLink, dataParam)
                 .then(function (response) {
                     if (response.data != null && angular.isDefined(response.data)) {
+
                         if (!DataService.isEmpty(response.data.Message)) {
                             var exists = response.data;
                             //console.log(response.data);
                             //return false;
                             if (exists.res == 1) {
                                 if ($scope.saveTabulatorView == true) {
+                                    
                                     $scope.manageOneToManyReferrenceFunction(exists, dataParam);
                                 }
                                 /* 

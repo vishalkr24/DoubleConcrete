@@ -82,59 +82,6 @@ function removeActionButtion(formid) {
 
 }
 
-function BindContracts(id) {
-    $('#Contract_No').empty();
-    $("#Contract_No").append(`<option value="0">select</option>`);
-    if (id && id != '' && id != '0') {
-
-        $.ajax({
-            type: "POST",
-            url: BASE_URL + "FormAPI/GetFormRecordList",
-            contentType: "application/json",
-            data: JSON.stringify({
-                "action": 32,
-                "formId": 208491,
-                "filter": { "field": "f.Customer_Company", "type": "=", "value": id }
-            }),
-            datatype: "json",
-            success: function (response) {
-                console.log(response);
-
-                if (Array.isArray(response?.data) && response.data.length > 0) {
-
-                    var result = response.data;
-                    var selectField = ['Contract_No'];
-                    console.log(result);
-                    for (var i = 0; i < result.length; i++) {
-                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
-                    }
-
-                    //$.each(result, function (key, value) {
-                    //    if (selectField.find(x => x == key)) {
-                    //        $('#' + key).val(result[key + "_Id"]);
-                    //    }
-                    //    else if (radioField.find(x => x == key)) {
-                    //        if (value) {
-                    //            $('input:radio[name="' + key + '"]').filter('[value="' + value + '"]').attr('checked', true);
-                    //        } else {
-                    //            $('input:radio[name="' + key + '"]').removeAttr('checked');
-                    //        }
-                    //    }
-                    //    else {
-                    //        $('#' + key).val(value);
-                    //    }
-                    //});
-
-                }
-
-
-            },
-            error: function (err) {
-                console.log('Bind operator dropdown error');
-            }
-        });
-    }
-}
 
 $(document).on("change", "#ContractStatusSelector", function () {
 
@@ -188,18 +135,34 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
         $('#Ticket_No').attr("readonly", true);
         $('#Ticket_No').attr("disabled", true);
-
-        $('#Contract_No').empty();
-        $("#Contract_No").append(`<option value="0">select</option>`);
-        setTimeout(function () {
-            BindContracts($("#Customer_Company option:selected").val());
-        }, 500)
-
         
+        //setTimeout(function () {
+        //    angular.element(document.getElementById('Contract_No')).scope().BindContracts($("#Customer_Company option:selected").val());
+        //}, 500)
 
         $("#Customer_Company").change(function () {
             var id = $(this).val();
-            BindContracts(id);
+            /* angular.element(document.getElementById('Contract_No')).scope().BindContracts(id);*/
+            var data = {
+                "action": 32,
+                "formId": 208491,
+                "filter": { "field": "f.Customer_Company", "type": "=", "value": id }
+            };
+            $('#Contract_No').empty();
+            $("#Contract_No").append(`<option value="0">select</option>`);
+            ReferenceDropDown.ContractList(data).then(function (response) {
+                var result = response.data;
+
+                if (Array.isArray(result) && result.length > 0) {
+                    for (var i = 0; i < result.length; i++) {
+                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                    }
+
+                    //$("#Contract_No").val($stateParams.Id);
+                }
+               
+            });
+
         });
 
         
@@ -681,7 +644,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
     }
 
-
     if (ticketOtherformlist.find(x => x == formid)) {
         var cname = getParameterByName('cname');
         var value = getParameterByName('value');
@@ -783,8 +745,9 @@ function newListModify(formid, newList, isEdit) {
 
 function resizeIFrameToFitContent(iFrame) {
     //iFrame.width  = iFrame.contentWindow.document.body.scrollWidth;
-
-    iFrame.height = iFrame?.contentWindow.document.body?.scrollHeight;
+    if (iFrame != null) {
+        iFrame.height = iFrame?.contentWindow.document.body?.scrollHeight;
+    }
 }
 
 function getParameterByName(name, url = window.location.href) {
@@ -796,6 +759,16 @@ function getParameterByName(name, url = window.location.href) {
     return decodeURIComponent(results[2].replace(/\+/g, ' '));
 }
 
+
+function formGenerateDataAfterCall(formid,data) {
+
+    if (formid == 208525) {
+        data.MasterFormId = 208493;
+    }
+
+    return data;
+
+}
 
 function GetGeneratedFormDataUrl(formid, isEdit) {
 
@@ -972,7 +945,44 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
         });
     }
+
+    if (formid == 208495) {
+
+        debugger;
+        var id = tempEditData['Customer_Company_Id'];
+        var contract_no = tempEditData['Contract_No_Id'];
+        /* angular.element(document.getElementById('Contract_No')).scope().BindContracts(id);*/
+        var data = {
+            "action": 32,
+            "formId": 208491,
+            "filter": { "field": "f.Customer_Company", "type": "=", "value": id }
+        };
+        $('#Contract_No').empty();
+        $("#Contract_No").append(`<option value="0">select</option>`);
+        ReferenceDropDown.ContractList(data).then(function (response) {
+            var result = response.data;
+
+            if (Array.isArray(result) && result.length > 0) {
+                for (var i = 0; i < result.length; i++) {
+                    if (result[i].Id == contract_no) {
+                        $("#Contract_No").append(`<option selected value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                    } else {
+                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                    }
+                }
+
+                $("#Contract_No").prop("disabled", true);
+                $("#Customer_Company").prop("disabled", true);
+                
+            }
+
+        });
+
+
+
+    }
 }
+
 
 function isNumeric(str) {
     if (typeof str != "string") return false // we only process strings!  
@@ -1005,6 +1015,22 @@ var ReferenceDropDown = {
                 url: BASE_URL + "Admin/GetAllOperators",
                 contentType: "application/json",
                 datatype: "json",
+                success: function (data) {
+                    resolve(data);
+                }
+            });
+        });
+
+    },
+
+    ContractList: function (data) {
+        return new Promise(function (resolve, reject) {
+            $.ajax({
+                type: "POST",
+                url: BASE_URL + "FormAPI/GetFormRecordList",
+                contentType: "application/json",
+                datatype: "json",
+                data: JSON.stringify(data),
                 success: function (data) {
                     resolve(data);
                 }

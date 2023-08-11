@@ -24,7 +24,7 @@ namespace DCP.Controllers
 {
     //[MyAuthorize(Roles = "ADMIN")]
     [Authorize]
-    public class AdminController : Controller
+    public class AdminController : BaseController
     {
 
         private readonly IAuthService authService;
@@ -257,7 +257,52 @@ namespace DCP.Controllers
             return Json(new AddUpdateDelete() { Status = true, Data = users.Data });
         }
 
+        [AllowAnonymous]
+        [HttpPost]
+        //[ValidateAntiForgeryToken]
+        public async Task<ActionResult> ChangeLanguage(int langId, string ReturnUrl)
+        {
+            switch (langId)
+            {
+                case 1:
+                    ChangeCulture("en", ReturnUrl);
+                    break;
+                case 2:
+                    ChangeCulture("zh-Hant", ReturnUrl);
+                    break;
+                default:
+                    ChangeCulture("en", ReturnUrl);
+                    break;
+            }
 
+            return RedirectToAction("Index");
+        }
+
+        private void ChangeCulture(string lang, string ReturnUrl)
+        {
+            try
+            {
+                Response.Cookies.Remove("Language");
+
+                HttpCookie languageCookie = System.Web.HttpContext.Current.Request.Cookies["Language"];
+
+                if (languageCookie == null) languageCookie = new HttpCookie("Language");
+
+                languageCookie.Value = lang;
+
+                languageCookie.Expires = DateTime.Now.AddDays(10);
+
+
+                
+                Response.SetCookie(languageCookie);
+                
+                Response.Redirect(ReturnUrl);
+            }
+            catch (Exception)
+            {
+
+            }
+        }
 
     }
 }

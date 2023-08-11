@@ -16,7 +16,9 @@ namespace DCP.Utility.Common
         PageAccessibilityMaster = 208522,
         OrderPipeDetailsForm= 208507,
         OrderDetailsForm= 208506,
-        CreateBy= 30314
+        CreateBy= 30314,
+        ContactPersonMasterForm = 208525,
+        ClientMasterForm = 208493
     }
 
     public enum FormAction
