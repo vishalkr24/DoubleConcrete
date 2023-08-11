@@ -37,4 +37,26 @@ namespace DCP.DTO.DeliveryDriver
     }
 
 
+    public class ClientEndorseData
+    {
+
+        public int id { get; set; }
+        public int LogId { get; set; }
+    }
+
+
+
+    public class DeliveryReturnEndorse
+    {
+               
+        public int LogId { get; set; }
+
+        public string Client_endorse_remark { get; set; }
+
+        public string Password { get; set; }
+
+
+        public string Signature { get; set; }
+    }
+
 }

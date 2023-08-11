@@ -3115,6 +3115,8 @@
     <Content Include="Templates\contract\itemtemplates_entry.html" />
     <Content Include="Templates\contract\Ticket_remarks_and_photo.html" />
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
+    <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
+    <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
     <Content Include="Templates\RepairShop\dashboard.html" />
     <Content Include="Templates\RepairShop\UpdateProfile.html" />
     <Content Include="Templates\RepairShop\ViewTicket.html" />

@@ -2210,6 +2210,38 @@
                 }
             })
 
+            .state('DeliveryDriverReturnClientEndorse', {
+                url: '/DeliveryDriverReturnClientEndorse/:formId?popup&Id&check&cname&value&LogId',
+                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/ClientEndorseTemplate.html?token=' + uuid,
+
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
+            .state('DeliveryDriverDeliveryClientEndorse', {
+                url: '/DeliveryDriverDeliveryClientEndorse/:formId?popup&Id&check&cname&value&LogId',
+                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/ClientEndorseDeliveryTemplate.html?token=' + uuid,
+
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
 
             // Gais Station
             .state('GaisStationDriverDasboard', {

@@ -366,11 +366,11 @@
                                             <div class="container">
                                                 <div class="row">
                                                     <div class="col-sm-8">
-                                                        </div>
+                                                    </div>
                                                     <div class="col-sm-4">
                                                         <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">Delivery date</label>
                                                         <div class="input-group date Pipe_delivery_date" style="width :%">
-                                                            <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date"   type="text" placeholder="" value="">
+                                                            <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" type="text" placeholder="" value="">
                                                             <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
                                                         </div>
                                                     </div>
@@ -388,13 +388,13 @@
                                                                             <span class="d-block">SKU #</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Item Name</span>
+                                                                            <span class="d-block">Item name</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Order Quantity</span>
+                                                                            <span class="d-block">Order quantity</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Order Delivered</span>
+                                                                            <span class="d-block">Order delivered</span>
                                                                         </th>
                                                                         <th>
                                                                             <span class="d-block">Quantity remaining</span>
@@ -406,7 +406,7 @@
                                                                             <span class="d-block">UOM</span>
                                                                         </th>
                                                                     </tr>
-                                                                </thead>                                                                
+                                                                </thead>
                                                                 <tbody ng-repeat="item in DeliverItem">
                                                                     <tr>
                                                                         <td>
@@ -425,7 +425,7 @@
                                                                             <span>{{item.Remaining}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <input type="hidden" value="{{item.Id}}" />                                                                            
+                                                                            <input type="hidden" value="{{item.Id}}" />
                                                                             <input type="text" id="EQ{{$index+1 }}" ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
                                                                         </td>
                                                                         <td>
@@ -436,17 +436,71 @@
                                                                 </tbody>
                                                             </table>
                                                         </div>
-                                                        
+
                                                     </div>
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">Cancel</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-DCPsuccess"  onclick="angular.element(this).scope().SaveDelivery()">Save</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">Save</button>
                                                     </div>
-                                                    
+
                                                 </div>
                                             </div>
-                                            
 
+                                            <div class="container" ng-if="DeliveryClientEndorse.length > 0">
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="heading">
+                                                            <h3>Client Endorse</h3>
+                                                        </div>
+                                                        <div class="sale-detail">
+                                                            <table class="table table-bordered" id="Delivery">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>
+                                                                            <span class="d-block">#</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">Date</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">Status</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">Action</span>
+                                                                        </th>
+
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody ng-repeat="item in DeliveryClientEndorse">
+                                                                    <tr>
+                                                                        <td>
+                                                                            <span>{{$index+1 }}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.Transection_date}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.Status}}</span>
+                                                                        </td>
+                                                                        
+                                                                        <td>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="ClientEndorseDelivery(item.Id)">Client endorse</button>
+
+                                                                        </td>
+                                                                        
+                                                                    </tr>
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+
+                                                    </div>
+                                                    
+
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
                                             <div class="container">
@@ -454,9 +508,9 @@
                                                     <div class="col-sm-9">
                                                     </div>
                                                     <div class="col-sm-3">
-                                                        <label style="display: block; text-align: left !important; font-weight: bold;"  class="pull-left" for="Pipe_Return_date">Return date</label>
+                                                        <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="Pipe_Return_date">Return date</label>
                                                         <div class="input-group date Pipe_Return_date" style="width :%">
-                                                            <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date"   type="text" placeholder="" value="">
+                                                            <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date" type="text" placeholder="" value="">
                                                             <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
                                                         </div>
                                                     </div>
@@ -474,10 +528,10 @@
                                                                             <span class="d-block">SKU #</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Item Name</span>
+                                                                            <span class="d-block">Item name</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Total amount</span>
+                                                                            <span class="d-block">Total delivered</span>
                                                                         </th>
                                                                         <th>
                                                                             <span class="d-block">Total return</span>
@@ -492,7 +546,7 @@
                                                                             <span class="d-block">UOM</span>
                                                                         </th>
                                                                     </tr>
-                                                                </thead>                                                               
+                                                                </thead>
                                                                 <tbody ng-repeat="itemR in ReturnItem">
                                                                     <tr>
                                                                         <td>
@@ -523,16 +577,69 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                
+
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">Cancel</button>
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">Save</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" >Client endorse</button>
+                                                        
                                                     </div>
                                                 </div>
                                             </div>
                                             <!--<iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>-->
+                                            <div class="container" ng-if="ReturnClientEndorse.length > 0">
 
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="heading">
+                                                            <h3>Client Endorse</h3>
+                                                        </div>
+                                                        <div class="sale-detail">
+                                                            <table class="table table-bordered" id="Delivery">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>
+                                                                            <span class="d-block">#</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">Date</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">Status</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">Action</span>
+                                                                        </th>
+
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody ng-repeat="item in ReturnClientEndorse">
+                                                                    <tr>
+                                                                        <td>
+                                                                            <span>{{$index+1 }}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.Transection_date}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.Status}}</span>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="ClientEndorseReturn(item.Id)">Client endorse</button>
+                                                                        </td>
+
+                                                                    </tr>
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
                                         </div>
 
                                     </div>

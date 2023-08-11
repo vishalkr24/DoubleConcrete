@@ -90,27 +90,23 @@ namespace DCP.Service.Repository
         {
             try
             {
+
+
+               var Query = $@"insert into Pipe_transection_log_1975 (formGroupKey,formID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,Ticket_Id,Transection_date,Transection_type,Status,created_at,updated_at) 
+                                values ('006aa220a053','208539','0','0','0','0','1','0',{items.TicketId},'{date}','Delivery','Unsigned',Getdate(),Getdate())";
+
+
+
+                var Result_Id = await sqlFunction.ExecuteSqlScaller(Query);
+
+
+
                 for (int i =0; i < items.Itemms.Count(); i++ )
                 {
                     string sqlQuery = "";
-                    //if (items.Itemms[i].ItemsDeliveryId > 0)
-                    //{
-                    //     sqlQuery = $@"update Pipe_delivery_1974 set Delivered_Quantity=(select (Delivered_Quantity+{items.Itemms[i].DeliveryQuantity}) from Pipe_delivery_1974 where Id={items.Itemms[i].ItemsDeliveryId})  where Id={items.Itemms[i].ItemsDeliveryId}";
 
-                    //}
-                    //else
-                    //{
-                    //    //sqlQuery = $@"insert into Pipe_delivery_1974 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,OrderItem_Id,Delivered_Quantity)
-                    //    //           values('3a617440b824','208538','30314','0','0','0','0','1','0',GETDATE(),GETDATE(),{items.Itemms[i].ItemId},{items.Itemms[i].DeliveryQuantity})";
-
-                    //    sqlQuery = $@"insert into Pipe_delivery_1974 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,OrderItem_Id,Quantity,Ticket_no,Type)
-                    //                values('3a617440b824','208538','30314','0','0','0','0','1','0',GETDATE(),GETDATE(),{items.Itemms[i].ItemId},{items.Itemms[i].DeliveryQuantity},{items.TicketId},'Delivery')";
-
-                    //}
-
-
-                    sqlQuery = $@"insert into Pipe_delivery_1974 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,OrderItem_Id,Quantity,Ticket_no,Type,Date)
-                                    values('3a617440b824','208538','30314','0','0','0','0','1','0',GETDATE(),GETDATE(),{items.Itemms[i].ItemId},{items.Itemms[i].Quantity},{items.TicketId},'Delivery','{date}')";
+                    sqlQuery = $@"insert into Pipe_delivery_1974 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,OrderItem_Id,Quantity,Ticket_no,Type,Date,LogId)
+                                    values('3a617440b824','208538','30314','0','0','0','0','1','0',GETDATE(),GETDATE(),{items.Itemms[i].ItemId},{items.Itemms[i].Quantity},{items.TicketId},'Delivery','{date}',{Result_Id})";
 
 
 
@@ -137,17 +133,22 @@ namespace DCP.Service.Repository
         {
             try
             {
+                var Query = $@"insert into Pipe_transection_log_1975 (formGroupKey,formID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,Ticket_Id,Transection_date,Transection_type,Status,created_at,updated_at) 
+                                values ('006aa220a053','208539','0','0','0','0','1','0',{items.TicketId},'{date}','Return','Unsigned',Getdate(),Getdate())";
+
+
+
+                var Result_Id = await sqlFunction.ExecuteSqlScaller(Query);
+
+
+
+
                 for (int i = 0; i < items.Itemms.Count(); i++)
                 {
-                    string sqlQuery = "";
-                    //if (items.Itemms[i].ItemsDeliveryId > 0)
-                    //{
-                    //    sqlQuery = $@"update Pipe_delivery_1974 set Returned_Quantity=(select (isnull(Returned_Quantity,0)+{items.Itemms[i].Returned_Quantity}) from Pipe_delivery_1974 where Id={items.Itemms[i].ItemsDeliveryId})  where Id={items.Itemms[i].ItemsDeliveryId}";
+                    string sqlQuery = "";                      
 
-                    //}  
-
-                    sqlQuery = $@"insert into Pipe_delivery_1974 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,OrderItem_Id,Quantity,Ticket_no,Type,Date)
-                                    values('3a617440b824','208538','30314','0','0','0','0','1','0',GETDATE(),GETDATE(),{items.Itemms[i].ItemId},{items.Itemms[i].Quantity},{items.TicketId},'Return','{date}')";
+                    sqlQuery = $@"insert into Pipe_delivery_1974 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,OrderItem_Id,Quantity,Ticket_no,Type,Date,LogId)
+                                    values('3a617440b824','208538','30314','0','0','0','0','1','0',GETDATE(),GETDATE(),{items.Itemms[i].ItemId},{items.Itemms[i].Quantity},{items.TicketId},'Return','{date}',{Result_Id})";
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 }
@@ -172,13 +173,7 @@ namespace DCP.Service.Repository
         public async Task<AddUpdateDelete> GetdeliveryItems(int Id)
         {
             try
-            {
-                //string sqlQuery = $@"select pod.Id as PipeId,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,pod.Item_name,pod.Quantity,(pod.Quantity -isnull(pd.Delivered_Quantity,0)) as QuantityRemains, isnull(pd.Delivered_Quantity,0) as QuantityDelivered,pod.UM  
-                //                    from Pipe_details_1942 pod 
-                //                    left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
-                //                    where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
-
-
+            {                
                 string sqlQuery = $@"select po.Id,po.Item_name,po.Quantity as OrderQuantity,po.UM,(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={Id} and OrderItem_Id=po.Id and Type='Delivery') as Totaldelivery ,(po.Quantity-(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={Id} and OrderItem_Id=po.Id and Type='Delivery')) as Remaining from Pipe_details_1942 po where po.Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -195,18 +190,142 @@ namespace DCP.Service.Repository
         }
 
 
-        public async Task<AddUpdateDelete> GetReturnItems(int Id)
+        public async Task<AddUpdateDelete> GetdeliveryItemsByLogId(int LogId,int TicketId)
         {
             try
             {
-                //string sqlQuery = $@"select pod.Id as PipeId,isnull(pd.Id,0) as DeliveryId,isnull(pd.OrderItem_Id,0) as OrderItem_Id,
-                //            pod.Item_name,isnull(pd.Delivered_Quantity,0)as Delivered_Quantity,(isnull(pd.Delivered_Quantity,0)-isnull(pd.Returned_Quantity,0)) as QuantityRemains,
-                //            isnull(pd.Returned_Quantity,0) as Returned_Quantity ,pod.UM
-                //            from Pipe_details_1942 pod 
-                //            left join Pipe_delivery_1974 pd on pd.OrderItem_Id=pod.Id
-                //            where Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
+                string sqlQuery = $@"select po.Id,po.Item_name,po.Quantity as OrderQuantity,po.UM,
+                    (select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={TicketId} and LogId={LogId} and OrderItem_Id=po.Id and Type='Delivery') as QuantityThisRound ,
+                    (select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={TicketId} and LogId < {LogId} and OrderItem_Id=po.Id and Type='Delivery') as QuantityDelivered
+                    from Pipe_details_1942 po where po.Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={TicketId})";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+        public async Task<AddUpdateDelete> SaveClienEndorse(DeliveryReturnEndorse data)
+        {
+            try
+            {
+                string sqlQuery = $@"";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetReturnedItemsByLogId(int LogId, int TicketId)
+        {
+            try
+            {
+                string sqlQuery = $@"select po.Id,po.Item_name,po.Quantity as OrderQuantity,po.UM,
+                (select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={TicketId} and OrderItem_Id=po.Id and Type='Delivery') as Totaldelivery ,
+                (select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={TicketId} and LogId={LogId} and OrderItem_Id=po.Id and Type='Return') as QuantityThisRound ,
+                (select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={TicketId} and LogId < {LogId} and OrderItem_Id=po.Id and Type='Return') as QuantityReturned
+                from Pipe_details_1942 po where po.Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={TicketId})";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetReturnItems(int Id)
+        {
+            try
+            {                
 
                 string sqlQuery = $@"select po.Id,po.Item_name,po.Quantity as OrderQuantity,po.UM,(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={Id} and OrderItem_Id=po.Id and Type='Delivery') as TotalDelivered,((select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={Id} and OrderItem_Id=po.Id and Type='Delivery')-(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={Id} and OrderItem_Id=po.Id and Type='Return')) as Remaining,(select isnull(sum(Quantity),0) from Pipe_delivery_1974 where Ticket_no={Id} and OrderItem_Id=po.Id and Type='Return') as TotalReturned from Pipe_details_1942 po where po.Order_Details_Id=(select Id from Ticket_Order_Details_1941 where Ticket_Id={Id})";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+        public async Task<AddUpdateDelete> GetClientEndorseListForDelivery(int Id)
+        {
+            try
+            {
+
+                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Delivery' and Status='Unsigned' ";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetClientEndorseListForReturn(int Id)
+        {
+            try
+            {
+
+                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Return' and Status='Unsigned' ";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetClientEndorseDetails(int Id)
+        {
+            try
+            {
+
+                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Id={Id}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
