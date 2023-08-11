@@ -11,6 +11,7 @@ namespace DCP.Service.IRepository
     public interface ISqlFunction
     {
         Task<int> ExecuteSqlCommandQuery(string sqlQuery);
+        Task<int> ExecuteSqlScaller(string sqlQuery);
         Task<List<T>> ExecuteSqlQuery<T>(string sqlQuery);
         Task<int> ExecuteSqlCommandQuery(string sqlQuery, DynamicParameters param, CommandType commandType);
         Task<List<IDictionary<string, object>>> ExecuteSqlQuery(string sqlQuery);
