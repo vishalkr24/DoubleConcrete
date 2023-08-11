@@ -1842,6 +1842,7 @@
             var orderArr = [];
             orderArr.length = 0;
             if ($("#Pipe_delivery_date").val() == "") {
+                alert('Please enter Delivery date !');
                 notifierService.notifyMessage('error', 'warning', 'Please enter Delivery date !');
                 return false;
             }
@@ -1857,7 +1858,7 @@
             adminService.postAsync('DeliveryDriver/SaveDeilivery', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
-
+                    $("#Pipe_delivery_date").val('');
                     adminService.postAsync('DeliveryDriver/GetdeliveryItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
                         $scope.DeliverItem = response.data.Data;
                         console.log(response.data.Data, "DeliverItem");
@@ -1866,7 +1867,15 @@
                         $rootScope.$emit("HideLoading");
                     });
 
-                    $("#Pipe_delivery_date").val('');
+                    adminService.postAsync('DeliveryDriver/GetClientEndorseDelivery/' + $stateParams.Id, {}).then(function (response) {
+                        $scope.DeliveryClientEndorse = response.data.Data;
+
+                    }, function (err) {
+                        notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                        $rootScope.$emit("HideLoading");
+                    });
+
+                    
 
 
                 }
@@ -1883,6 +1892,7 @@
             orderArr.length = 0;
 
             if ($("#Pipe_Return_date").val() == "") {
+                alert('Please enter Delivery date !');
                 notifierService.notifyMessage('error', 'warning', 'Please enter Return date !');
                 return false;
             }
@@ -1908,6 +1918,16 @@
                         notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                         $rootScope.$emit("HideLoading");
                     });
+
+                    adminService.postAsync('DeliveryDriver/GetClientEndorseReturn/' + $stateParams.Id, {}).then(function (response) {
+                        $scope.ReturnClientEndorse = response.data.Data;
+
+                    }, function (err) {
+                        notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                        $rootScope.$emit("HideLoading");
+                    });
+
+
                     $("#Pipe_Return_date").val('');
 
                 }
@@ -1946,8 +1966,7 @@
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                    $scope.BindOtherFormDetails($stateParams.Id);
-                    $rootScope.$emit("HideLoading");
+                    window.location.reload();
                 }
 
             }, 500);
@@ -1967,8 +1986,7 @@
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                    $scope.BindOtherFormDetails($stateParams.Id);
-                    $rootScope.$emit("HideLoading");
+                    window.location.reload();
                 }
 
             }, 500);
@@ -2008,13 +2026,31 @@
             $rootScope.$emit("HideLoading");
         });
 
-        //adminService.postAsync('DeliveryDriver/GetClientEndorseDelivery/' + $stateParams.Id, {}).then(function (response) {
-        //    $scope.ClientEndorseDeliverItem = response.data.Data;
-        //    console.log(response.data.Data, "DeliverItem");
-        //}, function (err) {
-        //    notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-        //    $rootScope.$emit("HideLoading");
-        //});
+        $scope.SaveReturnClientEndorse = function () {
+
+            if ($("#Password").val() == "") {
+                notifierService.notifyMessage('error', 'warning', 'Please enter Password !');
+                alert('Please enter Password !');
+                return false;
+            }
+
+
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898_pad").val() };
+            adminService.postAsync('DeliveryDriver/SaveClienEndorse', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    setTimeout(function () { window.close(); }, 2000);
+
+                }
+
+                else {
+                    notifierService.notifyMessage('error', 'error', response.data.Message);
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
        
 
     });
@@ -2046,7 +2082,32 @@
             $rootScope.$emit("HideLoading");
         });
 
-        
+        $scope.SaveDeliveryClientEndorse = function () {
+
+            if ($("#Password").val() == "") {
+                alert('Please enter Password !');
+                notifierService.notifyMessage('error', 'warning', 'Please enter Password !');
+                return false;
+            }
+
+
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId , Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898_pad").val() };
+            adminService.postAsync('DeliveryDriver/SaveClienEndorse', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    setTimeout(function () { window.close();  }, 2000);
+                    
+                   
+                }
+
+                else {
+                    notifierService.notifyMessage('error', 'error', response.data.Message);
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
 
 
     });

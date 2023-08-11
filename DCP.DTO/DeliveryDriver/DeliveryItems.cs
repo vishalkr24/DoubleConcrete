@@ -57,6 +57,7 @@ namespace DCP.DTO.DeliveryDriver
 
 
         public string Signature { get; set; }
+        public int TicketId { get; set; }
     }
 
 }
