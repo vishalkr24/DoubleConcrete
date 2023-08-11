@@ -14,6 +14,7 @@ using System.Reflection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using DCP.DTO.DeliveryDriver;
+using System.Data.SqlTypes;
 
 namespace DCP.Service.Repository
 {
@@ -218,12 +219,32 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"";
-
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
 
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
+
+               
+                var Pass = (await sqlFunction.ExecuteSqlQuery(Quer)).FirstOrDefault();
+
+                var password = Pass["Text_password"].ToString();
+
+                if(password == data.Password)
+                {
+                    string sqlQuery = $@"update Pipe_transection_log_1975 set Client_endorse_remark='{data.Client_endorse_remark}',signature_1691673831898='{data.Signature}', status='Signed' where Id={data.LogId}";
+
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Password did not mached !" };
+                }
+                
+                
+
+
+                
 
             }
             catch (Exception ex)

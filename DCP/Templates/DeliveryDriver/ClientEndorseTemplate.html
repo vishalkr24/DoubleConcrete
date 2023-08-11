@@ -338,8 +338,10 @@
                                     </div>
                                     <div class="form-group borderSet col-sm-12 border-Client_endorse_remark">
                                         <div class="col-sm-12">
-                                            <label style="display: block;text-align: left!important" class="pull-left" for="Client_endorse_remark">Password</label>
-                                            <input name="Client_endorse_remark" id="Client_endorse_remark" type="Text" placeholder="" style="width:100%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="1vlgih">
+                                            <div class="col-sm-12">
+                                                <label style="display: block;text-align: left!important" class="pull-left" for="Password">Password</label>
+                                                <input name="Password" id="Password" type="Text" placeholder="" style="width:100%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="1vlgih">
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="form-group borderSet col-sm-12 border-Client_endorse_remark">
@@ -366,7 +368,7 @@
                                     <div class="col-12 col-lg-6 text-md-end">
                                         <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> Print </button>
                                         <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> QR </button>
-                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" onclick="angular.element(this).scope().SaveDelivery()">Submit</button>
+                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" onclick="angular.element(this).scope().SaveReturnClientEndorse()">Submit</button>
                                     </div>
                                 </div>
                             </div>
