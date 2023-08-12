@@ -117,6 +117,7 @@ $(document).ready(function () {
     hide_for_navigation();
   
     testmapDiv = $(".map-control").attr("id");
+    debugger;
     if (testmapDiv != undefined) {
         var interval_id = setInterval(function () {
 

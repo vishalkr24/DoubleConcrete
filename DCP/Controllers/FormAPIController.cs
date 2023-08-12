@@ -214,6 +214,56 @@ namespace DCP.Controllers
         }
 
 
+
+        [HttpPost]
+        public async Task<ActionResult> SaveOperatorReport(Form_DataTable data)
+        {
+            if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
+            {
+                if (data.action == (int)FormAction.Save)
+                {
+                    data.formGroupKey = Guid.NewGuid().ToString();
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    
+                    if (result.res == 1)
+                    {
+                        
+                        var updateOrderNoResult = await adminService.updateOperatorReport( result.Id);
+
+                        if (updateOrderNoResult.Status)
+                        {
+                            return Json(result);
+                        }
+                    }
+                }
+                if (data.action == (int)FormAction.Update)
+                {
+
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+
+                    if (result.res == 1)
+                    {
+
+                        var updateOrderNoResult = await adminService.updateOperatorReport(result.Id);
+
+                        if (updateOrderNoResult.Status)
+                        {
+                            return Json(result);
+                        }
+                    }
+
+                    return Json(result);
+                }
+            }
+            return Json(null);
+        }
+
+
+
+
         [HttpPost]
         public async Task<ActionResult> ClientEndorse(Form_DataTable data)
         {

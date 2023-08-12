@@ -189,7 +189,7 @@
 </style>
 
 
-<div ng-controller="GetTicketDetailsController">
+<div ng-controller="GetRepairShopTicketDetailsController">
 
     <div class="page-header">
         <div class="row align-items-end">
@@ -399,7 +399,13 @@
                                             <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
-                                            
+                                            <div class="form-group borderSet col-sm-12 border-Status">
+                                                <div class="col-sm-12">
+                                                    <label style="display: block;text-align: left !important" class="pull-left" for="Status">Report date</label>
+                                                    <br />
+                                                    <h5>{{TicketDetails.Request_date}}</h5>
+                                                </div>
+                                            </div>
                                             <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
                                         </div>
                                     </div>
