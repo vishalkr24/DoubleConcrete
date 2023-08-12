@@ -182,10 +182,10 @@
         height: 58px;
         padding: 7px;
     }
-    .Ticketinfo{
-        max-width:10%
-    }
 
+    .Ticketinfo {
+        max-width: 10%
+    }
 </style>
 
 
@@ -242,7 +242,7 @@
                             <div class="col-12 col-lg-6">
                                 <!--<h5 class="mb-0">Company Name, Inc</h5>-->
                             </div>
-                            <!--<div class="col-12 col-lg-6 text-md-end">                                
+                            <!--<div class="col-12 col-lg-6 text-md-end">
                                 <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiket()"> Claim Ticket </button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
@@ -253,7 +253,7 @@
                     <div class="card-header py-2 bg-light">
                         <div class="row">
                             <div class="col-sm-2">
-                                <div class="">                                   
+                                <div class="">
                                     <address class="m-t-5 m-b-5">
                                         <strong class="text-inverse">Start Date</strong>
                                         <br>{{TicketDetails.Start_Date}}
@@ -309,7 +309,7 @@
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
                                     </li>
-                                    
+
                                 </ul>
 
 
@@ -323,7 +323,7 @@
                                         <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
 
                                             <!--{{myForm.$valid}}-->
-                                           
+
                                             <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
 
                                             <div ng-bind-html="htmlContentData | to_trustedControl"></div>
@@ -335,12 +335,12 @@
 
 
                                         <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
-                                            
+
                                             <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
                                         </div>
 
                                         <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
-                                            
+
                                             <br />
                                             <div class="content">
                                                 <div class="row">
@@ -355,7 +355,7 @@
                                         </div>
 
                                         <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
-                                            
+
                                             <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
                                         </div>
 
@@ -364,41 +364,41 @@
 
 
                                         <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
-                                            
+
                                             <iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
-                                            
+
                                             <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
-                                            
+
                                             <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
-                                            
+
                                             <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
-                                            
+
                                             <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
 
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
-                                            
+
                                             <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
 
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
-                                            
+
                                             <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
-                                            
+
                                             <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
-                                            
+
                                             <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
                                         </div>
                                     </div>
@@ -459,12 +459,17 @@
 <script src="fg-assets/js/jquery.qrcode.js"></script> -->
 <script src="Scripts/jquery.cascadingdropdown.min.js"></script>
 <!--<script src="fg-assets/easy-autocomplete/jquery.easy-autocomplete.min.js"></script>-->
+
+
+
+
+
 <script>
     $(document).ready(function () {
         $(document).ready(function () {
             $('[data-toggle="tooltip"]').tooltip();
         });
-        
+
         $(".delete-tabulator-row-hard").click(function (event) {
             event.preventDefault();
             var tabulatorID = $(this).data('tabulator');
@@ -569,6 +574,11 @@
 
         }
     });
+
+
+
+
+
     function DisableCtrls() {
         if ($("#hfIsOptId").val() > 0) {
 

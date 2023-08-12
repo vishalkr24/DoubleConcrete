@@ -17,16 +17,16 @@ namespace DCP.Controllers
 
 
         private readonly IAuthService authService;
-        private readonly IOperatorService OperatorService;
+        private readonly IRepairShoprService RepairShoprService;
         private readonly IFormAPIRepository formAPIRepository;
 
 
         // GET: Admin
-        public RepairShopController(IAuthService authService, IOperatorService OperatorService, IFormAPIRepository formAPIRepository)
+        public RepairShopController(IAuthService authService, IRepairShoprService RepairShoprService, IFormAPIRepository formAPIRepository)
         {
 
             this.authService = authService;
-            this.OperatorService = OperatorService;
+            this.RepairShoprService = RepairShoprService;
             this.formAPIRepository = formAPIRepository;
 
         }
@@ -46,7 +46,7 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<JsonResult> GetOperatorDashboardInfo()
         {
-            var result = await OperatorService.GetOperatorNotification();
+            var result = await RepairShoprService.GetOperatorNotification();
             return Json(result.Data);
         }
 
@@ -54,7 +54,7 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetTicketDetails(int id)
         {
 
-            var result = await OperatorService.GetTicketDetails(id);
+            var result = await RepairShoprService.GetTicketDetails(id);
             return Json(result);
         }
 
@@ -62,7 +62,7 @@ namespace DCP.Controllers
         public async Task<ActionResult> ClaimTicket(int id)
         {
 
-            var result = await OperatorService.ClaimTicket(id);
+            var result = await RepairShoprService.ClaimTicket(id);
             return Json(result);
         }
 
@@ -72,14 +72,14 @@ namespace DCP.Controllers
         public async Task<ActionResult> OperationStart(int id)
         {
 
-            var result = await OperatorService.OperationStrat(id);
+            var result = await RepairShoprService.OperationStrat(id);
             return Json(result);
         }
 
         [HttpPost]
         public async Task<ActionResult> OperationFnish(int id)
         {
-            var result = await OperatorService.OperationFnish(id);
+            var result = await RepairShoprService.OperationFnish(id);
             return Json(result);
         }
 
@@ -90,7 +90,7 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetEndorseFormDetails(int id)
         {
 
-            var result = await OperatorService.GetEndorseFormDetails(id);
+            var result = await RepairShoprService.GetEndorseFormDetails(id);
             return Json(result);
         }
 

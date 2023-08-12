@@ -64,10 +64,12 @@ namespace DCP.Service.Repository
             {
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
                                         Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
-                                        Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time  
+                                        Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time  ,convert(varchar, tor.Request_date, 23) as Request_date
                                         from Ticket_Master_1926 Ticket
-                                             inner join Contract_1922 Cont on 
-	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
+                                             inner join Contract_1922 Cont on											 
+	                                         Ticket.Contract_No=cont.Id 
+											 inner join Ticket_Operator_Report_1947 tor on tor.Ticket_Id=Ticket.Id
+											 where Ticket.Id={Id}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
