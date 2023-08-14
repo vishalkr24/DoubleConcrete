@@ -65,11 +65,14 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
-                                        Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
-                                        Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time  
-                                        from Ticket_Master_1926 Ticket
-                                             inner join Contract_1922 Cont on 
-	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
+                                    Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
+                                    Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time ,Tio.Number_of_part_time,
+                                    (SELECT STUFF ( (   select ','+ English_Name +'('+ text_1688926847710+')' from UsersMaster_1938  us left join District_Master_1966 Dis on us.Address_District=Dis.Id where us.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ),1,1,'') )as Part_time_pipe_fixer_name 
+
+                                    from Ticket_Master_1926 Ticket
+                                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id 
+                                    inner join Ticket_Order_Details_1941 Tio on tio.Ticket_Id=Ticket.Id
+                                    where Ticket.Id={Id}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)

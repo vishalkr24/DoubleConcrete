@@ -463,6 +463,33 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> updateOperatorReport( int id)
+        {
+            try
+            {
+                string sqlQuery = $@"update Ticket_Operator_Report_1947 set Request_date =GETDATE() where Id={id}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+
+
         public async Task<AddUpdateDelete> updateUserStaffId(string Staff_Id, int id)
         {
             try

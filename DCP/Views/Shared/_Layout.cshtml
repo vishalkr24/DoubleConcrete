@@ -746,11 +746,85 @@
                                 <i class="bi bi-pie-chart"></i>
                             </div>
 
+
                             <div class="menu-title">@Resource.Operator_Dashboard</div>
+
                         </a>
 
                     </li>
                 }
+
+                @if (currentRole.Contains("Delivery driver"))
+                {
+                    <li class="" id="DeliveryDriverDasboard">
+                        <a href="/#/DeliveryDriverDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+                            <div class="menu-title">Dashboard</div>
+                        </a>
+
+                    </li>
+                }
+
+                @if (currentRole.Contains("Gas station"))
+                {
+                    <li class="" id="GaisStationDasboard">
+                        <a href="/#/GaisStationDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+                            <div class="menu-title">Dashboard</div>
+                        </a>
+
+                    </li>
+                }
+
+                @if (currentRole.Contains("Maintenance shop"))
+                {
+                    <li class="" id="RepairShopDasboard">
+                        <a href="/#/RepairShopDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+                            <div class="menu-title">Dashboard</div>
+                        </a>
+
+                    </li>
+                }
+
+                @if (currentRole.Contains("Part-time"))
+                {
+                    <li class="" id="PartTimeDasboard">
+                        <a href="/#/PartTimeDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+                            <div class="menu-title">Dashboard</div>
+                        </a>
+
+                    </li>
+                }
+                @if (currentRole.Contains("Trailer driver"))
+                {
+                    <li class="" id="TraileryDriverDasboard">
+                        <a href="/#/TraileryDriverDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+                            <div class="menu-title">Dashboard</div>
+                        </a>
+
+                    </li>
+                }
+
+
+
 
 
                 <li class="" id="ContractMaster">

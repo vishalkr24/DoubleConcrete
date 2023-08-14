@@ -2877,6 +2877,18 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
 }
 
 @media (max-width: 768px) {
+    .card-header.py-2 button {
+        width: 100%;
+        float: left;
+        margin-bottom: 15px;
+    }
+    form#customFormNew div#ContactEntryControllerScope button {
+        width: 100%;
+        float: left;
+        margin-right: 0px !important;
+        margin-bottom: 7px;
+        margin-top: 7px;
+    }
   .queueVerticalList .queue-banner {
     height: 200px;
     width: 100%;
@@ -3442,7 +3454,26 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
 .form-check-input[type=radio] {
     margin-right: 10px;
 }
+
 @media only screen and (max-width: 768px) {
+    .tab-content {
+        margin-top: 10px;
+    }
+    .footer {
+        z-index: 999;
+    }
+    div#nav-tab {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: scroll;
+    }
+    .nav-tabs .nav-link {
+        display: inline-flex !important;
+        min-width: 110px;
+        padding: 9px 0px 0px;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
     form#customFormNew .col-md-12 button {
         width: 100%;
         margin-bottom: 5px;
@@ -3611,7 +3642,11 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
   }
 }
 
-
+@media screen and (max-wodth:375px) {
+    .fc-header-toolbar .fc-center h2 {
+        margin-top: 10px;
+    }
+}
 
 .text-boder {
     padding: 0 0 10px 0px;

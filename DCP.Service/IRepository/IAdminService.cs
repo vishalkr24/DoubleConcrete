@@ -47,6 +47,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerStaffView(CalendarPerMachineRequestModal data);
 
         Task<AddUpdateDelete> updateDispatch(CalendarDispatch data);
+        Task<AddUpdateDelete> updateOperatorReport(int id);
 
     }
 }

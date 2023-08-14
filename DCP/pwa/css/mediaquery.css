@@ -1,4 +1,4 @@
-/*custome css container*/
+/*custome css container
 @media only screen and (min-width:1400px) {
   .container {
     max-width: 760px;
@@ -19,7 +19,8 @@
     max-width: 580px;
   }
 }
+*/
 @media screen and (max-height: 450px) {
-  .sidenav {padding-top: 15px;}
+    .sidenav {padding-top: 15px;}
   .sidenav a {font-size: 18px;}
 }

@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using DCP.Service.IRepository;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -8,6 +9,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.ModelBinding;
 
 namespace DCP.Service.Repository
 {
@@ -93,6 +95,24 @@ namespace DCP.Service.Repository
                 affectedRows = await db.ExecuteAsync(sqlQuery, param: param, commandType: commandType);
             }
             return affectedRows;
+        }
+
+
+
+        
+
+
+        public async Task<int> ExecuteSqlScaller(string sqlQuery)
+        {
+            int RowId = 0;
+            sqlQuery += " SELECT SCOPE_IDENTITY()";
+            using (var db = new SqlConnection(connectionString))
+            {
+                await db.OpenAsync();
+                RowId = Convert.ToInt32(db.ExecuteScalar(sqlQuery));
+                db.Close();
+            }
+            return RowId;
         }
     }
 }

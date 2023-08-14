@@ -3,6 +3,7 @@ using DCP.DTO.Contract;
 using DCP.DTO.DeliveryDriver;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
+using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -99,6 +100,76 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+
+        [HttpPost]
+        public async Task<ActionResult> GetClientEndorseDelivery(int id)
+        {
+
+            var result = await DeliveryDriverService.GetClientEndorseListForDelivery(id);
+            return Json(result);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetClientEndorseReturn(int id)
+        {
+
+            var result = await DeliveryDriverService.GetClientEndorseListForReturn(id);
+            return Json(result);
+        }
+
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetReturnedItemsByLogId(ClientEndorseData data)
+        {
+
+            var result = await DeliveryDriverService.GetReturnedItemsByLogId(data.LogId, data.id);
+            return Json(result);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetClientEndorseDetails(int id)
+        {
+
+            var result = await DeliveryDriverService.GetClientEndorseDetails(id);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetdeliveryItemsByLogId(ClientEndorseData data)
+        {
+
+            var result = await DeliveryDriverService.GetdeliveryItemsByLogId(data.LogId, data.id);
+            return Json(result);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> SaveClienEndorse(DeliveryReturnEndorse data)
+        {
+
+            var result = await DeliveryDriverService.SaveClienEndorse(data);
+            return Json(result);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> GetClientEndorseDeliveryLog(int id)
+        {
+
+            var result = await DeliveryDriverService.GetPipeDeliveryClientEndorseLog(id);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetClientEndorseReturnLog(int id)
+        {
+
+            var result = await DeliveryDriverService.GetPipeReturnClientEndorseLog(id);
+            return Json(result);
+        }
 
 
     }
