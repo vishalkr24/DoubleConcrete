@@ -292,8 +292,6 @@ namespace DCP.Controllers
 
                 languageCookie.Expires = DateTime.Now.AddDays(10);
 
-
-                
                 Response.SetCookie(languageCookie);
                 
                 Response.Redirect(ReturnUrl);

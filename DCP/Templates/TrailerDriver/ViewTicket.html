@@ -205,8 +205,8 @@
                                     <a href="#/OperatorDasboard"><i class="bx bx-home-alt"></i></a>
                                 </li>
 
-                                <li class="breadcrumb-item active" aria-current="page">Ticket Details</li>
-                                <li class="breadcrumb-item" aria-current="page">Ticket #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
+                                <li class="breadcrumb-item active" aria-current="page">{{translation.Ticket_Details}}</li>
+                                <li class="breadcrumb-item" aria-current="page">{{translation.Ticket}} #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
 
                             </ol>
                         </nav>
@@ -255,7 +255,7 @@
                             <div class="col-sm-2">
                                 <div class="">
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Start Date</strong>
+                                        <strong class="text-inverse">{{translation.Start_Date}}</strong>
                                         <br>{{TicketDetails.Start_Date}}
                                     </address>
                                 </div>
@@ -265,7 +265,7 @@
                                 <div class="">
 
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Contract #</strong>
+                                        <strong class="text-inverse">{{translation.Contract}} #</strong>
                                         <br>{{TicketDetails.Contract_Ref}}
                                     </address>
                                 </div>
@@ -273,7 +273,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Site name</b></div>
+                                    <div class=""><b>{{translation.Site_name}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Site_Name}}<br>
                                     </div>
@@ -282,7 +282,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Status</b></div>
+                                    <div class=""><b>{{translation.Status}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Status}}<br>
                                     </div>
@@ -298,16 +298,16 @@
                                 </ul>-->
                                 <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
                                     <li class="nav-item" role="presentation">
-                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
+                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">{{translation.Trailer}}</button>
                                     </li>
 
                                 </ul>
@@ -411,7 +411,7 @@
 
                         <div class="row bg-light align-items-center m-0">
                             <div class="col col-auto p-4">
-                                <p class="mb-0">Claim Status</p>
+                                <p class="mb-0">{{translation.Claim_Status}}</p>
                                 <h4 class="mb-0">N/A</h4>
                             </div>
 

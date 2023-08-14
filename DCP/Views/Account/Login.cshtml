@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <!-- Title -->
-    <title>DCP Login</title>
+    <title>DCP @Resource.Login</title>
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="favicon.ico">
@@ -55,7 +55,7 @@
                                     {
 
                                         <div class="col-lg-12">
-                                            <h4 class="card-title" style="text-align:left; padding-bottom:15px;">Sign In</h4>
+                                            <h4 class="card-title" style="text-align:left; padding-bottom:15px;">@Resource.Sign_In</h4>
                                         </div>
                                         <div class="text-danger">
                                             @Html.ValidationSummary()
@@ -65,16 +65,16 @@
                                         <div class="row g-3">
                                             <div class="col-12">
 
-                                                <label for="inputEmailAddress" class="form-label">Email Address</label>
+                                                <label for="inputEmailAddress" class="form-label">@Resource.Email_Address</label>
                                                 <div class="ms-auto position-relative">
                                                     <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-envelope-fill"></i></div>
                                                     @Html.TextBoxFor(m => m.Email, htmlAttributes: new Dictionary<string, object>() { { "placeholder", "email@address.com" }, { "aria-label", "email@address.com" }, { "required", "required" }, { "class", "form-control" }, { "type", "email" }, { "id", "signinSrEmail" }, { "tabindex", "1" } })
 
-                                                    <span class="invalid-feedback text-danger field-validation-valid">Please enter a valid email address.</span>
+                                                <span class="invalid-feedback text-danger field-validation-valid">@Resource.Please_enter_a_valid_email_address.</span>
                                                 </div>
                                             </div>
                                             <div class="col-12">
-                                                <label for="inputChoosePassword" class="form-label">Enter Password</label>
+                                                <label for="inputChoosePassword" class="form-label">@Resource.Enter_Password</label>
                                                 <div class="input-group input-group-merge" data-hs-validation-validate-class>
 
                                                     @Html.TextBoxFor(m => m.Password, htmlAttributes: new Dictionary<string, object>() { { "placeholder", "6+ characters required" },
@@ -94,16 +94,16 @@
                                             <div class="col-6">
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked="">
-                                                    <label class="form-check-label" for="flexSwitchCheckChecked">Remember Me</label>
+                                                    <label class="form-check-label" for="flexSwitchCheckChecked">@Resource.Remember_Me</label>
                                                 </div>
                                             </div>
                                             <div class="col-6 text-end">
-                                                <a class="form-label-link mb-0" href="@Url.Action("ForgotPassword","Account")">Forgot Password?</a>
+                                                <a class="form-label-link mb-0" href="@Url.Action("ForgotPassword","Account")">@Resource.Forgot_Password?</a>
 
                                             </div>
                                             <div class="col-12">
                                                 <div class="d-grid">
-                                                    <button type="submit" class="btn btn-primary radius-30">Sign In</button>
+                                                    <button type="submit" class="btn btn-primary radius-30">@Resource.Sign_In</button>
                                                 </div>
                                             </div>
                                             @*<div class="col-12">
