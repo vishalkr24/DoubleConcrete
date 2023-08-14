@@ -205,7 +205,7 @@
                                 <li class="breadcrumb-item">
                                     <a href="#/OperatorDasboard"><i class="bx bx-home-alt"></i></a>
                                 </li>
-                                <li class="breadcrumb-item active" aria-current="page">Ticket Details</li>
+                                <li class="breadcrumb-item active" aria-current="page">{{translation.Ticket_Details}}</li>
                                 <li class="breadcrumb-item" aria-current="page">Ticket #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
 
                             </ol>
@@ -255,7 +255,7 @@
                                 <div class="">
 
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Start Date</strong>
+                                        <strong class="text-inverse">{{translation.Start_Date}}</strong>
                                         <br>{{TicketDetails.Start_Date}}
                                     </address>
                                 </div>
@@ -265,7 +265,7 @@
                                 <div class="">
 
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Contract #</strong>
+                                        <strong class="text-inverse">{{translation.Contract}} #</strong>
                                         <br>{{TicketDetails.Contract_Ref}}
                                     </address>
                                 </div>
@@ -273,7 +273,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Site name</b></div>
+                                    <div class=""><b>{{translation.Site_name}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Site_Name}}<br>
                                     </div>
@@ -282,7 +282,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Status</b></div>
+                                    <div class=""><b>{{translation.Status}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Status}}<br>
                                     </div>
@@ -298,19 +298,19 @@
                                 </ul>-->
                                 <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
                                     <li class="nav-item" role="presentation">
-                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
+                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">{{translation.Delivery}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">{{translation.Return}}</button>
                                     </li>
 
                                 </ul>
@@ -368,7 +368,7 @@
                                                     <div class="col-sm-8">
                                                         </div>
                                                     <div class="col-sm-4">
-                                                        <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">Delivery date</label>
+                                                        <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">{{translation.Delivery_date}}</label>
                                                         <div class="input-group date Pipe_delivery_date" style="width :%">
                                                             <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date"   type="text" placeholder="" value="">
                                                             <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
@@ -378,32 +378,32 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <div class="heading">
-                                                            <h3>Pipe Details</h3>
+                                                            <h3>{{translation.Pipe_Details}}</h3>
                                                         </div>
                                                         <div class="sale-detail">
                                                             <table class="table table-bordered" id="Delivery">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <span class="d-block">SKU #</span>
+                                                                            <span class="d-block">{{translation.SKU}} #</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Item Name</span>
+                                                                            <span class="d-block">{{translation.Item_Name}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Order Quantity</span>
+                                                                            <span class="d-block">{{translation.Order_Quantity}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Order Delivered</span>
+                                                                            <span class="d-block">{{translation.Order_Delivered}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Quantity remaining</span>
+                                                                            <span class="d-block">{{translation.Quantity_remaining}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Quantity this round</span>
+                                                                            <span class="d-block">{{translation.Quantity_this_round}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">UOM</span>
+                                                                            <span class="d-block">{{translation.U_M}}</span>
                                                                         </th>
                                                                     </tr>
                                                                 </thead>                                                                
@@ -439,8 +439,8 @@
                                                         
                                                     </div>
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">Cancel</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-DCPsuccess"  onclick="angular.element(this).scope().SaveDelivery()">Save</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{item.Cancel}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">{{item.Save}}</button>
                                                     </div>
                                                     
                                                 </div>
@@ -454,7 +454,7 @@
                                                     <div class="col-sm-9">
                                                     </div>
                                                     <div class="col-sm-3">
-                                                        <label style="display: block; text-align: left !important; font-weight: bold;"  class="pull-left" for="Pipe_Return_date">Return date</label>
+                                                        <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="Pipe_Return_date">{{item.Return_date}}</label>
                                                         <div class="input-group date Pipe_Return_date" style="width :%">
                                                             <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date"   type="text" placeholder="" value="">
                                                             <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
@@ -464,32 +464,32 @@
                                                 <div class="row">
                                                     <div class="col-md-12">
                                                         <div class="heading">
-                                                            <h3>Pipe Details</h3>
+                                                            <h3>{{translation.Pipe_Details}}</h3>
                                                         </div>
                                                         <div class="sale-detail">
                                                             <table class="table table-bordered" id="Return">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <span class="d-block">SKU #</span>
+                                                                            <span class="d-block">{{item.SKU}} #</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Item Name</span>
+                                                                            <span class="d-block">{{item.Item_Name}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Total amount</span>
+                                                                            <span class="d-block">{{translation.Total_amount}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Total return</span>
+                                                                            <span class="d-block">{{translation.Total_return}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Total remaining</span>
+                                                                            <span class="d-block">{{translation.Total_remaining}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Return this round</span>
+                                                                            <span class="d-block">{{translation.Return_this_round}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">UOM</span>
+                                                                            <span class="d-block">{{translation.U_M}}</span>
                                                                         </th>
                                                                     </tr>
                                                                 </thead>                                                               
@@ -518,49 +518,28 @@
                                                                             <span>{{itemR.UM}}</span>
                                                                         </td>
                                                                     </tr>
-
                                                                 </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
-                                                
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">Cancel</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">Save</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" >Client endorse</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo">{{translation.Client_endorse}}</button>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!--<iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>-->
-
                                         </div>
-
                                     </div>
                                 </div>
-
-
-
                             </div>
                         </div>
-
-                       
-
-
                     </div>
-
-
                 </div>
-
-
-
-
-
             </div>
         </div>
     </div>
-
 </div>
-
 
 <!--<link href="../../fg-assets/css/bootstrap.min.css" rel="stylesheet" />-->
 

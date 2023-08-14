@@ -2,7 +2,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Quotation Template</h5>
+                <h5 class="modal-title" id="exampleModalLabel">{{translation.Quotation_Template}}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -11,8 +11,8 @@
                     <thead style="background: #E6F7FF; ">
                         <tr>
                             <th></th>
-                            <th>Template name</th>
-                            <th>Description</th>
+                            <th>{{translation.Template_name}}</th>
+                            <th>{{translation.Description}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -21,8 +21,8 @@
                         </tr>
                         <tr ng-repeat="item in QuatationList">
                             <td>
-                                <button class="btn btn-outline-primary" ng-click="BindQuotationItemList(item.Id)" data-bs-target="#tblItemModel" data-bs-toggle="modal">View</button>
-                                <button class="btn btn-outline-primary" ng-click="AddQuotationtemp(item.Id)">Add</button>
+                                <button class="btn btn-outline-primary" ng-click="BindQuotationItemList(item.Id)" data-bs-target="#tblItemModel" data-bs-toggle="modal">{{translation.View}}</button>
+                                <button class="btn btn-outline-primary" ng-click="AddQuotationtemp(item.Id)">{{translation.Add}}</button>
                             </td>
                             <td>
                                 {{item.Template_Name}}
@@ -46,7 +46,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Item List</h5>
+                <h5 class="modal-title" id="exampleModalLabel">{{translation.Item_List}}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -54,11 +54,11 @@
                 <table class="table w-100 table-bordered">
                     <thead style="background: #E6F7FF; ">
                         <tr>
-                            <th>WORK ITEM GROUP</th>
-                            <th>ITEM NUMBER</th>
-                            <th>ITEM DESCRIPTION</th>
-                            <th>PRICE</th>
-                            <th>DISCOUNT</th>
+                            <th>{{translation.WORK_ITEM_GROUP}}</th>
+                            <th>{{translation.ITEM_NUMBER}}</th>
+                            <th>{{translation.ITEM_DESCRIPTION}}</th>
+                            <th>{{translation.PRICE}}</th>
+                            <th>{{translation.DISCOUNT}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -85,10 +85,6 @@
                     </tbody>
                 </table>
             </div>
-            <!--<div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
-            </div>-->
         </div>
     </div>
 </div>
@@ -98,24 +94,24 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Contact Person</h5>
+                <h5 class="modal-title" id="exampleModalLabel">{{translation.Contact_Person}}</h5>
                 
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div style="margin-bottom: 24px;" class="text-right">
-                    <button class="btn btn-primary" style="float:right;" ng-click="AddNewContactPerson()">Add Contact Person</button>
+                    <button class="btn btn-primary" style="float:right;" ng-click="AddNewContactPerson()">{{translation.Contact_Person}}</button>
                 </div>
                 
                 <table class="table w-100 table-bordered">
                     <thead style="background: #E6F7FF; ">
                         <tr>
-                            <th>Action</th>
-                            <th>Name</th>
-                            <th>Site Location</th>
-                            <th>Position</th>
-                            <th>Email</th>
-                            <th>Tel</th>
+                            <th>{{translation.Action}}</th>
+                            <th>{{translation.Name}}</th>
+                            <th>{{translation.Site_Location}}</th>
+                            <th>{{translation.Position}}</th>
+                            <th>{{translation.Email}}</th>
+                            <th>{{translation.Tel}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -124,7 +120,7 @@
                         </tr>
                         <tr ng-repeat="item in ContactPersonList">
                             <td>
-                                <button type="button" class="btn btn-primary" ng-click="AddContactPerson(item)">Select</button>
+                                <button type="button" class="btn btn-primary" ng-click="AddContactPerson(item)">{{translation.Select}}</button>
                             </td>
                             <td>
                                 {{item.Contact_Person_Name}}
@@ -145,10 +141,6 @@
                     </tbody>
                 </table>
             </div>
-            <!--<div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
-            </div>-->
         </div>
     </div>
 </div>
@@ -157,7 +149,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="tblTermsConditionModalLabel">Item List</h5>
+                <h5 class="modal-title" id="tblTermsConditionModalLabel">{{translation.Item_List}}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -166,8 +158,8 @@
                     <thead style="background: #E6F7FF; ">
                         <tr>
                             <th></th>
-                            <th>Name</th>
-                            <th>Terms&Conditions</th>
+                            <th>{{translation.Name}}</th>
+                            <th>{{translation.Terms_Conditions}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -176,7 +168,7 @@
                         </tr>
                         <tr ng-repeat="item in TermsConditionList">
                             <td>
-                                <button ng-click="addTermConditionTemp(item.Id)" class="btn btn-outline-primary">Add</button>
+                                <button ng-click="addTermConditionTemp(item.Id)" class="btn btn-outline-primary">{{translation.Add}}</button>
                             </td>
                             <td>
                                 {{item.Template_Name}}
@@ -187,10 +179,6 @@
                     </tbody>
                 </table>
             </div>
-            <!--<div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
-            </div>-->
         </div>
     </div>
 </div>

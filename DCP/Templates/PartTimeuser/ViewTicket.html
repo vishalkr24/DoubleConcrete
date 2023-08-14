@@ -205,8 +205,8 @@
                                     <a href="#/OperatorDasboard"><i class="bx bx-home-alt"></i></a>
                                 </li>
 
-                                <li class="breadcrumb-item active" aria-current="page">Ticket Details</li>
-                                <li class="breadcrumb-item" aria-current="page">Ticket #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
+                                <li class="breadcrumb-item active" aria-current="page">{{translation.Ticket_Details}}</li>
+                                <li class="breadcrumb-item" aria-current="page">{{translation.Ticket}} #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
 
                             </ol>
                         </nav>
@@ -243,7 +243,7 @@
                                 <!--<h5 class="mb-0">Company Name, Inc</h5>-->
                             </div>
                             <div class="col-12 col-lg-6 text-md-end">                                
-                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiketParttimeUser()"> Claim Ticket </button>
+                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiketParttimeUser()"> {{translation.Claim_Ticket}} </button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
 
@@ -256,7 +256,7 @@
                                 <div class="">
 
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Start Date</strong>
+                                        <strong class="text-inverse">{{translation.Start_Date}}</strong>
                                         <br>{{TicketDetails.Start_Date}}
                                     </address>
                                 </div>
@@ -266,7 +266,7 @@
                                 <div class="">
 
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Contract #</strong>
+                                        <strong class="text-inverse">{{translation.Contract}} #</strong>
                                         <br>{{TicketDetails.Contract_Ref}}
                                     </address>
                                 </div>
@@ -274,7 +274,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Site name</b></div>
+                                    <div class=""><b>{{translation.Site_name}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Site_Name}}<br>
                                     </div>
@@ -283,7 +283,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Status</b></div>
+                                    <div class=""><b>{{translation.Status}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Status}}<br>
                                     </div>
@@ -296,16 +296,16 @@
                             <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">                               
                                 <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
                                     <li class="nav-item" role="presentation">
-                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
+                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
                                     </li>                                    
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">{{translation.Part_time}}</button>
                                     </li>                                   
                                 </ul>
 
@@ -366,8 +366,8 @@
                                                         <div class="col-12 col-lg-6">
                                                         </div>                                                       
                                                         <div class="col-12 col-lg-6 text-md-end">
-                                                            <button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="PartTimeUserDetails.Part_time_OperationStart ==null" style="background: #27bc00; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStart()">Part time Start</button>
-                                                            <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" ng-if="PartTimeUserDetails.Part_time_OperationStart !=null && PartTimeUserDetails.Part_time_OperationEnd ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnish()">Finish</button>
+                                                            <button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="PartTimeUserDetails.Part_time_OperationStart ==null" style="background: #27bc00; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStart()">{{translation.Part_time}} {{translation.Start}}</button>
+                                                            <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" ng-if="PartTimeUserDetails.Part_time_OperationStart !=null && PartTimeUserDetails.Part_time_OperationEnd ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
 
                                                         </div>
                                                     </div>
@@ -376,7 +376,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Operator name</strong>
+                                                                <strong class="text-inverse">{{translation.Operator_name}}</strong>
                                                                 <br>RR
                                                             </address>
                                                         </div>
@@ -385,7 +385,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Operator Phone</strong>
+                                                                <strong class="text-inverse">{{translation.Operator_Phone}}</strong>
                                                                 <br>754434
                                                             </address>
                                                         </div>
@@ -398,7 +398,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Time start</strong>
+                                                                <strong class="text-inverse">{{translation.Time_Start}}</strong>
                                                                 <br>{{TicketDetails.Part_time_start}}
                                                             </address>
                                                         </div>
@@ -409,7 +409,7 @@
                                                         <div class="">
 
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Time end</strong>
+                                                                <strong class="text-inverse">{{translation.Time_End}}</strong>
                                                                 <br>{{TicketDetails.Part_time_end}}
                                                             </address>
                                                         </div>
@@ -421,7 +421,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Part time start</strong>
+                                                                <strong class="text-inverse">{{translation.Part_time_start}}</strong>
                                                                 <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{PartTimeUserDetails.Part_time_OperationStart}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
                                                             </address>
                                                         </div>
@@ -430,17 +430,17 @@
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Part time end</strong>
+                                                                <strong class="text-inverse">{{translation.Part_time_end}}</strong>
                                                                 <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{PartTimeUserDetails.Part_time_OperationEnd}}" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
                                                             </address>
                                                         </div>
                                                     </div>
                                                     <div class="form-group borderSet col-sm-12 border-Part_time_pipe_fixer_name">
-                                                        <div class="col-sm-12"><label style="display: block;text-align: left !important" class="pull-left" for="Part_time_pipe_fixer_name">Part time pipe fixer name</label><input name="Part_time_pipe_fixer_name" id="Part_time_pipe_fixer_name" value="{{PartTimeUserDetails.Part_time_pipe_fixer_name}}" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="tfed3"></div>
+                                                        <div class="col-sm-12"><label style="display: block;text-align: left !important" class="pull-left" for="Part_time_pipe_fixer_name">{{translation.Part_time_pipe_fixer_name}}</label><input name="Part_time_pipe_fixer_name" id="Part_time_pipe_fixer_name" value="{{PartTimeUserDetails.Part_time_pipe_fixer_name}}" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="tfed3"></div>
                                                     </div>
 
                                                     <div class="form-group borderSet col-sm-12 border-Part_time_remarks">
-                                                        <div class="col-sm-12"><label style="display: block;text-align: left!important" class="pull-left" for="Part_time_remarks">Part time remarks</label><input name="Part_time_remarks" id="Part_time_remarks" value="{{PartTimeUserDetails.Part_time_remarks}}" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="bgcohz"></div>
+                                                        <div class="col-sm-12"><label style="display: block;text-align: left!important" class="pull-left" for="Part_time_remarks">{{translation.Part_time_remarks}}</label><input name="Part_time_remarks" id="Part_time_remarks" value="{{PartTimeUserDetails.Part_time_remarks}}" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="bgcohz"></div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="row align-items-center g-3">
@@ -448,53 +448,28 @@
                                                             </div>
                                                             <div class="col-12 col-lg-6 text-md-end">
                                                                 <!--<button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>-->
-                                                                <button class="btn btn-primary" style=" padding: 6px 20px;">Cancel</button>
-                                                                <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px;" onclick="angular.element(this).scope().SavePartTimeData()">Save and finish</button>
+                                                                <button class="btn btn-primary" style=" padding: 6px 20px;">{{translation.Cancel}}</button>
+                                                                <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px;" onclick="angular.element(this).scope().SavePartTimeData()">{{translation.Save_and_finish}}</button>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
 
                                             </div>
-
-                                            
                                             <!--<iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>-->
                                         </div>
-                                        
-                                       
-                                       
                                         <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
-                                            
                                             <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
-
-                                        </div>
-                                        
-                                        
-                                        
+                                        </div>  
                                     </div>
                                 </div>
-
-
-
                             </div>
                         </div>
-
-                        
-
-
                     </div>
-
-
                 </div>
-
-
-
-
-
             </div>
         </div>
     </div>
-
 </div>
 
 

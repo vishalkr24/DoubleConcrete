@@ -2,7 +2,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Site Contact Person</h5>
+                <h5 class="modal-title" id="exampleModalLabel">{{translation.Site_Contact_Person}}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -10,12 +10,12 @@
                 <table class="table w-100 table-bordered">
                     <thead style="background: #E6F7FF; ">
                         <tr>
-                            <th>Action</th>
-                            <th>Site Contact Person</th>
-                            <th>Title</th>
-                            <th>Site Contact Phone</th>
-                            <th>Site Contact Email</th>
-                            <th>Site Contact Fax</th>
+                            <th>{{translation.Action}}</th>
+                            <th>{{translation.Site_Contact_Person}}</th>
+                            <th>{{translation.Title}}</th>
+                            <th>{{translation.Site_Contact_Phone}}</th>
+                            <th>{{translation.Site_Contact_Email}}</th>
+                            <th>{{translation.Site_Contact_Fax}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -24,7 +24,7 @@
                         </tr>
                         <tr ng-repeat="item in SiteContactPersonList">
                             <td>
-                                <button type="button" class="btn btn-primary" ng-click="AddSiteContactPerson(item)">Add</button>
+                                <button type="button" class="btn btn-primary" ng-click="AddSiteContactPerson(item)">{{translation.Add}}</button>
                             </td>
                             <td>
                                 {{item.Site_Cont_PName}}

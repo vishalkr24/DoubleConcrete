@@ -232,8 +232,8 @@
                                 <a href="#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page"> <a href="#/form/records/{{formDetailsDataInfo.formId}}"> {{formDetailsDataInfo.title}}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">Create</li>
-                            <li class="breadcrumb-item active" aria-current="page" ng-if="isEdit">Edit</li>
+                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">{{translation.Create}}</li>
+                            <li class="breadcrumb-item active" aria-current="page" ng-if="isEdit">{{translation.Edit}}</li>
                         </ol>
                     </nav>
                 </div>
@@ -278,7 +278,7 @@
                         <div class="row m-3">
                             <div class="col-lg-2">
                                 <div ng-if="isEdit">
-                                    <label class="header-label">Contract #</label>
+                                    <label class="header-label">{{translation.Contract}} #</label>
                                     <div class="header-detail">
                                         <span id="lblOperatorName">{{contractHeaderDetails.Contract_Ref}}</span>
                                     </div>
@@ -286,7 +286,7 @@
                             </div>
                             <div class="col-lg-2">
                                 <div ng-if="isEdit">
-                                    <label class="header-label">Company name</label>
+                                    <label class="header-label">{{translation.Company_name}}</label>
                                     <div class="header-detail">
                                         <span id="lblOperatorName">{{contractHeaderDetails.Customer_Name}}</span>
                                     </div>
@@ -294,17 +294,17 @@
                             </div>
                             <div class="col-lg-2">
                                 <div ng-if="isEdit">
-                                    <label class="header-label">Site name</label>
+                                    <label class="header-label">{{translation.Site_name}}</label>
                                     <div class="header-detail">
                                         <span id="lblOperatorName">{{contractHeaderDetails.Site_Name}}</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-2">
-                                <label class="header-label">Status</label>
+                                <label class="header-label">{{translation.Status}}</label>
                                 <div class="header-detail">
                                     <select class="form-control" id="ContractStatusSelector">
-                                        <option>Draft</option>
+                                        <option>{{translation.Draft}}</option>
 
                                     </select>
                                 </div>
@@ -313,9 +313,9 @@
                             <div class="col-md-4">
                                 <br />
                                 <div></div>
-                                <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> Submit </button>
-                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Save </button>
-                                <button type="button" id="button_copy_contract" ng-if="isEdit" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> Copy Contract </button>
+                                <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> {{translation.Submit}} </button>
+                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> {{translation.Save}} </button>
+                                <button type="button" id="button_copy_contract" ng-if="isEdit" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> {{translation.Copy_Contract}}</button>
                             </div>
 
                         </div>

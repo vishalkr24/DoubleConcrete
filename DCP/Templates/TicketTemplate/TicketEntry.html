@@ -234,16 +234,16 @@
             </nav>-->
 
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Tickets</h5></div>
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">{{translation.Ticket}}</h5></div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
                             <li class="breadcrumb-item">
                                 <a href="#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page"> <a href="#/form/records/208495"> Ticket Master</a></li>
-                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">Create</li>
-                            <li class="breadcrumb-item active" aria-current="page" ng-if="isEdit">Edit</li>
+                            <li class="breadcrumb-item" aria-current="page"> <a href="#/form/records/208495">{{translation.Ticket_Master}}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page" ng-if="!isEdit">{{translation.Create}}</li>
+                            <li class="breadcrumb-item active" aria-current="page" ng-if="isEdit">{{translation.Edit}}</li>
                         </ol>
                     </nav>
                 </div>
@@ -269,31 +269,31 @@
             <div class="col-lg-12" style="margin:1rem; margin-top:0.5rem; margin-bottom:1.2rem;" ng-controller="TicketEntryCtrl" ng-if="isEdit">
                 <div class="row">
                     <div class="col-lg-2">
-                        <label class="header-label">Start Date</label>
+                        <label class="header-label">{{translation.Start_Date}}</label>
                         <div class="header-detail">
                             <span id="lblOperatorName">{{headerDetails.StartDate}}</span>
                         </div>
                     </div>
                     <div class="col-lg-2">
-                        <label class="header-label">Contract #</label>
+                        <label class="header-label">{{translation.Contract}} #</label>
                         <div class="header-detail">
                             <span id="lblOperatorName">{{headerDetails.ContractNo}}</span>
                         </div>
                     </div>
                     <div class="col-lg-2">
-                        <label class="header-label">Ticket #</label>
+                        <label class="header-label">{{translation.Ticket}} #</label>
                         <div class="header-detail">
                             <span id="lblOperatorName">{{ticketNo}}</span>
                         </div>
                     </div>
                     <div class="col-lg-2">
-                        <label class="header-label">Site Name</label>
+                        <label class="header-label">{{translation.Site_name}}</label>
                         <div class="header-detail">
                             <span id="lblOperatorName">{{headerDetails.SiteName}}</span>
                         </div>
                     </div>
                     <div class="col-lg-1">
-                        <label class="header-label">Status</label>
+                        <label class="header-label">{{translation.Status}}</label>
                         <div class="header-detail">
                             <span id="lblOperatorName">{{headerDetails.Status}}</span>
                         </div>
@@ -313,44 +313,44 @@
                 </ul>-->
                 <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">Basic info</a>
+                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">Order details</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">Remarks/Photos</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
                     </li>
                     <!--<li class="nav-item" role="presentation">
                         <button class="nav-link" ng-class="{'disabled':!isEdit}" ng-click="renderOtherForms()" id="pills-photos-tab" data-bs-toggle="pill" data-bs-target="#pills-photos" type="button" role="tab" aria-controls="pills-photos" aria-selected="false">Photos</button>
                     </li>-->
 
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">Operator</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">{{translation.Operator}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">Part-time</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">{{translation.Part_time}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">Operator report</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">{{translation.Operator_report}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">Trailer</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">{{translation.Trailer}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">Delivery</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">{{translation.Delivery}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">Return</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">{{translation.Return}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">Claim form</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">{{translation.Claim_form}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">Gas refill</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-gas-refill-tab" data-bs-toggle="pill" data-bs-target="#pills-gas-refill" type="button" role="tab" aria-controls="pills-gas-refill" aria-selected="false">{{translation.Gas_refill}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">Repair</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-repair-tab" data-bs-toggle="pill" data-bs-target="#pills-repair" type="button" role="tab" aria-controls="pills-repair" aria-selected="false">{{translation.Repair}}</button>
                     </li>
                 </ul>
 
@@ -376,14 +376,13 @@
 
                         
                         <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
-                            
                             <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
                         </div>
 
                         <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">Ticket# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
+                                    <label id="ticket-no-area" style="padding-left:28px; padding-top:16px; font-size:24px;">{{translation.Ticket}}# : <span style="font-weight:bold;">{{ticketNo}}</span></label>
                                 </div>
                             </div>
                             <br />
