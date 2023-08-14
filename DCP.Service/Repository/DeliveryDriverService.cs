@@ -321,6 +321,51 @@ namespace DCP.Service.Repository
             }
         }
 
+
+        public async Task<AddUpdateDelete> GetPipeDeliveryClientEndorseLog(int Id)  
+        {
+            try
+            {
+
+                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Delivery' ";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetPipeReturnClientEndorseLog(int Id)
+        {
+            try
+            {
+
+                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Return' ";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+
+
         public async Task<AddUpdateDelete> GetClientEndorseListForReturn(int Id)
         {
             try
