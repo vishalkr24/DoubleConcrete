@@ -21,7 +21,7 @@ using DCP.Security;
 
 namespace DCP.Controllers
 {
-    public class AccountController : Controller
+    public class AccountController : BaseController
     {
         private readonly IAuthService authService;
         private readonly IAdminService adminService;

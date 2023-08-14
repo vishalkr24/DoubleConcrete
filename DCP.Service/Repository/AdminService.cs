@@ -937,6 +937,7 @@ namespace DCP.Service.Repository
                                     , f.Start_Date 'StartDate'
                                     , f.Ticket_No 'TicketNo'
                                     , contract_m.Contract_Ref 'ContractNo'
+                                    , contract_m.Id 'ContractId'
                                     , f.Status
                                     from Ticket_Master_1926 f
                                     join Contract_1922 contract_m on contract_m.Id = f.Contract_No

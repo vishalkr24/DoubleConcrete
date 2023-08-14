@@ -126,9 +126,9 @@
                                     <div class="row" style="margin-top: 32px;">
 
                                         <div class="col-lg-12 mt-4" style="margin-left:8px;">
-<div style="width:100%; padding:8px;">
-            <h5>Item Balance by Claim Form</h5>
-        </div>
+                                            <div style="width:100%; padding:8px;">
+                                                <h5>Item Balance by Claim Form</h5>
+                                            </div>
                                             
                                             <div class="row" style="padding-left: 8px;">
                                                 <div class="col-md-3">
@@ -481,6 +481,7 @@
             $scope.newWindow = window.open(BASE_URL + "/Home/EditIndex#/form/saveEntry/208525?popup=2&cname=Client_Id&value=" + customer, 'example', params, true);
 
             $scope.newWindow.focus();
+
             var timer = setInterval(function () {
                 if ($scope.newWindow.closed) {
                     clearInterval(timer);
@@ -694,6 +695,8 @@
             $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
             $scope.isEdit = false;
         }
+
+       
 
         $scope.getUserAccessibility = function () {
 
@@ -2587,19 +2590,61 @@
 
     FormGeneratorApp.controller('TicketEntryFormCtr', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $scope.getHeaderData = function (id) {
+            adminService.postAsync('Admin/GetContractHeaderData/' + id, {}).then(function (response) {
+                $scope.ContractId = response.data.header.ContractId;
+            });
+        }
 
         $scope.OpenSiteContactPersons = function () {
             var contractId = $('#Contract_No').val();
             if (!(contractId && contractId != '' && contractId != '0')) {
-                alert('Please select Customer');
+                alert('Please select Contract');
                 return;
             }
-
 
             $scope.BindSiteContactPerson(contractId);
         };
 
         $scope.SiteContactPersonList = [];
+
+        $scope.BindContracts = function (id) {
+            $('#Contract_No').empty();
+            $("#Contract_No").append(`<option value="0">select</option>`);
+            if (id && id != '' && id != '0') {
+
+                $.ajax({
+                    type: "POST",
+                    url: BASE_URL + "FormAPI/GetFormRecordList",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        "action": 32,
+                        "formId": 208491,
+                        "filter": { "field": "f.Customer_Company", "type": "=", "value": id }
+                    }),
+                    datatype: "json",
+                    success: function (response) {
+                        console.log(response);
+
+                        if (Array.isArray(response?.data) && response.data.length > 0) {
+
+                            var result = response.data;
+
+                            for (var i = 0; i < result.length; i++) {
+                                $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                            }
+                            
+                            //$("#Contract_No").val($stateParams.Id);
+                        }
+
+
+                    },
+                    error: function (err) {
+                        console.log('Bind operator dropdown error');
+                    }
+                });
+            }
+        }
 
         $scope.BindSiteContactPerson = function (contractId) {
             $rootScope.$emit("ShowLoading");

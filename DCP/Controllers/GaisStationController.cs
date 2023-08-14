@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace DCP.Controllers
 {
-    public class GaisStationController : Controller
+    public class GaisStationController : BaseController
     {
         // GET: Operator
 

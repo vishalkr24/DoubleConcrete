@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace DCP.Controllers
 {
-    public class TrailerDriverController : Controller
+    public class TrailerDriverController : BaseController
     {
         // GET: Operator
 
