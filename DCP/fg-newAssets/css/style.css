@@ -2877,6 +2877,18 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
 }
 
 @media (max-width: 768px) {
+    .card-header.py-2 button {
+        width: 100%;
+        float: left;
+        margin-bottom: 15px;
+    }
+    form#customFormNew div#ContactEntryControllerScope button {
+        width: 100%;
+        float: left;
+        margin-right: 0px !important;
+        margin-bottom: 7px;
+        margin-top: 7px;
+    }
   .queueVerticalList .queue-banner {
     height: 200px;
     width: 100%;
