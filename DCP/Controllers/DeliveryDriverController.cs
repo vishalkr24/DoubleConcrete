@@ -155,7 +155,21 @@ namespace DCP.Controllers
         }
 
 
+        [HttpPost]
+        public async Task<ActionResult> GetClientEndorseDeliveryLog(int id)
+        {
 
+            var result = await DeliveryDriverService.GetPipeDeliveryClientEndorseLog(id);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetClientEndorseReturnLog(int id)
+        {
+
+            var result = await DeliveryDriverService.GetPipeReturnClientEndorseLog(id);
+            return Json(result);
+        }
 
 
     }
