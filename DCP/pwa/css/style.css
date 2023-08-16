@@ -9,19 +9,30 @@ input, select, textarea, .input-group {
     border: none !important;
     box-shadow: none;
 }
+#signature_1691673831898_pad {
+    width: 320px;
+}
+div#signature_1691673831898_pad canvas {
+    width: 100% !important;
+}
 /*aj-side-bar css */
-
+@media screen and (max-width:767px) {
+    #signature_1691673831898_pad {
+        width: 100%;
+    }
+    
+}
 .sidenav {
-  height: 100%;
-  width: 0;
-  position: fixed;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  background-color: #ffffff;
-  overflow-x: hidden;
-  transition: 0.5s;
-  padding-top: 60px;
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #ffffff;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
 }
 
 .sidenav a {
