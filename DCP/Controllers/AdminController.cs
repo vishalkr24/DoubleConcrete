@@ -187,6 +187,20 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> CreateDispatchLog(CalendarDipatchModal data)
+        {
+            var result = await adminService.CreateDispatchLog(data);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetDispatchLog()
+        {
+            var result = await adminService.GetDispatchLog();
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> GetCalendarPerMachineView(CalendarPerMachineRequestModal data)
         {
             if (ModelState.IsValid)

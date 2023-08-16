@@ -25,10 +25,22 @@
                     <td> {{item.Site_Name}}</td>
                     <td>{{item.Site_Address}}</td>
                     <td>{{item.Pump_Type}}</td>
-                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="pump-machine" class="drop-pump-machine"><label class="badge" ng-if="item.Pump_Number_Id && item.Pump_Number_Id!=''" ng-style="{'background-color':lableColor.Pump_Machine}">{{item.Pump_Number}}</label></td>
-                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="operator" class="drop-operator"><label class="badge" ng-if="item.OP_Id && item.OP_Id!=''" ng-style="{'background-color':lableColor.Operator}">{{item.OP_Name_En}}-{{item.OP_Name_Chi}} ({{item.OP_Dist_Name}})</label></td>
-                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="workres" class="drop-workres"><label class="badge me-1" ng-repeat="item2 in item.part_time_users_list" ng-style="{'background-color':lableColor.Workers}">{{item2}} </label> </td>
-                    <td data-id="" data-ticket="{{item.Ticket_No}}" data-type="trailer" class="drop-trailer"><label class="badge" ng-if="item.TD_Id && item.TD_Id!=''" ng-style="{'background-color':lableColor.Trailer}">{{item.TD_Name_En}}-{{item.TD_Name_Chi}} ({{item.TD_Dist_Name}})</label></td>
+                    <td id="{{item.Id}}_pump-machine" data-id="" data-ticket="{{item.Ticket_No}}" data-type="pump-machine" class="drop-pump-machine">
+                        <label class="badge" ng-if="item.Pump_Number_Id && item.Pump_Number_Id!=''" ng-style="{'background-color':lableColor.Pump_Machine}">{{item.Pump_Number}}</label>
+                        <label class="badge" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'pump-machine')" ng-repeat="subItem in item.PumpPendingDispatch" style="border: 2px dashed rgb(190 222 255); margin-left: 0.5rem;">{{subItem.Display_Name}}</label>
+                    </td>
+                    <td id="{{item.Id}}_operator" data-id="" data-ticket="{{item.Ticket_No}}" data-type="operator" class="drop-operator">
+                        <label class="badge" ng-if="item.OP_Id && item.OP_Id!=''" ng-style="{'background-color':lableColor.Operator}">{{item.OP_Name_En}}-{{item.OP_Name_Chi}} ({{item.OP_Dist_Name}})</label>
+                        <label class="badge" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'operator')" ng-repeat="subItem in item.OperatorPendingDispatch" style="border: 2px dashed rgb(149 186 222); margin-left: 0.5rem; ">{{subItem.Display_Name}}</label>
+                    </td>
+                    <td id="{{item.Id}}_workres" data-id="" data-ticket="{{item.Ticket_No}}" data-type="workres" class="drop-workres">
+                        <label class="badge me-1" ng-repeat="item2 in item.part_time_users_list" ng-style="{'background-color':lableColor.Workers}">{{item2}}</label>
+                        <label class="badge" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'workres')" ng-repeat="subItem in item.WorkersPendingDispatch" style="border: 2px dashed rgb(232, 143, 33); margin-left: 0.5rem; ">{{subItem.Display_Name}}</label>
+                    </td>
+                    <td id="{{item.Id}}_trailer" data-id="" data-ticket="{{item.Ticket_No}}" data-type="trailer" class="drop-trailer">
+                        <label class="badge" ng-if="item.TD_Id && item.TD_Id!=''" ng-style="{'background-color':lableColor.Trailer}">{{item.TD_Name_En}}-{{item.TD_Name_Chi}} ({{item.TD_Dist_Name}})</label>
+                        <label class="badge"  ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'trailer')" ng-repeat="subItem in item.TrailerPendingDispatch" style="border:2px dashed rgb(0 128 0); margin-left: 0.5rem;">{{subItem.Display_Name}}</label>
+                    </td>
                 </tr>
             </tbody>
         </table>
