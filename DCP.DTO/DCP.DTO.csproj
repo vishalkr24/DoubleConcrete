@@ -48,6 +48,7 @@
     <Compile Include="AuthViewModel\MoodiesViewModel.cs" />
     <Compile Include="AuthViewModel\UserClaimViewModel.cs" />
     <Compile Include="AuthViewModel\UserToken.cs" />
+    <Compile Include="Calendar\CalendarDispatchModel.cs" />
     <Compile Include="Calendar\CalendarTicketRequestModal.cs" />
     <Compile Include="Common\AddUpdateDelete.cs" />
     <Compile Include="Common\AppMessage.cs" />

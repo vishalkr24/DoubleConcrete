@@ -10,12 +10,17 @@
             'Pump_Machine': '#BEDEFF',
             'Operator': '#95BADE',
             'Workers': '#e88f21',
-            'Trailer':'green'
+            'Trailer': 'green',
         }
         var myModal;
         setTimeout(function () {
-           // $('.calendar1').fullCalendar();
+            $scope.bindSiteCalendar();
+        }, 500);
 
+        $scope.bindSiteCalendar = function () {
+            debugger;
+            var datetime = $('#calendar1').fullCalendar('getView').start;
+            $("#calendar1").fullCalendar('destroy');
             $("#calendar1").fullCalendar({
                 header: {
                     left: "prev,next today",
@@ -28,6 +33,7 @@
                 events: function (start, end, timezone, callback) {
                     $rootScope.$emit("ShowLoading");
                     var startDate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
+
                     callback([]);
                     adminService.postAsync('Admin/GetCalendarTicketDetails', { startDate: startDate }).then(function (response) {
 
@@ -35,64 +41,154 @@
                         $scope.TicketDetailsList = [];
                         var result = response.data;
                         if (result.Status) {
-                            $scope.TicketDetailsList = result.Data;
+
+                            // get pending status dispatch log
+                            $.ajax({
+                                url: "/Admin/GetDispatchLog",
+                                async: false,
+                                method: "POST",
+                                success: function (response) {
+
+                                    for (var i = 0; i < result.Data.length; i++) {
+                                        result.Data[i].PumpPendingDispatch = [];
+                                        result.Data[i].OperatorPendingDispatch = [];
+                                        result.Data[i].TrailerPendingDispatch = [];
+                                        result.Data[i].WorkersPendingDispatch = [];
+                                        for (var j = 0; j < response.Data.length; j++) {
+                                            if (parseInt(result.Data[i].Id) == parseInt(response.Data[j].Ticket_Id)) {
+                                                if (response.Data[j].Dispatch_Type == "pump-machine") {
+                                                    result.Data[i].PumpPendingDispatch.push(response.Data[j]);
+                                                } else if (response.Data[j].Dispatch_Type == "operator") {
+                                                    result.Data[i].OperatorPendingDispatch.push(response.Data[j]);
+                                                } else if (response.Data[j].Dispatch_Type == "trailer") {
+                                                    result.Data[i].TrailerPendingDispatch.push(response.Data[j]);
+                                                } else {
+                                                    result.Data[i].WorkersPendingDispatch.push(response.Data[j]);
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    $scope.TicketDetailsList = result.Data;
+
+                                },
+                                error: function (error) {
+
+                                }
+                            })
+
+
                         } else {
                             notifierService.notifyMessage('error', 'failed', result.Message);
                         }
-
 
                         setTimeout(function () {
 
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
-                                $("table#tableTicketDetails td.drop-"+x).droppable({
-                                    accept: ".draggable-"+x, // Specify the draggable elements that are allowed to be dropped here
+                                $("table#tableTicketDetails td.drop-" + x).droppable({
+                                    accept: ".draggable-" + x, // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
-
-                                        myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
-                                            keyboard: false
-                                        });
-                                        myModal.toggle();
-
-                                        // Get the dropped label
-                                        const droppedLabel = ui.draggable;
-
-                                        $scope.droppedId = droppedLabel.data('id');
-                                        var droppedtext = droppedLabel.text();
-
-                                        $scope.dragText = droppedtext;
-
-
-                                        droppedLabel.css({ 'left': '10px', 'top': '0px' });
-                                        // Get the target cell where it was dropped
+                                        debugger;
+                                        const droppedLabel = ui.draggable
                                         const targetCell = $(this);
 
                                         var ticket = targetCell.data('ticket');
                                         $scope.ticket = ticket;
                                         var ticketDetails = $scope.TicketDetailsList.find(x => x.Ticket_No == ticket);
 
-                                        $scope.Sitename = ticketDetails.Site_Name;
                                         var dragType = targetCell.data('type');
 
-                                        $scope.dragType = dragType;
-                                        // Move the label from its original cell to the target cell
-                                        //droppedLabel.appendTo(targetCell);
+                                        var createDispatchPrompt = true;
+                                        var previous_data_id = "";
+                                        if (dragType == "pump-machine") {
 
-                                        
+                                            if (ticketDetails.Pump_Number_Id == droppedLabel.data('id')) {
+                                                createDispatchPrompt = false;
+                                            } else {
+                                                previous_data_id = ticketDetails.Pump_Number_Id
+                                            }
+
+                                        } else if (dragType == "operator") {
+
+                                            if (ticketDetails.OP_Id == droppedLabel.data('id')) {
+                                                createDispatchPrompt = false;
+                                            } else {
+                                                previous_data_id = ticketDetails.OP_Id
+                                            }
+
+                                        } else if (dragType == "trailer") {
+
+                                            if (ticketDetails.TD_Id == droppedLabel.data('id')) {
+                                                createDispatchPrompt = false;
+                                            } else {
+                                                previous_data_id = ticketDetails.TD_Id
+                                            }
+
+                                        } else if (dragType == "workres") {
+
+                                            if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
+
+                                                var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
+                                                if (partTimeSplit.find(x => x == droppedLabel.data('id'))) {
+                                                    createDispatchPrompt = false;
+                                                } else {
+                                                    previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                }
+
+                                            } else {
+                                                if (ticketDetails.Part_time_pipe_fixer_name == droppedLabel.data('id')) {
+                                                    createDispatchPrompt = false;
+                                                } else {
+                                                    previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                }
+                                            }
+
+                                        }
+
+                                        if (createDispatchPrompt)
+                                            $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, droppedLabel.text());
+                                        else
+                                            alert(dragType + " already exist!");
+
+                                        //myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
+                                        //    keyboard: false
+                                        //});
+                                        //myModal.toggle();
+
+                                        //// Get the dropped label
+                                        //const droppedLabel = ui.draggable;
+
+                                        //$scope.droppedId = droppedLabel.data('id');
+                                        //var droppedtext = droppedLabel.text();
+
+                                        //$scope.dragText = droppedtext;
+
+
+                                        //droppedLabel.css({ 'left': '10px', 'top': '0px' });
+                                        //// Get the target cell where it was dropped
+                                        //const targetCell = $(this);
+
+                                        //var ticket = targetCell.data('ticket');
+                                        //$scope.ticket = ticket;
+                                        //var ticketDetails = $scope.TicketDetailsList.find(x => x.Ticket_No == ticket);
+
+                                        //$scope.Sitename = ticketDetails.Site_Name;
+                                        //var dragType = targetCell.data('type');
+
+                                        //$scope.dragType = dragType;
+                                        //// Move the label from its original cell to the target cell
+                                        ////droppedLabel.appendTo(targetCell);
+
+
                                         $rootScope.safeApply();
-
-
-
-
-
-
 
                                     },
                                 });
 
                             });
-                            
+
                         }, 500);
 
 
@@ -100,15 +196,13 @@
                         notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                         $rootScope.$emit("HideLoading");
                     });
-                }, 
+                },
             });
-
+            var currentDate = moment(datetime._d, "YYYY-MM-DD").format("YYYY-MM-DD");
+            $('#calendar1').fullCalendar('gotoDate', currentDate);
             $('#date-filter').datetimepicker({ format: 'yyyy-mm-dd', assumeNearbyYear: true, autoclose: true, todayBtn: true, todayHighlight: true, minView: 2, viewMode: 'days', pickerPosition: 'bottom-left' })
-                //.on('changeDate', function (e) { $('#customFormNew').formValidation('revalidateField', 'Start_Date'); });;
-
-
-        }, 500);
-
+            //.on('changeDate', function (e) { $('#customFormNew').formValidation('revalidateField', 'Start_Date'); });;
+        }
 
         $scope.bindmachineCalendar = function (resources, resourceColumns, calendarId) {
             var defaultOptions = {
@@ -116,24 +210,23 @@
                 theme: true,
                 themeSystem: 'jquery-ui',
                 nowIndicator: true,
-                slotDuration: {days:1},
+                slotDuration: { days: 1 },
                 defaultDate: new Date(),
                 now: new Date(),
                 navLinks: true, // can click day/week names to navigate views
                 editable: false,
                 eventLimit: 4, // allow "more" link when too many events            
                 loading: function (bool) {
-                    
+
                     //if (bool) {
                     //    showLoader(".calendar .fc-view-container");
                     //}
                     //else {
                     //    $(".calendar .fc-view-container").unblock();
                     //}
-                    
+
                 },
-                eventRender: function (event, element)
-                {
+                eventRender: function (event, element) {
                     element.append(`<div class='fc-content'><span class='fc-title'> ${event.title}</span></div>`);
 
                     element.attr('title', event.title);
@@ -190,8 +283,65 @@
             $('#' + calendarId).fullCalendar(calendarOptions);
         }
 
+        $scope.CreateDispatchLog = function (TicketId, Type, TypeId, PreviousId, displayText) {
 
-        
+            adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText }).then(function (response) {
+                debugger;
+                var result = response.data;
+                if (result.Status == true) {
+                    $scope.bindSiteCalendar();
+                    //$(`td[data-id=${TicketId}_${Type}]`).append(`<label class="badge" style="background-color:${$scope.lableColor[Object.keys($scope.lableColor).filter(x => x == "Temp_" + Type)]}">${displayText}</label>`);
+                } else {
+                    alert(result.Message);
+                }
+
+            })
+
+        }
+
+        $scope.dispatchItem = function (ticketNo, id, type) {
+            debugger;
+            var ticket = $scope.TicketDetailsList.find(x => x.Ticket_No == ticketNo);
+            $scope.dragType = type;
+            $scope.droppedId = id;
+            $scope.ticket = ticketNo;
+            $scope.Sitename = ticket.Site_Name;
+            if (type == "pump-machine") {
+                $scope.dragText = ticket.PumpPendingDispatch.find(x => x.Type_Id == id).Display_Name;
+            } else if (type == "operator") {
+                $scope.dragText = ticket.OperatorPendingDispatch.find(x => x.Type_Id == id).Display_Name;
+            } else if (type == "trailer") {
+                $scope.dragText = ticket.TrailerPendingDispatch.find(x => x.Type_Id == id).Display_Name;
+            } else if (type == "workres") {
+
+                $scope.existingWorkers = "";
+                for (var i = 0; i < ticket.part_time_users_list.length; i++) {
+                    if (i == (ticket.part_time_users_list.length - 1)) {
+                        $scope.existingWorkers += ticket.part_time_users_list[i];
+                    } else {
+                        $scope.existingWorkers += ticket.part_time_users_list[i] + ", ";
+                    }
+                }
+
+                $scope.dragText = "";
+                $scope.droppedId = "";
+                for (var i = 0; i < ticket.WorkersPendingDispatch.length; i++) {
+                    if (i == (ticket.WorkersPendingDispatch.length - 1)) {
+                        $scope.dragText += ticket.WorkersPendingDispatch[i].Display_Name;
+                        $scope.droppedId += ticket.WorkersPendingDispatch[i].Type_Id;
+                    } else {
+                        $scope.dragText += ticket.WorkersPendingDispatch[i].Display_Name + ", ";
+                        $scope.droppedId += ticket.WorkersPendingDispatch[i].Type_Id + ", ";
+                    }
+                }
+            }
+
+            myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
+                keyboard: false
+            });
+            myModal.toggle();
+            //$scope.Disptach();
+        }
 
         $scope.Disptach = function () {
 
@@ -203,6 +353,7 @@
 
             var data = { type: $scope.dragType, id: $scope.droppedId, ticket: $scope.ticket };
 
+            debugger;
 
             adminService.postAsync('Admin/updateDispatch', data).then(function (response) {
 
@@ -239,7 +390,7 @@
                         x.start = moment(x.start).format('YYYY-MM-DDTHH:mm:ss');
                         x.end = moment(x.start).format('YYYY-MM-DDTHH:mm:ss');
                     });
-                    var events = result.Data.map(x => { return { "resourceId": x.resourceId, "title": x.title, "start": x.start,"end":x.end, "id": x.id } });
+                    var events = result.Data.map(x => { return { "resourceId": x.resourceId, "title": x.title, "start": x.start, "end": x.end, "id": x.id } });
                     $('#calendar2').fullCalendar('removeEvents');
                     $('#calendar2').fullCalendar('addEventSource', events);
                 } else {
@@ -286,7 +437,7 @@
                     $scope.Allmachine = result.Data;
                     var resources = $scope.Allmachine.map(x => { return { "id": x.Id.toString(), "title": x.Pump_Number, "Pump_Number": x.Pump_Number } });
                     let resourceColumns = [{ field: "Pump_Number", labelText: "Machine" }];
-                    $scope.bindmachineCalendar(resources, resourceColumns,'calendar2');
+                    $scope.bindmachineCalendar(resources, resourceColumns, 'calendar2');
                 } else {
                     notifierService.notifyMessage('error', 'failed', result.Message);
                 }
@@ -310,7 +461,7 @@
                     var resources = $scope.AllStaff.map(x => { return { "id": x.Id, "title": x.English_Name + '(' + x.District_Name + ')', "English_Name": x.English_Name + ' (' + x.District_Name + ')' } });
 
                     let resourceColumns = [{ field: "English_Name", labelText: "Staff" }];
-                    $scope.bindmachineCalendar(resources, resourceColumns,'calendar3');
+                    $scope.bindmachineCalendar(resources, resourceColumns, 'calendar3');
                 } else {
                     notifierService.notifyMessage('error', 'failed', result.Message);
                 }
@@ -320,7 +471,7 @@
                 $rootScope.$emit("HideLoading");
             });
         }
-       
+
         $scope.ChangeMaster = function () {
 
             if ($scope.MasterForm && $scope.MasterForm != '') {
@@ -338,7 +489,7 @@
                 }
 
                 if (url != "") {
-                    adminService.postAsync(url, { }).then(function (response) {
+                    adminService.postAsync(url, {}).then(function (response) {
 
                         $rootScope.$emit("HideLoading");
                         $scope.labelList = [];
@@ -373,13 +524,13 @@
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
 
                             classlist.forEach(x => {
-                                $(".draggable-"+x).draggable({
+                                $(".draggable-" + x).draggable({
                                     revert: "invalid", // Snap back to original position if not dropped onto a valid droppable
                                     zIndex: 100,
                                 });
                             });
                         }, 500);
-                       
+
 
 
                     }, function (err) {
