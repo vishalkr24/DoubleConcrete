@@ -2241,24 +2241,6 @@
                     parent: 'home'
                 }
             })
-            .state('DeliveryClientEndorseLog', {
-                url: '/DeliveryClientEndorseLog/:formId?popup&Id&check&cname&value',
-                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
-                views: {
-                    'content': {
-                        templateUrl: 'Templates/DeliveryDriver/ClientEndorseDeliveryLogTemplate.html?token=' + uuid,
-
-                        controller: 'FormEntryController'
-                    }
-                },
-                ncyBreadcrumb: {
-                    label: 'Contract',
-                    parent: 'home'
-                }
-            })
-
-
-
 
             .state('ReturnClientEndorseLog', {
                 url: '/ReturnClientEndorseLog/:formId?popup&Id&check&cname&value',
