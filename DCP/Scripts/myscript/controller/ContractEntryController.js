@@ -1836,25 +1836,9 @@
         });
 
 
-        adminService.postAsync('DeliveryDriver/GetClientEndorseDelivery/' + $stateParams.Id, {}).then(function (response) {
-            $scope.DeliveryClientEndorse = response.data.Data;
+        GetClientEndorseDelivery();
 
-        }, function (err) {
-            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-            $rootScope.$emit("HideLoading");
-        });
-
-
-        adminService.postAsync('DeliveryDriver/GetClientEndorseReturn/' + $stateParams.Id, {}).then(function (response) {
-            $scope.ReturnClientEndorse = response.data.Data;
-
-        }, function (err) {
-            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-            $rootScope.$emit("HideLoading");
-        });
-
-
-
+        GetClientEndorseReturn(); 
 
         $scope.ChaeckQuantity = function (myValue, RemaingQuantity, index) {
             if (parseInt(myValue) > parseInt(RemaingQuantity)) {
@@ -1870,7 +1854,6 @@
                 $("#RQ" + index).val('');
             }
         };
-
 
         $scope.SaveDelivery = function () {
             var orderArr = [];
@@ -2042,13 +2025,6 @@
         };
 
 
-
-
-        
-
-
-
-
         $scope.OpenClientEndorseReturn = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
             var params = windowParams();
             debugger;
@@ -2081,7 +2057,9 @@
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                    window.location.reload();
+                    //window.location.reload();
+                    GetClientEndorseDelivery();
+                    
                 }
 
             }, 500);
@@ -2090,6 +2068,83 @@
 
 
 
+        $scope.OpenClientEndorseDeliveryLogDetails = function (Id) {
+            $scope.OpenClientEndorseDeliveryLogDetailsform(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id + "&LogId=" + Id);
+
+        }
+
+
+        $scope.OpenClientEndorseDeliveryLogDetailsform = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+
+            var params = windowParams();
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/DeliveryClientEndorseLogDetails/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+
+                    $rootScope.$emit("HideLoading");
+                }
+
+            }, 500);
+        };
+
+
+
+        $scope.OpenClientEndorseReturnLogDetails = function (Id) {
+            $scope.OpenClientEndorseReturnLogformDetails(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id + "&LogId=" + Id);
+
+        }
+
+
+        $scope.OpenClientEndorseReturnLogformDetails = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+
+            var params = windowParams();
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/ReturnClientEndorseLogDetails/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+
+                    $rootScope.$emit("HideLoading");
+                }
+
+            }, 500);
+        };
+
+
+
+
+
+
+        function GetClientEndorseDelivery(){
+            adminService.postAsync('DeliveryDriver/GetClientEndorseDelivery/' + $stateParams.Id, {}).then(function (response) {
+                $scope.DeliveryClientEndorse = response.data.Data;
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        }
+
+        function GetClientEndorseReturn() {
+            adminService.postAsync('DeliveryDriver/GetClientEndorseReturn/' + $stateParams.Id, {}).then(function (response) {
+                $scope.ReturnClientEndorse = response.data.Data;
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        }
+
+
+        
 
     });
 

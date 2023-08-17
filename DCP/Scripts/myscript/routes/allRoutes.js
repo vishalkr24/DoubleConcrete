@@ -2224,24 +2224,7 @@
                     label: 'Contract',
                     parent: 'home'
                 }
-            })
-            .state('DeliveryDriverClientEndorseQR', {
-                url: '/DeliveryDriverClientEndorseQR/:formId?popup&Id&check&cname&value',
-                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
-                views: {
-                    'content': {
-                        templateUrl: 'Templates/DeliveryDriver/DeliveryDriverClientEndorseQR.html?token=' + uuid,
-
-                        controller: 'FormEntryController'
-                    }
-                },
-                ncyBreadcrumb: {
-                    label: 'Contract',
-                    parent: 'home'
-                }
-            })
-
-
+            }) 
 
             .state('DeliveryDriverDeliveryClientEndorse', {
                 url: '/DeliveryDriverDeliveryClientEndorse/:formId?popup&Id&check&cname&value&LogId',
@@ -2274,6 +2257,9 @@
                 }
             })
 
+
+
+
             .state('ReturnClientEndorseLog', {
                 url: '/ReturnClientEndorseLog/:formId?popup&Id&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Client Endorse"; },
@@ -2281,6 +2267,37 @@
                     'content': {
                         templateUrl: 'Templates/DeliveryDriver/ClientEndorseReturnLogTemplate.html?token=' + uuid,
 
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
+
+            .state('DeliveryClientEndorseLogDetails', {
+                url: '/DeliveryClientEndorseLogDetails/:formId?popup&Id&check&cname&value&LogId',
+                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/ClientEndorseDeliveryLogDetailsTemplate.html?token=' + uuid,
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
+            .state('ReturnClientEndorseLogDetails', {
+                url: '/ReturnClientEndorseLogDetails/:formId?popup&Id&check&cname&value&LogId',
+                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/ClientEndorseReturnLogDetailsTemplate.html?token=' + uuid,
                         controller: 'FormEntryController'
                     }
                 },
