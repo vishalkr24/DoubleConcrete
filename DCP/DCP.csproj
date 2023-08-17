@@ -3128,8 +3128,6 @@
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseReturnLogDetailsTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryLogDetailsTemplate.html" />
-    <Content Include="Templates\DeliveryDriver\ClientEndorseReturnLogTemplate.html" />
-    <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryLogTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
     <Content Include="Templates\RepairShop\dashboard.html" />

@@ -1970,64 +1970,8 @@
 
 
 
-
-        $scope.OpenClientEndorseDeliveryLog = function () {
-            $scope.OpenClientEndorseDeliveryLogform(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id);
-
-        }
-
-
-        $scope.OpenClientEndorseDeliveryLogform = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
-            
-            var params = windowParams();
-            var newWindow = {};
-            var baseUrl = mainService.getBaseUrl();
-
-            newWindow = window.open(baseUrl + "#/DeliveryClientEndorseLog/" + formId + '?popup=2' + extraParam, 'example', params, true);
-
-            newWindow.focus();
-            var timer = setInterval(function () {
-                if (newWindow.closed) {
-
-                    $rootScope.$emit("HideLoading");
-                }
-
-            }, 500);
-        };
-
-
-
-        
-
-
-        $scope.OpenClientEndorseReturnLog = function () {
-            $scope.OpenClientEndorseReturnLogform(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id);
-
-        }
-
-
-        $scope.OpenClientEndorseReturnLogform = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
-
-            var params = windowParams();
-            var newWindow = {};
-            var baseUrl = mainService.getBaseUrl();
-
-            newWindow = window.open(baseUrl + "#/ReturnClientEndorseLog/" + formId + '?popup=2' + extraParam, 'example', params, true);
-
-            newWindow.focus();
-            var timer = setInterval(function () {
-                if (newWindow.closed) {
-
-                    $rootScope.$emit("HideLoading");
-                }
-
-            }, 500);
-        };
-
-
         $scope.OpenClientEndorseReturn = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
-            var params = windowParams();
-            debugger;
+            var params = windowParams();            
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
 
@@ -2037,7 +1981,8 @@
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                    window.location.reload();
+                    
+                    GetClientEndorseReturn();
                 }
 
             }, 500);

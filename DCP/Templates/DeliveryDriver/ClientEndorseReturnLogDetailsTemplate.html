@@ -202,7 +202,7 @@
                                 </ol>
                             </nav>
                         </div>
-                        <div class="pe-3"> <h5 class="page-header-title ms-2">Client Endorse Delivery</h5></div>
+                        <div class="pe-3"> <h5 class="page-header-title ms-2">Client Endorse return log details</h5></div>
 
                     </div>
                 </div>
@@ -213,7 +213,7 @@
 
 </div>
 
-<div class="card card-default" ng-controller="PipeDeliveryClientEndorseController">
+<div class="card card-default" ng-controller="PipeReturnClientEndorse">
 
     <div class="card-body">
         <div class="row">
@@ -279,7 +279,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="row">
                             <div class="row" style="padding-top:20px;">
                                 <div class="col-md-12">
@@ -297,13 +296,13 @@
                                                         <span class="d-block">Item name</span>
                                                     </th>
                                                     <th>
-                                                        <span class="d-block">Order quantity</span>
+                                                        <span class="d-block">Total amount</span>
                                                     </th>
                                                     <th>
-                                                        <span class="d-block">Quantity delivered</span>
+                                                        <span class="d-block">Total return</span>
                                                     </th>
                                                     <th>
-                                                        <span class="d-block">Quantity this round</span>
+                                                        <span class="d-block">Return this round</span>
                                                     </th>
 
                                                     <th>
@@ -312,7 +311,7 @@
                                                 </tr>
                                             </thead>
 
-                                            <tbody ng-repeat="item in ClientEndorseDeliveryItem">
+                                            <tbody ng-repeat="item in ClientEndorseReturnItem">
                                                 <tr>
                                                     <td>
                                                         <span>{{$index+1 }}</span>
@@ -321,10 +320,10 @@
                                                         <span>{{item.Item_name}}</span>
                                                     </td>
                                                     <td>
-                                                        <span>{{item.OrderQuantity}}</span>
+                                                        <span>{{item.Totaldelivery}}</span>
                                                     </td>
                                                     <td>
-                                                        <span>{{item.QuantityDelivered}}</span>
+                                                        <span>{{item.QuantityReturned}}</span>
                                                     </td>
                                                     <td>
                                                         <span>{{item.QuantityThisRound}}</span>
@@ -337,13 +336,13 @@
                                             </tbody>
                                         </table>
                                     </div>
-                                    
+                                   
                                 </div>
 
 
                             </div>
 
-                            
+                           
                         </div>
                     </div>
                 </div>
@@ -375,7 +374,7 @@
 <script src="Scripts/jquery.cascadingdropdown.min.js"></script>
 <!--<script src="fg-assets/easy-autocomplete/jquery.easy-autocomplete.min.js"></script>-->
 <script>
-$(document).ready(function () {
+    $(document).ready(function () {
         $(document).ready(function () {
             $('[data-toggle="tooltip"]').tooltip();
         });
@@ -466,8 +465,8 @@ $(document).ready(function () {
 
 
         }
-});
-function DisableCtrls() {
+    });
+    function DisableCtrls() {
         if ($("#hfIsOptId").val() > 0) {
             $('#FormBody .form-group select,input[type=text],input[type=number],textarea').attr('readonly', 'readonly');
             $('#FormBody .form-group select,input[type=text],input[type=number],textarea,.date').addClass('form-control editable-area')
@@ -479,8 +478,8 @@ function DisableCtrls() {
             $('#btn_save').attr('value', '@Resources.Resource.Edit');
         }
 
-}
-function getParameterByName(name, url) {
+    }
+    function getParameterByName(name, url) {
         if (!url) url = window.location.href;
         name = name.replace(/[\[\]]/g, '\\$&');
         var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
@@ -488,12 +487,12 @@ function getParameterByName(name, url) {
         if (!results) return null;
         if (!results[2]) return '';
         return decodeURIComponent(results[2].replace(/\+/g, ' '));
-}
-function enableBtn() {
+    }
+    function enableBtn() {
         window["capcha"] = true;
-}
+    }
 
-function HideYesChoceFields(YesChoceFields) {
+    function HideYesChoceFields(YesChoceFields) {
         var IDs = YesChoceFields.split(",");
 
         for (let i = 0; i < IDs.length; i++) {
@@ -504,9 +503,9 @@ function HideYesChoceFields(YesChoceFields) {
 
 
 
-}
+    }
 
-function HideNoChoceFields(NoChoceFields) {
+    function HideNoChoceFields(NoChoceFields) {
         var IDs = NoChoceFields.split(",");
         for (let i = 0; i < IDs.length; i++) {
             var ID = IDs[i];
@@ -514,9 +513,9 @@ function HideNoChoceFields(NoChoceFields) {
             $('label[for=' + ID + ']').hide();
         }
 
-}
+    }
 
-function YesChangeEvent(FieldId) {
+    function YesChangeEvent(FieldId) {
         if ($('#' + FieldId).is(':checked')) {
             var YesChoiceId = $("#" + FieldId).attr('yeschoice_fields');
             var NOChoiceId = $("#" + FieldId).attr('nochoice_fields');
@@ -540,9 +539,9 @@ function YesChangeEvent(FieldId) {
         }
 
 
-}
+    }
 
-function NoChangeEvent(FieldId) {
+    function NoChangeEvent(FieldId) {
         if ($('#' + FieldId).is(':checked')) {
             var YesChoiceId = $("#" + FieldId).attr('yeschoice_fields');
             var NOChoiceId = $("#" + FieldId).attr('nochoice_fields');
@@ -566,7 +565,7 @@ function NoChangeEvent(FieldId) {
         }
 
 
-}
+    }
 
 
 
@@ -712,7 +711,7 @@ function NoChangeEvent(FieldId) {
     }
 </style>
 <script>
-function printElement() {
+    function printElement() {
         var elem = document.getElementById("printThis");
         var domClone = elem.cloneNode(true);
         var $printSection = document.getElementById("printSection");
@@ -725,13 +724,13 @@ function printElement() {
         $printSection.appendChild(domClone);
         window.print();
 
-}
-function enableBtn() {
+    }
+    function enableBtn() {
         window["capcha"] = true;
-}
+    }
 
 
-function FixedTodecimal(element, intNumdecimal) {
+    function FixedTodecimal(element, intNumdecimal) {
         element = element.trim();
         var FieldValue = $("#" + element).val();
         if (FieldValue != "" && intNumdecimal > 0) {
@@ -739,7 +738,7 @@ function FixedTodecimal(element, intNumdecimal) {
             var numbr = parseFloat(FieldValue).toFixed(intNumdecimal);
             $("#" + element).val(numbr);
         }
-}
+    }
 
 
 

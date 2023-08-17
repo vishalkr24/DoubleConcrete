@@ -445,7 +445,7 @@
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">{{translation.Save}}</button>
 
-                                                        <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="OpenClientEndorseDeliveryLog()">Client endorse log</button>
+                                                        
 
 
                                                     </div>
@@ -591,9 +591,66 @@
 
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>                                                        
-                                                        <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="OpenClientEndorseReturnLog()">Client endorse log</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>
+                                                        
                                                     </div>
+                                                    <div class="container" ng-if="ReturnClientEndorse.length > 0">
+
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="heading">
+                                                                    <h3>Client Endorse</h3>
+                                                                </div>
+                                                                <div class="sale-detail">
+                                                                    <table class="table table-bordered" id="Delivery">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>
+                                                                                    <span class="d-block">#</span>
+                                                                                </th>
+                                                                                <th>
+                                                                                    <span class="d-block">Date</span>
+                                                                                </th>
+                                                                                <th>
+                                                                                    <span class="d-block">Status</span>
+                                                                                </th>
+                                                                                <th>
+                                                                                    <span class="d-block">Action</span>
+                                                                                </th>
+
+
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody ng-repeat="item in ReturnClientEndorse">
+                                                                            <tr>
+                                                                                <td>
+                                                                                    <span>{{$index+1 }}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span>{{item.Transection_date}}</span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span class="badge rounded-pill bg-orange" ng-if="item.Status =='Unsigned'">{{item.Status}}</span>
+                                                                                    <span class="badge rounded-pill bg-success" ng-if="item.Status =='Signed'">{{item.Status}}</span>
+                                                                                </td>
+
+                                                                                <td>
+                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseReturnLogDetails(item.Id)">View details</button>
+                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="ClientEndorseReturn(item.Id)">Client endorse</button>
+                                                                                </td>
+
+                                                                            </tr>
+
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+
+                                                            </div>
+
+
+                                                        </div>
+                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
