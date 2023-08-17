@@ -25,7 +25,7 @@ namespace DCP.Controllers
 {
     //[MyAuthorize(Roles = "ADMIN")]
     [Authorize]
-    public class FormAPIController : Controller
+    public class FormAPIController : BaseController
     {
         private readonly IFormAPIRepository formAPIRepository;
         private readonly IAdminService adminService;
@@ -47,9 +47,19 @@ namespace DCP.Controllers
         {
             return Json((await formAPIRepository.ManageForm(data)).Data);
         }
+
         [HttpPost]
         public async Task<ActionResult> ManageOneToManyReferrence(OneToManyFormReferrenceDTO data)
         {
+            if (data.formId == (int)FormSetting.ContactPersonMasterForm)
+            {
+                data.MasterformId = (int)FormSetting.ClientMasterForm;
+                if (data.OneToManyFormReferrenceList != null)
+                {
+                    data.OneToManyFormReferrenceList.ForEach(x => x.MasterformId = (int)FormSetting.ClientMasterForm);
+                }
+            }
+
             return Json((await formAPIRepository.ManageOneToManyReferrence(data)).Data);
         }
 

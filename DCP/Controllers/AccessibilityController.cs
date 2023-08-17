@@ -1,4 +1,5 @@
-﻿using DCP.DTO.Common;
+﻿using DCP.Controllers;
+using DCP.DTO.Common;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using Newtonsoft.Json;
@@ -12,7 +13,7 @@ using System.Web.Mvc;
 namespace MOODIES_CARE.Controllers
 {
     [Authorize]
-    public class AccessibilityController : Controller
+    public class AccessibilityController : BaseController
     {
         private readonly IAuthService authService;
         private readonly IAdminService adminService;

@@ -30,7 +30,7 @@ namespace DCP.DTO.Calendar
     public class CalendarDispatch
     {
         public string type { get; set; }
-        public int id { get; set; }
+        public string id { get; set; }
         public string ticket { get; set; }
     }
 }

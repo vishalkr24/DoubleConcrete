@@ -353,14 +353,14 @@
     <div class="row align-items-end">
         <div class="col-sm mb-2 mb-sm-0">
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Calendar</h5></div>
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">{{translation.Calendar}}</h5></div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
                             <li class="breadcrumb-item">
                                 <a href="#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">Calendar</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{translation.Calendar}}</li>
                         </ol>
                     </nav>
                 </div>
@@ -377,22 +377,22 @@
                 <form class="row gy-2 gx-3 align-items-center">
                     <div class="col-auto">
                         <select name="ddlForm" class="form-control form-select" ng-model="MasterForm" ng-change="ChangeMaster()">
-                            <option value="">Select</option>
-                            <option value="208494">Pump Master</option>
-                            <option value="208484">Staff</option>
+                            <option value="">{{translation.Select}}</option>
+                            <option value="208494">{{translation.Pump_Master}}</option>
+                            <option value="208484">{{translation.Staff}}</option>
                         </select>
                     </div>
                     <div class="col-auto">
                         <div class="input-group">
                             <input type="text" class="form-control" placeholder="Search" ng-model="searchText" aria-label="Search" aria-describedby="button-addon2">
-                            <button class="btn btn-outline-primary" type="button" ng-click="applyFilter()" id="button-addon2">Filter</button>
+                            <button class="btn btn-outline-primary" type="button" ng-click="applyFilter()" id="button-addon2">{{translation.Staff}}</button>
                         </div>
                     </div>
                     <div class="col-auto">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="autoSizingCheck">
                             <label class="form-check-label" for="autoSizingCheck">
-                                Remove after drop
+                                {{translation.Remove_after_drop}}
                             </label>
                         </div>
                     </div>
@@ -400,12 +400,12 @@
                     <div class="col-auto">
                         <div class="input-group">
                             <input type="text" class="form-control" id="date-filter" ng-model="filterDate" placeholder="Filter by selected day" aria-label="Filter by selected day" aria-describedby="button-addon3">
-                            <button class="btn btn-outline-primary" ng-click="changeFilter()" type="button" id="button-addon3">Search</button>
+                            <button class="btn btn-outline-primary" ng-click="changeFilter()" type="button" id="button-addon3">{{translation.Search}}</button>
                         </div>
                     </div>
 
                     <div class="col-5">
-                        <button class="btn btn-primary float-end" type="button" id="button-addon4">Dispatch All</button>
+                        <button class="btn btn-primary float-end" type="button" id="button-addon4">{{translation.Dispatch_All}}</button>
                     </div>
                 </form>
             </div>
@@ -426,9 +426,9 @@
             <div class="col-md-12">
                 <nav>
                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                        <button class="nav-link active" id="nav-site-tab" data-bs-toggle="tab" data-bs-target="#nav-site" type="button" role="tab" aria-controls="nav-site" aria-selected="true">Per Site</button>
-                        <button class="nav-link" id="nav-machine-tab" ng-click="getMachineResource()" data-bs-toggle="tab" data-bs-target="#nav-machine" type="button" role="tab" aria-controls="nav-machine" aria-selected="false">Per machine</button>
-                        <button class="nav-link" id="nav-staff-tab" ng-click="getStaffResource()" data-bs-toggle="tab" data-bs-target="#nav-staff" type="button" role="tab" aria-controls="nav-staff" aria-selected="false">Per staff</button>
+                        <button class="nav-link active" id="nav-site-tab" data-bs-toggle="tab" data-bs-target="#nav-site" type="button" role="tab" aria-controls="nav-site" aria-selected="true">{{translation.Per_Site}}</button>
+                        <button class="nav-link" id="nav-machine-tab" ng-click="getMachineResource()" data-bs-toggle="tab" data-bs-target="#nav-machine" type="button" role="tab" aria-controls="nav-machine" aria-selected="false">{{translation.Per_machine}}</button>
+                        <button class="nav-link" id="nav-staff-tab" ng-click="getStaffResource()" data-bs-toggle="tab" data-bs-target="#nav-staff" type="button" role="tab" aria-controls="nav-staff" aria-selected="false">{{translation.Per_staff}}</button>
                     </div>
                 </nav>
                 <div class="tab-content" id="nav-tabContent">
@@ -459,7 +459,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="dispacthModalLabel">Dispatch</h5>
+                <h5 class="modal-title" id="dispacthModalLabel">{{translation.Dispatch}}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ng-click="ChangeMaster()"></button>
             </div>
             <div class="modal-body">
@@ -495,6 +495,13 @@
 
                     <div class="col-md-12" ng-if="dragType=='workres'">
                         <div class="form-group">
+                            <label>Existing Workers</label>
+                            <div class="fw-bold fs-5">{{existingWorkers}}</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12" ng-if="dragType=='workres'">
+                        <div class="form-group">
                             <label>Workers</label>
                             <div class="fw-bold fs-5">{{dragText}}</div>
                         </div>
@@ -505,7 +512,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" ng-click="ChangeMaster()">Close</button>
-                <button type="button" class="btn btn-primary" ng-click="Disptach()">Dispatch</button>
+                <button type="button" class="btn btn-primary" ng-click="Disptach()">{{translation.Dispatch}}</button>
             </div>
         </div>
     </div>

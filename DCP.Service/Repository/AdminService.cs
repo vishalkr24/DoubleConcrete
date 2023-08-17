@@ -937,6 +937,7 @@ namespace DCP.Service.Repository
                                     , f.Start_Date 'StartDate'
                                     , f.Ticket_No 'TicketNo'
                                     , contract_m.Contract_Ref 'ContractNo'
+                                    , contract_m.Id 'ContractId'
                                     , f.Status
                                     from Ticket_Master_1926 f
                                     join Contract_1922 contract_m on contract_m.Id = f.Contract_No
@@ -1035,7 +1036,7 @@ namespace DCP.Service.Repository
 
             try {
                 string sqlString = $@"
-                                    select ticket.*,t_order.Trailer_driver TD_Id,t_order.Operator_Name OP_Id,t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                    select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id,t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
                                     trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
                                     p_type.Pump_Type,machine_master.Pump_Number,
@@ -1084,6 +1085,82 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> CreateDispatchLog(CalendarDipatchModal data)
+        {
+            try
+            {
+                string sqlString = $@"select * from DispatchLogMaster_1977 f
+                                      where f.Ticket_Id = '{data.Ticket_Id}' and f.Dispatch_Type = '{data.Dispatch_Type}' and f.Type_Id = '{data.Type_Id}' and f.Dispatch_Status = 'Pending'";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                if (result.Count == 0)
+                {
+                    if (data.Dispatch_Type != "workres")
+                    {
+                        sqlString = $@"select stuff((select ',' + Cast(f.Id as varchar) from DispatchLogMaster_1977 f
+                                      where f.Ticket_Id = '{data.Ticket_Id}' and f.Dispatch_Type = '{data.Dispatch_Type}' and f.Dispatch_Status = 'Pending'  FOR XML PATH('') ) ,1,1,'') as 'LogId'";
+                        var result2 = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                        if (!string.IsNullOrEmpty(result2[0]["LogId"]?.ToString()))
+                        {
+                            sqlString = $@"delete from DispatchLogMaster_1977 where Id in ({result2[0]["LogId"]?.ToString()})";
+                            var result3 = await sqlFunction.ExecuteSqlQuery(sqlString);
+                        }
+                    }
+                   
+                    Form_DataTable dataTable = new Form_DataTable();
+                    dataTable.action = (int)FormAction.Save;
+                    dataTable.formId = (int)FormSetting.DispatchLogMaster;
+                    dataTable.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(data.ToDictionary());
+                    dataTable.formGroupKey = Guid.NewGuid().ToString();
+
+                    var formResult = (await formAPIRepository.GeneratedFormData(dataTable)).Data;
+
+                    if (formResult.res == 1)
+                    {
+                        return new AddUpdateDelete() { Status = true, Data = formResult.Id, Message = "Success" };
+                    }
+                    else
+                    {
+                        return new AddUpdateDelete() { Status = false, Message = "Failed" };
+                    }
+
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Already Added" };
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetDispatchLog()
+        {
+            try
+            {
+                string sqlString = $@"select * from DispatchLogMaster_1977 f
+                                      where f.Dispatch_Status = 'Pending'";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                if (result.Count > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Data = result, Message = "Success" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Data = result, Message = AppMessage.NotFound };
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerMachineView(CalendarPerMachineRequestModal data)
         {
@@ -1248,7 +1325,9 @@ namespace DCP.Service.Repository
 
                 if (data.type == "pump-machine") {
 
-                    sqlString = $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}' where Ticket_Id='{ticketId}'";
+                    sqlString = $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}' where Ticket_Id='{ticketId}'
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
+                                   ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
                     if (updateResult > 0) {
@@ -1260,7 +1339,9 @@ namespace DCP.Service.Repository
                 if (data.type == "operator")
                 {
 
-                    sqlString = $@"update Ticket_Order_Details_1941 set Operator_Name='{data.id}' where Ticket_Id='{ticketId}'";
+                    sqlString = $@"update Ticket_Order_Details_1941 set Operator_Name='{data.id}' where Ticket_Id='{ticketId}'
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
+                                   ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
                     if (updateResult > 0)
@@ -1273,7 +1354,24 @@ namespace DCP.Service.Repository
                 if (data.type == "trailer")
                 {
 
-                    sqlString = $@"update Ticket_Order_Details_1941 set Trailer_driver='{data.id}' where Ticket_Id='{ticketId}'";
+                    sqlString = $@"update Ticket_Order_Details_1941 set Trailer_driver='{data.id}' where Ticket_Id='{ticketId}'
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
+                                   ";
+
+                    var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                    if (updateResult > 0)
+                    {
+                        return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                    }
+                    return new AddUpdateDelete() { Status = false, Message = "not found" };
+                }
+
+                if (data.type == "workres")
+                {
+
+                    sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name += ',{data.id}' where Ticket_Id='{ticketId}'
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
+                                   ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
                     if (updateResult > 0)

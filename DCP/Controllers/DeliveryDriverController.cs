@@ -13,7 +13,7 @@ using System.Web.Mvc;
 
 namespace DCP.Controllers
 {
-    public class DeliveryDriverController : Controller
+    public class DeliveryDriverController : BaseController
     {
         // GET: Operator
 

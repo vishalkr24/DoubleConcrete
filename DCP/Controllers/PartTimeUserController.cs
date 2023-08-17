@@ -13,7 +13,7 @@ using System.Web.Mvc;
 
 namespace DCP.Controllers
 {
-    public class PartTimeUserController : Controller
+    public class PartTimeUserController : BaseController
     {
         // GET: Operator
 

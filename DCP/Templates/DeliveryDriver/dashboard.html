@@ -5,10 +5,12 @@
     <div class="row">
         <div class="col-md-12">
             <div class="heading">
-                <h3>Hi, Delivery driver</h3>
+
+                <h3>{{translation.Hi__Operator}}</h3>
+
             </div>
             <div class="ticketday">
-                <p><a href="ticket.html">{{dashboardInfo.length}} tickets you need to claim your expense <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
+                <p><a href="ticket.html">{{dashboardInfo.length}} {{translation.tickets_you_need_to_claim_your_expense}} <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
             </div>
             <div class="maintanance" ng-repeat="m in dashboardInfo">
 
@@ -17,22 +19,24 @@
                     <div class="det-tab">
                         <table>
                             <tbody>
-                                <tr><td><h4>Delivery</h4></td></tr>
+                                <tr><td><h4>{{translation.Delivery}}</h4></td></tr>
                                 <tr>
-                                    <td class="mdb">Contract #</td>
+                                    <td class="mdb">{{translation.Contract}} #</td>
                                     <td>{{m.Contract_Ref}}</td>
                                     <td rowspan="3"><a href="#/DriveryDriverticket/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/{{m.Id}}"> <img src="../../pwa/image/right_angle.png"></a></td>
                                 </tr>
                                 <tr>
-                                    <td class="mdb">Site name</td>
+
+                                    <td class="mdb">{{translation.Site_name}}</td>
                                     <td>{{m.Site_Name}}</td>
+
                                 </tr>
                                 <tr>
-                                    <td class="mdb">Status</td>
+                                    <td class="mdb">{{translation.Status}}</td>
                                     <td>{{m.Status}}</td>
                                 </tr>
                                 <tr>
-                                    <td class="mdb">Claim status</td>
+                                    <td class="mdb">{{translation.Claim_status}}</td>
                                     <td>N/A</td>
                                 </tr>
                             </tbody>

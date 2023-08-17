@@ -92,8 +92,8 @@
         <div class="col-sm mb-2 mb-sm-0">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb breadcrumb-no-gutter">
-                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#/home">Home</a></li>
-                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#/form/records/2244">Article Master</a></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#/home">{{translation.Home}}</a></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#/form/records/2244">{{translation.Article_Master}}</a></li>
                     <li class="breadcrumb-item active" aria-current="page">{{ArticleData.AR_TITLE}}</li>
                 </ol>
             </nav>
@@ -108,7 +108,7 @@
 
 <div class="row mt-2">
     <div class="col-md-12">
-        <a class="btn btn-primary" href="#/form/records/2244">Back</a>
+        <a class="btn btn-primary" href="#/form/records/2244">{{translation.Back}}</a>
     </div>
 
 </div>
@@ -118,28 +118,28 @@
         <div class="row ms-3">
             <div class="col-md-8">
                 <div class="form-check-inline">
-                    <label class="form-check-label" for="formInlineCheck1"><input type="radio" id="formInlineCheck1" name="IS_ADMIN_APPROVED" ng-click="ApprovedRejectArticle()" ng-checked="ArticleData.IS_ADMIN_APPROVED=='YES'" value="YES" class="form-check-input"> Approve (default)</label>
+                    <label class="form-check-label" for="formInlineCheck1">
+                        <input type="radio" id="formInlineCheck1" name="IS_ADMIN_APPROVED" ng-click="ApprovedRejectArticle()" ng-checked="ArticleData.IS_ADMIN_APPROVED=='YES'" value="YES" class="form-check-input"> {{translation.Approve}} (default)</label>
                 </div>
-
                 <!-- End Form Check -->
                 <!-- Form Check -->
                 <div class="form-check-inline">
-                    <label class="form-check-label" for="formInlineCheck2"><input type="radio" id="formInlineCheck2" name="IS_ADMIN_APPROVED" ng-click="ApprovedRejectArticle()" value="NO" ng-checked="ArticleData.IS_ADMIN_APPROVED=='NO'" class="form-check-input"> Reject</label>
+                    <label class="form-check-label" for="formInlineCheck2"><input type="radio" id="formInlineCheck2" name="IS_ADMIN_APPROVED" ng-click="ApprovedRejectArticle()" value="NO" ng-checked="ArticleData.IS_ADMIN_APPROVED=='NO'" class="form-check-input"> {{translation.Reject}}</label>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="form-check-inline float-end">
-                    <label class="form-check-label" for="IS_RECOMMENDED"><input type="checkbox" id="IS_RECOMMENDED" name="IS_RECOMMENDED" ng-click="MarkHotTopic()" value="YES" ng-checked="ArticleData.IS_RECOMMENDED=='YES'" class="form-check-input"> Hot topic</label>
+                    <label class="form-check-label" for="IS_RECOMMENDED"><input type="checkbox" id="IS_RECOMMENDED" name="IS_RECOMMENDED" ng-click="MarkHotTopic()" value="YES" ng-checked="ArticleData.IS_RECOMMENDED=='YES'" class="form-check-input"> {{translation.Hot_Topic}}</label>
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 <div class="row mt-2 ms-3">
     <div class="col-md-12 mt-2">
-        <h3>{{ArticleData.AR_TITLE}}</h3>
-    </div>
+        <h3>{{ArticleData.AR_TITLE
+                        }}</h3>
+</div>
     <div class="col-md-12">
         <h6>{{ArticleData.AR_CAT_NAME}}</h6>
     </div>
