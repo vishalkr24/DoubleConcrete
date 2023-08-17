@@ -3126,6 +3126,7 @@
     <Content Include="Templates\contract\itemtemplates_entry.html" />
     <Content Include="Templates\contract\Ticket_remarks_and_photo.html" />
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
+    <Content Include="Templates\DeliveryDriver\DeliveryDriverClientEndorseQR.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseReturnLogTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryLogTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />

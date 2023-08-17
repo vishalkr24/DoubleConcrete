@@ -1723,8 +1723,10 @@
 
                     $("#Operaton_start").val(response.data.Data);
                     $("#button_Start").hide();
-                    $("#button_End").Show();
+                    $("#button_End").show();
                     notifierService.notifyMessage('success', 'success', 'Operation started !');
+
+                    setTimeout(function () { location.reload(); }, 2000);
 
                 }
 
@@ -2131,7 +2133,7 @@
             }
 
 
-            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898_pad").val() };
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898").val() };
             adminService.postAsync('DeliveryDriver/SaveClienEndorse', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
@@ -2152,7 +2154,7 @@
     });
 
 
-    FormGeneratorApp.controller('PipeDeliveryClientEndorse', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    FormGeneratorApp.controller('PipeDeliveryClientEndorseController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
 
         adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
@@ -2187,7 +2189,7 @@
             }
 
 
-            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId , Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898_pad").val() };
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898").val() };
             adminService.postAsync('DeliveryDriver/SaveClienEndorse', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
@@ -2196,7 +2198,7 @@
                    
                 }
 
-                else {
+                else {  
                     notifierService.notifyMessage('error', 'error', response.data.Message);
                 }
             }, function (err) {
@@ -2205,13 +2207,55 @@
             });
         };
 
+        $scope.ClientEndorseQr = function () {
+            alert();
+            $scope.OpenClientEndorseQr(208539, false, null, "Delivery client  endorse", "&Id=" + $stateParams.Id);
+
+        }
+
+        $scope.OpenClientEndorseQr = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+            var params = windowParams();
+
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/DeliveryDriverClientEndorseQR/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+                    clearInterval(timer);
+                    window.location.reload();
+                }
+
+            }, 500);
+        };	
+
+
+
+    });
+
+
+    FormGeneratorApp.controller('DeliveryDriverClientEndorseQRController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        $rootScope.$emit("ShowLoading");
+        
+        adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+            $scope.TicketDetails = response.data.Data[0];
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+
+        
+
+
 
     });
 
 
     FormGeneratorApp.controller('PipeDeliveryClientEndorseLogController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-        $rootScope.$emit("ShowLoading");
-        debugger;
+        $rootScope.$emit("ShowLoading");        
         adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
             $scope.TicketDetails = response.data.Data[0];
         }, function (err) {
@@ -2225,6 +2269,10 @@
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
         });
+
+
+        
+
 
     });
 

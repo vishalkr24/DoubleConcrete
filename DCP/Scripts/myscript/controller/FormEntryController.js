@@ -481,6 +481,7 @@
             return invalid;
         };
         function updateFormData() {
+            debugger;
             var obj = {};
             updatetable = $("#lblFormName").val().trim().replace('_EDIT', '');
             //For main Form Controls
@@ -4162,6 +4163,7 @@
         }
 
         function controlBinder(item, type) {
+            debugger;
             $timeout(function () {
 
                 switch (type) {
@@ -4863,6 +4865,7 @@
 
         $scope.entryPage = function (formId, isEdit, formGroupKey, fieldName, isTab, isLocally, tabularId, extraParam) {
             var reference_form = "2196";
+            debugger;
             var params = windowParams();
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
@@ -6052,7 +6055,7 @@
         };
 
         $scope.onEntryFormSubmit = function (formFields) {
-
+            debugger;
             if (!DataService.isEmpty(selectedRecordOneToMany) && selectedRecordOneToMany.length > 0) {
                 $scope.listOfReferrenceFields = [];
                 angular.forEach($scope.formFields, function (pageData, key) {
@@ -6239,6 +6242,7 @@
         }
 
         function modifyFormData() {
+            debugger;
             var isCapchaVerified = window["capcha"];
             if (!DataService.isEmpty(isCapchaVerified))
                 if (!isCapchaVerified) {
@@ -6774,6 +6778,7 @@
         };
 
         function GeneratedFormData(dataParam) {
+            debugger;
             $rootScope.$emit("ShowLoading");
             if (dataParam.created_at || dataParam.updated_at) {
                 dataParam.created_at = moment(dataParam.created_at).format('YYYY-MM-DD HH:mm:ss');
