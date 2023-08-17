@@ -130,111 +130,111 @@ $(document).ready(function () {
     }
     
 
-    //var mapLatitude = '';
-    //var mapLongitude = '';
-    //var mapDiv = '';
-    //var mapLatLng = '';
-    //var maploaded = localStorage.getItem("maploaded");
-    //$(".map-control").each(function () {
-    //    mapDiv = $(this).attr("id");
-    //    console.log(mapDiv,'mydiv ids')
-    //    //mapDiv = $("body").find('.map-control').attr('id');
-    //    if (mapDiv != null && mapDiv != '' && maploaded == "1") {
-    //        mapinput = $("input[name='" + mapDiv + "']").val();
+    var mapLatitude = '';
+    var mapLongitude = '';
+    var mapDiv = '';
+    var mapLatLng = '';
+    var maploaded = localStorage.getItem("maploaded");
+    $(".map-control").each(function () {
+        mapDiv = $(this).attr("id");
+        console.log(mapDiv,'mydiv ids')
+        //mapDiv = $("body").find('.map-control').attr('id');
+        if (mapDiv != null && mapDiv != '' && maploaded == "1") {
+            mapinput = $("input[name='" + mapDiv + "']").val();
             
 
-    //        var interval_id = setInterval(function () {
-    //            if (maploaded == "1" || (mapinput != null && mapinput != ',')) {
+            var interval_id = setInterval(function () {
+                if (maploaded == "1" || (mapinput != null && mapinput != ',')) {
                     
-    //                clearInterval(interval_id);
-    //                mapinput = $("input[name='" + mapDiv + "']").val();
+                    clearInterval(interval_id);
+                    mapinput = $("input[name='" + mapDiv + "']").val();
 
-    //            }
-    //             mapLatLng = mapinput;//$('#map_' + mapDiv).val();
+                }
+                 mapLatLng = mapinput;//$('#map_' + mapDiv).val();
 
-    //            console.log(mapLatLng, 'mapLatLng-mapDiv');
-    //            setTimeout(function () {
-    //                if (mapLatLng != ',' && mapLatLng != null && mapLatLng != '') {
-    //                    mapLatitude = mapLatLng.split(',')[0];
-    //                    mapLongitude = mapLatLng.split(',')[1];
-    //                    console.log('browserGeolocationSuccess');
-    //                    browserGeolocationSuccess(mapDiv, mapLatLng);
-    //                }
-    //                else {
-    //                    clearInterval(interval_id);
-    //                    var options = {
-    //                        enableHighAccuracy: true,
-    //                        timeout: 5000,
-    //                        maximumAge: 0
-    //                    };
+                console.log(mapLatLng, 'mapLatLng-mapDiv');
+                setTimeout(function () {
+                    if (mapLatLng != ',' && mapLatLng != null && mapLatLng != '') {
+                        mapLatitude = mapLatLng.split(',')[0];
+                        mapLongitude = mapLatLng.split(',')[1];
+                        console.log('browserGeolocationSuccess');
+                        browserGeolocationSuccess(mapDiv, mapLatLng);
+                    }
+                    else {
+                        clearInterval(interval_id);
+                        var options = {
+                            enableHighAccuracy: true,
+                            timeout: 5000,
+                            maximumAge: 0
+                        };
 
-    //                    function success(pos) {
-    //                        var crd = pos.coords;
-    //                        // crd.longitude
-    //                        // crd.accuracy
-    //                        if (navigator.geolocation) {
-    //                            navigator.geolocation.getCurrentPosition(showPosition);
-    //                            console.log("geolocation success!\n\nlat = " + crd.latitude + "\nlng = " + crd.longitude);
-    //                        }
-    //                        else {
-    //                            latitudeAndLongitude.innerHTML = "Geolocation is not supported by this browser.";
-    //                        }
-    //                    };
+                        function success(pos) {
+                            var crd = pos.coords;
+                            // crd.longitude
+                            // crd.accuracy
+                            if (navigator.geolocation) {
+                                navigator.geolocation.getCurrentPosition(showPosition);
+                                console.log("geolocation success!\n\nlat = " + crd.latitude + "\nlng = " + crd.longitude);
+                            }
+                            else {
+                                latitudeAndLongitude.innerHTML = "Geolocation is not supported by this browser.";
+                            }
+                        };
 
-    //                    function error(err) {
-    //                        console.warn('ERROR(' + err.code + '): ' + err.message);
-    //                    };
+                        function error(err) {
+                            console.warn('ERROR(' + err.code + '): ' + err.message);
+                        };
 
-    //                    navigator.geolocation.getCurrentPosition(success, error, options);
-
-
-
-
-    //                }
-
-
-    //                var map = new google.maps.Map(document.getElementById(mapDiv), {
-    //                    zoom: 6,
-    //                    center: new google.maps.LatLng(mapLatitude, mapLongitude),
-    //                    mapTypeId: google.maps.MapTypeId.ROADMAP
-    //                });
-
-    //                var myMarker = new google.maps.Marker({
-    //                    position: new google.maps.LatLng(mapLatitude, mapLongitude),
-    //                    draggable: true
-    //                });
-
-    //                google.maps.event.addListener(myMarker, 'dragend', function (evt) {
-
-    //                    var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
-    //                    console.log(newcord, 'newcord');
-    //                    document.getElementsByName(mapDiv)[0].value = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
-
-    //                    //document.getElementById('current').innerHTML = '<p>Marker dropped: Current Lat: ' + evt.latLng.lat().toFixed(3) + ' Current Lng: ' + evt.latLng.lng().toFixed(3) + '</p>';
-    //                });
-
-
-    //                map.setCenter(myMarker.position);
-    //                myMarker.setMap(map);
-    //            }, 300);
+                        navigator.geolocation.getCurrentPosition(success, error, options);
 
 
 
 
-    //        }, 500);
+                    }
+
+
+                    var map = new google.maps.Map(document.getElementById(mapDiv), {
+                        zoom: 6,
+                        center: new google.maps.LatLng(mapLatitude, mapLongitude),
+                        mapTypeId: google.maps.MapTypeId.ROADMAP
+                    });
+
+                    var myMarker = new google.maps.Marker({
+                        position: new google.maps.LatLng(mapLatitude, mapLongitude),
+                        draggable: true
+                    });
+
+                    google.maps.event.addListener(myMarker, 'dragend', function (evt) {
+
+                        var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
+                        console.log(newcord, 'newcord');
+                        document.getElementsByName(mapDiv)[0].value = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
+
+                        //document.getElementById('current').innerHTML = '<p>Marker dropped: Current Lat: ' + evt.latLng.lat().toFixed(3) + ' Current Lng: ' + evt.latLng.lng().toFixed(3) + '</p>';
+                    });
+
+
+                    map.setCenter(myMarker.position);
+                    myMarker.setMap(map);
+                }, 300);
+
+
+
+
+            }, 500);
 
 
 
 
 
 
-    //    }
-    //})
-    //localStorage.removeItem("maploaded");
+        }
+    })
+    localStorage.removeItem("maploaded");
     
     
     
-    //// Next button function
+    // Next button function
     //$(document).on('click', 'button.btn.next', function(){
     //    var $this = $(this);
     //    // Hide all previous divs with class "borderSet"
@@ -296,34 +296,34 @@ $(document).ready(function () {
     //    $this.hide();
     //});
 
-    //var loadedMaps = [];
-    //$(document).on('click', '.nav-tabs li a', function () {
-    //    var targetTab = $(this).attr('href');
-    //    if ($(this).parent().index() > 0 && $(targetTab).find('.map-control').length > 0) {
-    //        var mapDiv = $(targetTab).find('.map-control').attr('id');
-    //        var mapLatLng = $('#map_' + mapDiv).val();
-    //        var mapLatitude = (mapLatLng !== '' || mapLatLng !== ',') ? mapLatLng.split(',')[0] : '';
-    //        var mapLongitude = (mapLatLng !== '' || mapLatLng !== ',') ? mapLatLng.split(',')[1] : '';
+    var loadedMaps = [];
+    $(document).on('click', '.nav-tabs li a', function () {
+        var targetTab = $(this).attr('href');
+        if ($(this).parent().index() > 0 && $(targetTab).find('.map-control').length > 0) {
+            var mapDiv = $(targetTab).find('.map-control').attr('id');
+            var mapLatLng = $('#map_' + mapDiv).val();
+            var mapLatitude = (mapLatLng !== '' || mapLatLng !== ',') ? mapLatLng.split(',')[0] : '';
+            var mapLongitude = (mapLatLng !== '' || mapLatLng !== ',') ? mapLatLng.split(',')[1] : '';
 
-    //        if ($.inArray(mapDiv, loadedMaps) === -1) {
-    //            initMap(mapDiv, 'map_' + mapDiv, mapLatitude, mapLongitude);
-    //            loadedMaps.push(mapDiv);
-    //        }
-    //    }
-    //});
+            if ($.inArray(mapDiv, loadedMaps) === -1) {
+                initMap(mapDiv, 'map_' + mapDiv, mapLatitude, mapLongitude);
+                loadedMaps.push(mapDiv);
+            }
+        }
+    });
 
-    // Set default datetime with time duration added (Calendar Control)
-    //    $('body').on('change', 'input[name="start"]', function(){
-    //        var $timeDurationField = $('input[name="defaultTimedEventDuration"]');
-    //        if($timeDurationField.length){
-    //            var startTime = Date.parse($(this).val());
-    //            var defaultDuration = moment.duration($timeDurationField.val());
-    //            var endTime = startTime.add(defaultDuration);
-    //            alert(startTime);
-    //            alert(defaultDuration);
-    //            alert(endTime);
-    //        }
-    //    });
+     //Set default datetime with time duration added (Calendar Control)
+        $('body').on('change', 'input[name="start"]', function(){
+            var $timeDurationField = $('input[name="defaultTimedEventDuration"]');
+            if($timeDurationField.length){
+                var startTime = Date.parse($(this).val());
+                var defaultDuration = moment.duration($timeDurationField.val());
+                var endTime = startTime.add(defaultDuration);
+                alert(startTime);
+                alert(defaultDuration);
+                alert(endTime);
+            }
+        });
     $(document).on('click', '.img-wrapclose', function () {
         try {
 

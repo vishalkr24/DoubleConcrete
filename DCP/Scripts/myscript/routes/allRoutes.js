@@ -2225,6 +2225,23 @@
                     parent: 'home'
                 }
             })
+            .state('DeliveryDriverClientEndorseQR', {
+                url: '/DeliveryDriverClientEndorseQR/:formId?popup&Id&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Client Endorse"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/DeliveryDriver/DeliveryDriverClientEndorseQR.html?token=' + uuid,
+
+                        controller: 'FormEntryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+
+
 
             .state('DeliveryDriverDeliveryClientEndorse', {
                 url: '/DeliveryDriverDeliveryClientEndorse/:formId?popup&Id&check&cname&value&LogId',
