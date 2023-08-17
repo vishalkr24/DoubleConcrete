@@ -33,10 +33,10 @@
                 events: function (start, end, timezone, callback) {
                     $rootScope.$emit("ShowLoading");
                     var startDate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
-
+                    $scope.DispatchAllDate = startDate;
                     callback([]);
                     adminService.postAsync('Admin/GetCalendarTicketDetails', { startDate: startDate }).then(function (response) {
-
+                        debugger;
                         $rootScope.$emit("HideLoading");
                         $scope.TicketDetailsList = [];
                         var result = response.data;
@@ -54,6 +54,7 @@
                                         result.Data[i].OperatorPendingDispatch = [];
                                         result.Data[i].TrailerPendingDispatch = [];
                                         result.Data[i].WorkersPendingDispatch = [];
+                                        result.Data[i].rowDispatch = false;
                                         for (var j = 0; j < response.Data.length; j++) {
                                             if (parseInt(result.Data[i].Id) == parseInt(response.Data[j].Ticket_Id)) {
                                                 if (response.Data[j].Dispatch_Type == "pump-machine") {
@@ -67,10 +68,24 @@
                                                 }
                                             }
                                         }
+
+                                        if (result.Data[i].PumpPendingDispatch.length > 0 || result.Data[i].OperatorPendingDispatch.length > 0 || result.Data[i].TrailerPendingDispatch.length > 0 || result.Data[i].WorkersPendingDispatch.length > 0) {
+                                            result.Data[i].rowDispatch = true;
+                                        }
+
+                                        result.Data[i].emptyWorkerLabels = [];
+
+                                        var emptyCount = parseInt(result.Data[i].Number_of_part_time) - (result.Data[i].part_time_users_list.length + result.Data[i].WorkersPendingDispatch.length);
+
+                                        for (var k = 0; k < emptyCount; k++) {
+                                            result.Data[i].emptyWorkerLabels.push({ id: k });
+                                        }
+
                                     }
 
                                     $scope.TicketDetailsList = result.Data;
-
+                                    
+                                    
                                 },
                                 error: function (error) {
 
@@ -91,6 +106,8 @@
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
                                         debugger;
+                                        var createDispatchPrompt = true;
+
                                         const droppedLabel = ui.draggable
                                         const targetCell = $(this);
 
@@ -100,57 +117,73 @@
 
                                         var dragType = targetCell.data('type');
 
-                                        var createDispatchPrompt = true;
-                                        var previous_data_id = "";
-                                        if (dragType == "pump-machine") {
-
-                                            if (ticketDetails.Pump_Number_Id == droppedLabel.data('id')) {
-                                                createDispatchPrompt = false;
-                                            } else {
-                                                previous_data_id = ticketDetails.Pump_Number_Id
-                                            }
-
-                                        } else if (dragType == "operator") {
-
-                                            if (ticketDetails.OP_Id == droppedLabel.data('id')) {
-                                                createDispatchPrompt = false;
-                                            } else {
-                                                previous_data_id = ticketDetails.OP_Id
-                                            }
-
-                                        } else if (dragType == "trailer") {
-
-                                            if (ticketDetails.TD_Id == droppedLabel.data('id')) {
-                                                createDispatchPrompt = false;
-                                            } else {
-                                                previous_data_id = ticketDetails.TD_Id
-                                            }
-
-                                        } else if (dragType == "workres") {
-
-                                            if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
-
-                                                var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
-                                                if (partTimeSplit.find(x => x == droppedLabel.data('id'))) {
+                                        if (dragType == "workres") {
+                                            if (ticketDetails.Number_of_part_time != null && ticketDetails.Number_of_part_time != "") {
+                                                if (parseInt(ticketDetails.Number_of_part_time) <= ticketDetails.part_time_users_list.length) {
+                                                    notifierService.notifyMessage("error", "Limit Reached", "Can't add more than " + ticketDetails.Number_of_part_time + " workers.")
                                                     createDispatchPrompt = false;
-                                                } else {
-                                                    previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
-                                                }
-
-                                            } else {
-                                                if (ticketDetails.Part_time_pipe_fixer_name == droppedLabel.data('id')) {
-                                                    createDispatchPrompt = false;
-                                                } else {
-                                                    previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
                                                 }
                                             }
+                                        }
+                                        
+
+                                        if (createDispatchPrompt) {
+                                            
+                                            var previous_data_id = "";
+                                            if (dragType == "pump-machine") {
+
+                                                if (ticketDetails.Pump_Number_Id == droppedLabel.data('id')) {
+                                                    createDispatchPrompt = false;
+                                                } else {
+                                                    previous_data_id = ticketDetails.Pump_Number_Id
+                                                }
+
+                                            } else if (dragType == "operator") {
+
+                                                if (ticketDetails.OP_Id == droppedLabel.data('id')) {
+                                                    createDispatchPrompt = false;
+                                                } else {
+                                                    previous_data_id = ticketDetails.OP_Id
+                                                }
+
+                                            } else if (dragType == "trailer") {
+
+                                                if (ticketDetails.TD_Id == droppedLabel.data('id')) {
+                                                    createDispatchPrompt = false;
+                                                } else {
+                                                    previous_data_id = ticketDetails.TD_Id
+                                                }
+
+                                            } else if (dragType == "workres") {
+                                                debugger;
+                                                if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
+
+                                                    var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
+                                                    if (partTimeSplit.find(x => x == droppedLabel.data('id'))) {
+                                                        createDispatchPrompt = false;
+                                                    } else {
+                                                        previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                    }
+
+                                                } else {
+                                                    if (ticketDetails.Part_time_pipe_fixer_name == droppedLabel.data('id')) {
+                                                        createDispatchPrompt = false;
+                                                    } else {
+                                                        previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                    }
+                                                }
+
+                                            }
+
+                                            if (createDispatchPrompt)
+                                                $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, droppedLabel.text());
+                                            else
+                                                alert(dragType + " already exist!");
 
                                         }
+                                        
 
-                                        if (createDispatchPrompt)
-                                            $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, droppedLabel.text());
-                                        else
-                                            alert(dragType + " already exist!");
+                                        
 
                                         //myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
                                         //    keyboard: false
@@ -299,6 +332,46 @@
 
         }
 
+        $scope.DispatchAll = function (ticketId = null) {
+
+            swal({
+                icon: "info",
+                title: "Confirm Dispatch",
+                text: "Are you sure you want to dispatch " + ((ticketId == null) ? "selected date?" : "this row?"),
+                buttons: {
+                    confirm: "Yes",
+                    cancel: "No"
+                }
+            }).then(function (confirm) {
+
+                if (confirm) {
+                    if (ticketId == null) {
+                        // for dispatch all
+                        adminService.postAsync("Admin/DispatchAll", { startDate: $scope.DispatchAllDate }).then(function (response) {
+
+                            if (response.data.Status) {
+                                notifierService.notifyMessage("success", "Success", response.data.Message)
+                                $scope.bindSiteCalendar();
+                            }
+
+                        })
+                    } else {
+                        // for single row dispatch
+                        adminService.postAsync("Admin/DispatchAll", { ticket: ticketId }).then(function (response) {
+
+                            if (response.data.Status) {
+                                notifierService.notifyMessage("success", "Success", response.data.Message)
+                                $scope.bindSiteCalendar();
+                            }
+
+                        })
+                    }
+                }
+
+            });
+            
+        }
+
         $scope.dispatchItem = function (ticketNo, id, type) {
             debugger;
             var ticket = $scope.TicketDetailsList.find(x => x.Ticket_No == ticketNo);
@@ -315,32 +388,109 @@
             } else if (type == "workres") {
 
                 $scope.existingWorkers = "";
+                $scope.existingWorkersList = [];
                 for (var i = 0; i < ticket.part_time_users_list.length; i++) {
-                    if (i == (ticket.part_time_users_list.length - 1)) {
-                        $scope.existingWorkers += ticket.part_time_users_list[i];
-                    } else {
-                        $scope.existingWorkers += ticket.part_time_users_list[i] + ", ";
-                    }
+                    $scope.existingWorkersList.push({
+                        id: ticket.part_time_users_Id_list[i],
+                        name: ticket.part_time_users_list[i],
+                        ticket: ticket.Id
+                    });
+                    //if (i == (ticket.part_time_users_list.length - 1)) {
+                    //    $scope.existingWorkers += ticket.part_time_users_list[i];
+                    //} else {
+                    //    $scope.existingWorkers += ticket.part_time_users_list[i] + ", ";
+                    //}
                 }
 
                 $scope.dragText = "";
                 $scope.droppedId = "";
+                $scope.pendingWorkersList = [];
                 for (var i = 0; i < ticket.WorkersPendingDispatch.length; i++) {
-                    if (i == (ticket.WorkersPendingDispatch.length - 1)) {
-                        $scope.dragText += ticket.WorkersPendingDispatch[i].Display_Name;
+
+                    if (i == ticket.WorkersPendingDispatch.length - 1) {
                         $scope.droppedId += ticket.WorkersPendingDispatch[i].Type_Id;
                     } else {
-                        $scope.dragText += ticket.WorkersPendingDispatch[i].Display_Name + ", ";
-                        $scope.droppedId += ticket.WorkersPendingDispatch[i].Type_Id + ", ";
+                        $scope.droppedId += ticket.WorkersPendingDispatch[i].Type_Id + ",";
                     }
+                    
+
+                    $scope.pendingWorkersList.push({
+                        id: ticket.WorkersPendingDispatch[i].Type_Id,
+                        name: ticket.WorkersPendingDispatch[i].Display_Name,
+                        ticket: ticket.Id
+                    });
+
                 }
             }
 
-            myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
+            $scope.myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
                 keyboard: false
             });
-            myModal.toggle();
+            $scope.myModal.toggle();
             //$scope.Disptach();
+        }
+
+        $scope.removeWorker = function (Item_Id, type, ticket) { // type 1 for existing worker, 2 for new worker
+            
+            if (!confirm("You are about to remove this " + ((type == 1)? "existing": "temporary") + " worker")) {
+                return;
+            }
+            if (type == 1) {
+                adminService.postAsync("Admin/RemoveExistingWorker", { Type_Id: Item_Id, Ticket_Id: ticket }).then(function (response) {
+                    debugger;
+                    if (response.data.Status) {
+
+                        $("#existing_worker_badge_" + Item_Id).remove();
+                        notifierService.notifyMessage('success', 'Worker Removed', "removed successfully");
+                        $scope.bindSiteCalendar();
+                        $scope.ChangeMaster();
+                    }
+                })
+            } else {
+                adminService.postAsync("Admin/RemoveWorker", { Type_Id: Item_Id, Ticket_Id: ticket }).then(function (response) {
+                    debugger;
+                    if (response.data.Status) {
+
+                        $("#new_worker_badge_" + Item_Id).remove();
+                        if ($scope.droppedId.includes(',')) {
+
+                            var splitData = $scope.droppedId.split(',');
+                            var temp = [];
+                            for (var i = 0; i < splitData.length; i++) {
+                                if (splitData[i] != Item_Id) {
+                                    temp.push(splitData[i]);
+                                }
+                            }
+
+                            $scope.droppedId = "";
+                            for (var i = 0; i < temp.length; i++) {
+                                if (i == temp.length - 1)
+                                    $scope.droppedId += temp;
+                                else
+                                    $scope.droppedId += temp + ",";
+                            }
+
+                        } else {
+                            if ($scope.droppedId == Item_Id) {
+                                $scope.droppedId = "";
+                            }
+                        }
+
+                        if ($scope.droppedId == "" || $scope.droppedId == null) {
+
+                            $scope.myModal.toggle();
+                            /*$("#dispacthModal").modal("close");*/
+                        }
+                        
+                        notifierService.notifyMessage('success', 'Worker Removed', "removed successfully");
+                        $scope.bindSiteCalendar();
+                        $scope.ChangeMaster();
+                    }
+
+                })
+            }
+            
+
         }
 
         $scope.Disptach = function () {
@@ -363,7 +513,7 @@
 
                     $("#calendar1").fullCalendar('refetchEvents');
 
-                    myModal.hide();
+                    $scope.myModal.hide();
 
                     notifierService.notifyMessage('success', 'Dispatch', result.Message);
 

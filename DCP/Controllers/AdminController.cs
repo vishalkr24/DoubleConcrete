@@ -135,8 +135,14 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> updateDispatch(CalendarDispatch data)
         {
-
             var result = await adminService.updateDispatch(data);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> DispatchAll(CalendarDispatchAll data)
+        {
+            var result = await adminService.DispatchAll(data);
             return Json(result);
         }
 
@@ -197,6 +203,20 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetDispatchLog()
         {
             var result = await adminService.GetDispatchLog();
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> RemoveExistingWorker(CalendarDipatchModal data)
+        {
+            var result = await adminService.RemoveWorker(data, 1);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> RemoveWorker(CalendarDipatchModal data)
+        {
+            var result = await adminService.RemoveWorker(data, 2);
             return Json(result);
         }
 

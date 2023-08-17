@@ -1036,7 +1036,7 @@ namespace DCP.Service.Repository
 
             try {
                 string sqlString = $@"
-                                    select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id,t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                    select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
                                     trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
                                     p_type.Pump_Type,machine_master.Pump_Number,
@@ -1067,14 +1067,23 @@ namespace DCP.Service.Repository
 
                         if (!string.IsNullOrEmpty(x["part_time_users"]?.ToString()))
                         {
-
                             string part_time_users = x["part_time_users"].ToString();
-
                             var part_time_users_list = part_time_users.Split(',');
                             x.Add("part_time_users_list", part_time_users_list);
                         }
                         else {
                             x.Add("part_time_users_list", new List<object>());
+                        }
+
+                        if (!string.IsNullOrEmpty(x["Part_time_pipe_fixer_name"]?.ToString()))
+                        {
+                            string part_time_pipe_fixer_name = x["Part_time_pipe_fixer_name"].ToString();
+                            var part_time_users_Id_list = part_time_pipe_fixer_name.Split(',');
+                            x.Add("part_time_users_Id_list", part_time_users_Id_list);
+                        }
+                        else
+                        {
+                            x.Add("part_time_users_Id_list", new List<object>());
                         }
                     });
                 }
@@ -1153,6 +1162,72 @@ namespace DCP.Service.Repository
                 else
                 {
                     return new AddUpdateDelete() { Status = false, Data = result, Message = AppMessage.NotFound };
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> RemoveWorker(CalendarDipatchModal data, int Type)
+        {
+            try
+            {
+                string sqlString = $@"";
+                if (Type == 1)
+                {
+                    sqlString = $@"select * from Ticket_Order_Details_1941  where Ticket_Id = '{data.Ticket_Id}'";
+                    var order = await sqlFunction.ExecuteSqlQuery(sqlString);
+                    if (!string.IsNullOrEmpty(order[0]["Part_time_pipe_fixer_name"]?.ToString()))
+                    {
+                        if (order[0]["Part_time_pipe_fixer_name"].ToString().Contains(","))
+                        {
+                            var partTimeSplit = order[0]["Part_time_pipe_fixer_name"].ToString().Split(',');
+                            List<string> temp = new List<string>();
+                            for (int i = 0; i < partTimeSplit.Length; i++)
+                            {
+                                if (partTimeSplit[i] != data.Type_Id)
+                                {
+                                    temp.Add(partTimeSplit[i]);
+                                }
+                            }
+
+                            string dataIds = "";
+
+                            temp.Sort();
+
+                            temp.ForEach(x => {
+                                dataIds += "," + x; 
+                            });
+
+                            sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '{dataIds.Substring(1)}' where Ticket_Id = '{data.Ticket_Id}'";
+                        }
+                        else
+                        {
+
+                            if (order[0]["Part_time_pipe_fixer_name"].ToString() == data.Type_Id)
+                            {
+                                sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '' where Ticket_Id = '{data.Ticket_Id}'";
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    sqlString = $@"delete from DispatchLogMaster_1977 where Type_Id = '{data.Type_Id}' and Dispatch_Status = 'Pending' and Dispatch_Type = 'workres' and Ticket_Id = '{data.Ticket_Id}'";
+                }
+                
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = "Success" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
                 }
 
             }
@@ -1369,11 +1444,45 @@ namespace DCP.Service.Repository
                 if (data.type == "workres")
                 {
 
-                    sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name += ',{data.id}' where Ticket_Id='{ticketId}'
+                    sqlString = $@"
+                                   declare @value varchar
+								   set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
+								   update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
                                    ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+
+                    // sort the ids of pipe fixer name
+                    sqlString = $@"select Part_time_pipe_fixer_name as 'name' from Ticket_Order_Details_1941 where Ticket_Id = '{ticketId}'";
+
+                    var updateResult2 = await sqlFunction.ExecuteSqlQuery(sqlString);
+                    if (updateResult2[0]["name"].ToString().Contains(','))
+                    {
+
+                        List<int> Ids = new List<int>();
+
+                        var slitData = updateResult2[0]["name"]?.ToString().Split(',').ToList();
+
+                        slitData.ForEach(x =>
+                        {
+                            Ids.Add(Convert.ToInt32(x));
+                        });
+
+                        Ids.Sort();
+
+                        string dataIds = "";
+
+                        Ids.ForEach(x => {
+                            dataIds += "," + x;
+                        });
+
+                        sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '{dataIds.Substring(1)}' where Ticket_Id = '{ticketId}'";
+
+                        updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                    }
+                    
+
                     if (updateResult > 0)
                     {
                         return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
@@ -1386,6 +1495,174 @@ namespace DCP.Service.Repository
 
             }
             return new AddUpdateDelete() { Status = false, Message = "Ticket not found" };
+        }
+        
+        public async Task<AddUpdateDelete> DispatchAll(CalendarDispatchAll model)
+        {
+            if (string.IsNullOrEmpty(model.ticket))
+            {
+                // dispatch all case
+
+                string ticketSqlString = $@"  select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                    operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
+                                    trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
+                                    p_type.Pump_Type,machine_master.Pump_Number,
+                                    STUFF(
+                                        (
+                                            SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
+                                            FROM  UsersMaster_1938 u 
+	                                		join District_Master_1966 d on u.Address_District=d.Id
+                                            WHERE ',' + t_order.Part_time_pipe_fixer_name + ',' LIKE '%,' + CAST(u.Id AS VARCHAR) + ',%'
+                                            FOR XML PATH('')
+                                        ), 1, 2, '') AS part_time_users
+                                    from Ticket_Master_1926 ticket
+                                    join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
+                                    left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
+                                    left join District_Master_1966 operator_dist on operator.Address_District=operator_dist.Id
+                                    left join UsersMaster_1938 trailer_d on t_order.Trailer_driver=trailer_d.Id
+                                    left join District_Master_1966 trailer_d_dist on trailer_d.Address_District=trailer_d_dist.Id
+                                    left join Pump_type_1927 p_type on t_order.Pump_category=p_type.Id
+                                    left join Machine_master_1925 machine_master on t_order.Pump_number=machine_master.Id
+                                    where CONVERT(VARCHAR,  ticket.[Start_Date], 23)='{model.startDate}'";
+                var ticketResult = await sqlFunction.ExecuteSqlQuery(ticketSqlString);
+
+                if (ticketResult.Count() > 0)
+                {
+                    model.ticket = "";
+                    ticketResult.ForEach(x =>
+                    {
+                        model.ticket += "," + x["Id"]?.ToString();
+                    });
+                    model.ticket = model.ticket.Substring(1);
+                }
+
+            }
+            else
+            {
+                // dispatch single ticket case: it already has a single Ticket Id
+            }
+
+            
+            // get all data to be dispatched
+            string dataRequestQuery = $@"select * from DispatchLogMaster_1977 f
+                                      where f.Dispatch_Status = 'Pending' and f.Ticket_Id in ({model.ticket})";
+            var DispatchData = await sqlFunction.ExecuteSqlQuery(dataRequestQuery);
+
+            // generate query to dispatch all data
+            if (DispatchData.Count > 0)
+            {
+                var sqlString = $@"declare @value varchar
+                                    ";
+
+                DispatchData.ForEach(x =>
+                {
+                    CalendarDispatch data = new CalendarDispatch();
+                    data.id = x["Type_Id"]?.ToString();
+                    data.type = x["Dispatch_Type"]?.ToString();
+                    var ticketId = x["Ticket_Id"]?.ToString();
+
+                    if (data.type == "pump-machine")
+                    {
+
+                        sqlString += $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}' where Ticket_Id='{ticketId}'
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
+                                   ";
+
+                    }
+
+                    if (data.type == "operator")
+                    {
+
+                        sqlString += $@"update Ticket_Order_Details_1941 set Operator_Name='{data.id}' where Ticket_Id='{ticketId}'
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
+                                   ";
+
+                    }
+
+                    if (data.type == "trailer")
+                    {
+
+                        sqlString += $@"update Ticket_Order_Details_1941 set Trailer_driver='{data.id}' where Ticket_Id='{ticketId}'
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
+                                   ";
+
+                    }
+
+                    if (data.type == "workres")
+                    {
+
+                        sqlString += $@"
+								   set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
+								   update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
+                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
+                                   ";
+
+                    }
+                });
+
+                var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+
+
+
+
+
+
+                for (int i = 0; i < DispatchData.Count; i++)
+                {
+                    var ticketId = DispatchData[i]["Ticket_Id"]?.ToString();
+                    // sort the ids of pipe fixer name
+                    sqlString = $@"select Part_time_pipe_fixer_name as 'name' from Ticket_Order_Details_1941 where Ticket_Id = '{ticketId}'";
+
+                    var updateResult2 = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                    
+                    if (updateResult2[0]["name"].ToString().Contains(","))
+                    {
+                        List<int> Ids = new List<int>();
+
+                        var slitData = updateResult2[0]["name"]?.ToString().Split(',').ToList();
+
+                        slitData.ForEach(x =>
+                        {
+                            Ids.Add(Convert.ToInt32(x));
+                        });
+
+                        Ids.Sort();
+
+                        string dataIds = "";
+
+                        Ids.ForEach(x => {
+                            dataIds += "," + x;
+                        });
+
+                        sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '{dataIds.Substring(1)}' where Ticket_Id = '{ticketId}'";
+
+                        updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                    }
+                    
+
+                }
+
+
+
+
+
+
+
+                if (updateResult > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = "Dispatched successfully!" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+                }
+            }
+            else
+            {
+                return new AddUpdateDelete() { Status = true, Message = "Nothing Pending to dispatch!" };
+            }
+            
         }
 
 
