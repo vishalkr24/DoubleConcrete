@@ -33,4 +33,11 @@ namespace DCP.DTO.Calendar
         public string id { get; set; }
         public string ticket { get; set; }
     }
+    public class CalendarDispatchAll
+    {
+        public string type { get; set; }
+        public string startDate { get; set; }
+        public string id { get; set; }
+        public string ticket { get; set; }
+    }
 }
