@@ -202,7 +202,7 @@
                                 </ol>
                             </nav>
                         </div>
-                        <div class="pe-3"> <h5 class="page-header-title ms-2">Delivery client endorse log</h5></div>
+                        <div class="pe-3"> <h5 class="page-header-title ms-2">Client Endorse Delivery</h5></div>
 
                     </div>
                 </div>
@@ -213,7 +213,7 @@
 
 </div>
 
-<div class="card card-default" ng-controller="DeliveryDriverClientEndorseQRController">
+<div class="card card-default" ng-controller="PipeDeliveryClientEndorseController">
 
     <div class="card-body">
         <div class="row">
@@ -264,21 +264,80 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="card card-default">
                     <div class="card-body">
-                        
+                        <div class="row">
+                            <div class="col-sm-8">
+
+                            </div>
+                            <div class="col-sm-4">
+                                <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">Delivery date</label>
+                                <div class="input-group date Pipe_delivery_date" style="width :%">
+                                    <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" value="{{ClientEndorseDetails.Transection_date}}" type="text" disabled placeholder="" value="" fdprocessedid="f4f0eb">
+                                    <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="row">
                             <div class="row" style="padding-top:20px;">
                                 <div class="col-md-12">
                                     <div class="heading">
-                                        
+                                        <h3>Pipe Details</h3>
                                     </div>
-                                    <div class="sale-detail-QR">
-                                        
+                                    <div class="sale-detail">
+                                        <table class="table table-bordered" id="Delivery">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <span class="d-block">SKU #</span>
+                                                    </th>
+                                                    <th>
+                                                        <span class="d-block">Item name</span>
+                                                    </th>
+                                                    <th>
+                                                        <span class="d-block">Order quantity</span>
+                                                    </th>
+                                                    <th>
+                                                        <span class="d-block">Quantity delivered</span>
+                                                    </th>
+                                                    <th>
+                                                        <span class="d-block">Quantity this round</span>
+                                                    </th>
+
+                                                    <th>
+                                                        <span class="d-block">UOM</span>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody ng-repeat="item in ClientEndorseDeliveryItem">
+                                                <tr>
+                                                    <td>
+                                                        <span>{{$index+1 }}</span>
+                                                    </td>
+                                                    <td>
+                                                        <span>{{item.Item_name}}</span>
+                                                    </td>
+                                                    <td>
+                                                        <span>{{item.OrderQuantity}}</span>
+                                                    </td>
+                                                    <td>
+                                                        <span>{{item.QuantityDelivered}}</span>
+                                                    </td>
+                                                    <td>
+                                                        <span>{{item.QuantityThisRound}}</span>
+                                                    </td>
+                                                    <td>
+                                                        <span>{{item.UM}}</span>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
                                     </div>
-                                   
+                                    
                                 </div>
 
 

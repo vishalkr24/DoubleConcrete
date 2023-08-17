@@ -442,8 +442,11 @@
                                                     </div>
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
 
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{item.Cancel}}</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">{{item.Save}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">{{translation.Save}}</button>
+
+                                                        <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="OpenClientEndorseDeliveryLog()">Client endorse log</button>
+
 
                                                     </div>
 
@@ -486,12 +489,13 @@
                                                                             <span>{{item.Transection_date}}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <span>{{item.Status}}</span>
+                                                                            <span class="badge rounded-pill bg-orange" ng-if="item.Status =='Unsigned'">{{item.Status}}</span>
+                                                                            <span class="badge rounded-pill bg-success" ng-if="item.Status =='Signed'">{{item.Status}}</span>
                                                                         </td>
                                                                         
-                                                                        <td>
-                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="ClientEndorseDelivery(item.Id)">Client endorse</button>
-
+                                                                        <td>                                                                            
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseDeliveryLogDetails(item.Id)">View details</button>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseDelivery(item.Id)">Client endorse</button>
                                                                         </td>
                                                                         
                                                                     </tr>
@@ -587,8 +591,8 @@
 
                                                     <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
                                                         <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo">{{translation.Client_endorse}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>                                                        
+                                                        <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="OpenClientEndorseReturnLog()">Client endorse log</button>
                                                     </div>
                                                 </div>
                                             </div>

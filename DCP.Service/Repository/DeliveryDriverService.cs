@@ -306,7 +306,7 @@ namespace DCP.Service.Repository
             try
             {
 
-                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Delivery' and Status='Unsigned' ";
+                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Delivery' ";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -371,7 +371,7 @@ namespace DCP.Service.Repository
             try
             {
 
-                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Return' and Status='Unsigned' ";
+                string sqlQuery = $@"select Id,convert(varchar, Transection_date, 23) as Transection_date,Transection_type,Status,Ticket_Id from Pipe_transection_log_1975  where Ticket_Id ={Id} and Transection_type='Return'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
