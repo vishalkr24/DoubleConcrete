@@ -1452,12 +1452,20 @@ namespace DCP.Service.Repository
 
                 if (data.type == "workres")
                 {
-
-                    sqlString = $@"
-                                   declare @value varchar
-								   set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
-								   update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
-                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
+                    int counter = 1;
+                    sqlString = $@"declare @value varchar
+                                        declare @totalAllowed_{counter} int
+                                        declare @currentWorkers_{counter} int 
+                                        set @totalAllowed_{counter} = (select Number_of_part_time from Ticket_Order_Details_1941 where Ticket_Id = '{ticketId}')
+                                        set @currentWorkers_{counter} = (select count(*) from dbo.SplitString((select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id = '{ticketId}'), ',') where Item > 0)
+                                        begin
+                                        if(cast(@totalAllowed_{counter} as int) > cast(@currentWorkers_{counter} as int))
+                                        begin
+	                                        set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
+								            update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
+                                            update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
+                                        end
+                                        end
                                    ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
@@ -1490,13 +1498,18 @@ namespace DCP.Service.Repository
 
                         updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
                     }
+
                     
 
-                    if (updateResult > 0)
+                    if (updateResult == -1)
+                    {
+                        return new AddUpdateDelete() { Status = true, Message = "You have added the maximum no. of workers" };
+                    }
+                    else
                     {
                         return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                     }
-                    return new AddUpdateDelete() { Status = false, Message = "not found" };
+                    
                 }
 
 
@@ -1562,9 +1575,10 @@ namespace DCP.Service.Repository
             {
                 var sqlString = $@"declare @value varchar
                                     ";
-
+                var counter = 0;
                 foreach(var x in DispatchData)
                 {
+                    counter++;
                     CalendarDispatch data = new CalendarDispatch();
                     data.id = x["Type_Id"]?.ToString();
                     data.type = x["Dispatch_Type"]?.ToString();
@@ -1604,20 +1618,24 @@ namespace DCP.Service.Repository
                     {
 
                         sqlString += $@"
-								   set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
-								   update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
-                                   update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
+                                        declare @totalAllowed_{counter} int
+                                        declare @currentWorkers_{counter} int 
+                                        set @totalAllowed_{counter} = (select Number_of_part_time from Ticket_Order_Details_1941 where Ticket_Id = '{ticketId}')
+                                        set @currentWorkers_{counter} = (select count(*) from dbo.SplitString((select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id = '{ticketId}'), ',') where Item > 0)
+                                        begin
+                                        if(cast(@totalAllowed_{counter} as int) > cast(@currentWorkers_{counter} as int))
+                                        begin
+	                                        set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
+	                                        update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
+                                            update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
+                                        end
+                                        end								   
                                    ";
 
                     }
                 };
 
                 var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
-
-
-
-
-
 
                 for (int i = 0; i < DispatchData.Count; i++)
                 {
