@@ -782,14 +782,14 @@
                 // for operator details
                 $scope.operatorPermit = $rootScope.permissions.filter(x => x.Form_Id == "208508");
                 $scope.currentOperatorDetails = {
-                    OperatorName: "a",
-                    OperatorPhone: "b",
-                    TimeStart: "c",
-                    TimeEnd: "d",
-                    OperationStart: "e",
-                    OperationEnd: "f",
-                    StoneQuantity: "g",
-                    NumberOfPartTime: "h"
+                    OperatorName: "",
+                    OperatorPhone: "",
+                    TimeStart: "",
+                    TimeEnd: "",
+                    OperationStart: "",
+                    OperationEnd: "",
+                    StoneQuantity: "",
+                    NumberOfPartTime: ""
                 };
 
                 if ($scope.operatorPermit != undefined) {

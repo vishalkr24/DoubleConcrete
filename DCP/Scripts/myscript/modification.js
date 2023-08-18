@@ -369,6 +369,21 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
     if (formid == 208506) {
 
+        //if ($("input[name=Need_Operator]:checked").val() == "No") {
+        //    $("#Operator_Name").prop("disabled", true);
+        //    $("#Operator_Name").addClass("disabled");
+        //} else {
+        //    $("#Operator_Name").prop("disabled", false);
+        //    $("#Operator_Name").removeClass("disabled");
+        //}
+
+        //if ($("input[name=Need_Trailer]:checked").val() == "No") {
+        //    $("#Trailer_Id").prop("disabled", true);
+        //    $("#Trailer_Id").addClass("disabled");
+        //} else {
+        //    $("#Trailer_Id").prop("disabled", false);
+        //    $("#Trailer_Id").removeClass("disabled");
+        //}
 
         var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump"];
 
@@ -377,7 +392,25 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
             $('.border-' + v).hide();
         });
 
+        //$(document).on("change", "input[name=Need_Operator]", function () {
+        //    if ($("input[name=Need_Operator]:checked").val() == "No") {
+        //        $("#Operator_Name").prop("disabled", true);
+        //        $("#Operator_Name").addClass("disabled");
+        //    } else {
+        //        $("#Operator_Name").prop("disabled", false);
+        //        $("#Operator_Name").removeClass("disabled");
+        //    }
+        //})
 
+        //$(document).on("change", "input[name=Need_Trailer]", function () {
+        //    if ($("input[name=Need_Trailer]:checked").val() == "No") {
+        //        $("#Trailer_Id").prop("disabled", true);
+        //        $("#Trailer_Id").addClass("disabled");
+        //    } else {
+        //        $("#Trailer_Id").prop("disabled", false);
+        //        $("#Trailer_Id").removeClass("disabled");
+        //    }
+        //})
 
 
         $('#Pump_number').empty();
