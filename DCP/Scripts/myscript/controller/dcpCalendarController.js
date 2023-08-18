@@ -1,7 +1,8 @@
 ﻿(function () {
+    
     'use strict';
     FormGeneratorApp.controller('dcpCalendarController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-
+        
 
         $scope.TicketDetailsList = [];
         $scope.labelList = [];
@@ -18,10 +19,21 @@
         }, 500);
 
         $scope.bindSiteCalendar = function () {
-            debugger;
+            
             var datetime = $('#calendar1').fullCalendar('getView').start;
+            var currentDate = "";
+
+            if (datetime == undefined) {
+                datetime = new Date();
+                currentDate = moment(datetime, "YYYY-MM-DD").format("YYYY-MM-DD");
+            } else {
+                currentDate = moment(datetime._d, "YYYY-MM-DD").format("YYYY-MM-DD");
+            }
+            
+            console.log(currentDate);
             $("#calendar1").fullCalendar('destroy');
             $("#calendar1").fullCalendar({
+                defaultDate: currentDate,
                 header: {
                     left: "prev,next today",
                     center: "title",
@@ -36,7 +48,7 @@
                     $scope.DispatchAllDate = startDate;
                     callback([]);
                     adminService.postAsync('Admin/GetCalendarTicketDetails', { startDate: startDate }).then(function (response) {
-                        debugger;
+                   
                         $rootScope.$emit("HideLoading");
                         $scope.TicketDetailsList = [];
                         var result = response.data;
@@ -105,7 +117,7 @@
                                     accept: ".draggable-" + x, // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
-                                        debugger;
+                                        
                                         var createDispatchPrompt = true;
 
                                         const droppedLabel = ui.draggable
@@ -125,7 +137,7 @@
                                                 }
                                             }
                                         }
-                                        
+                                        debugger;
 
                                         if (createDispatchPrompt) {
                                             
@@ -155,7 +167,7 @@
                                                 }
 
                                             } else if (dragType == "workres") {
-                                                debugger;
+                                               
                                                 if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
 
                                                     var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
@@ -221,7 +233,7 @@
                                 });
 
                             });
-
+                            $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
                         }, 500);
 
 
@@ -231,8 +243,7 @@
                     });
                 },
             });
-            var currentDate = moment(datetime._d, "YYYY-MM-DD").format("YYYY-MM-DD");
-            $('#calendar1').fullCalendar('gotoDate', currentDate);
+            
             $('#date-filter').datetimepicker({ format: 'yyyy-mm-dd', assumeNearbyYear: true, autoclose: true, todayBtn: true, todayHighlight: true, minView: 2, viewMode: 'days', pickerPosition: 'bottom-left' })
             //.on('changeDate', function (e) { $('#customFormNew').formValidation('revalidateField', 'Start_Date'); });;
         }
@@ -270,7 +281,8 @@
                     $('.fc-timeline-event').tooltip({
                         content: function () {
                             return $(this).prop('title');
-                        }
+                        },
+                         placement: "top" 
                     });
                 }
             };
@@ -319,7 +331,7 @@
         $scope.CreateDispatchLog = function (TicketId, Type, TypeId, PreviousId, displayText) {
 
             adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText }).then(function (response) {
-                debugger;
+                
                 var result = response.data;
                 if (result.Status == true) {
                     $scope.bindSiteCalendar();
@@ -373,7 +385,7 @@
         }
 
         $scope.dispatchItem = function (ticketNo, id, type) {
-            debugger;
+            
             var ticket = $scope.TicketDetailsList.find(x => x.Ticket_No == ticketNo);
             $scope.dragType = type;
             $scope.droppedId = id;
@@ -437,7 +449,7 @@
             }
             if (type == 1) {
                 adminService.postAsync("Admin/RemoveExistingWorker", { Type_Id: Item_Id, Ticket_Id: ticket }).then(function (response) {
-                    debugger;
+                    
                     if (response.data.Status) {
 
                         $("#existing_worker_badge_" + Item_Id).remove();
@@ -448,7 +460,7 @@
                 })
             } else {
                 adminService.postAsync("Admin/RemoveWorker", { Type_Id: Item_Id, Ticket_Id: ticket }).then(function (response) {
-                    debugger;
+                    
                     if (response.data.Status) {
 
                         $("#new_worker_badge_" + Item_Id).remove();
@@ -500,10 +512,7 @@
                 return;
             }
 
-
             var data = { type: $scope.dragType, id: $scope.droppedId, ticket: $scope.ticket };
-
-            debugger;
 
             adminService.postAsync('Admin/updateDispatch', data).then(function (response) {
 
@@ -591,7 +600,7 @@
                 } else {
                     notifierService.notifyMessage('error', 'failed', result.Message);
                 }
-
+                
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
@@ -611,11 +620,14 @@
                     var resources = $scope.AllStaff.map(x => { return { "id": x.Id, "title": x.English_Name + '(' + x.District_Name + ')', "English_Name": x.English_Name + ' (' + x.District_Name + ')' } });
 
                     let resourceColumns = [{ field: "English_Name", labelText: "Staff" }];
+                  
                     $scope.bindmachineCalendar(resources, resourceColumns, 'calendar3');
                 } else {
                     notifierService.notifyMessage('error', 'failed', result.Message);
                 }
 
+                
+                
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
@@ -628,7 +640,6 @@
                 var id = $scope.MasterForm;
 
                 var url = "";
-
 
                 if (id == "208494") {
                     url = "Admin/GetAllMachineList";
@@ -674,11 +685,26 @@
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
 
                             classlist.forEach(x => {
-                                $(".draggable-" + x).draggable({
-                                    revert: "invalid", // Snap back to original position if not dropped onto a valid droppable
-                                    zIndex: 100,
-                                });
+
+                                if (document.getElementById("autoSizingCheck").checked) {
+                                    $(".draggable-" + x).draggable({
+                                        revert: "invalid",
+                                        zIndex: 100,
+                                    });
+                                } else {
+                                    $(".draggable-" + x).draggable({
+                                        revert: "invalid",
+                                        helper: "clone",
+                                        zIndex: 100,
+                                    });
+                                    
+                                }
+
+                                
                             });
+
+                            $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
+                            
                         }, 500);
 
 
@@ -747,5 +773,13 @@
             }
         };
 
+    }).filter('chunk', function () {
+        return function (input, size) {
+            var newArr = [];
+            for (var i = 0; i < input.length; i += size) {
+                newArr.push(input.slice(i, i + size));
+            }
+            return newArr;
+        };
     });
 }(FormGeneratorApp));
