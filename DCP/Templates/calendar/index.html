@@ -390,9 +390,9 @@
                     </div>
                     <div class="col-auto">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="autoSizingCheck">
+                            <input class="form-check-input" type="checkbox" checked ng-click="ChangeMaster()" id="autoSizingCheck">
                             <label class="form-check-label" for="autoSizingCheck">
-                                {{translation.Remove_after_drop}}
+                                {{translation.Remove_after_drag}}
                             </label>
                         </div>
                     </div>
@@ -413,8 +413,8 @@
 
         <div class="row mt-2">
             <div class="col-md-12" id="lablelist">
-                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.Pump_Number}}</label>
-                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.English_Name}} ({{item.District_Name}})</label>
+                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.Pump_Number}} {{item.location}}</label>
+                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
             </div>
         </div>
     </div>

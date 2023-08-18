@@ -985,8 +985,10 @@ namespace DCP.Service.Repository
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList()
         {
-
-            string sqlString = $@"select *from Machine_master_1925";
+            string sqlString = $@"select machine.*, ' (' + ticket.Site_Address + ')' as 'location' from Machine_master_1925 machine
+                                  left join Ticket_Order_Details_1941 ord on ord.Pump_number = machine.Id
+                                  left join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
+                                  order by machine.Pump_Number";
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
             return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
         }
@@ -1048,6 +1050,9 @@ namespace DCP.Service.Repository
                                             WHERE ',' + t_order.Part_time_pipe_fixer_name + ',' LIKE '%,' + CAST(u.Id AS VARCHAR) + ',%'
                                             FOR XML PATH('')
                                         ), 1, 2, '') AS part_time_users
+                                    ,STUFF((SELECT ',' + R.English_Name FROM UsersMaster_1938 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
+									FROM dbo.SplitString(machine_master.Prefer_Operator, ',')) FOR XML PATH('') ) ,1,1,'') as 'Pump_Prefered_Operator'
+									,operator.Speciality
                                     from Ticket_Master_1926 ticket
                                     join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
                                     left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
@@ -1137,7 +1142,7 @@ namespace DCP.Service.Repository
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Already Added" };
+                    return new AddUpdateDelete() { Status = false, Message = ((data.Dispatch_Type == "workres")? "Worker": data.Dispatch_Type) + " already pending for dispatch" };
                 }
 
             }
