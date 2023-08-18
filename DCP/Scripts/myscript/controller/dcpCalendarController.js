@@ -167,24 +167,26 @@
                                                 }
 
                                             } else if (dragType == "workres") {
-                                               
-                                                if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
 
-                                                    var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
-                                                    if (partTimeSplit.find(x => x == droppedLabel.data('id'))) {
-                                                        createDispatchPrompt = false;
-                                                    } else {
-                                                        previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
-                                                    }
+                                                if (ticketDetails.Part_time_pipe_fixer_name != null) {
+                                                    if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
 
-                                                } else {
-                                                    if (ticketDetails.Part_time_pipe_fixer_name == droppedLabel.data('id')) {
-                                                        createDispatchPrompt = false;
+                                                        var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
+                                                        if (partTimeSplit.find(x => x == droppedLabel.data('id'))) {
+                                                            createDispatchPrompt = false;
+                                                        } else {
+                                                            previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                        }
+
                                                     } else {
-                                                        previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                        if (ticketDetails.Part_time_pipe_fixer_name == droppedLabel.data('id')) {
+                                                            createDispatchPrompt = false;
+                                                        } else {
+                                                            previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                        }
                                                     }
                                                 }
-
+                                                
                                             }
 
                                             if (createDispatchPrompt)

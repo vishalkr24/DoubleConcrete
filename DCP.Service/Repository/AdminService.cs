@@ -1405,7 +1405,11 @@ namespace DCP.Service.Repository
 
                 if (data.type == "pump-machine") {
 
-                    sqlString = $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}' where Ticket_Id='{ticketId}'
+                    sqlString = $@"select * from Machine_master_1925 where Id = '{data.id}'";
+
+                    var tempData = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                    sqlString = $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}', Pump_category = '{tempData[0]["Pump_Type"]?.ToString()}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
                                    ";
 
@@ -1559,7 +1563,7 @@ namespace DCP.Service.Repository
                 var sqlString = $@"declare @value varchar
                                     ";
 
-                DispatchData.ForEach(x =>
+                foreach(var x in DispatchData)
                 {
                     CalendarDispatch data = new CalendarDispatch();
                     data.id = x["Type_Id"]?.ToString();
@@ -1568,8 +1572,11 @@ namespace DCP.Service.Repository
 
                     if (data.type == "pump-machine")
                     {
+                        var tempsqlString = $@"select * from Machine_master_1925 where Id = '{data.id}'";
 
-                        sqlString += $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}' where Ticket_Id='{ticketId}'
+                        var tempData = await sqlFunction.ExecuteSqlQuery(tempsqlString);
+
+                        sqlString += $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}', Pump_category = '{tempData[0]["Pump_Type"]?.ToString()}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
                                    ";
 
@@ -1603,7 +1610,7 @@ namespace DCP.Service.Repository
                                    ";
 
                     }
-                });
+                };
 
                 var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
 

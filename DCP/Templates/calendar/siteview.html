@@ -52,9 +52,15 @@
                         
                         <label class="badge badge-placeholder" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'workres')" ng-repeat="subItem in item.WorkersPendingDispatch" style="">{{subItem.Display_Name}}</label>
 
-                        <div ng-repeat="_ in item.emptyWorkerLabels" style="display:flex">
-                            <label class="badge" ng-show="($parent.$index % 4 == 0) && ($parent.$index + 4 > $index) && ($parent.$index <= $index)" ng-repeat="item in item.emptyWorkerLabels" style="background: rgb(232, 143, 33, 0.55); margin-top: 0.5rem; margin-right: 0.5rem; flex: 0 0 auto; width: 23%;">_ _ _ _</label>
+                        <div ng-if="item.emptyWorkerLabels.length >= 4">
+                            <div ng-repeat="_ in item.emptyWorkerLabels" style="display:flex">
+                                <label class="badge" ng-show="($parent.$index % 4 == 0) && ($parent.$index + 4 > $index) && ($parent.$index <= $index)" ng-repeat="item in item.emptyWorkerLabels" style="background: rgb(232, 143, 33, 0.55); margin-top: 0.5rem; margin-right: 0.5rem; flex: 0 0 auto; width: 23%;">_ _ _ _</label>
+                            </div>
                         </div>
+                        <dvi ng-if="item.emptyWorkerLabels.length < 4">
+                            <label class="badge" ng-repeat="item in item.emptyWorkerLabels" style="background: rgb(232, 143, 33, 0.55); margin-top: 0.5rem; margin-right: 0.5rem;">_ _ _ _</label>
+                        </dvi>
+                        
 
                     </td>
                     <td id="{{item.Id}}_trailer" data-id="" data-ticket="{{item.Ticket_No}}" data-type="trailer" class="drop-trailer">
