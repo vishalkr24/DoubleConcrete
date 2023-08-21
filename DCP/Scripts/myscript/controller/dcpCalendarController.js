@@ -396,12 +396,48 @@
             if (type == "pump-machine") {
                 $scope.dragText = ticket.PumpPendingDispatch.find(x => x.Type_Id == id).Display_Name;
             } else if (type == "operator") {
-                $scope.dragText = ticket.OperatorPendingDispatch.find(x => x.Type_Id == id).Display_Name;
+
+                $scope.existingOperatorsList = [];
+                if (ticket.OP_Id != "" && ticket.OP_Id != null) {
+                    $scope.existingOperatorsList.push({
+                        id: ticket.OP_Id,
+                        name: `${ticket.OP_Name_En}-${ticket.OP_Name_Chi} (${ticket.OP_Dist_Name})`,
+                        ticket: ticket.Id
+                    });
+                }
+                
+
+                $scope.pendingOperatorsList = [];
+                $scope.pendingOperatorsList.push({
+                    id: $scope.droppedId,
+                    name: ticket.OperatorPendingDispatch.find(x => x.Type_Id == id).Display_Name,
+                    ticket: ticket.Id
+                });
+                /*$scope.dragText = ticket.OperatorPendingDispatch.find(x => x.Type_Id == id).Display_Name;*/
             } else if (type == "trailer") {
-                $scope.dragText = ticket.TrailerPendingDispatch.find(x => x.Type_Id == id).Display_Name;
+
+
+                $scope.existingTrailersList = [];
+                if (ticket.TD_Id != "" && ticket.TD_Id != null) {
+                    $scope.existingTrailersList.push({
+                        id: ticket.TD_Id,
+                        name: `${ticket.TD_Name_En}-${ticket.TD_Name_Chi} (${ticket.TD_Dist_Name})`,
+                        ticket: ticket.Id
+                    });
+                }
+                
+
+                $scope.pendingTrailersList = [];
+                $scope.pendingTrailersList.push({
+                    id: $scope.droppedId,
+                    name: ticket.TrailerPendingDispatch.find(x => x.Type_Id == id).Display_Name,
+                    ticket: ticket.Id
+                });
+
+
+                /*$scope.dragText = ticket.TrailerPendingDispatch.find(x => x.Type_Id == id).Display_Name;*/
             } else if (type == "workres") {
 
-                $scope.existingWorkers = "";
                 $scope.existingWorkersList = [];
                 for (var i = 0; i < ticket.part_time_users_list.length; i++) {
                     $scope.existingWorkersList.push({
@@ -409,11 +445,6 @@
                         name: ticket.part_time_users_list[i],
                         ticket: ticket.Id
                     });
-                    //if (i == (ticket.part_time_users_list.length - 1)) {
-                    //    $scope.existingWorkers += ticket.part_time_users_list[i];
-                    //} else {
-                    //    $scope.existingWorkers += ticket.part_time_users_list[i] + ", ";
-                    //}
                 }
 
                 $scope.dragText = "";
@@ -444,59 +475,80 @@
             //$scope.Disptach();
         }
 
-        $scope.removeWorker = function (Item_Id, type, ticket) { // type 1 for existing worker, 2 for new worker
-            
-            if (!confirm("You are about to remove this " + ((type == 1)? "existing": "temporary") + " worker")) {
+        $scope.removeWorker = function (Item_Id, type, ticket, master) { // type 1 for existing worker, 2 for new worker
+            // master : 1 for operator, 2 for worker, 3 for trailer
+            if (!confirm("You are about to remove this " + ((type == 1) ? "existing" : "temporary") + " " + ((master == 1) ? "Operator" : (master == 2)? "Worker": "Trailer"))) {
                 return;
             }
             if (type == 1) {
-                adminService.postAsync("Admin/RemoveExistingWorker", { Type_Id: Item_Id, Ticket_Id: ticket }).then(function (response) {
+                adminService.postAsync("Admin/RemoveFromCalendarMasters", { Type_Id: Item_Id, Ticket_Id: ticket, Dispatch_Type: master }).then(function (response) {
                     
                     if (response.data.Status) {
-
-                        $("#existing_worker_badge_" + Item_Id).remove();
-                        notifierService.notifyMessage('success', 'Worker Removed', "removed successfully");
+                        if (master == 2) {
+                            $("#existing_worker_badge_" + Item_Id).remove();
+                            notifierService.notifyMessage('success', 'Worker Removed', "removed successfully");
+                        } else if (master == 1) {
+                            $("#existing_operator_badge_" + Item_Id).remove();
+                            notifierService.notifyMessage('success', 'Operator Removed', "removed successfully");
+                        } else {
+                            $("#existing_trailer_badge_" + Item_Id).remove();
+                            notifierService.notifyMessage('success', 'Trailer Removed', "removed successfully");
+                        }
+                        
                         $scope.bindSiteCalendar();
                         $scope.ChangeMaster();
                     }
                 })
             } else {
-                adminService.postAsync("Admin/RemoveWorker", { Type_Id: Item_Id, Ticket_Id: ticket }).then(function (response) {
+                adminService.postAsync("Admin/RemoveFromDispatchLog", { Type_Id: Item_Id, Ticket_Id: ticket, Dispatch_Type: master }).then(function (response) {
                     
                     if (response.data.Status) {
 
-                        $("#new_worker_badge_" + Item_Id).remove();
-                        if ($scope.droppedId.includes(',')) {
+                        if (master == 2) {
+                            $("#new_worker_badge_" + Item_Id).remove();
+                            if ($scope.droppedId.includes(',')) {
 
-                            var splitData = $scope.droppedId.split(',');
-                            var temp = [];
-                            for (var i = 0; i < splitData.length; i++) {
-                                if (splitData[i] != Item_Id) {
-                                    temp.push(splitData[i]);
+                                var splitData = $scope.droppedId.split(',');
+                                var temp = [];
+                                for (var i = 0; i < splitData.length; i++) {
+                                    if (splitData[i] != Item_Id) {
+                                        temp.push(splitData[i]);
+                                    }
+                                }
+
+                                $scope.droppedId = "";
+                                for (var i = 0; i < temp.length; i++) {
+                                    if (i == temp.length - 1)
+                                        $scope.droppedId += temp;
+                                    else
+                                        $scope.droppedId += temp + ",";
+                                }
+
+                            } else {
+                                if ($scope.droppedId == Item_Id) {
+                                    $scope.droppedId = "";
                                 }
                             }
 
-                            $scope.droppedId = "";
-                            for (var i = 0; i < temp.length; i++) {
-                                if (i == temp.length - 1)
-                                    $scope.droppedId += temp;
-                                else
-                                    $scope.droppedId += temp + ",";
+                            if ($scope.droppedId == "" || $scope.droppedId == null) {
+
+                                $scope.myModal.toggle();
+                                /*$("#dispacthModal").modal("close");*/
                             }
 
-                        } else {
-                            if ($scope.droppedId == Item_Id) {
-                                $scope.droppedId = "";
-                            }
-                        }
-
-                        if ($scope.droppedId == "" || $scope.droppedId == null) {
-
+                            notifierService.notifyMessage('success', 'Worker Removed', "removed successfully");
+                        } else if (master == 1) {
+                            
+                            $("#new_operator_badge_" + Item_Id).remove();
+                            notifierService.notifyMessage('success', 'Operator Removed', "removed successfully");
                             $scope.myModal.toggle();
-                            /*$("#dispacthModal").modal("close");*/
+                        } else {
+                            
+                            $("#new_trailer_badge_" + Item_Id).remove();
+                            notifierService.notifyMessage('success', 'Trailer Removed', "removed successfully");
+                            $scope.myModal.toggle();
                         }
                         
-                        notifierService.notifyMessage('success', 'Worker Removed', "removed successfully");
                         $scope.bindSiteCalendar();
                         $scope.ChangeMaster();
                     }

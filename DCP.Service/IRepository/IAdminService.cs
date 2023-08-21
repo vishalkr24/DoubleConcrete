@@ -45,7 +45,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarTicketDetails(CalendarTicketRequestModal data);
         Task<AddUpdateDelete> CreateDispatchLog(CalendarDipatchModal data);
         Task<AddUpdateDelete> GetDispatchLog();
-        Task<AddUpdateDelete> RemoveWorker(CalendarDipatchModal data, int Type);
+        Task<AddUpdateDelete> UpdateCalendarMasters(CalendarDipatchModal data, int Type);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerMachineView(CalendarPerMachineRequestModal data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerStaffView(CalendarPerMachineRequestModal data);
 
