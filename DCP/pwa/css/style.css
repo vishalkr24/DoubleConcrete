@@ -21,6 +21,9 @@ div#signature_1691673831898_pad canvas {
         width: 100%;
     }
     
+    .heading {
+        padding-top: 10px;
+    }
 }
 .sidenav {
     height: 100%;
