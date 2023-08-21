@@ -636,7 +636,7 @@
 
                                                                                 <td>
                                                                                     <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseReturnLogDetails(item.Id)">View details</button>
-                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-click="ClientEndorseReturn(item.Id)">Client endorse</button>
+                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseReturn(item.Id)">Client endorse</button>
                                                                                 </td>
 
                                                                             </tr>
