@@ -19,7 +19,7 @@ using Swashbuckle.Swagger;
 
 using Newtonsoft.Json.Linq;
 using DocumentFormat.OpenXml.Spreadsheet;
-
+using DCP.Service.Repository;
 
 namespace DCP.Controllers
 {
@@ -115,8 +115,64 @@ namespace DCP.Controllers
             
             return Json((await formAPIRepository.GeneratedFormData(data)).Data);
         }
-        
-        
+
+
+        [HttpPost]
+        public async Task<ActionResult> SaveClaimFormEntry(Form_DataTable data)
+        {
+            if (!string.IsNullOrEmpty(data.formfieldDataListTemp) && IsJson(data.formfieldDataListTemp))
+            {
+                if (data.action == (int)FormAction.Save)
+                {
+                    data.formGroupKey = Guid.NewGuid().ToString();
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+                    
+                    if (result.res == 1)
+                    {
+                        UserIdentity userIdentity = new UserIdentity();
+                        var UserId = userIdentity.GetUserId();
+                        var updateOrderNoResult = await adminService.updateTicketForm(UserId, result.Id);
+
+                        if (updateOrderNoResult.Status)
+                        {
+                            return Json(result);
+                        }
+                    }
+                }
+                if (data.action == (int)FormAction.Update)
+                {
+
+
+                    var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+
+                    if (result.res == 1)
+                    {
+                        UserIdentity userIdentity = new UserIdentity();
+                        var UserId = userIdentity.GetUserId();
+                        var updateOrderNoResult = await adminService.updateTicketForm(UserId, result.Id);
+
+                        if (updateOrderNoResult.Status)
+                        {
+                            return Json(result);
+                        }
+                    }
+
+
+
+
+                    //return Json(result);
+                }
+            }
+            return Json(null);
+        }
+
+
+
+
+
+
         [HttpPost]
         public async Task<ActionResult> ContractFormEntry(Form_DataTable data)
         {

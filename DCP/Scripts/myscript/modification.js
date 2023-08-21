@@ -574,6 +574,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
     }
 
 
+   
+
+
     if (formid == 208493) {
         $('#Customer_No').attr("readonly", true);
         $('#Customer_No').attr("disabled", true);
@@ -793,6 +796,10 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
         return "SaveOperatorReport";
     }
 
+
+    if (formid == 208517) {
+        return "SaveClaimFormEntry";
+    }
     
 
 

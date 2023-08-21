@@ -50,6 +50,7 @@ namespace DCP.Service.IRepository
 
         Task<AddUpdateDelete> updateDispatch(CalendarDispatch data);
         Task<AddUpdateDelete> updateOperatorReport(int id);
+        Task<AddUpdateDelete> updateTicketForm(int UserId,int id);
 
     }
 }

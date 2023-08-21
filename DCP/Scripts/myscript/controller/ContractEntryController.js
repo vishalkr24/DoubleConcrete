@@ -1147,7 +1147,7 @@
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
 
-            adminService.postAsync('Admin/GetTicketOtherFormDetails/' + id, {}).then(function (response) {
+            adminService.postAsync('Operator/GetTicketOtherFormDetails/' + id, {}).then(function (response) {
                 $scope.OperatorName = "";
 
                 var result = response.data;
@@ -1202,12 +1202,13 @@
                 // for operator details
                 $scope.operatorPermit = $rootScope.permissions.filter(x => x.Form_Id == "208508");
                 if ($scope.operatorPermit != undefined) {
-                    if (!DataService.isEmpty(result.operatorDetails)) {
+                    if (!DataService.isEmpty(result.operatorFormDetails)) {
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
-                            var operatorDetails = result.operatorDetails;
-                            $scope.OperatorName = result.operatorDetails.Operator_name;
+                            var operatorDetails = result.operatorFormDetails;
+                            $scope.OperatorName = result.operatorFormDetails.Operator_name;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
+                            debugger;
                             $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
                         }
 
@@ -1215,6 +1216,7 @@
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
+                            debugger;
                             $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
 
@@ -1859,9 +1861,11 @@
             var orderArr = [];
             orderArr.length = 0;
             if ($("#Pipe_delivery_date").val() == "") {
-                alert('Please enter Delivery date !');
-                notifierService.notifyMessage('error', 'warning', 'Please enter Delivery date !');
+                //alert('Please enter Delivery date !');
+                //notifierService.notifyMessage('error', 'warning', 'Please enter Delivery date !');
+                swal("warning", "Please enter Delivery date !", "warning");
                 return false;
+               
             }
 
             $.each($("#Delivery tbody tr"), function () {
@@ -1909,8 +1913,7 @@
             orderArr.length = 0;
 
             if ($("#Pipe_Return_date").val() == "") {
-                alert('Please enter Delivery date !');
-                notifierService.notifyMessage('error', 'warning', 'Please enter Return date !');
+                swal("warning", "Please enter return date !", "warning");               
                 return false;
             }
 
@@ -1973,7 +1976,7 @@
         $scope.OpenClientEndorseReturn = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
             var params = windowParams();            
             var newWindow = {};
-            var baseUrl = mainService.getBaseUrl();
+            var baseUrl = mainService.getEditBaseUrl();
 
             newWindow = window.open(baseUrl + "#/DeliveryDriverReturnClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
 
@@ -1994,7 +1997,7 @@
             var params = windowParams();
 
             var newWindow = {};
-            var baseUrl = mainService.getBaseUrl();
+            var baseUrl = mainService.getEditBaseUrl();
 
             newWindow = window.open(baseUrl + "#/DeliveryDriverDeliveryClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
 
@@ -2023,7 +2026,7 @@
 
             var params = windowParams();
             var newWindow = {};
-            var baseUrl = mainService.getBaseUrl();
+            var baseUrl = mainService.getEditBaseUrl();
 
             newWindow = window.open(baseUrl + "#/DeliveryClientEndorseLogDetails/" + formId + '?popup=2' + extraParam, 'example', params, true);
 
@@ -2049,7 +2052,7 @@
 
             var params = windowParams();
             var newWindow = {};
-            var baseUrl = mainService.getBaseUrl();
+            var baseUrl = mainService.getEditBaseUrl();
 
             newWindow = window.open(baseUrl + "#/ReturnClientEndorseLogDetails/" + formId + '?popup=2' + extraParam, 'example', params, true);
 

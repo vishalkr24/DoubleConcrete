@@ -428,7 +428,7 @@
                                                                         </td>
                                                                         <td>
                                                                             <input type="hidden" value="{{item.Id}}" />
-                                                                            <input type="text" id="EQ{{$index+1 }}" ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
+                                                                            <input type="text" id="EQ{{$index+1 }}" onkeypress="validate(event)"   ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
                                                                         </td>
                                                                         <td>
                                                                             <span>{{item.UM}}</span>
@@ -578,7 +578,7 @@
                                                                         </td>
                                                                         <td>
                                                                             <input type="hidden" value="{{itemR.Id}}" />
-                                                                            <input type="text" id="RQ{{$index+1 }}" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.Remaining,$index+1)" ng-model="ReturningValue" />
+                                                                            <input type="text" id="RQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.Remaining,$index+1)" ng-model="ReturningValue" />
                                                                         </td>
                                                                         <td>
                                                                             <span>{{itemR.UM}}</span>

@@ -46,6 +46,17 @@ namespace DCP.Controllers
 
 
         [HttpPost]
+        public async Task<ActionResult> GetTicketOtherFormDetails(int id)
+        {
+
+            var result = await OperatorService.GetTicketOtherFormDetails(id);
+            return Json(result);
+        }
+
+
+
+
+        [HttpPost]
         public async Task<JsonResult> GetOperatorDashboardInfo()
         {
             var result = await OperatorService.GetOperatorNotification();
