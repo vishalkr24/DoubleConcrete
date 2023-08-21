@@ -2646,7 +2646,7 @@
         }
 
         $scope.AddNewSiteContactPerson = function () {
-            alert();/* Contract_Id*/
+            
             var contract = $('#Contract_No').val();
             var params = windowParams();
             $scope.newWindow = window.open(BASE_URL + "/Home/EditIndex#/form/saveEntry/208535?popup=2&cname=Contract_Id&value=" + contract, 'example', params, true);
