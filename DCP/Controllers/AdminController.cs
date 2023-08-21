@@ -207,16 +207,16 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> RemoveExistingWorker(CalendarDipatchModal data)
+        public async Task<ActionResult> RemoveFromCalendarMasters(CalendarDipatchModal data)
         {
-            var result = await adminService.RemoveWorker(data, 1);
+            var result = await adminService.UpdateCalendarMasters(data, 1);
             return Json(result);
         }
 
         [HttpPost]
-        public async Task<ActionResult> RemoveWorker(CalendarDipatchModal data)
+        public async Task<ActionResult> RemoveFromDispatchLog(CalendarDipatchModal data)
         {
-            var result = await adminService.RemoveWorker(data, 2);
+            var result = await adminService.UpdateCalendarMasters(data, 2);
             return Json(result);
         }
 

@@ -44,11 +44,16 @@
                         <label class="badge badge-placeholder" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'pump-machine')" ng-repeat="subItem in item.PumpPendingDispatch">{{subItem.Display_Name}}</label>
                     </td>
                     <td id="{{item.Id}}_operator" data-id="" data-ticket="{{item.Ticket_No}}" data-type="operator" class="drop-operator">
-                        <label class="badge" ng-if="item.OP_Id && item.OP_Id!=''" data-toggle="tooltip" title="{{item.Speciality}}" ng-style="{'background-color':lableColor.Operator}">{{item.OP_Name_En}}-{{item.OP_Name_Chi}} ({{item.OP_Dist_Name}})</label>
+                        <label class="badge" ng-if="item.OP_Id && item.OP_Id!=''" data-toggle="tooltip" title="{{item.Speciality}}" ng-style="{'background-color':lableColor.Operator}">
+                            {{item.OP_Name_En}}-{{item.OP_Name_Chi}} ({{item.OP_Dist_Name}})
+                            <span ng-click="removeWorker(item.OP_Id, 1, item.Id, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span>
+                        </label>
+                        <label ng-if="item.OP_Id == null || item.OP_Id==''" class="badge" style="background: rgb(149, 186, 222, 0.55); margin-left: 0.5rem;">_ _ _ _</label>
                         <label class="badge badge-placeholder" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'operator')" ng-repeat="subItem in item.OperatorPendingDispatch">{{subItem.Display_Name}}</label>
+                        
                     </td>
                     <td id="{{item.Id}}_workres" data-id="" data-ticket="{{item.Ticket_No}}" data-type="workres" class="drop-workres" data-toggle="tooltip" title="Total {{item.Number_of_part_time}} workers required for this ticket">
-                        <label class="badge me-1" ng-repeat="item2 in item.part_time_users_list" ng-style="{'background-color':lableColor.Workers}">{{item2}} <span ng-click="removeWorker(item.part_time_users_Id_list[$index], 1, item.Id)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                        <label class="badge me-1" ng-repeat="item2 in item.part_time_users_list" ng-style="{'background-color':lableColor.Workers}">{{item2}} <span ng-click="removeWorker(item.part_time_users_Id_list[$index], 1, item.Id, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
                         
                         <label class="badge badge-placeholder" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'workres')" ng-repeat="subItem in item.WorkersPendingDispatch" style="">{{subItem.Display_Name}}</label>
 
@@ -64,8 +69,13 @@
 
                     </td>
                     <td id="{{item.Id}}_trailer" data-id="" data-ticket="{{item.Ticket_No}}" data-type="trailer" class="drop-trailer">
-                        <label class="badge" ng-if="item.TD_Id && item.TD_Id!=''" ng-style="{'background-color':lableColor.Trailer}">{{item.TD_Name_En}}-{{item.TD_Name_Chi}} ({{item.TD_Dist_Name}})</label>
+                        <label class="badge" ng-if="item.TD_Id && item.TD_Id!=''" ng-style="{'background-color':lableColor.Trailer}">
+                            {{item.TD_Name_En}}-{{item.TD_Name_Chi}} ({{item.TD_Dist_Name}})
+                            <span ng-click="removeWorker(item.TD_Id, 1, item.Id, 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span>
+                        </label>
+                        <label ng-if="item.TD_Id == null || item.TD_Id==''" class="badge" style="background: rgb(0, 128, 0, 0.55); margin-left: 0.5rem;">_ _ _ _</label>
                         <label class="badge badge-placeholder" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'trailer')" ng-repeat="subItem in item.TrailerPendingDispatch">{{subItem.Display_Name}}</label>
+                        
                     </td>
                 </tr>
             </tbody>

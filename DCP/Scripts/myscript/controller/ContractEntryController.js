@@ -489,7 +489,7 @@
                 }
             }, 500);
         }
-
+        
         $scope.OpenContactPersons = function () {
 
             var customer = $('#Customer_Company').val();
@@ -695,9 +695,7 @@
             $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
             $scope.isEdit = false;
         }
-
-       
-
+        
         $scope.getUserAccessibility = function () {
 
             adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
@@ -2642,6 +2640,22 @@
             adminService.postAsync('Admin/GetContractHeaderData/' + id, {}).then(function (response) {
                 $scope.ContractId = response.data.header.ContractId;
             });
+        }
+
+        $scope.AddNewSiteContactPerson = function () {
+            alert();/* Contract_Id*/
+            var contract = $('#Contract_No').val();
+            var params = windowParams();
+            $scope.newWindow = window.open(BASE_URL + "/Home/EditIndex#/form/saveEntry/208535?popup=2&cname=Contract_Id&value=" + contract, 'example', params, true);
+
+            $scope.newWindow.focus();
+
+            var timer = setInterval(function () {
+                if ($scope.newWindow.closed) {
+                    clearInterval(timer);
+                    $scope.BindSiteContactPerson(contract);
+                }
+            }, 500);
         }
 
         $scope.OpenSiteContactPersons = function () {

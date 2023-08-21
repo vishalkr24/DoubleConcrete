@@ -985,10 +985,11 @@ namespace DCP.Service.Repository
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList()
         {
-            string sqlString = $@"select machine.*, ' (' + ticket.Site_Address + ')' as 'location' from Machine_master_1925 machine
-                                  left join Ticket_Order_Details_1941 ord on ord.Pump_number = machine.Id
-                                  left join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
-                                  order by machine.Pump_Number";
+            string sqlString = $@"select 
+                                machine.*,
+                                (select top 1 '(' + ticket.Site_Address + ')' from Ticket_Order_Details_1941 ord join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id where ord.Pump_number = machine.Id order by ord.created_at desc) as 'location'
+                                from Machine_master_1925 machine
+                                order by machine.Pump_Number";
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
             return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
         }
@@ -1176,52 +1177,86 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> RemoveWorker(CalendarDipatchModal data, int Type)
+        public async Task<AddUpdateDelete> UpdateCalendarMasters(CalendarDipatchModal data, int Type)
         {
             try
             {
                 string sqlString = $@"";
                 if (Type == 1)
                 {
-                    sqlString = $@"select * from Ticket_Order_Details_1941  where Ticket_Id = '{data.Ticket_Id}'";
-                    var order = await sqlFunction.ExecuteSqlQuery(sqlString);
-                    if (!string.IsNullOrEmpty(order[0]["Part_time_pipe_fixer_name"]?.ToString()))
+                    // remove for main master
+
+                    if (Convert.ToInt32(data.Dispatch_Type) == 2)
                     {
-                        if (order[0]["Part_time_pipe_fixer_name"].ToString().Contains(","))
+                        // remove existing worker
+                        sqlString = $@"select * from Ticket_Order_Details_1941  where Ticket_Id = '{data.Ticket_Id}'";
+                        var order = await sqlFunction.ExecuteSqlQuery(sqlString);
+                        if (!string.IsNullOrEmpty(order[0]["Part_time_pipe_fixer_name"]?.ToString()))
                         {
-                            var partTimeSplit = order[0]["Part_time_pipe_fixer_name"].ToString().Split(',');
-                            List<string> temp = new List<string>();
-                            for (int i = 0; i < partTimeSplit.Length; i++)
+                            if (order[0]["Part_time_pipe_fixer_name"].ToString().Contains(","))
                             {
-                                if (partTimeSplit[i] != data.Type_Id)
+                                var partTimeSplit = order[0]["Part_time_pipe_fixer_name"].ToString().Split(',');
+                                List<string> temp = new List<string>();
+                                for (int i = 0; i < partTimeSplit.Length; i++)
                                 {
-                                    temp.Add(partTimeSplit[i]);
+                                    if (partTimeSplit[i] != data.Type_Id)
+                                    {
+                                        temp.Add(partTimeSplit[i]);
+                                    }
+                                }
+
+                                string dataIds = "";
+
+                                temp.Sort();
+
+                                temp.ForEach(x => {
+                                    dataIds += "," + x;
+                                });
+
+                                sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '{dataIds.Substring(1)}' where Ticket_Id = '{data.Ticket_Id}'";
+                            }
+                            else
+                            {
+
+                                if (order[0]["Part_time_pipe_fixer_name"].ToString() == data.Type_Id)
+                                {
+                                    sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '' where Ticket_Id = '{data.Ticket_Id}'";
                                 }
                             }
-
-                            string dataIds = "";
-
-                            temp.Sort();
-
-                            temp.ForEach(x => {
-                                dataIds += "," + x; 
-                            });
-
-                            sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '{dataIds.Substring(1)}' where Ticket_Id = '{data.Ticket_Id}'";
                         }
-                        else
-                        {
-
-                            if (order[0]["Part_time_pipe_fixer_name"].ToString() == data.Type_Id)
-                            {
-                                sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '' where Ticket_Id = '{data.Ticket_Id}'";
-                            }
-                        }
+                    }else if (Convert.ToInt32(data.Dispatch_Type) == 1)
+                    {
+                        // remove existing operator
+                        sqlString = $@"update Ticket_Order_Details_1941 set Operator_Name='' where Ticket_Id='{data.Ticket_Id}'";
                     }
+                    else
+                    {
+                        // remove existing Trailer
+                        sqlString = $@"update Ticket_Order_Details_1941 set Trailer_driver='' where Ticket_Id='{data.Ticket_Id}'";
+                    }
+                    
                 }
                 else
                 {
-                    sqlString = $@"delete from DispatchLogMaster_1977 where Type_Id = '{data.Type_Id}' and Dispatch_Status = 'Pending' and Dispatch_Type = 'workres' and Ticket_Id = '{data.Ticket_Id}'";
+                    // remove from dispatch log
+
+                    if (Convert.ToInt32(data.Dispatch_Type) == 2)
+                    {
+                        // remove new worker from dispatch log
+                        sqlString = $@"delete from DispatchLogMaster_1977 where Type_Id = '{data.Type_Id}' and Dispatch_Status = 'Pending' and Dispatch_Type = 'workres' and Ticket_Id = '{data.Ticket_Id}'";
+                    }
+                    else if (Convert.ToInt32(data.Dispatch_Type) == 1)
+                    {
+                        // remove new operator from dispatch log
+                        sqlString = $@"delete from DispatchLogMaster_1977 where Type_Id = '{data.Type_Id}' and Dispatch_Status = 'Pending' and Dispatch_Type = 'operator' and Ticket_Id = '{data.Ticket_Id}'";
+                    }
+                    else
+                    {
+                        // remove new trailer from dispatch log
+                        sqlString = $@"delete from DispatchLogMaster_1977 where Type_Id = '{data.Type_Id}' and Dispatch_Status = 'Pending' and Dispatch_Type = 'trailer' and Ticket_Id = '{data.Ticket_Id}'";
+                    }
+
+
                 }
                 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
@@ -1499,8 +1534,6 @@ namespace DCP.Service.Repository
                         updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
                     }
 
-                    
-
                     if (updateResult == -1)
                     {
                         return new AddUpdateDelete() { Status = true, Message = "You have added the maximum no. of workers" };
@@ -1667,17 +1700,11 @@ namespace DCP.Service.Repository
 
                         sqlString = $@"update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = '{dataIds.Substring(1)}' where Ticket_Id = '{ticketId}'";
 
-                        updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                        var updateResult3 = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
                     }
                     
 
                 }
-
-
-
-
-
-
 
                 if (updateResult > 0)
                 {
@@ -1685,7 +1712,7 @@ namespace DCP.Service.Repository
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+                    return new AddUpdateDelete() { Status = false, Message = "You have already added the maximum no. of workers" };
                 }
             }
             else

@@ -250,7 +250,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                 }
             }, 1000);
 
-            $("#button_save{{translation.Claim_Ticket}}").prop("disabled", true)
+            $("#button_save").prop("disabled", true)
         } else {
             $("#Contract_Status").val("Draft");
             $("#button_submit").prop("disabled", true)
@@ -312,7 +312,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
             s.text = code;
             document.body.appendChild(s);
         }
-
+        debugger;
         $('div[id^=mceu_]').show();
 
         $('#button_Select_Contact_Person').attr("type", "button");
