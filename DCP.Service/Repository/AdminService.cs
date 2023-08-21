@@ -440,6 +440,32 @@ namespace DCP.Service.Repository
             }
         }
 
+
+        public async Task<AddUpdateDelete> updateTicketForm(int UserId, int id)
+        {
+            try
+            {
+                string sqlQuery = $@"update Claim_form_1952 set Staff_ID={UserId},Contract_Id=(select Contract_No from Ticket_Master_1926 where Id=(select Ticket_Id from Claim_form_1952 where Id={id})) ,Site_name=(select Contract_No from Ticket_Master_1926 where Id=(select Ticket_Id from Claim_form_1952 where Id={id}))
+                                    where Id={id}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
         public async Task<AddUpdateDelete> updateClientref(string Customer_No, int id)
         {
             try
@@ -846,6 +872,15 @@ namespace DCP.Service.Repository
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
+
+             sqlString = $@"select * from Operator_1943 where Ticket_Id={id}";
+
+            var operatorFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+
+
+
             sqlString = $@"select *from [Ticket_Operator_Report_1947] where Ticket_Id={id}";
 
             var ticketOperatorReportDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
@@ -928,7 +963,7 @@ namespace DCP.Service.Repository
             var repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
+            return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
         public async Task<IDictionary<string, object>> getHeaderData(int TicketId)

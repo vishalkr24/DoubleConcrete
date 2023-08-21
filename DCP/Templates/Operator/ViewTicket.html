@@ -211,39 +211,26 @@
     <div class="page-header">
         <div class="row align-items-end">
             <div class="col-sm mb-2 mb-sm-0">
-
-
                 <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-
                     <div class="ps-3">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb mb-0 p-0">
                                 <li class="breadcrumb-item">
                                     <a href="#/OperatorDasboard"><i class="bx bx-home-alt"></i></a>
                                 </li>
-
                                 <li class="breadcrumb-item active" aria-current="page">{{translation.Ticket_Details}}</li>
                                 <li class="breadcrumb-item" aria-current="page">{{translation.Ticket}} #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
-
-                            </ol>
+                             </ol>
                         </nav>
                     </div>
-
                 </div>
-
-
-
-
-
             </div>
-
         </div>
         <!-- End Row -->
     </div>
 
 
     <div class="card card-default">
-
         <div class="card-body">
             <div class="row">
                 <!--<div ng-repeat="m_nm in macros">
@@ -252,7 +239,6 @@
                         </i> <span class="action-name">{{m_nm}}</span>
                     </a>
                 </div>-->
-
                 <div class="card shadow-none">
                     <div class="card-header py-3">
                         <div class="row align-items-center g-3">
@@ -332,9 +318,7 @@
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">{{translation.Claim_form}}</button>
                                     </li>
-                                    <!--<li class="nav-item" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="Client_Endorse-tab" data-bs-toggle="pill" data-bs-target="#Client_Endorse" type="button" role="tab" aria-controls="Client_Endorse" aria-selected="false">Client endorse</button>
-                    </li>-->
+                                   
 
                                 </ul>
 
@@ -343,13 +327,8 @@
 
                                     <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
 
-                                        <!--<iframe id="frame-pills-basic-info-tab" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{basicInfoUrl}}"></iframe>-->
-
                                         <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
                                         <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
-
-
-
                                             <!--{{myForm.$valid}}-->
 
                                             <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
@@ -384,10 +363,6 @@
                                             <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
                                         </div>
 
-
-
-
-
                                         <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
                                             <div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
                                                 <div class="row">
@@ -395,8 +370,8 @@
                                                         <div class="col-12 col-lg-6">
                                                         </div>
                                                         <div class="col-12 col-lg-6 text-md-end">
-                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
-                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operation_End_Time ==null" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operation_End_Time ==null" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
                                                             <button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
                                                         </div>
                                                     </div>
@@ -444,7 +419,7 @@
                                                         </div>
                                                     </div>
 
-                                                    
+
                                                 </div>
 
                                                 <div class="row">
@@ -471,9 +446,9 @@
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">Part time pipe fixer name</strong>
                                                                 <br><div class="col-sm-12">
-                                                                      <div class="input-group date Operaton_start" >
-                                                                          <h5>{{TicketDetails.Part_time_pipe_fixer_name}}</h5>
-                                                                     </div>
+                                                                    <div class="input-group date Operaton_start">
+                                                                        <h5>{{TicketDetails.Part_time_pipe_fixer_name}}</h5>
+                                                                    </div>
                                                                 </div>
                                                             </address>
                                                         </div>
@@ -484,9 +459,9 @@
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">Number of part time</strong>
                                                                 <br><div class="col-sm-12">
-                                                                        <div class="input-group date Operaton_start">
-                                                                            <h5>{{TicketDetails.Number_of_part_time}}</h5>   
-                                                                        </div>
+                                                                    <div class="input-group date Operaton_start">
+                                                                        <h5>{{TicketDetails.Number_of_part_time}}</h5>
+                                                                    </div>
                                                                 </div>
                                                             </address>
                                                         </div>
@@ -496,7 +471,9 @@
                                                 </div>
 
                                             </div>
-                                            <iframe id="frame-pills-operator" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
+                                            <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208508"></iframe>-->
+                                            
+                                            <iframe id="frame-pills-operator" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
 
 
                                         </div>

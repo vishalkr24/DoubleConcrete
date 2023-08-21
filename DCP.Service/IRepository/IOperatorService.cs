@@ -11,7 +11,7 @@ namespace DCP.Service.IRepository
 {
     public interface IOperatorService
     {
-        
+        Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id);
         Task<AddUpdateDelete> GetOperatorNotification();
         Task<AddUpdateDelete> GetTicketDetails(int Id);
         Task<AddUpdateDelete> ClaimTicket(int Id);
