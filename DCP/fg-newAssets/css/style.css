@@ -2877,6 +2877,19 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
 }
 
 @media (max-width: 768px) {
+    main.page-content .content.container-fluid.ng-scope {
+        padding: 0px;
+    }
+    .back-to-top {
+        bottom: 60px;
+    }
+    /*.page-content {
+        padding: 1rem 1rem 2.5rem 1rem;
+    }*/
+    main.page-content .content .card .card-body .card {
+        border: none !important;
+        padding: 0px;
+    }
     .card-header.py-2 button {
         width: 100%;
         float: left;
