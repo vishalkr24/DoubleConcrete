@@ -386,6 +386,7 @@
   "Export_to_JSON": "Export to JSON",
   "This_is_just_the_basic_preview_and_it_may_look_different_when_used_in_frontend_as_per_your_theme_styles": "This is just the basic preview and it may look different when used in frontend as per your theme's styles",
   "You_are_not_allowed_to_do_this_operation_Form_Based_Roles": "You are not allowed to do this operation. Form Based Roles",
+  
 
   "Home": "Home",
   "Admin_Users": "Admin Users",
@@ -397,7 +398,6 @@
   "Pump_Master": "Pump Master",
   "Staff": "Staff",
   "Remove_after_drop": "Remove after drop",
-  "Remove_after_drag": "Remove after drag",
   "Dispatch_All": "Dispatch All",
   "Per_Site": "Per Site",
   "Per_staff": "Per staff",
@@ -412,17 +412,17 @@
   "Quotation_Template": "Quotation Template",
   "Template_name": "Template name",
   "View": "View",
-  "WORK_ITEM_GROUP": "WORK ITEM GROUP",
-  "ITEM_NUMBER": "ITEM NUMBER",
-  "ITEM_DESCRIPTION": "ITEM DESCRIPTION",
-  "PRICE": "PRICE",
-  "DISCOUNT": "DISCOUNT",
+  "WORK_ITEM_GROUP": "Work Item Group",
+  "ITEM_NUMBER": "Item Number",
+  "ITEM_DESCRIPTION": "Item Description",
+  "PRICE": "Price",
+  "DISCOUNT": "Discount",
   "Contact_Person": "Contact Person",
   "Add_Contact_Person": "Add Contact Person",
-  "Site_Location": "Site_Location",
+  "Site_Location": "Site Location",
   "Positions": "Positions",
-  "Tel": "Tel",
-  "Terms_Conditions": "Terms&Conditions",
+  "Tel": "Telphone",
+  "Terms_Conditions": "Terms & Conditions",
   "Remarks__Photo": "Remarks/ Photo",
   "Picture__Video": "Picture/ Video",
   "Hi__Operator": "Hi, Operator",
@@ -490,16 +490,12 @@
   "Report_by": "Report by",
   "Floor_pump": "Floor pump",
   "Repair": "Repair",
-
-
-
-
   "tickets_reach_pipe_return_day": "tickets reach pipe return day",
   "Trailer": "Trailer",
   "Date": "Date",
   "Hi__Trailer_driver_team": "Hi, Trailer driver team",
   "From_Site": "From Site",
-  "To_Site": "To_Site",
+  "To_Site": "To Site",
   "Trailer_remark": "Trailer remark",
   "Site_Contact_Person": "Site Contact Person",
   "Site_Contact_Phone": "Site Contact Phone",
@@ -523,9 +519,10 @@
   "Part_Time_Start": "Part Time Start",
   "Part_Time_End": "Part Time End",
   "Part_Time_Remarks": "Part Time Remarks",
-  "Driver_phone": "Driver phone",
+  "Driver_phone": "Operator phone",
   "Trailer_End_Point": "Trailer End Point",
-  "Trailer_Park_Address": "Trailer Park Address",
-  "Ticket_Master": "Ticket_Master"
+  "Trailer_Park_Address": "Trailer Parked Address",
+  "Ticket_Master": "Ticket Master"
+
 
 }
