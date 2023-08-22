@@ -353,6 +353,7 @@
     <Content Include="Content\NestedListUI\js\jquery.nestable.min.js" />
     <Content Include="Content\NestedListUI\js\ui-nested-lists.js" />
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
+    <Content Include="fg-assets\tinymce\langs\zh_TW.js" />
     <Content Include="fg-newAssets\Loader.png" />
     <Content Include="Scripts\myscript\controller\dcpCalendarController.js" />
     <Content Include="Scripts\myscript\modification.js" />
