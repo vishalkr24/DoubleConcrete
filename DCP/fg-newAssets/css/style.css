@@ -299,13 +299,20 @@
   background-color: #b29af8;
 }*/
 
-.btn.btn-default {
+/*.btn.btn-default {
     background-color: #d3830c !important;
     background: #BCB3CC;
     width: 120px;
     padding: 10px;
+}*/
+.btn.btn-default {
+    background-color: #a6a6a6 !important;
+    background: #BCB3CC;
+    width: 120px;
+    padding: 10px;
+    color: #fff;
+    box-shadow: 0px 7px 8px 1px #6f6fa7;
 }
-
     .btn.btn-default:hover {
         background-color: #f5ad42 !important;
     }
@@ -2877,6 +2884,11 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
 }
 
 @media (max-width: 768px) {
+    .external-section {
+        display: none;
+    }
+
+
     main.page-content .content.container-fluid.ng-scope {
         padding: 0px;
     }
@@ -3498,7 +3510,7 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
         padding: 0px !important;
     }
     .tab-content .tab-pane.active {
-        display: block !important;
+        width:100% !important;
     }
     div#Page1 ul#pills-tab1 {
         display: flex;
