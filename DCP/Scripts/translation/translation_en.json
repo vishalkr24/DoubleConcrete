@@ -386,7 +386,7 @@
   "Export_to_JSON": "Export to JSON",
   "This_is_just_the_basic_preview_and_it_may_look_different_when_used_in_frontend_as_per_your_theme_styles": "This is just the basic preview and it may look different when used in frontend as per your theme's styles",
   "You_are_not_allowed_to_do_this_operation_Form_Based_Roles": "You are not allowed to do this operation. Form Based Roles",
-  
+
 
   "Home": "Home",
   "Admin_Users": "Admin Users",
@@ -522,7 +522,6 @@
   "Driver_phone": "Operator phone",
   "Trailer_End_Point": "Trailer End Point",
   "Trailer_Park_Address": "Trailer Parked Address",
-  "Ticket_Master": "Ticket Master"
-
-
+  "Ticket_Master": "Ticket Master",
+  "Remove_after_drag": "Remove after drag"
 }

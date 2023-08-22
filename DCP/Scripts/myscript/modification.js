@@ -441,6 +441,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         //})
 
 
+
+
+
+
+
         $('#Pump_number').empty();
         $('#Pump_number').append('<option value="">Pump number</option>');
 
@@ -519,39 +524,43 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         });
 
         
-        $('#Pump_number').change(function () {
-            var id = $(this).val();
-            if (id && id != '' && id != '0') {
-                // get all operators
-                $.ajax({
-                    type: "POST",
-                    url: BASE_URL + "Admin/GetMachinePreperOperatorList?machineId="+id,
-                    contentType: "application/json",
-                    datatype: "json",
-                    success: function (response) {
-                        var result = response.Data;
-                        //SalesPersonList = result;
-                        $('#Operator_Name').empty();
-                        $('#Operator_Name').append('<option value="">Select Operator</option>');
-                        result.forEach(x => {
-                            $('#Operator_Name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
-                        });
+        //$('#Pump_number').change(function () {
+        //    var id = $(this).val();
+        //    if (id && id != '' && id != '0') {
+        //        // get all operators
+        //        $.ajax({
+        //            type: "POST",
+        //            url: BASE_URL + "Admin/GetMachinePreperOperatorList?machineId="+id,
+        //            contentType: "application/json",
+        //            datatype: "json",
+        //            success: function (response) {
+        //                var result = response.Data;
+        //                //SalesPersonList = result;
+        //                $('#Operator_Name').empty();
+        //                $('#Operator_Name').append('<option value="">Select Operator</option>');
+        //                result.forEach(x => {
+        //                    $('#Operator_Name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+        //                });
 
 
-                        if (isEdit) {
-                            var item = $('#Pump_category').data('reference-2');
-                            $('#Operator_Name').val(item);
-                        }
+        //                if (isEdit) {
+        //                    var item = $('#Pump_category').data('reference-2');
+        //                    $('#Operator_Name').val(item);
+        //                }
 
 
-                    },
-                    error: function (err) {
-                        console.log('Bind operator dropdown error');
-                    }
-                });
-            }
+        //            },
+        //            error: function (err) {
+        //                console.log('Bind operator dropdown error');
+        //            }
+        //        });
+        //    }
 
-        })
+        //})
+
+
+       
+
         
 
 
@@ -577,6 +586,17 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                     $('#Pump_category_contract').append(`<option value="${x.Id}">${x.Item_number}</option>`);
                 });
             });
+
+
+            ReferenceDropDown.OperatorsUsers().then(function (response) {
+                var result = response.Data;
+                $('#Operator_Name').empty();
+                $('#Operator_Name').append('<option value="">Select Operator</option>');
+                result?.forEach(x => {
+                    $('#Operator_Name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+                });
+            });
+
 
         }
 
@@ -1013,6 +1033,18 @@ function EditDataModify(formid, tempEditData, isEdit) {
             $('#Pump_category_contract').val(Pump_category_contract);
 
         });
+
+
+        ReferenceDropDown.OperatorsUsers().then(function (response) {
+            var result = response.Data;
+            $('#Operator_Name').empty();
+            $('#Operator_Name').append('<option value="">Select Operator</option>');
+            result?.forEach(x => {
+                $('#Operator_Name').append(`<option value="${x.Id}">${x.English_Name}  (${x.District_Name})</option>`);
+            });
+            $('#Operator_Name').val(Operator_Name);
+        });
+
 
     }
 
