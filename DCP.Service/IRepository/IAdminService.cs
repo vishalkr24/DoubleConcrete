@@ -43,8 +43,13 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> AddOrderPipeDetails(AddPipeDetailsModel data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachinePreperOperatorList(int machineId);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarTicketDetails(CalendarTicketRequestModal data);
+
+        Task<AddUpdateDelete> FilterResourcesForCalendar(List<IDictionary<string, object>> users, DateTime startDate);
+
+        Task<AddUpdateDelete> FilterMachineForCalendar(List<IDictionary<string, object>> users, DateTime startDate);
+
         Task<AddUpdateDelete> CreateDispatchLog(CalendarDipatchModal data);
-        Task<AddUpdateDelete> GetDispatchLog();
+        Task<AddUpdateDelete> GetDispatchLog(DateTime startDate);
         Task<AddUpdateDelete> UpdateCalendarMasters(CalendarDipatchModal data, int Type);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerMachineView(CalendarPerMachineRequestModal data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerStaffView(CalendarPerMachineRequestModal data);

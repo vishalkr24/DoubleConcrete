@@ -29,7 +29,7 @@
             } else {
                 currentDate = moment(datetime._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             }
-            
+
             console.log(currentDate);
             $("#calendar1").fullCalendar('destroy');
             $("#calendar1").fullCalendar({
@@ -45,6 +45,7 @@
                 events: function (start, end, timezone, callback) {
                     $rootScope.$emit("ShowLoading");
                     var startDate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
+                    $scope.resourceDateFilterValue = startDate;
                     $scope.DispatchAllDate = startDate;
                     callback([]);
                     adminService.postAsync('Admin/GetCalendarTicketDetails', { startDate: startDate }).then(function (response) {
@@ -55,10 +56,14 @@
                         if (result.Status) {
 
                             // get pending status dispatch log
+                            
                             $.ajax({
                                 url: "/Admin/GetDispatchLog",
                                 async: false,
                                 method: "POST",
+                                data: {
+                                    startDate: startDate
+                                },
                                 success: function (response) {
 
                                     for (var i = 0; i < result.Data.length; i++) {
@@ -117,7 +122,7 @@
                                     accept: ".draggable-" + x, // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
-                                        
+                                        $rootScope.$emit("ShowLoading");
                                         var createDispatchPrompt = true;
 
                                         const droppedLabel = ui.draggable
@@ -230,14 +235,14 @@
 
 
                                         $rootScope.safeApply();
-
+                                        $rootScope.$emit("HideLoading");
                                     },
                                 });
 
                             });
                             $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
                         }, 500);
-
+                        $scope.ChangeMaster();
 
                     }, function (err) {
                         notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -249,7 +254,8 @@
             $('#date-filter').datetimepicker({ format: 'yyyy-mm-dd', assumeNearbyYear: true, autoclose: true, todayBtn: true, todayHighlight: true, minView: 2, viewMode: 'days', pickerPosition: 'bottom-left' })
             //.on('changeDate', function (e) { $('#customFormNew').formValidation('revalidateField', 'Start_Date'); });;
         }
-
+        $scope.resourceDateFilterValue = null;
+        $scope.viewType = 1;
         $scope.bindmachineCalendar = function (resources, resourceColumns, calendarId) {
             var defaultOptions = {
                 schedulerLicenseKey: 'GPL-My-Project-Is-Open-Source',
@@ -331,11 +337,13 @@
         }
 
         $scope.CreateDispatchLog = function (TicketId, Type, TypeId, PreviousId, displayText) {
+            var removeAfterDrop = (document.getElementById("autoSizingCheck").checked) ? "Yes" : "No"
 
-            adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText }).then(function (response) {
+            adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText, Remove_After_drag: removeAfterDrop, Dispatch_Date: $scope.DispatchAllDate  }).then(function (response) {
                 
                 var result = response.data;
                 if (result.Status == true) {
+                    $scope.ChangeMaster();
                     $scope.bindSiteCalendar();
                     //$(`td[data-id=${TicketId}_${Type}]`).append(`<label class="badge" style="background-color:${$scope.lableColor[Object.keys($scope.lableColor).filter(x => x == "Temp_" + Type)]}">${displayText}</label>`);
                 } else {
@@ -365,6 +373,7 @@
 
                             if (response.data.Status) {
                                 notifierService.notifyMessage("success", "Success", response.data.Message)
+                                $scope.ChangeMaster();
                                 $scope.bindSiteCalendar();
                             }
 
@@ -375,6 +384,7 @@
 
                             if (response.data.Status) {
                                 notifierService.notifyMessage("success", "Success", response.data.Message)
+                                $scope.ChangeMaster();
                                 $scope.bindSiteCalendar();
                             }
 
@@ -591,6 +601,7 @@
 
         function perMachineView(start, end, timezone, callback) {
             $rootScope.$emit("ShowLoading");
+            
             var startDate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             var endDate = moment(end._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             callback([]);
@@ -618,6 +629,7 @@
 
         function perStaffView(start, end, timezone, callback) {
             $rootScope.$emit("ShowLoading");
+            
             var startDate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             var endDate = moment(end._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             callback([]);
@@ -641,6 +653,10 @@
         $scope.getMachineResource = function () {
 
             $rootScope.$emit("ShowLoading");
+
+            $scope.resourceDateFilterValue = null;
+            $scope.viewType = 2;
+
             adminService.postAsync("Admin/GetAllMachineList", {}).then(function (response) {
 
                 $rootScope.$emit("HideLoading");
@@ -664,6 +680,10 @@
         $scope.getStaffResource = function () {
 
             $rootScope.$emit("ShowLoading");
+
+            $scope.resourceDateFilterValue = null;
+            $scope.viewType = 3;
+
             adminService.postAsync("Admin/GetStaffCalendarResourceList", {}).then(function (response) {
 
                 $rootScope.$emit("HideLoading");
@@ -703,8 +723,10 @@
                     url = "Admin/GetCalendarStaffList";
                 }
 
+                var currentStartDate = ($scope.viewType = 1) ? $scope.resourceDateFilterValue : null;
+                
                 if (url != "") {
-                    adminService.postAsync(url, {}).then(function (response) {
+                    adminService.postAsync(url, { startDate: currentStartDate}).then(function (response) {
 
                         $rootScope.$emit("HideLoading");
                         $scope.labelList = [];
