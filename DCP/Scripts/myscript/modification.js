@@ -782,6 +782,7 @@ function makeReadOnly() {
 
     $('#customFormNew input,select,textarea').each(function (i, v) {
         if ($(this).is('select')) {
+            debugger;
             //let name = $(this).attr("name");
             //let value = $(this).find('option:selected').text();
             //let id = $(this).attr("id");
@@ -797,8 +798,13 @@ function makeReadOnly() {
         if ($(this).is('input [type="radio"]').length > 0) {
             $(this).prop('disabled', true);
         } else {
-            $(this).prop('readonly', true);
-            $(this).prop('disabled', true);
+            if ($(this).attr("name") == "langId") {
+                
+            } else {
+                $(this).prop('readonly', true);
+                $(this).prop('disabled', true);
+            }
+            
         }
     });
 

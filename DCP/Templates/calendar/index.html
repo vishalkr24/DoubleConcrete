@@ -13,15 +13,23 @@
     div#calendar1 .fc-view {
         display: none;
     }
-    table#tableTicketDetails label.badge, div#lablelist label.badge {
-        color: #000 !important;
-        font-size: 16px !important;
+
+    /*table#tableTicketDetails label.badge, div#lablelist {
+        max-height:155px;
+        overflow-y:scroll;
     }
+*/
+        table#tableTicketDetails label.badge, div#lablelist label.badge {
+            color: #000 !important;
+            font-size: 16px !important;
+            margin-top: 0.5rem;
+        }
+
+
 
     table#tableTicketDetails td {
         font-size: 16px;
     }
-
 </style>
 
 <style>
@@ -46,7 +54,7 @@
         .fc-event-container .fc-timeline-event .fc-content .fc-title,
         .fc-event-container .fc-time-grid-event .fc-content .fc-title,
         .fc-event-container .fc-day-grid-event .fc-content .fc-title {
-           /* font-size: 16px;*/
+            /* font-size: 16px;*/
             font-family: Arial;
         }
 
@@ -255,7 +263,7 @@
 
     #agenda-view .fc-event-container .fc-timeline-event .fc-content .fc-title, #agenda-view .fc-event-container .fc-time-grid-event .fc-content .fc-title,
     #agenda-view .fc-event-container .fc-day-grid-event .fc-content .fc-title {
-       /* font-size: 12px;*/
+        /* font-size: 12px;*/
     }
 
     #agenda-view .fc-event-container .fc-timeline-event .fc-content, #agenda-view .fc-event-container .fc-time-grid-event .fc-content,
@@ -412,9 +420,32 @@
         </div>
 
         <div class="row mt-2">
-            <div class="col-md-12" id="lablelist">
-                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.Pump_Number}} {{item.location}}</label>
-                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+            <div class="col-md-12">
+                <div id="lablelist">
+                    <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.Pump_Number}} {{item.location}}</label>
+                    <div style="margin-top:0.6rem;">
+                        <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
+                            Operators
+                        </div>
+                        <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '4'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                    </div>
+
+                    <div style="margin-top:0.6rem;">
+                        <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
+                            Workers
+                        </div>
+                        <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '5'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                    </div>
+
+                    <div style="margin-top:0.6rem;">
+                        <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
+                            Trailers
+                        </div>
+                        <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '7'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                    </div>
+                </div>
+                
+                
             </div>
         </div>
     </div>
@@ -463,7 +494,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ng-click="ChangeMaster()"></button>
             </div>
             <div class="modal-body">
-                
+
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">

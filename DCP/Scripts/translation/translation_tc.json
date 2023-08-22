@@ -141,6 +141,7 @@
   "Enter_Folder_Title": "輸入文件夾標題",
   "Enter_Folder_Tag": "輸入文件夾標籤",
   "Status": "狀態",
+
   "Folder_Grid_Color": "文件夾方格顏色",
   "Public_Template": "公共模板",
   "Yes": "是的",
@@ -417,6 +418,7 @@
   "This_is_just_the_basic_preview_and_it_may_look_different_when_used_in_frontend_as_per_your_theme_styles": "這只是基本預覽，根據您的主題樣式在前端使用時可能看起來有所不同",
   "Connect_my_form_with_excel_macro_formula": "將我的表單與 Excel 宏公式連接起來",
   "You_are_not_allowed to_do_this_operation_Form_Based_Role": "根據表單角色不允許您執行此操作",
+
 
 
   "Home": "首頁",
