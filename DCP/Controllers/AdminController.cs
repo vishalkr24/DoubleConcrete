@@ -185,11 +185,13 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> GetCalendarTicketDetails(CalendarTicketRequestModal data) {
-            if (ModelState.IsValid) {
+        public async Task<ActionResult> GetCalendarTicketDetails(CalendarTicketRequestModal data)
+        {
+            if (ModelState.IsValid)
+            {
                 return Json(await adminService.GetCalendarTicketDetails(data));
             }
-            return Json(new AddUpdateDelete() { Status=false,Message=AppMessage.InvaidRequest});
+            return Json(new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest });
         }
 
         [HttpPost]
@@ -200,9 +202,9 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> GetDispatchLog()
+        public async Task<ActionResult> GetDispatchLog(string startDate)
         {
-            var result = await adminService.GetDispatchLog();
+            var result = await adminService.GetDispatchLog(Convert.ToDateTime(startDate));
             return Json(result);
         }
 
@@ -229,8 +231,8 @@ namespace DCP.Controllers
             }
             return Json(new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest });
         }
-        
-        
+
+
         [HttpPost]
         public async Task<ActionResult> GetCalendarPerStaffView(CalendarPerMachineRequestModal data)
         {
@@ -243,51 +245,67 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult> GetAllMachineList()
+        public async Task<ActionResult> GetAllMachineList(string startDate = null)
         {
             var result = await adminService.GetMachineList();
+
+            if (!string.IsNullOrEmpty(startDate))
+            {
+                var resultFiltered = await adminService.FilterMachineForCalendar(result.Data, Convert.ToDateTime(startDate));
+
+                return Json(new AddUpdateDelete() { Status = true, Data = resultFiltered.Data });
+            }
+
             return Json(result);
         }
 
 
         [HttpPost]
-        public async Task<ActionResult> GetCalendarStaffList()
+        public async Task<ActionResult> GetCalendarStaffList(string startDate = null)
         {
             var operatorList = await authService.GetAllUser(FormRole.Operator);
             var partTimeUsersList = await authService.GetAllUser(FormRole.Part_time);
             var trailerDriverList = await authService.GetAllUser(FormRole.Trailer_driver);
 
-            List<IDictionary<string,object>> users= new List<IDictionary<string,object>>();
-            if (operatorList.Status) {
-
+            List<IDictionary<string, object>> users = new List<IDictionary<string, object>>();
+            if (operatorList.Status)
+            {
                 operatorList.Data.ForEach(x => x.Add("Role_Type", FormRole.Operator.ToString()));
                 users.AddRange(operatorList.Data);
-                
-            
+
             }
+
             if (partTimeUsersList.Status)
             {
                 partTimeUsersList.Data.ForEach(x => x.Add("Role_Type", FormRole.Part_time.ToString()));
                 users.AddRange(partTimeUsersList.Data);
-                
+
             }
 
             if (trailerDriverList.Status)
             {
                 trailerDriverList.Data.ForEach(x => x.Add("Role_Type", FormRole.Trailer_driver.ToString()));
                 users.AddRange(trailerDriverList.Data);
-                
+
             }
 
             
-            return Json(new AddUpdateDelete() { Status=true,Data=users});
+            if (!string.IsNullOrEmpty(startDate))
+            {
+                var result = await adminService.FilterResourcesForCalendar(users, Convert.ToDateTime(startDate));
+                
+                return Json(new AddUpdateDelete() { Status = true, Data = result.Data });
+            }
+
+
+            return Json(new AddUpdateDelete() { Status = true, Data = users });
         }
 
 
         [HttpPost]
         public async Task<ActionResult> GetStaffCalendarResourceList()
         {
-            var users = await authService.GetAllUser(FormRole.Operator, FormRole.Part_time,FormRole.Trailer_driver);
+            var users = await authService.GetAllUser(FormRole.Operator, FormRole.Part_time, FormRole.Trailer_driver);
             return Json(new AddUpdateDelete() { Status = true, Data = users.Data });
         }
 
@@ -327,7 +345,7 @@ namespace DCP.Controllers
                 languageCookie.Expires = DateTime.Now.AddDays(10);
 
                 Response.SetCookie(languageCookie);
-                
+
                 Response.Redirect(ReturnUrl);
             }
             catch (Exception)

@@ -1136,6 +1136,164 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> FilterResourcesForCalendar(List<IDictionary<string, object>> users, DateTime startDate)
+        {
+            try
+            {
+                string sqlString = $@"
+                                    select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                    operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
+                                    trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
+                                    p_type.Pump_Type,machine_master.Pump_Number,
+                                    STUFF(
+                                        (
+                                            SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
+                                            FROM  UsersMaster_1938 u 
+	                                		join District_Master_1966 d on u.Address_District=d.Id
+                                            WHERE ',' + t_order.Part_time_pipe_fixer_name + ',' LIKE '%,' + CAST(u.Id AS VARCHAR) + ',%'
+                                            FOR XML PATH('')
+                                        ), 1, 2, '') AS part_time_users
+                                    ,STUFF((SELECT ',' + R.English_Name FROM UsersMaster_1938 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
+									FROM dbo.SplitString(machine_master.Prefer_Operator, ',')) FOR XML PATH('') ) ,1,1,'') as 'Pump_Prefered_Operator'
+									,operator.Speciality
+                                    from Ticket_Master_1926 ticket
+                                    join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
+                                    left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
+                                    left join District_Master_1966 operator_dist on operator.Address_District=operator_dist.Id
+                                    left join UsersMaster_1938 trailer_d on t_order.Trailer_driver=trailer_d.Id
+                                    left join District_Master_1966 trailer_d_dist on trailer_d.Address_District=trailer_d_dist.Id
+                                    left join Pump_type_1927 p_type on t_order.Pump_category=p_type.Id
+                                    left join Machine_master_1925 machine_master on t_order.Pump_number=machine_master.Id
+                                    where CONVERT(VARCHAR,  ticket.[Start_Date], 23)='{startDate.ToString("yyyy-MM-dd")}'";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                if (result.Count > 0)
+                {
+                    string TicketIds = "";
+                    result.ForEach(x =>
+                    {
+                        TicketIds += "," + x["Id"]?.ToString();
+                    });
+
+                    sqlString = $@"select * from DispatchLogMaster_1977 f
+                                      where f.Ticket_Id in ({TicketIds.Substring(1)}) and CONVERT(VARCHAR,  f.[Dispatch_Date], 23)='{startDate.ToString("yyyy-MM-dd")}'";
+                    var DispatchLog = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                    List<IDictionary<string, object>> FinalUsers = new List<IDictionary<string, object>>();
+
+                    foreach(var x in users)
+                    {
+                        bool addUser = true;
+
+                        if (x["Role_Type"].ToString() == FormRole.Part_time.ToString())
+                        {
+                            // can have multiple id
+                            if (DispatchLog.FirstOrDefault(temp => temp["Type_Id"].ToString().Contains(x["Id"].ToString()) && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
+                            {
+                                addUser = false;
+                            }
+                        }
+                        else
+                        {
+                            // will have single id
+                            if ( DispatchLog.FirstOrDefault( temp => temp["Type_Id"].ToString() == x["Id"].ToString() && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null )
+                            {
+                                addUser = false;
+                            }
+                        }
+
+                        if (addUser)
+                        {
+                            FinalUsers.Add(x);
+                        }
+                    };
+
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = FinalUsers };
+
+                }
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = users };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> FilterMachineForCalendar(List<IDictionary<string, object>> machines, DateTime startDate)
+        {
+            try
+            {
+                string sqlString = $@"
+                                    select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                    operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
+                                    trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
+                                    p_type.Pump_Type,machine_master.Pump_Number,
+                                    STUFF(
+                                        (
+                                            SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
+                                            FROM  UsersMaster_1938 u 
+	                                		join District_Master_1966 d on u.Address_District=d.Id
+                                            WHERE ',' + t_order.Part_time_pipe_fixer_name + ',' LIKE '%,' + CAST(u.Id AS VARCHAR) + ',%'
+                                            FOR XML PATH('')
+                                        ), 1, 2, '') AS part_time_users
+                                    ,STUFF((SELECT ',' + R.English_Name FROM UsersMaster_1938 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
+									FROM dbo.SplitString(machine_master.Prefer_Operator, ',')) FOR XML PATH('') ) ,1,1,'') as 'Pump_Prefered_Operator'
+									,operator.Speciality
+                                    from Ticket_Master_1926 ticket
+                                    join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
+                                    left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
+                                    left join District_Master_1966 operator_dist on operator.Address_District=operator_dist.Id
+                                    left join UsersMaster_1938 trailer_d on t_order.Trailer_driver=trailer_d.Id
+                                    left join District_Master_1966 trailer_d_dist on trailer_d.Address_District=trailer_d_dist.Id
+                                    left join Pump_type_1927 p_type on t_order.Pump_category=p_type.Id
+                                    left join Machine_master_1925 machine_master on t_order.Pump_number=machine_master.Id
+                                    where CONVERT(VARCHAR,  ticket.[Start_Date], 23)='{startDate.ToString("yyyy-MM-dd")}'";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                if (result.Count > 0)
+                {
+                    string TicketIds = "";
+                    result.ForEach(x =>
+                    {
+                        TicketIds += "," + x["Id"]?.ToString();
+                    });
+
+                    sqlString = $@"select * from DispatchLogMaster_1977 f
+                                      where f.Ticket_Id in ({TicketIds.Substring(1)}) and f.Dispatch_Type = 'pump-machine' and CONVERT(VARCHAR,  f.[Dispatch_Date], 23)='{startDate.ToString("yyyy-MM-dd")}'";
+                    var DispatchLog = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                    List<IDictionary<string, object>> FinalMachines = new List<IDictionary<string, object>>();
+
+                    foreach (var x in machines)
+                    {
+                        bool addMachine = true;
+
+                        if (DispatchLog.FirstOrDefault(temp => temp["Type_Id"].ToString().Contains(x["Id"].ToString()) && temp["Remove_After_Drag"].ToString() == "Yes") != null)
+                        {
+                            addMachine = false;
+                        }
+
+                        if (addMachine)
+                        {
+                            FinalMachines.Add(x);
+                        }
+                    };
+
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = FinalMachines };
+
+                }
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = machines };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
         public async Task<AddUpdateDelete> CreateDispatchLog(CalendarDipatchModal data)
         {
             try
@@ -1189,12 +1347,12 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> GetDispatchLog()
+        public async Task<AddUpdateDelete> GetDispatchLog(DateTime startDate)
         {
             try
             {
                 string sqlString = $@"select * from DispatchLogMaster_1977 f
-                                      where f.Dispatch_Status = 'Pending'";
+                                      where f.Dispatch_Status = 'Pending' and CONVERT(VARCHAR,  f.[Dispatch_Date], 23)='{startDate.ToString("yyyy-MM-dd")}'";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlString);
 
                 if (result.Count > 0)

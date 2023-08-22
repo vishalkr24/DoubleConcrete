@@ -426,7 +426,7 @@
             <div class="col-md-12">
                 <nav>
                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                        <button class="nav-link active" id="nav-site-tab" data-bs-toggle="tab" data-bs-target="#nav-site" type="button" role="tab" aria-controls="nav-site" aria-selected="true">{{translation.Per_Site}}</button>
+                        <button class="nav-link active" id="nav-site-tab" data-bs-toggle="tab" ng-click="bindSiteCalendar()" data-bs-target="#nav-site" type="button" role="tab" aria-controls="nav-site" aria-selected="true">{{translation.Per_Site}}</button>
                         <button class="nav-link" id="nav-machine-tab" ng-click="getMachineResource()" data-bs-toggle="tab" data-bs-target="#nav-machine" type="button" role="tab" aria-controls="nav-machine" aria-selected="false">{{translation.Per_machine}}</button>
                         <button class="nav-link" id="nav-staff-tab" ng-click="getStaffResource()" data-bs-toggle="tab" data-bs-target="#nav-staff" type="button" role="tab" aria-controls="nav-staff" aria-selected="false">{{translation.Per_staff}}</button>
                     </div>

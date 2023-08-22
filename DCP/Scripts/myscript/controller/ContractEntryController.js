@@ -33,7 +33,7 @@
 
         }
 
-        
+
         $scope.bindContractHeader = function () {
 
             if ($stateParams.Id != undefined) {
@@ -292,7 +292,7 @@
         setTimeout(function () {
             if ($scope.isEdit) {
                 $scope.bindMaterials();
-            }    
+            }
         }, 1000);
 
         $scope.insertRecordsIntoOneManyCustom = function () {
@@ -489,7 +489,7 @@
                 }
             }, 500);
         }
-        
+
         $scope.OpenContactPersons = function () {
 
             var customer = $('#Customer_Company').val();
@@ -696,7 +696,7 @@
             $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
             $scope.isEdit = false;
         }
-        
+
         $scope.getUserAccessibility = function () {
 
             adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
@@ -748,7 +748,7 @@
                         }
                     }
 
-                   
+
 
                 }
 
@@ -1006,7 +1006,7 @@
                             if (result.claimFormMasterDetails.back_way_amount_recipt != "" || result.claimFormMasterDetails.back_way_amount_recipt != null) {
                                 $scope.showReceiptButton2 = true;
                             }
-                            
+
                             //var claimFormMasterDetails = result.claimFormMasterDetails;
                             //$scope.CustomEdit = true;
                             //$scope.CustomId = $stateParams.Id;
@@ -1679,7 +1679,7 @@
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
         });
-        
+
 
     });
 
@@ -1758,7 +1758,7 @@
             console.log($scope.PartTimeUserDetails, "fdata");
 
 
-            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId:$stateParams.Id,  Part_time_remarks: $("#Part_time_remarks").val() };
+            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val() };
 
 
             adminService.postAsync('PartTimeUser/SaveParttimeData', data).then(function (response) {
@@ -1839,7 +1839,7 @@
 
         GetClientEndorseDelivery();
 
-        GetClientEndorseReturn(); 
+        GetClientEndorseReturn();
 
         $scope.ChaeckQuantity = function (myValue, RemaingQuantity, index) {
             if (parseInt(myValue) > parseInt(RemaingQuantity)) {
@@ -1864,7 +1864,7 @@
                 //notifierService.notifyMessage('error', 'warning', 'Please enter Delivery date !');
                 swal("warning", "Please enter Delivery date !", "warning");
                 return false;
-               
+
             }
 
             $.each($("#Delivery tbody tr"), function () {
@@ -1895,7 +1895,7 @@
                         $rootScope.$emit("HideLoading");
                     });
 
-                    
+
 
 
                 }
@@ -1912,7 +1912,7 @@
             orderArr.length = 0;
 
             if ($("#Pipe_Return_date").val() == "") {
-                swal("warning", "Please enter return date !", "warning");               
+                swal("warning", "Please enter return date !", "warning");
                 return false;
             }
 
@@ -1924,7 +1924,7 @@
 
                 });
             });
-           // console.log(orderArr, "orderArr");
+            // console.log(orderArr, "orderArr");
             var data = { TicketId: $stateParams.Id, Itemms: orderArr, Date: $("#Pipe_Return_date").val() };
             adminService.postAsync('DeliveryDriver/SaveReturnItems', data).then(function (response) {
                 if (response.data.Status == true) {
@@ -1958,9 +1958,9 @@
 
 
 
-        
 
-        $scope.ClientEndorseReturn = function (Id) {            
+
+        $scope.ClientEndorseReturn = function (Id) {
             $scope.OpenClientEndorseReturn(208539, false, null, "Return client endorse", "&Id=" + $stateParams.Id + "&LogId=" + Id);
 
         }
@@ -1973,7 +1973,7 @@
 
 
         $scope.OpenClientEndorseReturn = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
-            var params = windowParams();            
+            var params = windowParams();
             var newWindow = {};
             var baseUrl = mainService.getEditBaseUrl();
 
@@ -1983,7 +1983,7 @@
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                    
+
                     GetClientEndorseReturn();
                 }
 
@@ -2006,7 +2006,7 @@
                     clearInterval(timer);
                     //window.location.reload();
                     GetClientEndorseDelivery();
-                    
+
                 }
 
             }, 500);
@@ -2070,7 +2070,7 @@
 
 
 
-        function GetClientEndorseDelivery(){
+        function GetClientEndorseDelivery() {
             adminService.postAsync('DeliveryDriver/GetClientEndorseDelivery/' + $stateParams.Id, {}).then(function (response) {
                 $scope.DeliveryClientEndorse = response.data.Data;
 
@@ -2091,7 +2091,7 @@
         }
 
 
-        
+
 
     });
 
@@ -2114,11 +2114,11 @@
             $rootScope.$emit("HideLoading");
         });
 
-        
 
-       
-        var data = { id: $stateParams.Id, LogId: $stateParams.LogId };      
-            adminService.postAsync('DeliveryDriver/GetReturnedItemsByLogId', data).then(function (response) {
+
+
+        var data = { id: $stateParams.Id, LogId: $stateParams.LogId };
+        adminService.postAsync('DeliveryDriver/GetReturnedItemsByLogId', data).then(function (response) {
             $scope.ClientEndorseReturnItem = response.data.Data;
             console.log(response.data.Data, "DeliverItem");
         }, function (err) {
@@ -2129,13 +2129,22 @@
         $scope.SaveReturnClientEndorse = function () {
 
             if ($("#Password").val() == "") {
-                notifierService.notifyMessage('error', 'warning', 'Please enter Password !');
-                alert('Please enter Password !');
+                swal("warning!", "Please enter Password!", "warning")
                 return false;
             }
 
+            if (signaturePad.isEmpty()) {
+                
+                swal("warning!", "Please provide signature!", "warning")
+                return false;
+            }
 
-            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898").val() };
+            var Signature = signaturePad.toDataURL('image/png');
+
+
+
+
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
             adminService.postAsync('DeliveryDriver/SaveClienEndorse', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
@@ -2151,7 +2160,7 @@
                 $rootScope.$emit("HideLoading");
             });
         };
-       
+
 
     });
 
@@ -2185,22 +2194,27 @@
         $scope.SaveDeliveryClientEndorse = function () {
 
             if ($("#Password").val() == "") {
-                alert('Please enter Password !');
-                notifierService.notifyMessage('error', 'warning', 'Please enter Password !');
+                swal("warning!", "Please enter Password!", "warning")
+                return false;
+
+            }
+            if (signaturePad.isEmpty()) {
+                swal("warning!", "Please provide signature!", "warning")
                 return false;
             }
 
+            var Signature = signaturePad.toDataURL('image/png');
+            //console.log(data);
 
-            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: $("#signature_1691673831898").val() };
+
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
             adminService.postAsync('DeliveryDriver/SaveClienEndorse', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
-                    setTimeout(function () { window.close();  }, 2000);
-                    
-                   
+                    setTimeout(function () { window.close(); }, 2000);
                 }
 
-                else {  
+                else {
                     notifierService.notifyMessage('error', 'error', response.data.Message);
                 }
             }, function (err) {
@@ -2231,7 +2245,7 @@
                 }
 
             }, 500);
-        };	
+        };
 
 
 
@@ -2240,7 +2254,7 @@
 
     FormGeneratorApp.controller('DeliveryDriverClientEndorseQRController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
-        
+
         adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
             $scope.TicketDetails = response.data.Data[0];
         }, function (err) {
@@ -2249,7 +2263,7 @@
         });
 
 
-        
+
 
 
 
@@ -2257,7 +2271,7 @@
 
 
     FormGeneratorApp.controller('PipeDeliveryClientEndorseLogController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-        $rootScope.$emit("ShowLoading");        
+        $rootScope.$emit("ShowLoading");
         adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
             $scope.TicketDetails = response.data.Data[0];
         }, function (err) {
@@ -2273,7 +2287,7 @@
         });
 
 
-        
+
 
 
     });
@@ -2647,7 +2661,7 @@
         }
 
         $scope.AddNewSiteContactPerson = function () {
-            
+
             var contract = $('#Contract_No').val();
             var params = windowParams();
             $scope.newWindow = window.open(BASE_URL + "/Home/EditIndex#/form/saveEntry/208535?popup=2&cname=Contract_Id&value=" + contract, 'example', params, true);
@@ -2699,7 +2713,7 @@
                             for (var i = 0; i < result.length; i++) {
                                 $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
                             }
-                            
+
                             //$("#Contract_No").val($stateParams.Id);
                         }
 
