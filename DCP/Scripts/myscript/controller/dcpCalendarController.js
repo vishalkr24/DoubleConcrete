@@ -13,6 +13,9 @@
             'Workers': '#e88f21',
             'Trailer': 'green',
         }
+
+        
+
         var myModal;
         setTimeout(function () {
             $scope.bindSiteCalendar();
@@ -356,44 +359,32 @@
 
         $scope.DispatchAll = function (ticketId = null) {
 
-            swal({
-                icon: "info",
-                title: "Confirm Dispatch",
-                text: "Are you sure you want to dispatch " + ((ticketId == null) ? "selected date?" : "this row?"),
-                buttons: {
-                    confirm: "Yes",
-                    cancel: "No"
+            if (confirm("Are you sure you want to dispatch " + ((ticketId == null) ? "selected date?" : "this row?"))) {
+                if (ticketId == null) {
+                    // for dispatch all
+                    adminService.postAsync("Admin/DispatchAll", { startDate: $scope.DispatchAllDate }).then(function (response) {
+
+                        if (response.data.Status) {
+                            notifierService.notifyMessage("success", "Success", response.data.Message)
+                            $scope.ChangeMaster();
+                            $scope.bindSiteCalendar();
+                        }
+
+                    })
+                } else {
+                    // for single row dispatch
+                    adminService.postAsync("Admin/DispatchAll", { ticket: ticketId }).then(function (response) {
+
+                        if (response.data.Status) {
+                            notifierService.notifyMessage("success", "Success", response.data.Message)
+                            $scope.ChangeMaster();
+                            $scope.bindSiteCalendar();
+                        }
+
+                    })
                 }
-            }).then(function (confirm) {
-
-                if (confirm) {
-                    if (ticketId == null) {
-                        // for dispatch all
-                        adminService.postAsync("Admin/DispatchAll", { startDate: $scope.DispatchAllDate }).then(function (response) {
-
-                            if (response.data.Status) {
-                                notifierService.notifyMessage("success", "Success", response.data.Message)
-                                $scope.ChangeMaster();
-                                $scope.bindSiteCalendar();
-                            }
-
-                        })
-                    } else {
-                        // for single row dispatch
-                        adminService.postAsync("Admin/DispatchAll", { ticket: ticketId }).then(function (response) {
-
-                            if (response.data.Status) {
-                                notifierService.notifyMessage("success", "Success", response.data.Message)
-                                $scope.ChangeMaster();
-                                $scope.bindSiteCalendar();
-                            }
-
-                        })
-                    }
-                }
-
-            });
-            
+            }
+                        
         }
 
         $scope.dispatchItem = function (ticketNo, id, type) {
