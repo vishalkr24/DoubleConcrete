@@ -10,6 +10,10 @@
         align-items: center;
     }
 
+    .signature-pad {
+        border: 1px solid #b0aeae;
+    }
+
     form label {
         float: none !important;
         margin-bottom: 0px !important;
@@ -183,6 +187,17 @@
         height: 58px;
         padding: 7px;
     }
+
+    canvas#signature-pad {
+        width: 100%;
+    }
+
+    @media screen and (min-width:769px) {
+        canvas#signature-pad {
+            width: 400px;
+        }
+    }
+
 </style>
 
 
@@ -220,7 +235,7 @@
             <div class="card border shadow-none">
                 <div class="card-header py-3">
                 </div>
-                <div >
+                <div>
                     <div class="card-header py-2 bg-light">
                         <div class="row">
                             <div class="col-sm-2">
@@ -351,427 +366,485 @@
                                         </div>
                                     </div>
                                     <div class="form-group borderSet col-sm-12 border-signature_1691673831898">
-                                        <div class="col-sm-12">
+                                        <!--<div class="col-sm-12">
                                             <label name="idsignature_1691673831898" style="display: block;text-align: left !important; display: block;" class="pull-left" for="signature_1691673831898">ClientSignature</label><br />
                                             <div name="signature_1691673831898_pad" id="signature_1691673831898_pad" style="height: 150px; " class="kbw-signature"></div><button type="button" class="btn btn-danger text-white" style="display:block;" id="clearsignature_signature_1691673831898" fdprocessedid="apyn64">Clear</button>
                                         </div>
-                                        <script>var showGuideline = 'Yes'; $('#signature_1691673831898_pad').signature({ guideline: showGuideline === 'Yes' ? true : false, guidelineColor: 'rgba(160,160,160,1)', background: 'rgba(255,255,255,1)', color: 'rgba(0,0,0,1)', thickness: '2', guidelineOffset: '25', guidelineIndent: '10', syncField: '#signature_1691673831898', syncFormat: 'PNG' }); $('#clearsignature_signature_1691673831898').click(function () { var canvas = $('#signature_1691673831898_pad canvas')[0]; const context = canvas.getContext('2d'); context.clearRect(0, 0, canvas.width, canvas.height); }); var Sig_Display_Only = ''; if (Sig_Display_Only) { $('#signature_1691673831898_pad').signature('disable'); }</script><textarea name="signature_1691673831898" id="signature_1691673831898"  readonly="" class="hidden"></textarea>
+                                        <script>var showGuideline = 'Yes'; $('#signature_1691673831898_pad').signature({ guideline: showGuideline === 'Yes' ? true : false, guidelineColor: 'rgba(160,160,160,1)', background: 'rgba(255,255,255,1)', color: 'rgba(0,0,0,1)', thickness: '2', guidelineOffset: '25', guidelineIndent: '10', syncField: '#signature_1691673831898', syncFormat: 'PNG' }); $('#clearsignature_signature_1691673831898').click(function () { var canvas = $('#signature_1691673831898_pad canvas')[0]; const context = canvas.getContext('2d'); context.clearRect(0, 0, canvas.width, canvas.height); }); var Sig_Display_Only = ''; if (Sig_Display_Only) { $('#signature_1691673831898_pad').signature('disable'); }</script><textarea name="signature_1691673831898" id="signature_1691673831898"  readonly="" class="hidden"></textarea>-->
+
+                                        <div class="form-group borderSet col-sm-12 border-signature_16916">
+                                            <div class="col-sm-12">
+                                                <label name="idsignature_16916" style="display: block;text-align: left !important; display: block;" class="pull-left" for="signature_1691673831898">ClientSignature</label><br />
+                                                <div class="wrapper">
+                                                    <canvas id="signature-pad" class="signature-pad"  height=200></canvas>
+                                                </div>
+
+                                                <!--<button id="save-png">Save as PNG</button>-->
+
+
+                                                <button id="clear" class="btn btn-danger text-white" style="display:block;">Clear</button>
+                                            </div>
+                                            <script>
+                                                var showGuideline = 'Yes';
+                                                var canvas = document.getElementById('signature-pad');
+                                                function resizeCanvas() {
+                                                    var ratio = Math.max(window.devicePixelRatio || 1, 1);
+                                                    canvas.width = canvas.offsetWidth * ratio;
+                                                    canvas.height = canvas.offsetHeight * ratio;
+                                                    canvas.getContext("2d").scale(ratio, ratio);
+                                                }
+
+                                                window.onresize = resizeCanvas;
+                                                resizeCanvas();
+
+                                                var signaturePad = new SignaturePad(canvas, {
+                                                    backgroundColor: 'rgb(255, 255, 255)' // necessary for saving image as JPEG; can be removed is only saving as PNG or SVG
+                                                });
+
+                                                document.getElementById('clear').addEventListener('click', function () {
+                                                    signaturePad.clear();
+                                                });
+
+                                                //$('#signature_1691673831898_pad').signature({
+                                                //    guideline: showGuideline === 'Yes' ? true : false,
+                                                //    guidelineColor: 'rgba(160,160,160,1)',
+                                                //    background: 'rgba(255,255,255,1)',
+                                                //    color: 'rgba(0,0,0,1)',
+                                                //    thickness: '2',
+                                                //    guidelineOffset: '25',
+                                                //    guidelineIndent: '10',
+                                                //    syncField: '#signature_1691673831898',
+                                                //    syncFormat: 'PNG'
+                                                //});
+                                                //$('#clearsignature_signature_1691673831898').click(function () {
+                                                //    var canvas = $('#signature_1691673831898_pad canvas')[0];
+                                                //    const context = canvas.getContext('2d');
+                                                //    context.clearRect(0, 0, canvas.width, canvas.height);
+                                                //});
+                                                var Sig_Display_Only = '';
+                                                if (Sig_Display_Only) {
+                                                    $('#signature_1691673831898_pad').signature('disable');
+                                                }</script>
+                                            <textarea name="signature_1691673831898" id="signature_1691673831898" readonly="" class="hidden"></textarea>
+
+
+
+                                        </div>
                                     </div>
+
+
                                 </div>
 
+                                <div class="card-header py-3">
+                                    <div class="row align-items-center g-3">
 
-                            </div>
-
-                            <div class="card-header py-3">
-                                <div class="row align-items-center g-3">
-
-                                    <div class="col-12 col-lg-6 text-md-end">
-                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> Print </button>
-                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> QR </button>
-                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" onclick="angular.element(this).scope().SaveReturnClientEndorse()">Submit</button>
+                                        <div class="col-12 col-lg-6 text-md-end">
+                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> Print </button>
+                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> QR </button>
+                                            <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" onclick="angular.element(this).scope().SaveReturnClientEndorse()">Submit</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+
                 </div>
-                
             </div>
         </div>
     </div>
-</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.js"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.css" rel="stylesheet" />
-<!--<link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
-<script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.css" rel="stylesheet" />
+    <!--<link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>-->
 
-<script src="fg-assets/js/bootstrap-datetimepicker.js"></script>
-<link rel="stylesheet" href="fg-assets/css/bootstrap-datetimepicker.css">
-<script src="fg-assets/js/jAutoCalc.js"></script>
-<!--<script src="fg-assets/formValidation/js/formValidation.min.js"></script>-->
-<script src="fg-assets/js/jqbtk.min.js"></script>
-<!--<script src="fg-assets/formValidation/js/framework/bootstrap.min.js"></script>-->
-<!--<link rel="stylesheet" href="fg-assets/easy-autocomplete/easy-autocomplete.min.css">-->
-<link rel="stylesheet" href="fg-assets/css/style.css">
-<script src="fg-assets/js/bootstrap-slider.js"></script>
-<link rel="stylesheet" href="fg-assets/captcha/MotionCAPTCHA/jquery.motionCaptcha.0.2.css">
-<link rel="stylesheet" href="fg-assets/css/quill.snow.css">
-<script type="text/javascript" src="fg-assets/js/quill.js"></script>
-<!-- <script src="fg-assets/js/qrcode.js"></script>
-<script src="fg-assets/js/jquery.qrcode.js"></script> -->
-<script src="Scripts/jquery.cascadingdropdown.min.js"></script>
-<!--<script src="fg-assets/easy-autocomplete/jquery.easy-autocomplete.min.js"></script>-->
-<script>
-    $(document).ready(function () {
+    <script src="fg-assets/js/bootstrap-datetimepicker.js"></script>
+    <link rel="stylesheet" href="fg-assets/css/bootstrap-datetimepicker.css">
+    <script src="fg-assets/js/jAutoCalc.js"></script>
+    <!--<script src="fg-assets/formValidation/js/formValidation.min.js"></script>-->
+    <script src="fg-assets/js/jqbtk.min.js"></script>
+    <!--<script src="fg-assets/formValidation/js/framework/bootstrap.min.js"></script>-->
+    <!--<link rel="stylesheet" href="fg-assets/easy-autocomplete/easy-autocomplete.min.css">-->
+    <link rel="stylesheet" href="fg-assets/css/style.css">
+    <script src="fg-assets/js/bootstrap-slider.js"></script>
+    <link rel="stylesheet" href="fg-assets/captcha/MotionCAPTCHA/jquery.motionCaptcha.0.2.css">
+    <link rel="stylesheet" href="fg-assets/css/quill.snow.css">
+    <script type="text/javascript" src="fg-assets/js/quill.js"></script>
+    <!-- <script src="fg-assets/js/qrcode.js"></script>
+    <script src="fg-assets/js/jquery.qrcode.js"></script> -->
+    <script src="Scripts/jquery.cascadingdropdown.min.js"></script>
+    <!--<script src="fg-assets/easy-autocomplete/jquery.easy-autocomplete.min.js"></script>-->
+    <script>
         $(document).ready(function () {
-            $('[data-toggle="tooltip"]').tooltip();
-        });
-        $(".delete-tabulator-row-hard").click(function (event) {
-            event.preventDefault();
-            var tabulatorID = $(this).data('tabulator');
-            var formID = $(this).data('reference-form-id');
-            var counter = 0;
-            var selectedRows = $("#" + tabulatorID).tabulator("getSelectedRows");
+            $(document).ready(function () {
+                $('[data-toggle="tooltip"]').tooltip();
+            });
+            $(".delete-tabulator-row-hard").click(function (event) {
+                event.preventDefault();
+                var tabulatorID = $(this).data('tabulator');
+                var formID = $(this).data('reference-form-id');
+                var counter = 0;
+                var selectedRows = $("#" + tabulatorID).tabulator("getSelectedRows");
 
-            var confirm = window.confirm("Are you sure to delete the selected record(s)?");
-            if (confirm && selectedRows.length > 0) {
-                selectedRows.forEach(function (row) {
-                    var formGroupKey = row.getIndex();
+                var confirm = window.confirm("Are you sure to delete the selected record(s)?");
+                if (confirm && selectedRows.length > 0) {
+                    selectedRows.forEach(function (row) {
+                        var formGroupKey = row.getIndex();
 
-                    $.ajax({
-                        type: "POST",
-                        url: 'tempURLlink/form-generator/public/tempRecordDelete/' + formGroupKey,
-                        data: { formId: formID },
-                        async: false,
-                        success: function (deleted) {
-                            if (deleted == 1) {
-                                $("#" + tabulatorID).tabulator("deselectRow", formGroupKey);
-                                row.delete();
-                                counter++;
+                        $.ajax({
+                            type: "POST",
+                            url: 'tempURLlink/form-generator/public/tempRecordDelete/' + formGroupKey,
+                            data: { formId: formID },
+                            async: false,
+                            success: function (deleted) {
+                                if (deleted == 1) {
+                                    $("#" + tabulatorID).tabulator("deselectRow", formGroupKey);
+                                    row.delete();
+                                    counter++;
+                                }
                             }
+                        });
+                    });
+                }
+                if (counter > 0) {
+                    alert(counter + "@Resources.Resource.Recordsdeletedsuccessfully");
+                    $("#" + tabulatorID).tabulator("redraw");
+                } else {
+                    alert("Record(s) could not be deleted!");
+                }
+                setTabulatorCalc(tabulatorID);
+            });
+            if (getParameterByName('optid') != null) {
+                if (getParameterByName('optid') > 0) {
+                    updatetable = $("#lblFormName").val().trim().replace('_EDIT', '');
+                    $.ajax({
+                        url: '/FormMaster/GetTableData',
+                        type: "POST",
+                        data: { tableName: updatetable, optionalId: $('#hfIsOptId').val() },
+                        success: function (result) {
+                            console.log(result);
+                            $('#customForm :input').each(function () {
+                                $this = $(this);
+                                $.each(result[0], function (key, value) {
+                                    if (key.trim() == $this.attr('id')) {
+                                        if ($this.parent().hasClass('date')) {
+                                            var date = new Date((parseInt(result[0][key].substr(6))))
+                                            date.setDate(date.getDate() + 1)
+                                            console.log(date.toString());
+
+                                            showdate = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + (date.getUTCDate());
+                                            $this.val(showdate);
+                                        }
+                                        else
+                                            $this.val(result[0][key]);
+                                    }
+                                });
+                            });
+
+                            $('select').not('#ddlLanguage').each(function () {
+                                $this = $(this);
+                                $.each(result[0], function (key, value) {
+
+                                    if ($this.attr('name') != 'undefined') {
+                                        if (key.trim() == $this.attr('name').replace('[]', '')) {
+
+                                            $this.val(result[0][key]);
+
+                                        }
+                                    }
+                                });
+                            });
+                        },
+                        error: function (err) {
+
+                        },
+                        complete: function () {
+                            DisableCtrls();
                         }
                     });
-                });
+                }
+
+
             }
-            if (counter > 0) {
-                alert(counter + "@Resources.Resource.Recordsdeletedsuccessfully");
-                $("#" + tabulatorID).tabulator("redraw");
-            } else {
-                alert("Record(s) could not be deleted!");
-            }
-            setTabulatorCalc(tabulatorID);
         });
-        if (getParameterByName('optid') != null) {
-            if (getParameterByName('optid') > 0) {
-                updatetable = $("#lblFormName").val().trim().replace('_EDIT', '');
-                $.ajax({
-                    url: '/FormMaster/GetTableData',
-                    type: "POST",
-                    data: { tableName: updatetable, optionalId: $('#hfIsOptId').val() },
-                    success: function (result) {
-                        console.log(result);
-                        $('#customForm :input').each(function () {
-                            $this = $(this);
-                            $.each(result[0], function (key, value) {
-                                if (key.trim() == $this.attr('id')) {
-                                    if ($this.parent().hasClass('date')) {
-                                        var date = new Date((parseInt(result[0][key].substr(6))))
-                                        date.setDate(date.getDate() + 1)
-                                        console.log(date.toString());
-
-                                        showdate = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + (date.getUTCDate());
-                                        $this.val(showdate);
-                                    }
-                                    else
-                                        $this.val(result[0][key]);
-                                }
-                            });
-                        });
-
-                        $('select').not('#ddlLanguage').each(function () {
-                            $this = $(this);
-                            $.each(result[0], function (key, value) {
-
-                                if ($this.attr('name') != 'undefined') {
-                                    if (key.trim() == $this.attr('name').replace('[]', '')) {
-
-                                        $this.val(result[0][key]);
-
-                                    }
-                                }
-                            });
-                        });
-                    },
-                    error: function (err) {
-
-                    },
-                    complete: function () {
-                        DisableCtrls();
-                    }
-                });
+        function DisableCtrls() {
+            if ($("#hfIsOptId").val() > 0) {
+                $('#FormBody .form-group select,input[type=text],input[type=number],textarea').attr('readonly', 'readonly');
+                $('#FormBody .form-group select,input[type=text],input[type=number],textarea,.date').addClass('form-control editable-area')
+                $('#FormBody .form-group select').attr('disabled', 'disabled');
+                $('#FormBody .form-group .date input[type=text]').attr('disabled', 'disabled');
+                $('#FormBody .form-group  input[type=email]').attr('disabled', 'disabled');
+                $('#FormBody .form-group  input[type=password]').attr('disabled', 'disabled');
+                $('#btn_save').removeClass('btn-success').addClass('btn-edit');
+                $('#btn_save').attr('value', '@Resources.Resource.Edit');
             }
 
-
         }
-    });
-    function DisableCtrls() {
-        if ($("#hfIsOptId").val() > 0) {
-            $('#FormBody .form-group select,input[type=text],input[type=number],textarea').attr('readonly', 'readonly');
-            $('#FormBody .form-group select,input[type=text],input[type=number],textarea,.date').addClass('form-control editable-area')
-            $('#FormBody .form-group select').attr('disabled', 'disabled');
-            $('#FormBody .form-group .date input[type=text]').attr('disabled', 'disabled');
-            $('#FormBody .form-group  input[type=email]').attr('disabled', 'disabled');
-            $('#FormBody .form-group  input[type=password]').attr('disabled', 'disabled');
-            $('#btn_save').removeClass('btn-success').addClass('btn-edit');
-            $('#btn_save').attr('value', '@Resources.Resource.Edit');
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, '\\$&');
+            var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, ' '));
         }
-
-    }
-    function getParameterByName(name, url) {
-        if (!url) url = window.location.href;
-        name = name.replace(/[\[\]]/g, '\\$&');
-        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
-            results = regex.exec(url);
-        if (!results) return null;
-        if (!results[2]) return '';
-        return decodeURIComponent(results[2].replace(/\+/g, ' '));
-    }
-    function enableBtn() {
-        window["capcha"] = true;
-    }
-
-    function HideYesChoceFields(YesChoceFields) {
-        var IDs = YesChoceFields.split(",");
-
-        for (let i = 0; i < IDs.length; i++) {
-            var ID = IDs[i];
-            $("#" + ID).hide();
-            $('label[for=' + ID + ']').hide();
+        function enableBtn() {
+            window["capcha"] = true;
         }
 
+        function HideYesChoceFields(YesChoceFields) {
+            var IDs = YesChoceFields.split(",");
 
-
-    }
-
-    function HideNoChoceFields(NoChoceFields) {
-        var IDs = NoChoceFields.split(",");
-        for (let i = 0; i < IDs.length; i++) {
-            var ID = IDs[i];
-            $("#" + ID).hide();
-            $('label[for=' + ID + ']').hide();
-        }
-
-    }
-
-    function YesChangeEvent(FieldId) {
-        if ($('#' + FieldId).is(':checked')) {
-            var YesChoiceId = $("#" + FieldId).attr('yeschoice_fields');
-            var NOChoiceId = $("#" + FieldId).attr('nochoice_fields');
-
-            var NochIDs = NOChoiceId.split(",");
-            var YeschIDs = YesChoiceId.split(",");
-
-            for (let i = 0; i < YeschIDs.length; i++) {
-                var ID = YeschIDs[i];
-                $("#" + ID).show();
-                $('label[for=' + ID + ']').show();
-            }
-
-            for (let i = 0; i < NochIDs.length; i++) {
-                var ID = NochIDs[i];
+            for (let i = 0; i < IDs.length; i++) {
+                var ID = IDs[i];
                 $("#" + ID).hide();
                 $('label[for=' + ID + ']').hide();
             }
 
 
+
         }
 
-
-    }
-
-    function NoChangeEvent(FieldId) {
-        if ($('#' + FieldId).is(':checked')) {
-            var YesChoiceId = $("#" + FieldId).attr('yeschoice_fields');
-            var NOChoiceId = $("#" + FieldId).attr('nochoice_fields');
-
-            var NochIDs = NOChoiceId.split(",");
-            var YeschIDs = YesChoiceId.split(",");
-
-            for (let i = 0; i < YeschIDs.length; i++) {
-                var ID = YeschIDs[i];
+        function HideNoChoceFields(NoChoceFields) {
+            var IDs = NoChoceFields.split(",");
+            for (let i = 0; i < IDs.length; i++) {
+                var ID = IDs[i];
                 $("#" + ID).hide();
                 $('label[for=' + ID + ']').hide();
             }
 
-            for (let i = 0; i < NochIDs.length; i++) {
-                var ID = NochIDs[i];
-                $("#" + ID).show();
-                $('label[for=' + ID + ']').show();
+        }
+
+        function YesChangeEvent(FieldId) {
+            if ($('#' + FieldId).is(':checked')) {
+                var YesChoiceId = $("#" + FieldId).attr('yeschoice_fields');
+                var NOChoiceId = $("#" + FieldId).attr('nochoice_fields');
+
+                var NochIDs = NOChoiceId.split(",");
+                var YeschIDs = YesChoiceId.split(",");
+
+                for (let i = 0; i < YeschIDs.length; i++) {
+                    var ID = YeschIDs[i];
+                    $("#" + ID).show();
+                    $('label[for=' + ID + ']').show();
+                }
+
+                for (let i = 0; i < NochIDs.length; i++) {
+                    var ID = NochIDs[i];
+                    $("#" + ID).hide();
+                    $('label[for=' + ID + ']').hide();
+                }
+
+
+            }
+
+
+        }
+
+        function NoChangeEvent(FieldId) {
+            if ($('#' + FieldId).is(':checked')) {
+                var YesChoiceId = $("#" + FieldId).attr('yeschoice_fields');
+                var NOChoiceId = $("#" + FieldId).attr('nochoice_fields');
+
+                var NochIDs = NOChoiceId.split(",");
+                var YeschIDs = YesChoiceId.split(",");
+
+                for (let i = 0; i < YeschIDs.length; i++) {
+                    var ID = YeschIDs[i];
+                    $("#" + ID).hide();
+                    $('label[for=' + ID + ']').hide();
+                }
+
+                for (let i = 0; i < NochIDs.length; i++) {
+                    var ID = NochIDs[i];
+                    $("#" + ID).show();
+                    $('label[for=' + ID + ']').show();
+                }
+
+
             }
 
 
         }
 
 
-    }
+
+    </script>
+    <script type="text/javascript" src="fg-assets/formValidation/js/formValidation.min.js"></script>
+    <script type="text/javascript" src="fg-assets/formValidation/js/framework/bootstrap.min.js"></script>
 
 
+    <!---Queue Model popup after saving-->
 
-</script>
-<script type="text/javascript" src="fg-assets/formValidation/js/formValidation.min.js"></script>
-<script type="text/javascript" src="fg-assets/formValidation/js/framework/bootstrap.min.js"></script>
-
-
-<!---Queue Model popup after saving-->
-
-<style>
-    #printThis .tm-val {
-        display: inline-block;
-        vertical-align: bottom;
-        padding: 0px 7px;
-        border-radius: 2px;
-    }
-
-    #printThis .tm-name {
-        font-weight: 600;
-        padding: 0 7px;
-        display: inline-block;
-        vertical-align: bottom;
-        font-size: 16px;
-    }
-
-
-    /*   TOGGLE CHECKBOX*/
-
-
-
-    .toggle-button-cover {
-        display: table-cell;
-        position: relative;
-        width: 200px;
-        height: auto;
-        box-sizing: border-box;
-    }
-
-    .toggleButton-cover {
-        height: auto;
-        margin: 20px;
-        background-color: #fff;
-        box-shadow: 0 10px 20px -8px #c5d6d6;
-        border-radius: 4px;
-    }
-
-        .toggleButton-cover:before {
-            counter-increment: button-counter;
-            content: counter(button-counter);
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            color: #d7e3e3;
-            font-size: 12px;
-            line-height: 1;
-            padding: 5px;
-        }
-
-    .toggleButton-cover,
-    .knobs,
-    .layer {
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-    }
-
-    .toggleButton {
-        position: relative;
-        top: 50%;
-        width: 74px;
-        height: 36px;
-        margin: -20px auto 0 auto;
-        overflow: hidden;
-    }
-
-        .toggleButton.r,
-        .toggleButton.r .layer {
-            border-radius: 100px;
-        }
-
-        .toggleButton.b2 {
+    <style>
+        #printThis .tm-val {
+            display: inline-block;
+            vertical-align: bottom;
+            padding: 0px 7px;
             border-radius: 2px;
         }
 
-    .checkbox {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        margin: 0;
-        opacity: 0;
-        cursor: pointer;
-        z-index: 3;
-    }
-
-    .knobs {
-        z-index: 2;
-    }
-
-    .layer {
-        width: 100%;
-        background-color: #ebf7fc;
-        transition: 0.3s ease all;
-        z-index: 1;
-    }
-
-    /* Button 1 */
-    .button_toggle .knobs:before {
-        content: "on";
-        position: absolute;
-        top: 4px;
-        left: 4px;
-        width: 20px;
-        height: 10px;
-        color: #fff;
-        font-size: 10px;
-        font-weight: bold;
-        text-align: center;
-        line-height: 1;
-        padding: 9px 4px;
-        background-color: #03a9f4;
-        border-radius: 50%;
-        transition: 0.3s cubic-bezier(0.18, 0.89, 0.35, 1.15) all;
-    }
-
-    .button_toggle .checkbox:checked + .knobs:before {
-        content: "off";
-        left: 42px;
-        background-color: #f44336;
-    }
-
-    .button_toggle .checkbox:checked ~ .layer {
-        background-color: #fcebeb;
-    }
-
-    .button_toggle .knobs,
-    .button_toggle .knobs:before,
-    .button_toggle .layer {
-        transition: 0.3s ease all;
-    }
-</style>
-<script>
-    function printElement() {
-        var elem = document.getElementById("printThis");
-        var domClone = elem.cloneNode(true);
-        var $printSection = document.getElementById("printSection");
-        if (!$printSection) {
-            var $printSection = document.createElement("div");
-            $printSection.id = "printSection";
-            document.body.appendChild($printSection);
+        #printThis .tm-name {
+            font-weight: 600;
+            padding: 0 7px;
+            display: inline-block;
+            vertical-align: bottom;
+            font-size: 16px;
         }
-        $printSection.innerHTML = "";
-        $printSection.appendChild(domClone);
-        window.print();
-
-    }
-    function enableBtn() {
-        window["capcha"] = true;
-    }
 
 
-    function FixedTodecimal(element, intNumdecimal) {
-        element = element.trim();
-        var FieldValue = $("#" + element).val();
-        if (FieldValue != "" && intNumdecimal > 0) {
+        /*   TOGGLE CHECKBOX*/
 
-            var numbr = parseFloat(FieldValue).toFixed(intNumdecimal);
-            $("#" + element).val(numbr);
+
+
+        .toggle-button-cover {
+            display: table-cell;
+            position: relative;
+            width: 200px;
+            height: auto;
+            box-sizing: border-box;
         }
-    }
+
+        .toggleButton-cover {
+            height: auto;
+            margin: 20px;
+            background-color: #fff;
+            box-shadow: 0 10px 20px -8px #c5d6d6;
+            border-radius: 4px;
+        }
+
+            .toggleButton-cover:before {
+                counter-increment: button-counter;
+                content: counter(button-counter);
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                color: #d7e3e3;
+                font-size: 12px;
+                line-height: 1;
+                padding: 5px;
+            }
+
+        .toggleButton-cover,
+        .knobs,
+        .layer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .toggleButton {
+            position: relative;
+            top: 50%;
+            width: 74px;
+            height: 36px;
+            margin: -20px auto 0 auto;
+            overflow: hidden;
+        }
+
+            .toggleButton.r,
+            .toggleButton.r .layer {
+                border-radius: 100px;
+            }
+
+            .toggleButton.b2 {
+                border-radius: 2px;
+            }
+
+        .checkbox {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .knobs {
+            z-index: 2;
+        }
+
+        .layer {
+            width: 100%;
+            background-color: #ebf7fc;
+            transition: 0.3s ease all;
+            z-index: 1;
+        }
+
+        /* Button 1 */
+        .button_toggle .knobs:before {
+            content: "on";
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 20px;
+            height: 10px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1;
+            padding: 9px 4px;
+            background-color: #03a9f4;
+            border-radius: 50%;
+            transition: 0.3s cubic-bezier(0.18, 0.89, 0.35, 1.15) all;
+        }
+
+        .button_toggle .checkbox:checked + .knobs:before {
+            content: "off";
+            left: 42px;
+            background-color: #f44336;
+        }
+
+        .button_toggle .checkbox:checked ~ .layer {
+            background-color: #fcebeb;
+        }
+
+        .button_toggle .knobs,
+        .button_toggle .knobs:before,
+        .button_toggle .layer {
+            transition: 0.3s ease all;
+        }
+    </style>
+    <script>
+        function printElement() {
+            var elem = document.getElementById("printThis");
+            var domClone = elem.cloneNode(true);
+            var $printSection = document.getElementById("printSection");
+            if (!$printSection) {
+                var $printSection = document.createElement("div");
+                $printSection.id = "printSection";
+                document.body.appendChild($printSection);
+            }
+            $printSection.innerHTML = "";
+            $printSection.appendChild(domClone);
+            window.print();
+
+        }
+        function enableBtn() {
+            window["capcha"] = true;
+        }
+
+
+        function FixedTodecimal(element, intNumdecimal) {
+            element = element.trim();
+            var FieldValue = $("#" + element).val();
+            if (FieldValue != "" && intNumdecimal > 0) {
+
+                var numbr = parseFloat(FieldValue).toFixed(intNumdecimal);
+                $("#" + element).val(numbr);
+            }
+        }
 
 
 
-</script>
+    </script>
 
 
 
