@@ -15,6 +15,9 @@ namespace DCP.DTO.Calendar
         public string Previous_Id { get; set; }
         public string Dispatch_Status { get; set; }
         public string Display_Name { get; set; }
+        public string Remove_After_Drag { get; set; }
+        public string Dispatch_Date { get; set; }
+
     }
 
 }
