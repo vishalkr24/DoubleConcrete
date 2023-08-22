@@ -705,6 +705,7 @@ namespace DCP.Service.Repository
                     temp.Add("Item_Day_Rate", template["Item_Day_Rate"]);
                     temp.Add("Item_Month_Rate", template["Item_Month_Rate"]);
                     temp.Add("Item_Unit_Rate", template["Item_Unit_Rate"]);
+                    temp.Add("Is_Pump_Machine", template["Is_Pump_Machine"]);
                     temp.Add("Price", 0);
                     temp.Add("Discount", 0);
 
@@ -1759,5 +1760,23 @@ namespace DCP.Service.Repository
 
 
         #endregion
+
+
+        public async Task<AddUpdateDelete> GetPumpCategoryFromContract(int id) {
+
+            try
+            {
+                string sqlString = $@"select distinct contract_q.Id,contract_q.Item_number from Contract_Quotation_1931 contract_q
+                                    join Contract_1922 contr on contr.Id=contract_q.Contract_Id
+                                    join Ticket_Master_1926 tm on tm.Contract_No=contr.Id
+                                    where tm.Id={id} and contract_q.Is_Pump_Machine='YES'";
+
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+                return new AddUpdateDelete() { Status = true, Message = "Success", Data = data };
+            }
+            catch (Exception ex) {
+                return new AddUpdateDelete() { Status = false, Message=ex.Message };
+            }
+        }
     }
 }

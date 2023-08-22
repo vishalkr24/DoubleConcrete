@@ -566,6 +566,7 @@
                     title: 'Item_number', field: 'Item_number'
                 },
                 { title: 'Item_description', field: 'Item_description' },
+                { title: 'Pump machine?', field: 'Is_Pump_Machine' },
                 { title: 'Time_from', field: 'Time_from' },
                 { title: 'Time_to', field: 'Time_to' },
                 { title: 'Item_type', field: 'Item_type' }

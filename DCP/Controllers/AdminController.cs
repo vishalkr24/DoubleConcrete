@@ -336,5 +336,10 @@ namespace DCP.Controllers
             }
         }
 
+        [HttpPost]
+        public async Task<ActionResult> GetPumpCategoryFromContract(int id)
+        {
+            return Json(await adminService.GetPumpCategoryFromContract(id));
+        }
     }
 }
