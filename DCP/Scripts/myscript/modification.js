@@ -384,6 +384,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         });
 
         $('input[name="Password_Option"]').change(function () {
+            
             var pass_opt = $('input[name="Password_Option"]:checked').val();
             if (pass_opt.toLowerCase() == 'yes') {
                 $('#Text_password').removeAttr("disabled");
@@ -565,6 +566,18 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                 });
                 $('#Part_time_pipe_fixer_name').selectpicker({});
             });
+
+
+            var ticketId = getParameterByName('value');
+            ReferenceDropDown.PumpCategoryFromContract(ticketId).then(function (response) {
+                var result = response.Data;
+                $('#Pump_category_contract').empty();
+                $('#Pump_category_contract').append(`<option value=''></option>`);
+                result.forEach(x => {
+                    $('#Pump_category_contract').append(`<option value="${x.Id}">${x.Item_number}</option>`);
+                });
+            });
+
         }
 
 
@@ -632,9 +645,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         $('.border-Quotation_Temp_Id').hide();
         $('#Quotation_Temp_Id').val(getParameterByName('refValue'));
     }
-
-
-   
 
 
     if (formid == 208493) {
@@ -942,6 +952,9 @@ function EditDataModify(formid, tempEditData, isEdit) {
         var Pump_number = tempEditData['Pump_number'];
         var Operator_Name = tempEditData['Operator_Name'];
         var Part_time_pipe_fixer_name = tempEditData['Part_time_pipe_fixer_name'];
+        var Ticket_Id = tempEditData['Ticket_Id_Id'];
+        var Pump_category_contract = tempEditData['Pump_category_contract'];
+
         $('#Pump_category').attr('data-reference', Pump_number);
         $('#Pump_category').attr('data-reference-2', Operator_Name);
 
@@ -982,6 +995,19 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
 
         });
+
+        ReferenceDropDown.PumpCategoryFromContract(Ticket_Id).then(function (response) {
+            var result = response.Data;
+
+            $('#Pump_category_contract').empty();
+
+            result.forEach(x => {
+                $('#Pump_category_contract').append(`<option value="${x.Id}">${x.Item_number}</option>`);
+            });
+            $('#Pump_category_contract').val(Pump_category_contract);
+
+        });
+
     }
 
     if (formid == 208494) {
@@ -1108,6 +1134,20 @@ var ReferenceDropDown = {
                 contentType: "application/json",
                 datatype: "json",
                 data: JSON.stringify(data),
+                success: function (data) {
+                    resolve(data);
+                }
+            });
+        });
+
+    },
+    PumpCategoryFromContract: function (id) {
+        return new Promise(function (resolve, reject) {
+            $.ajax({
+                type: "POST",
+                url: BASE_URL + "Admin/GetPumpCategoryFromContract/"+id,
+                contentType: "application/json",
+                datatype: "json",
                 success: function (data) {
                     resolve(data);
                 }
