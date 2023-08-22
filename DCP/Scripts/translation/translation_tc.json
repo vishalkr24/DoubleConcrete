@@ -140,7 +140,7 @@
   "Folder_Tag": "文件夾標籤",
   "Enter_Folder_Title": "輸入文件夾標題",
   "Enter_Folder_Tag": "輸入文件夾標籤",
-  "Status": "地位",
+  "Status": "狀態",
   "Folder_Grid_Color": "文件夾網格顏色",
   "Public_Template": "公共模板",
   "Yes": "是的",
@@ -150,7 +150,7 @@
   "Add_New_Form": "添加新表格",
   "Add_New_Queue": "添加新表格",
   "Proceed": "繼續",
-  "Save": "救",
+  "Save": "儲存",
   "Enter_Topic": "輸入主題",
   "Enter_Topic_Title": "輸入主題標題",
   "Enter_topic_name": "輸入主題名稱",
@@ -386,7 +386,7 @@
   "This_is_just_the_basic_preview_and_it_may_look_different_when_used_in_frontend_as_per_your_theme_styles": "這只是基本預覽，根據您的主題樣式在前端使用時可能看起來有所不同",
   "Connect_my_form_with_excel_macro_formula": "將我的表格與 excel 宏公式連接起來",
 
-  
+
   "Home": "首頁",
   "Admin_Users": "管理員用戶",
   "Article_Master": "文章列表",

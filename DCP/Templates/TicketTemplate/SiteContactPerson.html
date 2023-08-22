@@ -9,44 +9,47 @@
                 <div style="margin-bottom: 24px; height:30px;" class="text-right">
                     <button class="btn btn-primary" style="float:right;" ng-click="AddNewSiteContactPerson()">+ {{translation.Site_Contact_Person}}</button>
                 </div>
-
-                <table class="table w-100 table-bordered">
-                    <thead style="background: #E6F7FF; ">
-                        <tr>
-                            <th>{{translation.Action}}</th>
-                            <th>{{translation.Site_Contact_Person}}</th>
-                            <th>{{translation.Title}}</th>
-                            <th>{{translation.Site_Contact_Phone}}</th>
-                            <th>{{translation.Site_Contact_Email}}</th>
-                            <th>{{translation.Site_Contact_Fax}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr ng-if="SiteContactPersonList.length==0">
-                            <td colspan="6" class="text-center">NO DATA</td>
-                        </tr>
-                        <tr ng-repeat="item in SiteContactPersonList">
-                            <td>
-                                <button type="button" class="btn btn-primary" ng-click="AddSiteContactPerson(item)">{{translation.Add}}</button>
-                            </td>
-                            <td>
-                                {{item.Site_Cont_PName}}
-                            </td>
-                            <td>
-                                {{item.Site_Cont_PTitle}}
-                            </td>
-                            <td>
-                                {{item.Site_Cont_PPhone}}
-                            </td>
-                            <td>
-                                {{item.Site_Cont_PEmail}}
-                            </td>
-                            <td>
-                                {{item.Site_Cont_PFax}}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                
+                <div style="overflow-x:scroll">
+                    <table class="table w-100 table-bordered">
+                        <thead style="background: #E6F7FF; ">
+                            <tr>
+                                <th>{{translation.Action}}</th>
+                                <th>{{translation.Site_Contact_Person}}</th>
+                                <th>{{translation.Title}}</th>
+                                <th>{{translation.Site_Contact_Phone}}</th>
+                                <th>{{translation.Site_Contact_Email}}</th>
+                                <th>{{translation.Site_Contact_Fax}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-if="SiteContactPersonList.length==0">
+                                <td colspan="6" class="text-center">NO DATA</td>
+                            </tr>
+                            <tr ng-repeat="item in SiteContactPersonList">
+                                <td>
+                                    <button type="button" class="btn btn-primary" ng-click="AddSiteContactPerson(item)">{{translation.Add}}</button>
+                                </td>
+                                <td>
+                                    {{item.Site_Cont_PName}}
+                                </td>
+                                <td>
+                                    {{item.Site_Cont_PTitle}}
+                                </td>
+                                <td>
+                                    {{item.Site_Cont_PPhone}}
+                                </td>
+                                <td>
+                                    {{item.Site_Cont_PEmail}}
+                                </td>
+                                <td>
+                                    {{item.Site_Cont_PFax}}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
             </div>
             <!--<div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
