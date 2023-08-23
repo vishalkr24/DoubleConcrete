@@ -1102,7 +1102,7 @@
         $scope.manageOneToManyReferrenceFunction = function (submitData, dataParam) {
             var param = {};
             debugger;
-            alert();
+            
             param.isOneToManyType = false;
             param.isOneToManyFormType = $scope.isOneToManyFormType;
             param.action = 1;
@@ -3007,9 +3007,9 @@
                         //console.log(path + dataExists.fieldDataText);
                         //console.log('item.type');
                         var xx = 1;
-                        alert();
+                        
                         if (xx == 0) {
-                            alert();
+                        
                             item.controlHtml += "<div class='col-sm-12 attachments'><div class='" + classHide + "' > <img class='img-responsive' id='uploadPreview_" + item.name + "' src='" + (!DataService.isEmpty(dataExists) ? path + dataExists.fieldDataText : '') + "' alt='Image Icon'> <span class='img-wrapclose img-close single-file'>×</span></div></div >"
 
                         }
@@ -5415,22 +5415,28 @@
                 }
             });
 
-
-            finalArray= OnetoManyTabulatorHeader($scope.currentFormId, finalArray);
-
-            //});
-
+            finalArray = OnetoManyTabulatorHeader($scope.currentFormId, finalArray);
+            
             // $timeout(function () {
             if ($("#" + tabularId).length) {
+
+                var groupOpen = false;
+
+                if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
+                    groupOpen = true;
+                    var removeColumnName = ['Contract', 'Description 2', 'Price', 'Item Photo', 'Item Unit', 'Item Unit Rate', 'Size', 'Item Brand', 'Item Standard', 'Item Remarks'];
+                    finalArray = finalArray.filter(x => !removeColumnName.find(y => x.title && x.title.split('|').find(z => z == y)));
+                }
+
                 tempTabulatorList[tabularId] = new initTabulator(tabularId, {
                     placeholder: "No Data.",
-                    height: "300px",
+                    height: "500px",
                     layout: "fitColumns",
                     selectable: true,
                     movableRows: true,
                     responsiveLayout: false,
                     columns: finalArray,
-
+                    groupStartOpen: groupOpen,
                     cellEdited: function (cell) {
                         //This callback is called any time a cell is edited
                         var input = []; var json = {}; var columnName = cell.getColumn().getField();

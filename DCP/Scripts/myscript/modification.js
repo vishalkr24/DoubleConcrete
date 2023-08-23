@@ -10,22 +10,23 @@ function IsJsonString(str) {
 
 function removeColumns(formid, columns) {
     removeActionButtion(formid);
-    var removeColumnsFormid = [2240, 2242, 2267];
-    var removeColumnName = ['Edit'];
-    var excludeColumAllTable = ['Move Row'];
+    
+    var removeColumnsFormid = [2240, 2242, 2267, 208491, 208495, 208501];
+    var removeColumnName = ['Edit', '編輯'];
+    var excludeColumAllTable = ['Move Row', '移動行'];
     columns = columns.filter(x => !excludeColumAllTable.find(y => x.title && x.title.split('|').find(z => z == y)))
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.title && x.title.split('|').find(z => z == y)));
     }
-    return columns;
 
+    return columns;
 }
 
 function customRemoveEditColumn(formid, columns) {
     removeActionButtion(formid);
     var removeColumnsFormid = [formid];
-    var removeColumnName = ['Edit'];
-    var excludeColumAllTable = ['Move Row'];
+    var removeColumnName = ['Edit', '編輯'];
+    var excludeColumAllTable = ['Move Row', '移動行'];
     columns = columns.filter(x => !excludeColumAllTable.find(y => x.title && x.title.split('|').find(z => z == y)))
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.title && x.title.split('|').find(z => z == y)));
@@ -57,6 +58,7 @@ function addNewColumns(formid, columns) {
             break;
         case 208495: {
             columns = columns.filter(x => x.title != "Edit");
+            
             columns.unshift({
                 title: "Edit", formatter: function (cell, formatter) {
                     return `<a href='#/ticket/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
@@ -144,6 +146,14 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
     if (formid == 208495) {
+        
+        setTimeout(function () {
+            if ($('#Status').val() == "Deleted") {
+                window.location.replace("/Home/Index#/form/records/208495");
+            }
+        }, 500)
+        
+
         $('[data-bs-toggle="pill"]').click(function (e) {
             //e.preventDefault();
             //debugger;

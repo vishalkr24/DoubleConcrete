@@ -14,18 +14,12 @@
         display: none;
     }
 
-    /*table#tableTicketDetails label.badge, div#lablelist {
-        max-height:155px;
-        overflow-y:scroll;
-    }
-*/
+
         table#tableTicketDetails label.badge, div#lablelist label.badge {
             color: #000 !important;
             font-size: 16px !important;
             margin-top: 0.5rem;
         }
-
-
 
     table#tableTicketDetails td {
         font-size: 16px;
@@ -393,14 +387,14 @@
                     <div class="col-auto">
                         <div class="input-group">
                             <input type="text" class="form-control" placeholder="Search" ng-model="searchText" aria-label="Search" aria-describedby="button-addon2">
-                            <button class="btn btn-outline-primary" type="button" ng-click="applyFilter()" id="button-addon2">{{translation.Staff}}</button>
+                            <button class="btn btn-outline-primary" type="button" ng-click="applyFilter()" id="button-addon2">{{translation.Search}}</button>
                         </div>
                     </div>
                     <div class="col-auto">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" checked ng-click="ChangeMaster()" id="autoSizingCheck">
                             <label class="form-check-label" for="autoSizingCheck">
-                                {{translation.Remove_after_drag}}
+                                {{translation.Remove_after_drop}}
                             </label>
                         </div>
                     </div>
@@ -419,9 +413,21 @@
             </div>
         </div>
 
+        <style>
+            .master-scroller.active {
+                max-height: 135px;
+                overflow-y: scroll;
+            }
+
+            .master-scroller.inactive {
+                max-height: 135px;
+                overflow-y: unset;
+            }
+        </style>
+
         <div class="row mt-2">
             <div class="col-md-12">
-                <div id="lablelist">
+                <div id="lablelist" class="master-scroller active">
                     <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.Pump_Number}} {{item.location}}</label>
                     <div style="margin-top:0.6rem;">
                         <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
