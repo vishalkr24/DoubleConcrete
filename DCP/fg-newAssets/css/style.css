@@ -3715,3 +3715,33 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
     border-radius: 50%;
 }
 /*# sourceMappingURL=style.css.map */
+
+.mar-1 {
+    margin: 1rem;
+}
+@media screen and (max-width:767px){
+    .xs-half {
+        width: 50%;
+        float: left;
+    }
+    .mar-1 {
+        margin: 0rem;
+    }
+
+    .invoice-detail.ng-binding {
+        margin-bottom: 1em;
+    }
+
+    #pills-basic-info-tab {
+        line-height: 3;
+    }
+    .footer {
+        position:relative !important;
+    }
+    .page-content {
+        margin-bottom: 0px
+    }
+    .top-header .navbar {
+        background-color: #ffffff;
+    }
+}
