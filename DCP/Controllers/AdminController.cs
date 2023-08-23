@@ -309,6 +309,14 @@ namespace DCP.Controllers
             return Json(new AddUpdateDelete() { Status = true, Data = users.Data });
         }
 
+        [HttpPost]
+        public async Task<ActionResult> DeleteTicketRecords(string TicketIds)
+        {
+
+            var result = await adminService.DeleteTicketRecords(TicketIds);
+            return Json(result);
+        }
+
         [AllowAnonymous]
         [HttpPost]
         //[ValidateAntiForgeryToken]

@@ -1,6 +1,6 @@
 ﻿(function () {
     'use strict';
-    FormGeneratorApp.controller('FormRecordsController', function ($scope, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+    FormGeneratorApp.controller('FormRecordsController', function ($scope, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
         
         var tabulatorChildren = {};       
         //var isSubscription = $scope.isSubscription($scope.formDetailsDataInfo.formId, "checkIfRequested");;
@@ -1351,6 +1351,9 @@
                 notifierService.notifyMessage('error', 'Form Records', 'Please select atleast one record.');
             }
         };
+
+
+
         $scope.deleteRecords = function () {
             var isDelete = false;
             if (window["formGroupKeyList"].length > 0) {
@@ -1373,7 +1376,32 @@
                     param.formfieldDataListTemp = newformGroupKeyDeletedList.join();
                     //$scope.loadEntryDataIntoTabulatorOnetoMany(param, $scope.formDataForOneParam.formId);
                     if (confirm('Are you sure to delete selected Record?')) {
-                        GeneratedFormDataDelete(param);
+
+                        if ($scope.currentFormId == 208495) {
+
+                            adminService.postAsync('Admin/DeleteTicketRecords/', { TicketIds: param.formGroupKeyList }).then(function (response) {
+                                debugger;
+                                if (response.data.Status) {
+
+                                    swal({
+                                        icon: "icon",
+                                        title: "Records Deleted!",
+                                        text: response.data.Message
+                                    }).then(function (confirm) {
+                                        window.location.reload();
+                                    })
+                                    
+                                } else {
+                                    notifierService.notifyMessage('success', 'No Records Deleted', response.data.Message);
+                                }
+
+                            });
+
+                        } else {
+                            GeneratedFormDataDelete(param);
+                        }
+
+
                     }
                 } else if (isDelete == true && newDeletedList.length == 0) {
                     $timeout(function () {
@@ -4425,9 +4453,23 @@
                                 }, 150);
                             }
 
+                            if ($scope.currentFormId == 208495) {
+                                if (row.getData().Status === 'Deleted') {
+                                    const children = row.getElement().childNodes;
+
+                                    $(children[0]).empty();
+                                    
+                                    children.forEach((child) => {                                            
+                                        child.style.color = 'red';
+                                        child.style.cursor = 'not-allowed';
+                                    })
+                                }
+                            }
 
 
-
+                        },
+                        selectableCheck: function (row) {
+                            return row.getData().Status != "Deleted";
                         },
                         rowMoved: function (row) {
                             var rowIndex = row.getPosition();

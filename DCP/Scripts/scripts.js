@@ -526,7 +526,7 @@ function initTabulator(elementID, options) {
         groupToggleElement:"header",
         paginationSize: 50,
         ajaxLoader:false,
-        ajaxProgressiveLoadScrollMargin: 300, //triger next ajax load when scroll bar is 300px or less from the bottom of the table.
+        ajaxProgressiveLoadScrollMargin: 500, //triger next ajax load when scroll bar is 300px or less from the bottom of the table.
         ajaxRequesting:function(url, params){
             //url - the URL of the request
             //params - the parameters passed with the request

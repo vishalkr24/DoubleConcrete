@@ -127,7 +127,7 @@
 
                                         <div class="col-lg-12 mt-4" style="margin-left:8px;">
                                             <div style="width:100%; padding:8px;">
-                                                <h5>Item Balance by Claim Form</h5>
+                                                <h5>Item Balance by Site Contact Person</h5>
                                             </div>
                                             
                                             <div class="row" style="padding-left: 8px;">
@@ -2224,7 +2224,7 @@
         };
 
         $scope.ClientEndorseQr = function () {
-            alert();
+            
             $scope.OpenClientEndorseQr(208539, false, null, "Delivery client  endorse", "&Id=" + $stateParams.Id);
 
         }

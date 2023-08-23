@@ -29,31 +29,25 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> updateContractref(string contractRef, int id);
         Task<AddUpdateDelete> updateTicketNo(string ticketno, int id);
         Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id);
-
         Task<IDictionary<string, object>> getHeaderData(int TicketId);
         Task<IDictionary<string, object>> GetContractMaterials(string ContractId, bool filterByContactPerson = false);
         Task<AddUpdateDelete> AddItemsmasterTemplate(AddItemMasterTotemplateModel data);
         Task<AddUpdateDelete> updateClientref(string Customer_No, int id);
-
         Task<AddUpdateDelete> updateUserStaffId(string Staff_Id, int id);
-
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList(int pumpType);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList();
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketPipeDetailsList(int id);
         Task<AddUpdateDelete> AddOrderPipeDetails(AddPipeDetailsModel data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachinePreperOperatorList(int machineId);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarTicketDetails(CalendarTicketRequestModal data);
-
         Task<AddUpdateDelete> FilterResourcesForCalendar(List<IDictionary<string, object>> users, DateTime startDate);
-
+        Task<AddUpdateDelete> DeleteTicketRecords(string TicketIds);
         Task<AddUpdateDelete> FilterMachineForCalendar(List<IDictionary<string, object>> users, DateTime startDate);
-
         Task<AddUpdateDelete> CreateDispatchLog(CalendarDipatchModal data);
         Task<AddUpdateDelete> GetDispatchLog(DateTime startDate);
         Task<AddUpdateDelete> UpdateCalendarMasters(CalendarDipatchModal data, int Type);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerMachineView(CalendarPerMachineRequestModal data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarPerStaffView(CalendarPerMachineRequestModal data);
-
         Task<AddUpdateDelete> updateDispatch(CalendarDispatch data);
         Task<AddUpdateDelete> DispatchAll(CalendarDispatchAll data);
         Task<AddUpdateDelete> updateOperatorReport(int id);

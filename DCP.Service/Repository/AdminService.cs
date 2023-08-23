@@ -1023,8 +1023,10 @@ namespace DCP.Service.Repository
         {
             string sqlString = $@"select 
                                 machine.*,
+								LEFT(pump_type.Pump_Type, 3) as 'Pump_Type',
                                 (select top 1 '(' + ticket.Site_Address + ')' from Ticket_Order_Details_1941 ord join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id where ord.Pump_number = machine.Id order by ord.created_at desc) as 'location'
                                 from Machine_master_1925 machine
+								join Pump_type_1927 pump_type on pump_type.Id = machine.Pump_Type
                                 order by machine.Pump_Number";
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
             return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
@@ -1075,10 +1077,10 @@ namespace DCP.Service.Repository
 
             try {
                 string sqlString = $@"
-                                    select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                      select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
                                     trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
-                                    p_type.Pump_Type,machine_master.Pump_Number,
+                                    LEFT(p_type.Pump_Type, 3) as 'Pump_Type',machine_master.Pump_Number,
                                     STUFF(
                                         (
                                             SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
@@ -1213,6 +1215,30 @@ namespace DCP.Service.Repository
                 }
 
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = users };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> DeleteTicketRecords(string TicketIds)
+        {
+            try
+            {
+                string sqlString = $@"update Ticket_Master_1926 set Status = 'Deleted' where Id in ({TicketIds})";
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = result.ToString() + " Ticket" + ((result > 1)? "s": "") + " Deleted Successfully!" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "No Records Deleted!" };
+                }
+                
 
             }
             catch (Exception ex)

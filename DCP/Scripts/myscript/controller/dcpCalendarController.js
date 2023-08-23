@@ -1,8 +1,8 @@
 ﻿(function () {
-    
+
     'use strict';
     FormGeneratorApp.controller('dcpCalendarController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-        
+
 
         $scope.TicketDetailsList = [];
         $scope.labelList = [];
@@ -14,7 +14,7 @@
             'Trailer': 'green',
         }
 
-        
+
 
         var myModal;
         setTimeout(function () {
@@ -22,7 +22,7 @@
         }, 500);
 
         $scope.bindSiteCalendar = function () {
-            
+
             var datetime = $('#calendar1').fullCalendar('getView').start;
             var currentDate = "";
 
@@ -52,14 +52,14 @@
                     $scope.DispatchAllDate = startDate;
                     callback([]);
                     adminService.postAsync('Admin/GetCalendarTicketDetails', { startDate: startDate }).then(function (response) {
-                   
+
                         $rootScope.$emit("HideLoading");
                         $scope.TicketDetailsList = [];
                         var result = response.data;
                         if (result.Status) {
 
                             // get pending status dispatch log
-                            
+
                             $.ajax({
                                 url: "/Admin/GetDispatchLog",
                                 async: false,
@@ -95,7 +95,8 @@
 
                                         result.Data[i].emptyWorkerLabels = [];
 
-                                        var emptyCount = parseInt(result.Data[i].Number_of_part_time) - (result.Data[i].part_time_users_list.length + result.Data[i].WorkersPendingDispatch.length);
+                                        //var emptyCount = parseInt(result.Data[i].Number_of_part_time) - (result.Data[i].part_time_users_list.length + result.Data[i].WorkersPendingDispatch.length);
+                                        var emptyCount = parseInt(result.Data[i].Number_of_part_time) - (result.Data[i].part_time_users_list.length);
 
                                         for (var k = 0; k < emptyCount; k++) {
                                             result.Data[i].emptyWorkerLabels.push({ id: k });
@@ -104,8 +105,8 @@
                                     }
 
                                     $scope.TicketDetailsList = result.Data;
-                                    
-                                    
+
+
                                 },
                                 error: function (error) {
 
@@ -148,7 +149,7 @@
                                         debugger;
 
                                         if (createDispatchPrompt) {
-                                            
+
                                             var previous_data_id = "";
                                             if (dragType == "pump-machine") {
 
@@ -194,7 +195,7 @@
                                                         }
                                                     }
                                                 }
-                                                
+
                                             }
 
                                             if (createDispatchPrompt)
@@ -203,9 +204,9 @@
                                                 alert(dragType + " already exist!");
 
                                         }
-                                        
 
-                                        
+
+
 
                                         //myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
                                         //    keyboard: false
@@ -253,7 +254,7 @@
                     });
                 },
             });
-            
+
             $('#date-filter').datetimepicker({ format: 'yyyy-mm-dd', assumeNearbyYear: true, autoclose: true, todayBtn: true, todayHighlight: true, minView: 2, viewMode: 'days', pickerPosition: 'bottom-left' })
             //.on('changeDate', function (e) { $('#customFormNew').formValidation('revalidateField', 'Start_Date'); });;
         }
@@ -293,7 +294,7 @@
                         content: function () {
                             return $(this).prop('title');
                         },
-                         placement: "top" 
+                        placement: "top"
                     });
                 }
             };
@@ -342,8 +343,8 @@
         $scope.CreateDispatchLog = function (TicketId, Type, TypeId, PreviousId, displayText) {
             var removeAfterDrop = (document.getElementById("autoSizingCheck").checked) ? "Yes" : "No"
 
-            adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText, Remove_After_drag: removeAfterDrop, Dispatch_Date: $scope.DispatchAllDate  }).then(function (response) {
-                
+            adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText, Remove_After_drag: removeAfterDrop, Dispatch_Date: $scope.DispatchAllDate }).then(function (response) {
+
                 var result = response.data;
                 if (result.Status == true) {
                     $scope.ChangeMaster();
@@ -384,11 +385,11 @@
                     })
                 }
             }
-                        
+
         }
 
         $scope.dispatchItem = function (ticketNo, id, type) {
-            
+
             var ticket = $scope.TicketDetailsList.find(x => x.Ticket_No == ticketNo);
             $scope.dragType = type;
             $scope.droppedId = id;
@@ -406,7 +407,7 @@
                         ticket: ticket.Id
                     });
                 }
-                
+
 
                 $scope.pendingOperatorsList = [];
                 $scope.pendingOperatorsList.push({
@@ -426,7 +427,7 @@
                         ticket: ticket.Id
                     });
                 }
-                
+
 
                 $scope.pendingTrailersList = [];
                 $scope.pendingTrailersList.push({
@@ -458,7 +459,7 @@
                     } else {
                         $scope.droppedId += ticket.WorkersPendingDispatch[i].Type_Id + ",";
                     }
-                    
+
 
                     $scope.pendingWorkersList.push({
                         id: ticket.WorkersPendingDispatch[i].Type_Id,
@@ -478,12 +479,12 @@
 
         $scope.removeWorker = function (Item_Id, type, ticket, master) { // type 1 for existing worker, 2 for new worker
             // master : 1 for operator, 2 for worker, 3 for trailer
-            if (!confirm("You are about to remove this " + ((type == 1) ? "existing" : "temporary") + " " + ((master == 1) ? "Operator" : (master == 2)? "Worker": "Trailer"))) {
+            if (!confirm("You are about to remove this " + ((type == 1) ? "existing" : "temporary") + " " + ((master == 1) ? "Operator" : (master == 2) ? "Worker" : "Trailer"))) {
                 return;
             }
             if (type == 1) {
                 adminService.postAsync("Admin/RemoveFromCalendarMasters", { Type_Id: Item_Id, Ticket_Id: ticket, Dispatch_Type: master }).then(function (response) {
-                    
+
                     if (response.data.Status) {
                         if (master == 2) {
                             $("#existing_worker_badge_" + Item_Id).remove();
@@ -495,14 +496,14 @@
                             $("#existing_trailer_badge_" + Item_Id).remove();
                             notifierService.notifyMessage('success', 'Trailer Removed', "removed successfully");
                         }
-                        
+
                         $scope.bindSiteCalendar();
                         $scope.ChangeMaster();
                     }
                 })
             } else {
                 adminService.postAsync("Admin/RemoveFromDispatchLog", { Type_Id: Item_Id, Ticket_Id: ticket, Dispatch_Type: master }).then(function (response) {
-                    
+
                     if (response.data.Status) {
 
                         if (master == 2) {
@@ -539,24 +540,24 @@
 
                             notifierService.notifyMessage('success', 'Worker Removed', "removed successfully");
                         } else if (master == 1) {
-                            
+
                             $("#new_operator_badge_" + Item_Id).remove();
                             notifierService.notifyMessage('success', 'Operator Removed', "removed successfully");
                             $scope.myModal.toggle();
                         } else {
-                            
+
                             $("#new_trailer_badge_" + Item_Id).remove();
                             notifierService.notifyMessage('success', 'Trailer Removed', "removed successfully");
                             $scope.myModal.toggle();
                         }
-                        
+
                         $scope.bindSiteCalendar();
                         $scope.ChangeMaster();
                     }
 
                 })
             }
-            
+
 
         }
 
@@ -592,7 +593,7 @@
 
         function perMachineView(start, end, timezone, callback) {
             $rootScope.$emit("ShowLoading");
-            
+
             var startDate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             var endDate = moment(end._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             callback([]);
@@ -620,7 +621,7 @@
 
         function perStaffView(start, end, timezone, callback) {
             $rootScope.$emit("ShowLoading");
-            
+
             var startDate = moment(start._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             var endDate = moment(end._d, "YYYY-MM-DD").format("YYYY-MM-DD");
             callback([]);
@@ -661,7 +662,7 @@
                 } else {
                     notifierService.notifyMessage('error', 'failed', result.Message);
                 }
-                
+
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
@@ -685,14 +686,14 @@
                     var resources = $scope.AllStaff.map(x => { return { "id": x.Id, "title": x.English_Name + '(' + x.District_Name + ')', "English_Name": x.English_Name + ' (' + x.District_Name + ')' } });
 
                     let resourceColumns = [{ field: "English_Name", labelText: "Staff" }];
-                  
+
                     $scope.bindmachineCalendar(resources, resourceColumns, 'calendar3');
                 } else {
                     notifierService.notifyMessage('error', 'failed', result.Message);
                 }
 
-                
-                
+
+
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
@@ -715,9 +716,9 @@
                 }
 
                 var currentStartDate = ($scope.viewType = 1) ? $scope.resourceDateFilterValue : null;
-                
+
                 if (url != "") {
-                    adminService.postAsync(url, { startDate: currentStartDate}).then(function (response) {
+                    adminService.postAsync(url, { startDate: currentStartDate }).then(function (response) {
 
                         $rootScope.$emit("HideLoading");
                         $scope.labelList = [];
@@ -757,21 +758,43 @@
                                     $(".draggable-" + x).draggable({
                                         revert: "invalid",
                                         zIndex: 100,
+                                        scroll: false,
+                                        appendTo: 'body',
+                                        containment: 'window',
+                                        start: function () {
+                                            $(".master-scroller").removeClass("active")
+                                            $(".master-scroller").addClass("inactive")
+                                        },
+                                        stop: function () {
+                                            $(".master-scroller").removeClass("inactive")
+                                            $(".master-scroller").addClass("active")
+                                        }
                                     });
                                 } else {
                                     $(".draggable-" + x).draggable({
                                         revert: "invalid",
                                         helper: "clone",
+                                        scroll: false,
                                         zIndex: 100,
+                                        appendTo: 'body',
+                                        containment: 'window',
+                                        start: function () {
+                                            $(".master-scroller").removeClass("active")
+                                            $(".master-scroller").addClass("inactive")
+                                        },
+                                        stop: function () {
+                                            $(".master-scroller").removeClass("inactive")
+                                            $(".master-scroller").addClass("active")
+                                        }
                                     });
-                                    
+
                                 }
 
-                                
+
                             });
 
                             $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
-                            
+
                         }, 500);
 
 
@@ -819,7 +842,7 @@
                 if ($scope.MasterForm == '208494') {
                     if ($scope.searchText) {
                         $scope.filteredlabelList = $scope.labelList.filter(function (item) {
-                            return item.Pump_Number.toLowerCase().includes($scope.searchText.toLowerCase());
+                            return item.Pump_Type.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase()) || item.Pump_Number.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase());
                         });
                     } else {
                         $scope.filteredlabelList = $scope.labelList; // If searchText is empty, show all strings
