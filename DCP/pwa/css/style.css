@@ -17,6 +17,7 @@ div#signature_1691673831898_pad canvas {
 }
 /*aj-side-bar css */
 @media screen and (max-width:767px) {
+    
     #signature_1691673831898_pad {
         width: 100%;
     }
@@ -329,7 +330,7 @@ div#cnt select {
     width: 100%;
 }
 .det-tab table tr td {
-    padding: 5px 0px;
+    padding: 0px 0px;
 }
 .det-tab table tr td.mdb {
     color: #0075BC;
