@@ -13,6 +13,9 @@ namespace DCP.Service.IRepository
     {
         
         Task<AddUpdateDelete> GetSelasPersonNotification();
-        
+
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketDetails(GenerateDynamicFormData data);
+
+
     }
 }
