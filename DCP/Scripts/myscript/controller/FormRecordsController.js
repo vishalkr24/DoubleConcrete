@@ -3063,7 +3063,7 @@
 
                 if (!$scope.isTransactionForm) {
                     finalArray.unshift({
-                        title: getStringFromMultiligualText("Edit|編輯|编辑", langId), download: false, rowEdit: true, align: "center", formatter: arrowEdit, width: 60, headerSort: false,
+                        title: getStringFromMultiligualText("Edit|編輯|编辑", langId), download: false, rowEdit: true, field: "Edit", align: "center", formatter: arrowEdit, width: 60, headerSort: false,
 
                         cellClick: function (e, cell) {
                             $scope.entryPage($scope.currentFormId, true, cell.getRow().getData().formGroupKey, cell.getRow().getData().Id, cell.getRow().getData());
@@ -3072,7 +3072,7 @@
                 }
 
                 finalArray.unshift({
-                    title: getStringFromMultiligualText("Move Row|移動行|移动行", langId), download: false, rowHandle: true, formatter: "handle", headerSort: false, width: 70
+                    title: getStringFromMultiligualText("Move Row|移動行|移动行", langId), download: false, rowHandle: true, field: "Move Row", formatter: "handle", headerSort: false, width: 70
                 });
 
             }
@@ -3836,7 +3836,8 @@
             if (isEdit) {
 
                 let controlsDetails = {};
-                controlsDetails.title = "Edit";
+                controlsDetails.title = "Edit|編輯|编辑";
+                controlsDetails.field = "Edit";
                 controlsDetails.download = false;
                 controlsDetails.align = "center";
                 controlsDetails.formatter = arrowEdit;

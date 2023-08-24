@@ -2022,7 +2022,21 @@
                                             $scope.formFields = formData;
                                             $scope.navigateButtonFunc("default", "default");
 
-                                            NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope);
+                                            if ($scope.currentFormId == 208506) {
+                                                $.ajax({
+                                                    url: "/Account/GetCurrentRole",
+                                                    type: "GET",
+                                                    async: false,
+                                                    success: function (role) {
+                                                        NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope, role);
+                                                    },
+                                                    error: function () {
+                                                        NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope);
+                                                    }
+                                                })
+                                            } else {
+                                                NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope);
+                                            }
 
                                         }, 150);
 
