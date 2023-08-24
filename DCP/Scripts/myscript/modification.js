@@ -10,13 +10,13 @@ function IsJsonString(str) {
 
 function removeColumns(formid, columns) {
     removeActionButtion(formid);
-    
+
     var removeColumnsFormid = [2240, 2242, 2267, 208491, 208495, 208501];
-    var removeColumnName = ['Edit', '編輯'];
-    var excludeColumAllTable = ['Move Row', '移動行'];
-    columns = columns.filter(x => !excludeColumAllTable.find(y => x.title && x.title.split('|').find(z => z == y)))
+    var removeColumnName = ['Edit'];
+    var excludeColumAllTable = ['Move Row'];
+    columns = columns.filter(x => !excludeColumAllTable.find(y => x.field == y))
     if (removeColumnsFormid.find(x => x == formid)) {
-        return columns.filter(x => !removeColumnName.find(y => x.title && x.title.split('|').find(z => z == y)));
+        return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
 
     return columns;
@@ -25,42 +25,50 @@ function removeColumns(formid, columns) {
 function customRemoveEditColumn(formid, columns) {
     removeActionButtion(formid);
     var removeColumnsFormid = [formid];
-    var removeColumnName = ['Edit', '編輯'];
-    var excludeColumAllTable = ['Move Row', '移動行'];
-    columns = columns.filter(x => !excludeColumAllTable.find(y => x.title && x.title.split('|').find(z => z == y)))
+    var removeColumnName = ['Edit'];
+    var excludeColumAllTable = ['Move Row'];
+    columns = columns.filter(x => !excludeColumAllTable.find(y => x.field == y))
     if (removeColumnsFormid.find(x => x == formid)) {
-        return columns.filter(x => !removeColumnName.find(y => x.title && x.title.split('|').find(z => z == y)));
+        return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
     return columns;
 
 }
 
 function addNewColumns(formid, columns) {
+
+    var langId = "1";
+    if (localStorage.getItem("globalLang") != null) {
+        langId = localStorage.getItem("globalLang");
+    }
+
+
     formid = parseInt(formid);
     switch (formid) {
         case 208491: {
-            columns = columns.filter(x => x.title != "Edit");
+            columns = columns.filter(x => x.field != "Edit");
             columns.unshift({
-                title: "Edit", formatter: function (cell, formatter) {
+                title: getStringFromMultiligualText("Edit|編輯|编辑", langId), formatter: function (cell, formatter) {
                     return `<a href='#/contract/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
                 }, download: false, width: 100, field: "Edit", headerSort: false
             });
         }
             break;
         case 208501: {
-            columns = columns.filter(x => x.title != "Edit");
+            columns = columns.filter(x => x.field != "Edit");
+
             columns.unshift({
-                title: "Edit", formatter: function (cell, formatter) {
+                title: getStringFromMultiligualText("Edit|編輯|编辑", langId), formatter: function (cell, formatter) {
                     return `<a href='#/itemtemplates/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
                 }, download: false, width: 100, field: "Edit", headerSort: false
             });
         }
             break;
         case 208495: {
-            columns = columns.filter(x => x.title != "Edit");
-            
+            columns = columns.filter(x => x.field != "Edit");
+
             columns.unshift({
-                title: "Edit", formatter: function (cell, formatter) {
+                title: getStringFromMultiligualText("Edit|編輯|编辑", langId), formatter: function (cell, formatter) {
                     return `<a href='#/ticket/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
                 }, download: false, width: 100, field: "Edit", headerSort: false
             });
@@ -93,8 +101,12 @@ $(document).on("change", "#ContractStatusSelector", function () {
 
 })
 
-function NewformEntryfunctionality(formid, isEdit, scope = null) {
+function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
+    var langId = "1";
+    if (localStorage.getItem("globalLang") != null) {
+        langId = localStorage.getItem("globalLang");
+    }
 
     if (isEdit) {
         $('[id^="btnAddRecord_tabulator"]').addClass("ms-2");
@@ -105,6 +117,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                 $(el).removeAttr("data-toggle");
                 $(el).attr("data-bs-target", data_traget);
                 $(el).attr("data-bs-toggle", "pill");
+
+                
+                $(el).text(getStringFromMultiligualText($(el).text(), langId));
             });
         }
     }
@@ -136,7 +151,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
                     for (var i = 0; i < result.length; i++) {
                         $("#Pump_number").append(`<option value="${result[i].Id}">${result[i].Pump_Number}</option>`);
                     }
-                    
+
                 }
 
             });
@@ -146,13 +161,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
     if (formid == 208495) {
-        
+
         setTimeout(function () {
             if ($('#Status').val() == "Deleted") {
                 window.location.replace("/Home/Index#/form/records/208495");
             }
         }, 500)
-        
 
         $('[data-bs-toggle="pill"]').click(function (e) {
             //e.preventDefault();
@@ -172,7 +186,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
         $('#Ticket_No').attr("readonly", true);
         $('#Ticket_No').attr("disabled", true);
-        
+
         //setTimeout(function () {
         //    angular.element(document.getElementById('Contract_No')).scope().BindContracts($("#Customer_Company option:selected").val());
         //}, 500)
@@ -197,12 +211,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
                     //$("#Contract_No").val($stateParams.Id);
                 }
-               
+
             });
 
         });
 
-        
+
 
         $('#Contract_No').change(function () {
 
@@ -299,19 +313,19 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
         //Basic info
-        $($('ul#pills-tab1 li')[0]).find("a").html("Basic info");
+        $($('ul#pills-tab1 li')[0]).find("a").html(getStringFromMultiligualText("Basic info|基本資料", langId));
         var element = $('ul#pills-tab1 li')[2];
         let new_element = element.cloneNode(true);
         let new_element2 = element.cloneNode(true);
         $(new_element).find("a").attr("id", "pills-home-tab-1-4");
         $(new_element).find("a").attr("data-bs-target", "#pills-home-1-4");
-        $(new_element).find("a").html("Terms&Condition");
+        $(new_element).find("a").html(getStringFromMultiligualText("Terms & Condition|條款及細則", langId));
         $('ul#pills-tab1').append(new_element);
 
 
         $(new_element2).find("a").attr("id", "pills-home-tab-1-5");
         $(new_element2).find("a").attr("data-bs-target", "#pills-home-1-5");
-        $(new_element2).find("a").html("Materials");
+        $(new_element2).find("a").html(getStringFromMultiligualText("Materials|材料", langId));
         $('ul#pills-tab1').append(new_element2);
 
 
@@ -394,7 +408,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         });
 
         $('input[name="Password_Option"]').change(function () {
-            
+
             var pass_opt = $('input[name="Password_Option"]:checked').val();
             if (pass_opt.toLowerCase() == 'yes') {
                 $('#Text_password').removeAttr("disabled");
@@ -423,6 +437,18 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
         //    $("#Trailer_Id").removeClass("disabled");
         //}
 
+        $($('ul#pills-tab1 li')[0]).find("a").html(getStringFromMultiligualText("Ticket order details|基本資料", langId));
+        console.log(scope);
+        if (role != null) {
+            if (role.includes("Sales")) {
+                $(".border-Pump_number").hide();
+                $(".border-Operator_name").hide();
+                $(".border-Part_time_pipe_fixer_name").hide();
+                $(".border-Trailer_driver").hide();
+                $(".border-Trailer_Id").hide()
+            }
+        }
+        
         var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump"];
 
         //hide category changes apply fields 
@@ -528,14 +554,14 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
         });
 
-        
+
         $('#Pump_number').change(function () {
             var id = $(this).val();
             if (id && id != '' && id != '0') {
                 // get all operators
                 $.ajax({
                     type: "POST",
-                    url: BASE_URL + "Admin/GetMachinePreperOperatorList?machineId="+id,
+                    url: BASE_URL + "Admin/GetMachinePreperOperatorList?machineId=" + id,
                     contentType: "application/json",
                     datatype: "json",
                     success: function (response) {
@@ -562,7 +588,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
             }
 
         })
-        
+
 
 
         // bind part time users
@@ -623,7 +649,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null) {
 
 
 
-       
+
 
 
 
@@ -789,12 +815,12 @@ function makeReadOnly() {
             $(this).prop('disabled', true);
         } else {
             if ($(this).attr("name") == "langId") {
-                
+
             } else {
                 $(this).prop('readonly', true);
                 $(this).prop('disabled', true);
             }
-            
+
         }
     });
 
@@ -851,7 +877,7 @@ function getParameterByName(name, url = window.location.href) {
 }
 
 
-function formGenerateDataAfterCall(formid,data) {
+function formGenerateDataAfterCall(formid, data) {
 
     if (formid == 208525) {
         data.MasterFormId = 208493;
@@ -886,7 +912,7 @@ function GetGeneratedFormDataUrl(formid, isEdit) {
     if (formid == 208517) {
         return "SaveClaimFormEntry";
     }
-    
+
 
 
 
@@ -932,7 +958,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
 
 function groupbyTabulator(formid, tabulatorId) {
     if (formid == "208491") {
-        if (tabulatorId =="formGeneratorTabulatorTabulator_Contract_Quotation") {
+        if (tabulatorId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
             window["tabulators"][tabulatorId].setGroupBy("Work_Item_Group");
         }
     }
@@ -1092,7 +1118,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
                 $("#Contract_No").prop("disabled", true);
                 $("#Customer_Company").prop("disabled", true);
-                
+
             }
 
         });
@@ -1161,7 +1187,7 @@ var ReferenceDropDown = {
         return new Promise(function (resolve, reject) {
             $.ajax({
                 type: "POST",
-                url: BASE_URL + "Admin/GetPumpCategoryFromContract/"+id,
+                url: BASE_URL + "Admin/GetPumpCategoryFromContract/" + id,
                 contentType: "application/json",
                 datatype: "json",
                 success: function (data) {
@@ -1175,7 +1201,7 @@ var ReferenceDropDown = {
 };
 
 
-function OnetoManyTabulatorHeader(formid,columns) {
+function OnetoManyTabulatorHeader(formid, columns) {
 
 
     if (formid == 208506) {

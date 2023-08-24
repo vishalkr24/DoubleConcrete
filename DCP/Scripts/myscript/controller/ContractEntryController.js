@@ -689,6 +689,7 @@
     FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.CurrentIFrame = "";
+
         //$rootScope.$emit("ShowLoading");
         if (!DataService.isEmpty($stateParams.Id)) {
             $scope.isEdit = true;
@@ -702,7 +703,15 @@
             adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
 
                 if (response.data.result.Status) {
+                    console.log(response.data.result.Data)
                     $rootScope.permissions = response.data.result.Data;
+                    if ($rootScope.permissions != null) {
+                        if ($rootScope.permissions.length > 0) {
+                            if (parseInt($rootScope.permissions[0].Role_Id) == 2) {
+                                $(".hide-for-sales").hide();
+                            }
+                        }
+                    }
                 }
 
             });
@@ -2134,7 +2143,7 @@
             }
 
             if (signaturePad.isEmpty()) {
-                
+
                 swal("warning!", "Please provide signature!", "warning")
                 return false;
             }
@@ -2224,7 +2233,7 @@
         };
 
         $scope.ClientEndorseQr = function () {
-            
+
             $scope.OpenClientEndorseQr(208539, false, null, "Delivery client  endorse", "&Id=" + $stateParams.Id);
 
         }

@@ -35,6 +35,10 @@ namespace DCP
             {
                 Response.StatusCode = httpException.GetHttpCode();
                 HttpContext.Current.ClearError();
+                if (Response.StatusCode == 401)
+                {
+                    Response.Redirect("~/Account/login", false);
+                }
                 if (Response.StatusCode == 404)
                 {
                     Response.Redirect("~/error/notfound", false);

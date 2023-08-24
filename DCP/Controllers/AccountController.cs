@@ -44,6 +44,18 @@ namespace DCP.Controllers
         }
 
         [AllowAnonymous]
+        [HttpGet]
+        public async Task<ActionResult> GetCurrentRole()
+        {
+            if (User.Identity.IsAuthenticated)
+            {
+                UserIdentity user = new UserIdentity();
+                return Json(user.GetRole(), JsonRequestBehavior.AllowGet);
+            }
+            return Json("No Role", JsonRequestBehavior.AllowGet);
+        }
+
+        [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Login(Authenticate model)
