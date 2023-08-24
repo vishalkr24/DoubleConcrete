@@ -53,5 +53,9 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> updateOperatorReport(int id);
         Task<AddUpdateDelete> updateTicketForm(int UserId,int id);
         Task<AddUpdateDelete> GetPumpCategoryFromContract(int id);
+
+        Task<IDictionary<string, object>> GetContractBySitePersonId(int id);
+
+        Task<IDictionary<string, object>> GetClientByContactPersonId(int id);
     }
 }
