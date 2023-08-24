@@ -95,6 +95,8 @@ function initMap() {
 
             document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
             document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
+            $('#Latitude').trigger('input');
+            $('#Longitude').trigger('input');
 
             console.log(newcord, 'newcord');
             document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
