@@ -19,7 +19,8 @@ namespace DCP.Utility.Common
         CreateBy= 30314,
         ContactPersonMasterForm = 208525,
         ClientMasterForm = 208493,
-        DispatchLogMaster = 208541
+        DispatchLogMasterForm = 208541,
+        SiteContactPersonForm= 208535
     }
 
     public enum FormAction

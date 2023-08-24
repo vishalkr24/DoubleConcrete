@@ -54,12 +54,30 @@ namespace DCP.Controllers
             if (data.formId == (int)FormSetting.ContactPersonMasterForm)
             {
                 data.MasterformId = (int)FormSetting.ClientMasterForm;
-                if (data.OneToManyFormReferrenceList != null)
-                {
-                    data.OneToManyFormReferrenceList.ForEach(x => x.MasterformId = (int)FormSetting.ClientMasterForm);
+                var clientMaster = await adminService.GetClientByContactPersonId(data.Id);
+                if (clientMaster != null) {
+                    string formGroupKey = clientMaster["formGroupKey"]?.ToString();
+                    data.formGroupKey = formGroupKey;
+                    if (data.OneToManyFormReferrenceList != null)
+                    {
+                        data.OneToManyFormReferrenceList.ForEach(x => { x.MasterformId = (int)FormSetting.ClientMasterForm;x.formGroupKey = formGroupKey; });
+                    }
                 }
             }
-
+            if (data.formId == (int)FormSetting.SiteContactPersonForm)
+            {
+                data.MasterformId = (int)FormSetting.ContractForm;
+                var contract = await adminService.GetContractBySitePersonId(data.Id);
+                if (contract != null)
+                {
+                    string formGroupKey = contract["formGroupKey"]?.ToString();
+                    data.formGroupKey = formGroupKey;
+                    if (data.OneToManyFormReferrenceList != null)
+                    {
+                        data.OneToManyFormReferrenceList.ForEach(x => { x.MasterformId = (int)FormSetting.ContractForm; x.formGroupKey = formGroupKey; });
+                    }
+                }
+            }
             return Json((await formAPIRepository.ManageOneToManyReferrence(data)).Data);
         }
 
@@ -168,11 +186,6 @@ namespace DCP.Controllers
             return Json(null);
         }
 
-
-
-
-
-
         [HttpPost]
         public async Task<ActionResult> ContractFormEntry(Form_DataTable data)
         {
@@ -280,7 +293,6 @@ namespace DCP.Controllers
         }
 
 
-
         [HttpPost]
         public async Task<ActionResult> SaveOperatorReport(Form_DataTable data)
         {
@@ -326,8 +338,6 @@ namespace DCP.Controllers
             }
             return Json(null);
         }
-
-
 
 
         [HttpPost]
@@ -410,8 +420,6 @@ namespace DCP.Controllers
         }
 
 
-
-
         [HttpPost]
         public async Task<ActionResult> manageTabulatorConfig(TabulatorConfigurationsDTO data)
         {
@@ -435,6 +443,18 @@ namespace DCP.Controllers
             {
                 return false;
             }
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult> GeneratedClientContactPerson(Form_DataTable data)
+        {
+            var result= (await formAPIRepository.GeneratedFormData(data)).Data;
+
+            if (result.res == 1) { 
+            
+            }
+            return Json(result);
         }
     }
     public class NameValuePairClass

@@ -1319,7 +1319,7 @@ namespace DCP.Service.Repository
                    
                     Form_DataTable dataTable = new Form_DataTable();
                     dataTable.action = (int)FormAction.Save;
-                    dataTable.formId = (int)FormSetting.DispatchLogMaster;
+                    dataTable.formId = (int)FormSetting.DispatchLogMasterForm;
                     dataTable.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(data.ToDictionary());
                     dataTable.formGroupKey = Guid.NewGuid().ToString();
 
@@ -1935,6 +1935,37 @@ namespace DCP.Service.Repository
             catch (Exception ex) {
                 return new AddUpdateDelete() { Status = false, Message=ex.Message };
             }
+        }
+
+
+
+        public async Task<IDictionary<string, object>> GetContractBySitePersonId(int id) {
+
+            var sqlString = $@"declare @contract nvarchar(10)='';
+                              select  @contract=Contract_Id from Site_Contact_Person_1971 where Id={id}
+                              select *from Contract_1922 where Id=@contract";
+
+            var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+            if (data.Count() > 0) {
+                return data.FirstOrDefault();
+            }
+            return null;
+        }
+
+
+        public async Task<IDictionary<string, object>> GetClientByContactPersonId(int id)
+        {
+
+            var sqlString = $@"declare @clientId nvarchar(10)='';
+                               select  @clientId=Client_Id from Contact_Person_Master_1960 where Id={id}
+                               select *from Client_Master_1924 where Id=@clientId";
+
+            var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+            if (data.Count() > 0)
+            {
+                return data.FirstOrDefault();
+            }
+            return null;
         }
     }
 }
