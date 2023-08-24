@@ -528,19 +528,19 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
             }
 
-            if (text.trim() == "Floor pump") {
+            text = (text.length > 2) ? text.substring(0, 3) : text;
+
+            if (text.trim() == "座地泵") { // For floor pump
                 $('.border-Pump_Type_Details').show();
                 $('.border-Line_Pump').show();
                 $('.border-header_FloorPump').show();
                 $('.border-header_SkyPump').hide();
 
-
                 $('.border-Movement').show();
                 $('.border-From_floor').hide();
                 $('.border-To_floor').hide();
-
             }
-            else if (text.trim() == "Sky pump") {
+            else if (text.trim() == "天秤泵") { // For sky pump
                 $('.border-Pump_Type_Details').show();
                 $('.border-Line_Pump').show();
                 $('.border-header_SkyPump').show();

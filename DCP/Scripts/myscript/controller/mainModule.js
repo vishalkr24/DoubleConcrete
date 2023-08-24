@@ -420,6 +420,10 @@ FormGeneratorApp.controller('DashboardController', function ($scope, $http, $tim
         $state.go("OperatorDasboard");
     }
 
+    if ($("#txtCurrentRole").val()?.includes("Sales person")) {
+        $state.go("SalesPersonDasboard");
+    }
+    
     if ($("#txtCurrentRole").val()?.includes("Part-time")) {
         $state.go("PartTimeDasboard");
     }
@@ -482,6 +486,141 @@ FormGeneratorApp.controller('TrailerDriverDashboardController', function ($scope
 
 FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
     $rootScope.$emit("ShowLoading");
+
+    $scope.showTicketTabs = function () {
+        $("#ticket-tabulator-area").hide();
+        $("#ticket-tab-area").show();
+        $("#tab-active").hide();
+        $("#tab-inactive").show();
+        $("#navigator").attr("onclick", "angular.element(this).scope().closeTicketTabs()");
+    }
+
+    $scope.closeTicketTabs = function () {
+        $("#ticket-tabulator-area").show();
+        $("#ticket-tab-area").hide();
+        $("#tab-active").show();
+        $("#tab-inactive").hide();
+        $("#navigator").attr("onclick", "angular.element(this).scope().showTicketTabs()");
+    }
+
+    $scope.SalesPersonMasterList = function () {
+        var columns = [
+            {
+                title: 'Date', field: 'created_at', formatter: function (cell, formatter) {
+                    return moment(cell.getData().created_at).format("YYYY-MM-DD HH:mm")
+                }
+            },
+            { title: 'Site name', field: 'Site_Name' },
+            { title: 'Pump category', field: 'Pump_Type' },
+            { title: 'Pump number', field: 'Pump_Number' },
+            {
+                title: 'Status', field: 'Status', formatter: function (cell, formatter) {
+
+                    return `<label style="background: ${(cell.getData().Status == "Draft") ? "lightgrey" : (cell.getData().Status == "Deleted") ? "#ff7373" : (cell.getData().Status == "Completed") ? "lightgreen" : "pink"}; padding:2px 8px; border-radius: 2px;">${cell.getData().Status}</label>`
+
+                }
+            }
+            
+        ];
+
+        $timeout(function () {
+            var options = {
+                placeholder: "No Data.",
+                tooltips: function (cell) {
+                    return cell.getValue();
+                },
+                height: "530px",
+                layout: "fitDataFill",
+                responsiveLayout: false,
+                initialSort: [
+                    { column: "created_at", dir: "desc" }
+                ],
+                persistenceID: "persisrecords",
+                persistenceMode: true,
+                persistentLayout: true,
+                persistence: {
+                    sort: false, //persist column sorting
+                    filter: false, //persist filter sorting
+                    columns: false, //persist columns
+                },
+                persistenceWriterFunc: function (id, type, data) {
+                    localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                },
+                persistenceReaderFunc: function (id, type) {
+                    //id - tables persistence id
+                    //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                    var data = localStorage.getItem(id + "-" + type);
+                    var dataParse = JSON.parse(data);
+                    if (!DataService.isEmpty(data) && type == "columns") {
+                        _.each(headers, function (item) {
+                            var exists = _.findWhere(dataParse, {
+                                field: item.field
+                            });
+                            if (!DataService.isEmpty(exists)) {
+                                exists.visible = item.visible;
+                            }
+                        })
+                    }
+                    else if (type == "page") {
+                        if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                            dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                    }
+                    return data ? dataParse : false;
+                },
+                columns: columns,
+                footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                dataLoaded: function (data) {
+                    //data - all data loaded into the table                        
+                    var count = 0;
+                    if (data.length > 0)
+                        count = data[0].total_records;
+                    $('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                },
+                /// pagination: "local",              
+                ajaxFiltering: true,
+                ajaxSorting: true,
+                ajaxLoader: true,
+                ajaxURL: BASE_URL + "SalesPersion/GetTicketDetails/",
+                ajaxConfig: "POST", //ajax HTTP request type
+                ajaxContentType: "json",
+                ajaxParams: {}, //ajax parameters
+                ajaxProgressiveLoad: "scroll",
+                ajaxProgressiveLoadScrollMargin: 75,
+                ajaxRequesting: function (url, params) {
+
+                    var called = true;
+                    if (params.sorters.length == 0) {
+                        params.sorters.push({ field: "created_at", dir: "desc" });
+                    }
+                    if (called)
+                        $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                    return called; //abort ajax request
+                },
+                ajaxResponse: function (url, params, response) {
+                    //url - the URL of the request
+                    //params - the parameters passed with the request
+                    //response - the JSON object returned in the body of the response.
+                    $('#form-records').unblock();
+                    $.unblockUI();
+                    if (!DataService.isEmpty(response.data)) {
+                        return response;
+                    }
+                    else {
+                        return response;
+                    }
+
+                },
+                paginationSize: $scope.paginationSizeFormRecords,
+
+            };
+            tabulator = initTabulator('form-records', options);
+            $('.form-builder-loader').hide();
+        }, 150);
+
+    };
+
+    $scope.SalesPersonMasterList();
+
     adminService.postAsync('SalesPersion/GetSalesPersionDashboardInfo/', {}).then(function (res) {
         $scope.dashboardInfo = res.data;
         $scope.dashboardNotificationCount = res.data.count;
