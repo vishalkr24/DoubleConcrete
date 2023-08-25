@@ -52,11 +52,26 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<JsonResult> GetOperatorDashboardInfo()
+        public async Task<JsonResult> GetDashboardInfo()
         {
-            var result = await ParttimeUserService.GetOperatorNotification();
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+
+            var result = await ParttimeUserService.GetPattimeNotification(identity);
             return Json(result.Data);
         }
+
+        [HttpPost]
+        public async Task<JsonResult> GetUserDetails()
+        {
+
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await ParttimeUserService.GetUserDetails(identity);
+            return Json(result.Data);
+        }
+
+
 
         [HttpPost]
         public async Task<ActionResult> GetTicketDetails(int id)

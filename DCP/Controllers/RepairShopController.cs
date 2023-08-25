@@ -44,11 +44,24 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<JsonResult> GetOperatorDashboardInfo()
+        public async Task<JsonResult> GetDashboardInfo()
         {
-            var result = await RepairShoprService.GetOperatorNotification();
+            var result = await RepairShoprService.GetNotification();
             return Json(result.Data);
         }
+
+        [HttpPost]
+        public async Task<JsonResult> GetUserDetails()
+        {
+
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await RepairShoprService.GetUserDetails(identity);
+            return Json(result.Data);
+        }
+
+        
+
 
         [HttpPost]
         public async Task<ActionResult> GetTicketDetails(int id)
@@ -57,43 +70,6 @@ namespace DCP.Controllers
             var result = await RepairShoprService.GetTicketDetails(id);
             return Json(result);
         }
-
-        [HttpPost]
-        public async Task<ActionResult> ClaimTicket(int id)
-        {
-
-            var result = await RepairShoprService.ClaimTicket(id);
-            return Json(result);
-        }
-
-
-
-        [HttpPost]
-        public async Task<ActionResult> OperationStart(int id)
-        {
-
-            var result = await RepairShoprService.OperationStrat(id);
-            return Json(result);
-        }
-
-        [HttpPost]
-        public async Task<ActionResult> OperationFnish(int id)
-        {
-            var result = await RepairShoprService.OperationFnish(id);
-            return Json(result);
-        }
-
-        
-
-
-        [HttpPost]
-        public async Task<ActionResult> GetEndorseFormDetails(int id)
-        {
-
-            var result = await RepairShoprService.GetEndorseFormDetails(id);
-            return Json(result);
-        }
-
 
     }
 }

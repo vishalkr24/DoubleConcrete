@@ -27,12 +27,7 @@ namespace DCP.Service.Repository
             this.formAPIRepository = formAPIRepository;
         }
 
-        
-
-       
-
-
-        public async Task<AddUpdateDelete> GetOperatorNotification()
+        public async Task<AddUpdateDelete> GetNotification()
         {
             try
             {
@@ -55,6 +50,31 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
+
+        public async Task<AddUpdateDelete> GetUserDetails(int userId)
+        {
+            try
+            {
+                string sqlQuery = $@"select Id,User_Name,Email_Id,Mobile_No,English_Name,Chinese_Name from UsersMaster_1938 where Id={userId}";
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
 
 
 
@@ -87,115 +107,6 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
-
-
-
-        public async Task<AddUpdateDelete> ClaimTicket(int Id)
-        {
-            try
-            {
-                string sqlQuery = $@"insert  into Operator_Work_History_1959 
-                           (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,ApprovalStatus,Work_Date,Contract_Num,Site_Name,Status,created_at,updated_at,created_by,updated_by)
-                           Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
-
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                
-                
-               return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-                
-            }
-            catch (Exception ex)
-            {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
-            }
-        }
-
-
-
-        public async Task<AddUpdateDelete> OperationStrat(int Id)
-        {
-            try
-            {
-                string time = DateTime.Now.ToString("HH:mm");
-                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_Start_Time='{time}' where Id={Id}";
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-
-            }
-            catch (Exception ex)
-            {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
-            }
-        }
-
-
-        public async Task<AddUpdateDelete> OperationFnish(int Id)
-        {
-            try
-            {
-                string time = DateTime.Now.ToString("HH:mm");
-                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}' where Id={Id}";
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-
-            }
-            catch (Exception ex)
-            {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
-            }
-        }
-
-
-        public async Task<AddUpdateDelete> ClaimTicketParttime(int Id)
-        {
-            try
-            {
-                string sqlQuery = $@"insert  into Part_time_user_work_history_1970 
-                           (formGroupKey,formID,userID,Current_Status,cycle,MasterFormID,MasterFormRow,formRecordOrder,formRecordStatus,ApprovalStatus,Date,Contract_Num,Site_Name,Status,created_at,updated_at,created_by,updated_by)
-                           Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
-
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-
-
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-
-            }
-            catch (Exception ex)
-            {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
-            }
-        }
-
-
-
-        public async Task<IDictionary<string, object>> GetEndorseFormDetails(int id)
-        {
-            string sqlString = $@"select *from Client_Endorse_1965 where Id=1";
-
-            var ClientEndorse = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
-
-
-            return new { ClientEndorse }.ToDictionary();
-        }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

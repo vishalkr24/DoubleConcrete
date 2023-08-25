@@ -2116,7 +2116,7 @@
                 views: {
                     'content': {
                         templateUrl: 'Templates/PartTimeuser/dashboard.html?token=' + uuid,
-                        controller: 'OperatorDashboardController'
+                        controller: 'ParttimeDashboardController'
                     }
                 },
                 ncyBreadcrumb: {
@@ -2396,7 +2396,7 @@
                 views: {
                     'content': {
                         templateUrl: 'Templates/RepairShop/dashboard.html?token=' + uuid,
-                        controller: 'OperatorDashboardController'
+                        controller: 'RepairDashboardController'
                     }
                 },
                 ncyBreadcrumb: {

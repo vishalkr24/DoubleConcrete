@@ -34,14 +34,57 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,
-                                        Ticket.Site_Contact_person,cont.Site_Name from Ticket_Order_Details_1941 od
+                                        Ticket.Site_Contact_person,cont.Site_Name,od.Pipe_return_date,od.Pipe_delivery_date,(select Transection_type,convert(varchar, Transection_date, 31) as Transection_date,Status from Pipe_transection_log_1975 where  Transection_type='Delivery' and Ticket_Id=od.Ticket_Id  FOR JSON AUTO ) as  DeliveryStatus 
+										from Ticket_Order_Details_1941 od
                                           inner join Ticket_Master_1926 Ticket on  od.Ticket_Id=Ticket.Id
-                                           inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
+                                          inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result };
+
+                    for (int i = 0; i < result.Count(); i++)
+                    {
+                        if (result[i]["DeliveryStatus"].ToString() != "")
+                        {
+
+                            var DeliveryStatus = System.Text.Json.JsonSerializer.Deserialize<List<DeliveryStatus>>(result[i]["DeliveryStatus"].ToString());
+                            result[i]["DeliveryStatus"] = DeliveryStatus;
+                        }
+                    }
+
+
+
+
+
+
+                            return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetUserDetails(int userId)
+        {
+            try
+            {
+
+                string sqlQuery = $@"select Id,User_Name,Email_Id,Mobile_No,English_Name,Chinese_Name from UsersMaster_1938 where Id={userId}";
+
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
                 }
                 else
                 {

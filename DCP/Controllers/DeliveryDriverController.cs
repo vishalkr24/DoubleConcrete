@@ -55,6 +55,18 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<JsonResult> GetUserDetails()
+        {
+
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await DeliveryDriverService.GetUserDetails(identity);
+            return Json(result.Data);
+        }
+
+
+
+        [HttpPost]
         public async Task<ActionResult> GetTicketDetails(int id)
         {
 

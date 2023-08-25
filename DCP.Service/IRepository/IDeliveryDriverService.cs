@@ -36,6 +36,8 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetPipeDeliveryClientEndorseLog(int Id);
         Task<AddUpdateDelete> GetPipeReturnClientEndorseLog(int Id);
 
+        Task<AddUpdateDelete> GetUserDetails(int userId);
+
 
 
     }

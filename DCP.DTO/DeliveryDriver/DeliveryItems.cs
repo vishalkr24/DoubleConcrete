@@ -16,11 +16,11 @@ namespace DCP.DTO.DeliveryDriver
     public class Itemms
     {
 
-        
+
         public int ItemId { get; set; }
         public int Quantity { get; set; }
-        
-       
+
+
     }
 
     public class ReturnItems
@@ -48,7 +48,7 @@ namespace DCP.DTO.DeliveryDriver
 
     public class DeliveryReturnEndorse
     {
-               
+
         public int LogId { get; set; }
 
         public string Client_endorse_remark { get; set; }
@@ -61,6 +61,16 @@ namespace DCP.DTO.DeliveryDriver
     }
 
 
-    
+
+
+
+
+
+    public class DeliveryStatus
+    {
+        public string Transection_type { get; set; }
+        public string Transection_date { get; set; }
+        public string Status { get; set; }  
+    }
 
 }

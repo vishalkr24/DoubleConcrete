@@ -46,11 +46,26 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<JsonResult> GetOperatorDashboardInfo()
+        public async Task<JsonResult> GetDashboardInfo()
         {
-            var result = await TrailerDriverService.GetOperatorNotification();
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await TrailerDriverService.GetNotification(identity);
             return Json(result.Data);
         }
+
+
+        [HttpPost]
+        public async Task<JsonResult> GetUserDetails()
+        {
+
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await TrailerDriverService.GetUserDetails(identity);
+            return Json(result.Data);
+        }
+
+
 
         [HttpPost]
         public async Task<ActionResult> GetTicketDetails(int id)
@@ -60,41 +75,10 @@ namespace DCP.Controllers
             return Json(result);
         }
 
-        [HttpPost]
-        public async Task<ActionResult> ClaimTicket(int id)
-        {
-
-            var result = await TrailerDriverService.ClaimTicket(id);
-            return Json(result);
-        }
-
-
-
-        [HttpPost]
-        public async Task<ActionResult> OperationStart(int id)
-        {
-
-            var result = await TrailerDriverService.OperationStrat(id);
-            return Json(result);
-        }
-
-        [HttpPost]
-        public async Task<ActionResult> OperationFnish(int id)
-        {
-            var result = await TrailerDriverService.OperationFnish(id);
-            return Json(result);
-        }
-
         
 
-
-        [HttpPost]
-        public async Task<ActionResult> GetEndorseFormDetails(int id)
-        {
-
-            var result = await TrailerDriverService.GetEndorseFormDetails(id);
-            return Json(result);
-        }
+        
+        
 
 
     }

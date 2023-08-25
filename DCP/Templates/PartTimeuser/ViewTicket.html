@@ -244,7 +244,7 @@
                             </div>
 
                             <div class="col-12 col-lg-6 text-md-end">                                
-                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiketParttimeUser()"> {{translation.Claim_Ticket}} </button>
+                                <!--<button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiketParttimeUser()"> {{translation.Claim_Ticket}} </button>-->
 
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
@@ -379,7 +379,7 @@
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">{{translation.Operator_name}}</strong>
-                                                                <br>RR
+                                                                <br>{{UserInfo.English_Name}}
                                                             </address>
                                                         </div>
                                                     </div>
@@ -388,7 +388,7 @@
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">{{translation.Operator_Phone}}</strong>
-                                                                <br>754434
+                                                                <br>{{UserInfo.Mobile_No}}
                                                             </address>
                                                         </div>
                                                     </div>
