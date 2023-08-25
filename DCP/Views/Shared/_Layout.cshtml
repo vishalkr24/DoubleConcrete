@@ -819,7 +819,19 @@
 
                     </li>
                 }
+                @if (currentRole.Contains("Sales person"))
+                {
+                    <li class="" id="SalesPersonDasboard">
+                        <a href="/#/SalesPersonDasboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
 
+                            <div class="menu-title">Dashboard</div>
+                        </a>
+
+                    </li>
+                }
 
 
 
@@ -845,7 +857,7 @@
 
                 </li>
 
-                <li id="TicketMaster">
+                <li id="WorkHistory">
                     <a href="/Home/Index#/form/records/208524">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
@@ -1246,6 +1258,34 @@
                     $("#UserMaster").hide();
                 }
 
+                // Calendar access
+                if (access.Data.find(x => x.Form_Id == "208529")) {
+                    $("#Calendar").show();
+
+                    if (window.location.href.includes("208529")) {
+                        $("#Calendar").addClass("mm-active");
+                    }
+                } else {
+                    if (window.location.href.includes("208529")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#Calendar").hide();
+                }
+
+                // operator work history access
+                if (access.Data.find(x => x.Form_Id == "208524")) {
+                    $("#WorkHistory").show();
+
+                    if (window.location.href.includes("208524")) {
+                        $("#WorkHistory").addClass("mm-active");
+                    }
+                } else {
+                    if (window.location.href.includes("208524")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#WorkHistory").hide();
+                }
+
                 // Client master access
                 if (access.Data.find(x => x.Form_Id == "208493")) {
                     $("#ClientMaster").show();
@@ -1394,6 +1434,10 @@
 
             if (window.location.href.includes("/OperatorDasboard")) {
                 $("#OperatorDashboard").addClass("mm-active");
+            }
+
+            if (window.location.href.includes("/SalesPersonDasboard")) {
+                $("#SalesPersonDasboard").addClass("mm-active");
             }
 
         }

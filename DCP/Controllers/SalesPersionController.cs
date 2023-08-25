@@ -59,5 +59,12 @@ namespace DCP.Controllers
             var result = await SalespersonServic.GetSelasPersonNotification();
             return Json(result.Data);
         }
+
+        [HttpPost]
+        public async Task<ActionResult> GetAllContractsList()
+        {
+            var result = await SalespersonServic.GetAllContractsList();
+            return Json(result.Data);
+        }
     }
 }
