@@ -11,16 +11,10 @@ namespace DCP.Service.IRepository
 {
     public interface ITrailerDriverService
     {
-        
-        Task<AddUpdateDelete> GetOperatorNotification();
+
+        Task<AddUpdateDelete> GetNotification(int UserId);
         Task<AddUpdateDelete> GetTicketDetails(int Id);
-        Task<AddUpdateDelete> ClaimTicket(int Id);
-
-        Task<AddUpdateDelete> ClaimTicketParttime(int Id);
-
-        Task<IDictionary<string, object>> GetEndorseFormDetails(int id);
-
-         Task<AddUpdateDelete> OperationStrat(int Id);
-        Task<AddUpdateDelete> OperationFnish(int Id);
+        Task<AddUpdateDelete> GetUserDetails(int userId);
+        
     }
 }

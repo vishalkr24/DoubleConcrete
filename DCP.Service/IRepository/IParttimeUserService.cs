@@ -12,23 +12,14 @@ namespace DCP.Service.IRepository
 {
     public interface IParttimeUserService
     {
-        
-        Task<AddUpdateDelete> GetOperatorNotification();
-        Task<AddUpdateDelete> GetTicketDetails(int Id);
-        Task<AddUpdateDelete> ClaimTicket(int Id);
 
+        Task<AddUpdateDelete> GetPattimeNotification(int userId);
+        Task<AddUpdateDelete> GetUserDetails(int userId);
+        Task<AddUpdateDelete> GetTicketDetails(int Id); 
         Task<AddUpdateDelete> ClaimTicketParttime(int Id);
-
-        Task<IDictionary<string, object>> GetEndorseFormDetails(int id);
-
-
         Task<AddUpdateDelete> OperationStrat(int TicketId, int userId);
-
-
         Task<AddUpdateDelete> OperationFnish(int Id, int userId);
-
         Task<AddUpdateDelete> GetParttimedetailsbyTicketId(int Id, int userId);
-
         Task<AddUpdateDelete> SavePartTimeData(ParttimeData data, int userId);
 
 

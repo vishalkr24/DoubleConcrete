@@ -459,6 +459,60 @@ FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $ht
 });
 
 
+FormGeneratorApp.controller('ParttimeDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $("#OperatorDashboard").addClass("mm-active");
+    $rootScope.$emit("ShowLoading");
+    adminService.postAsync('PartTimeUser/GetDashboardInfo/', {}).then(function (res) {
+        $scope.dashboardInfo = res.data;
+        $scope.dashboardNotificationCount = res.data.count;
+        console.log($scope.dashboardInfo);
+        console.log($scope.dashboardNotificationCount);
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+
+    adminService.postAsync('PartTimeUser/GetUserDetails/', {}).then(function (res) {
+        $scope.UserInfo = res.data[0];
+
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+});
+
+
+
+FormGeneratorApp.controller('RepairDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $("#OperatorDashboard").addClass("mm-active");
+    $rootScope.$emit("ShowLoading");
+    adminService.postAsync('RepairShop/GetDashboardInfo/', {}).then(function (res) {
+        $scope.dashboardInfo = res.data;
+        $scope.dashboardNotificationCount = res.data.count;
+        console.log($scope.dashboardInfo);
+        console.log($scope.dashboardNotificationCount);
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+
+    adminService.postAsync('RepairShop/GetUserDetails/', {}).then(function (res) {
+        $scope.UserInfo = res.data[0];
+
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+});
+
+
+
+
+
 FormGeneratorApp.controller('DeliveryDriverDasboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
     $("#OperatorDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
@@ -472,16 +526,32 @@ FormGeneratorApp.controller('DeliveryDriverDasboardController', function ($scope
         $rootScope.$emit("HideLoading");
     });
 
+    adminService.postAsync('DeliveryDriver/GetUserDetails/', {}).then(function (res) {
+        $scope.UserInfo = res.data[0];
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
 });
 
 FormGeneratorApp.controller('TrailerDriverDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
     $("#OperatorDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
-    adminService.postAsync('TrailerDriver/GetOperatorDashboardInfo/', {}).then(function (res) {
+    adminService.postAsync('TrailerDriver/GetDashboardInfo/', {}).then(function (res) {
         $scope.dashboardInfo = res.data;
         $scope.dashboardNotificationCount = res.data.count;
         console.log($scope.dashboardInfo);
         console.log($scope.dashboardNotificationCount);
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+
+    adminService.postAsync('TrailerDriver/GetUserDetails/', {}).then(function (res) {
+        $scope.UserInfo = res.data[0];
+
         $rootScope.$emit("HideLoading");
     }, function (err) {
         $rootScope.$emit("HideLoading");

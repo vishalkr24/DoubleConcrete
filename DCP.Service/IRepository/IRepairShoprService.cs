@@ -12,15 +12,13 @@ namespace DCP.Service.IRepository
     public interface IRepairShoprService
     {
         
-        Task<AddUpdateDelete> GetOperatorNotification();
+        Task<AddUpdateDelete> GetNotification();
+        Task<AddUpdateDelete> GetUserDetails(int userId);
         Task<AddUpdateDelete> GetTicketDetails(int Id);
-        Task<AddUpdateDelete> ClaimTicket(int Id);
+       
 
-        Task<AddUpdateDelete> ClaimTicketParttime(int Id);
+       
 
-        Task<IDictionary<string, object>> GetEndorseFormDetails(int id);
-
-         Task<AddUpdateDelete> OperationStrat(int Id);
-        Task<AddUpdateDelete> OperationFnish(int Id);
+         
     }
 }

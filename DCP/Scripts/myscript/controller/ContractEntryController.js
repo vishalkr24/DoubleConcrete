@@ -1773,6 +1773,16 @@
             $rootScope.$emit("HideLoading");
         });
 
+
+        adminService.postAsync('PartTimeUser/GetUserDetails/', {}).then(function (res) {
+            $scope.UserInfo = res.data[0];
+
+            $rootScope.$emit("HideLoading");
+        }, function (err) {
+            $rootScope.$emit("HideLoading");
+        });
+
+
         $scope.OperationStart = function () {
             adminService.postAsync('PartTimeUser/OperationStart/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
@@ -1826,6 +1836,8 @@
                 $rootScope.$emit("HideLoading");
             });
         };
+
+
 
 
 

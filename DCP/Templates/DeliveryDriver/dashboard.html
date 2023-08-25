@@ -6,11 +6,11 @@
         <div class="col-md-12">
             <div class="heading">
 
-                <h3 class="lblUserName">{{translation.Hi__Operator}}</h3>
+                <h3>Hi {{UserInfo.English_Name}}</h3>
 
             </div>
             <div class="ticketday">
-                <p><a href="ticket.html">{{dashboardInfo.length}} {{translation.tickets_you_need_to_claim_your_expense}} <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
+                <p><a href="#">{{dashboardInfo.length}} {{translation.tickets_you_need_to_claim_your_expense}} <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
             </div>
             <div class="maintanance" ng-repeat="m in dashboardInfo">
 
@@ -44,6 +44,39 @@
                                     <td class="mdb">{{translation.Claim_status}}</td>
                                     <td>N/A</td>
                                 </tr>
+
+                                <tr>
+                                    <td class="mdb">Delivery date</td>
+                                    <td>{{m.Pipe_delivery_date}}</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="mdb">Return date</td>
+                                    <td>{{m.Pipe_return_date}}</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="mdb" style=" font-weight: bold; font-size: 16px; ">Delivery status</td>
+
+                                </tr>
+
+                                <tr ng-repeat="d in m.DeliveryStatus">
+                                    <td class="mdb">{{d.Transection_date}}</td>
+                                    <td>
+                                        <span class="badge rounded-pill bg-success ng-binding ng-scope" ng-if="d.Status =='Signed'">Signed</span>
+                                        <span class="badge rounded-pill bg-orange ng-binding ng-scope" ng-if="d.Status =='Unsigned'">Unsigned</span>
+                                    </td>
+
+                                </tr>
+
+
+
+
+
+
+
+
+
                             </tbody>
                         </table>
                     </div>
