@@ -14,6 +14,8 @@ using System.Reflection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
+using DCP.DTO.DeliveryDriver;
+using DCP.DTO.Operator;
 
 namespace DCP.Service.Repository
 {
@@ -155,17 +157,50 @@ namespace DCP.Service.Repository
 
 
 
-        public async Task<AddUpdateDelete> GetOperatorNotification()
+        public async Task<AddUpdateDelete> GetOperatorNotification(int userId)
         {
             try
             {
+                //string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
+                //                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
+
+
+
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
-                                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
+                                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
+                                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Operator_Name={userId}";
+
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
+        public async Task<AddUpdateDelete> GetUserDetails(int userId)
+        {
+            try
+            {
+                
+                string sqlQuery = $@"select Id,User_Name,Email_Id,Mobile_No,English_Name,Chinese_Name from UsersMaster_1938 where Id={userId}";
+
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
                 }
                 else
                 {
@@ -308,6 +343,40 @@ namespace DCP.Service.Repository
 
 
 
+
+        public async Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorse data)
+        {
+            try
+            {
+                string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
+
+
+                var Pass = (await sqlFunction.ExecuteSqlQuery(Quer)).FirstOrDefault();
+
+                var password = Pass["Text_password"].ToString();
+
+                if (password == data.Password)
+                {
+                  
+                    string sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_Signature,Ticket_Id) 
+                                        values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Signature}',{data.TicketId})";
+
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Password did not mached !" };
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
 
 
 

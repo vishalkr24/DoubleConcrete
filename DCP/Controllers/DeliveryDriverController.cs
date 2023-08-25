@@ -84,7 +84,7 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult> SaveDeilivery(DeliveryItems items ,DateTime date)
+        public async Task<ActionResult> SaveDeilivery(OperatorItems items ,DateTime date)
         {
 
             var result = await DeliveryDriverService.SaveDeliveryItems(items,date);
