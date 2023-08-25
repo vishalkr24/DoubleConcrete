@@ -5429,25 +5429,13 @@
                 }
             });
 
-            finalArray = OnetoManyTabulatorHeader($scope.currentFormId, finalArray);
-            
+            finalArray = OnetoManyTabulatorHeader($scope.currentFormId, finalArray, tabularId);
+             
             // $timeout(function () {
             if ($("#" + tabularId).length) {
-
                 var groupOpen = false;
-
                 if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
-                    debugger;
                     groupOpen = true;
-                    var removeColumnName = ['Contract_Id', 'Description_2', 'Price', 'Item_Photo', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
-                    finalArray = finalArray.filter(x => !removeColumnName.find(y => x.field && x.field.split('|').find(z => z == y)));
-                    finalArray.forEach(x => {
-                        if (x.field != "Edit") {
-                            var col = x;
-                            col.editor = "input"
-                            x = col;
-                        }
-                    })
                 }
 
                 tempTabulatorList[tabularId] = new initTabulator(tabularId, {

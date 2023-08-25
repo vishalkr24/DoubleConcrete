@@ -1255,7 +1255,7 @@ var ReferenceDropDown = {
 };
 
 
-function OnetoManyTabulatorHeader(formid, columns) {
+function OnetoManyTabulatorHeader(formid, columns, tabularId) {
 
 
     if (formid == 208506) {
@@ -1267,6 +1267,36 @@ function OnetoManyTabulatorHeader(formid, columns) {
             columns[index] = col;
         }
         columns = columns.filter(x => x.field != 'editRow');
+    }
+
+    if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
+        var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Type', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard','Item_Remarks'];
+        var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate','Item_Unit_Rate'];
+
+        editinputcolumns.forEach(col => {
+
+            if (columns.find(x => x.field ==col)) {
+
+                var index = columns.findIndex(x => x.field == col);
+                var col = columns[index];
+                col.editor = "input";
+                columns[index] = col;
+            }
+
+        });
+
+        editnumbercolumns.forEach(col => {
+
+            if (columns.find(x => x.field == col)) {
+
+                var index = columns.findIndex(x => x.field == col);
+                var col = columns[index];
+                col.editor = "number";
+                columns[index] = col;
+            }
+
+        });
+
     }
     
 
