@@ -1540,18 +1540,23 @@
             var baseUrl = mainService.getBaseUrl();
 
 
-            location.href = baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params;
-            // newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
+            /*location.href = baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params;*/
+             newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
             //Index#/ClientEndorse/208530?Id=14
             newWindow.focus();
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                    $scope.BindOtherFormDetails($stateParams.Id);
+                   
                 }
 
             }, 500);
         };
+
+
+
+        
+        
 
 
 
@@ -1575,6 +1580,8 @@
 
         $scope.openClientEndorseForm = function () {
             $scope.ClientEndorse(208530, false, null, "Client endorse", "&Id=" + $stateParams.Id);
+
+
         }
 
 
@@ -1674,6 +1681,44 @@
                 $rootScope.$emit("HideLoading");
             });
         };
+
+
+        $scope.SaveOperatorClientEndorse = function () {  
+            alert();
+            if ($("#Password").val() == "") {
+                swal("warning!", "Please enter Password!", "warning")
+                return false;
+            }
+
+            if (signaturePad.isEmpty()) {
+
+                swal("warning!", "Please provide signature!", "warning")
+                return false;
+            }
+
+            var Signature = signaturePad.toDataURL('image/png');
+
+
+
+
+            var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
+            adminService.postAsync('Operator/SaveClienEndorse', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    setTimeout(function () { window.close(); }, 2000);
+
+                }
+
+                else {
+                    notifierService.notifyMessage('error', 'error', response.data.Message);
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
 
 
 

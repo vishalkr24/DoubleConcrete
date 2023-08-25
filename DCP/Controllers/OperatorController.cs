@@ -1,5 +1,7 @@
 ﻿using DCP.DTO.Common;
 using DCP.DTO.Contract;
+using DCP.DTO.DeliveryDriver;
+using DCP.DTO.Operator;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using System;
@@ -59,9 +61,26 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<JsonResult> GetOperatorDashboardInfo()
         {
-            var result = await OperatorService.GetOperatorNotification();
+
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await OperatorService.GetOperatorNotification(identity);
             return Json(result.Data);
         }
+
+        [HttpPost]
+        public async Task<JsonResult> GetUserDetails()
+        {
+
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await OperatorService.GetUserDetails(identity);
+            return Json(result.Data);
+        }
+
+        
+
+
 
         [HttpPost]
         public async Task<ActionResult> GetTicketDetails(int id)
@@ -106,6 +125,17 @@ namespace DCP.Controllers
             var result = await OperatorService.GetEndorseFormDetails(id);
             return Json(result);
         }
+
+
+
+        [HttpPost]
+        public async Task<ActionResult> SaveClienEndorse(OperatorEndorse data)
+        {
+
+            var result = await OperatorService.SaveClienEndorse(data);
+            return Json(result);
+        }
+
 
 
     }

@@ -18,7 +18,7 @@ namespace DCP.Service.IRepository
 
         Task<AddUpdateDelete> GetdeliveryItems(int Id);
         Task<AddUpdateDelete> GetReturnItems(int Id);
-        Task<AddUpdateDelete> SaveDeliveryItems(DeliveryItems items, DateTime date);
+        Task<AddUpdateDelete> SaveDeliveryItems(OperatorItems items, DateTime date);
         Task<AddUpdateDelete> SaveReturnItems(ReturnItems items, DateTime date);
 
         Task<AddUpdateDelete> GetdeliveryItemsByLogId(int LogId, int TicketId);

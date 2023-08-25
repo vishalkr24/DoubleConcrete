@@ -46,7 +46,9 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<JsonResult> GetOperatorDashboardInfo()
         {
-            var result = await OperatorService.GetOperatorNotification();
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await OperatorService.GetOperatorNotification(identity);
             return Json(result.Data);
         }
 

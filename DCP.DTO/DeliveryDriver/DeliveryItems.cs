@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DCP.DTO.DeliveryDriver
 {
-    public class DeliveryItems
+    public class OperatorItems
     {
         public int TicketId { get; set; }
         public Itemms[] Itemms { get; set; }
@@ -59,5 +59,8 @@ namespace DCP.DTO.DeliveryDriver
         public string Signature { get; set; }
         public int TicketId { get; set; }
     }
+
+
+    
 
 }

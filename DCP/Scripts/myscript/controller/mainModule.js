@@ -442,6 +442,15 @@ FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $ht
     }, function (err) {
         $rootScope.$emit("HideLoading");
     });
+
+
+    adminService.postAsync('Operator/GetUserDetails/', {}).then(function (res) {
+        $scope.UserInfo = res.data[0];       
+        
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
     
 });
 

@@ -182,6 +182,19 @@
         height: 58px;
         padding: 7px;
     }
+
+    canvas#signature-pad {
+        width: 100%;
+    }
+
+    @media screen and (min-width:769px) {
+        canvas#signature-pad {
+            width: 400px;
+        }
+    }
+    .signature-pad {
+        border: 1px solid #b0aeae;
+    }
 </style>
 
 
@@ -262,10 +275,10 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="py-2">
                         <div class="row">
-                            <div class="col-sm-6">                               
+                            <div class="col-sm-6">
                                 <address class="m-t-5 m-b-5">
                                     <strong class="text-inverse">{{translation.Start_Time}}</strong>
                                     <br>{{TicketDetails.Start_Time}}
@@ -295,35 +308,83 @@
                         </div>
                     </div>
 
-                </div>
-                <div class="card card-default">
-                    <div class="card-body">
-                        <div class="row">
-                            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
-                                <div class="tab-content" id="pills-tabContent">
-                                    <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
-                                        <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
-                                        <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
-                                            <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
-                                            <div ng-bind-html="htmlContentData | to_trustedControl"></div>
-                                        </form>
+
+                    <div class="card card-default">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="form-group borderSet col-sm-12 border-Client_endorse_remark">
+                                    <div class="col-sm-12">
+                                        <div class="col-sm-12">
+                                            <label style="display: block;text-align: left!important" class="pull-left" for="Password">Password</label>
+                                            <input name="Password" id="Password" type="password" placeholder="" style="width:100%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="1vlgih">
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="card-header py-3">
-                                <div class="row align-items-center g-3">
-                                    
-                                    <div class="col-12 col-lg-6 text-md-end">
-                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> {{translation.Print}} </button>
-                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> {{translation.QR}} </button>
-                                       
+                                <div class="form-group borderSet col-sm-12 border-Client_endorse_remark">
+                                    <div class="col-sm-12">
+                                        <label style="display: block;text-align: left!important" class="pull-left" for="Client_endorse_remark">remark</label>
+                                        <input name="Client_endorse_remark" id="Client_endorse_remark" type="Text" placeholder="" style="width :100%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="1vlgih">
+                                    </div>
+                                </div>
+                                <div class="form-group borderSet col-sm-12 border-signature_1691673831898">
+                                    <div class="form-group borderSet col-sm-12 border-signature_16916">
+                                        <div class="col-sm-12">
+                                            <label name="idsignature_16916" style="display: block;text-align: left !important; display: block;" class="pull-left" for="signature_1691673831898">Signature</label><br />
+                                            <div class="wrapper">
+                                                <canvas id="signature-pad" class="signature-pad" height=200></canvas>
+                                            </div>
+
+
+
+
+                                            <button id="clear" class="btn btn-danger text-white" style="display:block;">Clear</button>
+                                        </div>
+                                        <script>
+                                            var showGuideline = 'Yes';
+                                            var canvas = document.getElementById('signature-pad');
+                                            function resizeCanvas() {
+                                                var ratio = Math.max(window.devicePixelRatio || 1, 1);
+                                                canvas.width = canvas.offsetWidth * ratio;
+                                                canvas.height = canvas.offsetHeight * ratio;
+                                                canvas.getContext("2d").scale(ratio, ratio);
+                                            }
+
+                                            window.onresize = resizeCanvas;
+                                            resizeCanvas();
+
+                                            var signaturePad = new SignaturePad(canvas, {
+                                                backgroundColor: 'rgb(255, 255, 255)' // necessary for saving image as JPEG; can be removed is only saving as PNG or SVG
+                                            });
+
+                                            document.getElementById('clear').addEventListener('click', function () {
+                                                signaturePad.clear();
+                                            });
+                                            var Sig_Display_Only = '';
+                                            if (Sig_Display_Only) {
+                                                $('#signature_1691673831898_pad').signature('disable');
+                                            }</script>
+                                        <textarea name="signature_1691673831898" id="signature_1691673831898" readonly="" class="hidden"></textarea>
+
+
+
+                                    </div>
+                                    <div class="card-header py-3">
+                                        <div class="row align-items-center g-3">
+
+                                            <div class="col-12 col-lg-6 text-md-end">
+                                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> Print </button>
+                                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> QR </button>
+                                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" onclick="angular.element(this).scope().SaveOperatorClientEndorse()">Submit</button>
+                                                
+
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
         </div>
     </div>
 </div>

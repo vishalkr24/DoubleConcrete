@@ -87,7 +87,7 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> SaveDeliveryItems(DeliveryItems items , DateTime date)
+        public async Task<AddUpdateDelete> SaveDeliveryItems(OperatorItems items , DateTime date)
         {
             try
             {
