@@ -523,6 +523,11 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
     $scope.SalesPersonMasterList = function () {
         var columns = [
             {
+                title: "Action", field: "Action", formatter: function (cell, formatter) {
+                    return `<a href="#/ticket/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/${cell.getData().Id}" class="btn btn-primary" style="padding-top: 2px;"><i class="bi bi-info-circle" style="color:white;"></i></button>`
+                }
+            },
+            {
                 title: 'Date', field: 'created_at', formatter: function (cell, formatter) {
                     return moment(cell.getData().created_at).format("YYYY-MM-DD HH:mm")
                 }

@@ -8,6 +8,7 @@
             <div class="modal-body">
                 <label>Select Contract</label>
                 <select class="form-control" id="ContractSelector">
+                    <option value="null">Select</option>
                     <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}}</option>
                 </select>
                 <br />
