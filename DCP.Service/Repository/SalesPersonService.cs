@@ -35,7 +35,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,Ticket.Site_location from Ticket_Master_1926 Ticket
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,Ticket.Site_Name from Ticket_Master_1926 Ticket
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -54,7 +54,31 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
-       
+
+        public async Task<AddUpdateDelete> GetAllContractsList()
+        {
+            try
+            {
+                string sqlQuery = $@"select * from Contract_1922 order by Id desc";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketDetails(GenerateDynamicFormData data)
         {
@@ -118,8 +142,8 @@ namespace DCP.Service.Repository
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
                                      select machine.Pump_Number, pump_type.Pump_Type,f.* from Ticket_Master_1926 f
                                     join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
-                                    join Pump_type_1927 pump_type on pump_type.Id = ord.Pump_category
-                                    join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                                    left join Pump_type_1927 pump_type on pump_type.Id = ord.Pump_category
+                                    left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                     {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";

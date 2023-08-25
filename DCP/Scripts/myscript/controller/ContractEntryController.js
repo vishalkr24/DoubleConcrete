@@ -709,6 +709,7 @@
                         if ($rootScope.permissions.length > 0) {
                             if (parseInt($rootScope.permissions[0].Role_Id) == 2) {
                                 $(".hide-for-sales").hide();
+                                $(".hide-for-sales").attr("style", "display:none!important;");
                             }
                         }
                     }

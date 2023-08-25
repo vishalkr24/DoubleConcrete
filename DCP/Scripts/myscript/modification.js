@@ -191,6 +191,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         //    angular.element(document.getElementById('Contract_No')).scope().BindContracts($("#Customer_Company option:selected").val());
         //}, 500)
 
+        
+
         $("#Customer_Company").change(function () {
             var id = $(this).val();
             /* angular.element(document.getElementById('Contract_No')).scope().BindContracts(id);*/
@@ -216,7 +218,24 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         });
 
+        if (window.location.href.includes("cname=Contract_No")) {
+            
+            setTimeout(function () {
+                $('#Contract_No').change();
+                $.ajax({
+                    url: "Admin/GetSingleContract",
+                    type: "POST",
+                    data: {
+                        ContractId: $('#Contract_No option:selected').val()
+                    },
+                    success: function (data) {
+                        $("#Customer_Company").val(data.Data.Customer_Company);
+                    }
+                })
+            }, 1000)
 
+            
+        }
 
         $('#Contract_No').change(function () {
 
@@ -1249,6 +1268,8 @@ function OnetoManyTabulatorHeader(formid, columns) {
         }
         columns = columns.filter(x => x.field != 'editRow');
     }
+    
+
     return columns;
 
 }

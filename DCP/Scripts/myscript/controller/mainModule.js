@@ -503,6 +503,14 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
         $("#navigator").attr("onclick", "angular.element(this).scope().showTicketTabs()");
     }
 
+    $scope.openSelectTicketModal = function () {
+        $('#SelectContractModal').modal('hide')
+    }
+
+    $scope.closeSelectTicketModal = function () {
+        $('#SelectContractModal').modal('hide')
+    }
+
     $scope.SalesPersonMasterList = function () {
         var columns = [
             {
@@ -574,7 +582,7 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
                     var count = 0;
                     if (data.length > 0)
                         count = data[0].total_records;
-                    $('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
                 },
                 /// pagination: "local",              
                 ajaxFiltering: true,
@@ -630,6 +638,29 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
     }, function (err) {
         $rootScope.$emit("HideLoading");
     });
+
+    $scope.getContractList = function () {
+        adminService.postAsync('SalesPersion/GetAllContractsList/', {}).then(function (res) {
+            
+            $scope.ContractList = res.data;
+            
+        }, function (err) {
+            
+        });
+    }
+    $scope.getContractList();
+
+    $scope.createNewTicket = function () {
+
+        var value = $("#ContractSelector option:selected").val();
+        
+        if (value == "" || value == "null" || value == null || value == undefined) {
+            alert("Please select a contract!")
+        } else {
+            window.location.href = "/#/ticket/entry/208495?cname=Contract_No&value=" + value;
+        }
+
+    }
 
 });
 
