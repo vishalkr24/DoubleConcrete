@@ -797,6 +797,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
     }
 
+    if (formid == 208513) {
+        $(".border-Trailer_Park_Address div").append(`<div class="mt-2"><button class="btn btn-primary" type="button" onclick="bindTrailerCurrentLocation()" style="float:right">Location</button></div>`);
+    }
+
     if (ticketOtherformlist.find(x => x == formid)) {
         var cname = getParameterByName('cname');
         var value = getParameterByName('value');
@@ -816,6 +820,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     if (checkOnlyReadAccess(formid)) {
         makeReadOnly();
     }
+}
+
+function bindTrailerCurrentLocation() {
+    
 }
 
 var childForms = [208525, 208535];

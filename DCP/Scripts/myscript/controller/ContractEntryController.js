@@ -1368,6 +1368,11 @@
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorReportUrl = "/Template/Index/#/form/saveEntry/208512?cname=Ticket_Id&value=" + $stateParams.Id;
+
+                            setTimeout(function () {
+
+                            }, 5000);
+
                         }
 
                     }
@@ -1502,8 +1507,6 @@
                     }
 
                 }, 3000);
-
-
 
 
             }, function (err) {
@@ -1730,6 +1733,50 @@
         $rootScope.$emit("ShowLoading");
         adminService.postAsync('GaisStation/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
             $scope.TicketDetails = response.data.Data[0];
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+
+        adminService.postAsync('Operator/GetTicketOtherFormDetails/' + $stateParams.Id, {}).then(function (response) {
+            $scope.OperatorName = "";
+
+            var result = response.data;
+            
+            // for gas refill form
+            $scope.gasRefillPermit = $rootScope.permissions.filter(x => x.Form_Id == "208518");
+            if ($scope.gasRefillPermit != undefined) {
+                if (!DataService.isEmpty(result.gasRefillFormMasterDetails)) {
+
+                    if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Update")) || $scope.gasRefillPermit.find(x => x.Permissions.includes("Read"))) {
+                        var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
+                        $scope.CustomEdit = true;
+                        $scope.CustomId = $stateParams.Id;
+                        //$scope.gasRefillFormUrl = `/Template/Index/#/form/editEntry/${gasRefillFormMasterDetails.formID}/${gasRefillFormMasterDetails.formGroupKey}/${gasRefillFormMasterDetails.Id}?popup=1`;
+                    }
+
+                } else {
+
+                    if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Add"))) {
+                        $scope.CustomEdit = true;
+                        $scope.CustomId = $stateParams.Id;
+                        $scope.gasRefillFormUrl = "/Template/Index/#/form/saveEntry/208518?cname=Ticket_Id&value=" + $stateParams.Id;
+                    }
+
+                }
+            }
+
+
+            setTimeout(function () {
+                var iframes = document.querySelectorAll("iframe");
+                for (var i = 0; i < iframes.length; i++) {
+                    resizeIFrameToFitContent(iframes[i]);
+                }
+
+            }, 3000);
+
+
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
