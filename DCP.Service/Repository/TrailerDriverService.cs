@@ -31,16 +31,36 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,od.Pump_category,Od.Pump_number,Od.Pump_Type_Details,
-                                    Ticket.Site_Contact_person,cont.Site_Name from Ticket_Order_Details_1941 od
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,od.Pump_category, pump_type.Pump_Type as 'Pump_category_name',Od.Pump_number,Od.Pump_Type_Details,
+                                    Ticket.Site_Contact_person,cont.Site_Name,
+									dbo.GetMachinePreviousLocation(od.Ticket_Id, od.Pump_number) as 'FromLocation'
+								    ,Ticket.Site_Address as 'ToLocation'
+									from Ticket_Order_Details_1941 od
                                     inner join Ticket_Master_1926 Ticket on  od.Ticket_Id=Ticket.Id
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
-									left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where tio.Trailer_driver={UserId}";
-
+									left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id 
+									join Pump_type_1927 pump_type on pump_type.Id = od.Pump_category
+									where tio.Trailer_driver={UserId}";
+                
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result };
+                    Dictionary<string, List<IDictionary<string, object>>> finalData = new Dictionary<string, List<IDictionary<string, object>>>();
+                    foreach (var x in result)
+                    {
+                        if (finalData.ContainsKey(x["Start_Date"]?.ToString()))
+                        {
+                            finalData.FirstOrDefault(y => y.Key == x["Start_Date"].ToString()).Value.Add(x);
+                        }
+                        else
+                        {
+                            finalData.Add(x["Start_Date"]?.ToString(), new List<IDictionary<string, object>>());
+                            finalData.FirstOrDefault(y => y.Key == x["Start_Date"].ToString()).Value.Add(x);
+                        }
+                    };
+
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = finalData };
                 }
                 else
                 {

@@ -14,87 +14,21 @@
 
                 <div class="container">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 p-0">
                             <div class="sale-detail">
-                                <table class="table table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th>
 
-                                                <select class="no-bor">
-                                                    <option>{{translation.Site_name}}</option>
-                                                </select>
-                                            </th>
-                                            <th>
-                                                <select class="no-bor">
-                                                    <option>{{translation.Last_filled_Date}}</option>
-                                                </select>
-                                            </th>
+                                <div class="tabulator-section">
+                                    <div class="form-builder-loader text-center">
+                                        <div class="loader">
+                                            <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                                            <div>
+                                                {{translation.Loading_Form_Tabulator}}...
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="form-records" style="width:100%;"></div>
+                                </div>
 
-                                            <th>
-                                                <select class="no-bor">
-                                                    <option>{{translation.Status}}</option>
-                                                </select>
-                                            </th>
-                                            <th>
-
-                                                <select class="no-bor">
-                                                    <option>{{translation.Refill_time}}</option>
-                                                </select>
-                                            </th>
-                                            <th>
-                                                <select class="no-bor">
-                                                    <option>{{translation.Request_time}}</option>
-                                                </select>
-                                            </th>
-                                            <th>
-                                                <select class="no-bor">
-                                                    <option>{{translation.Operator_name_and_phone_number}}</option>
-                                                </select>
-                                            </th>
-
-
-
-                                            <th>
-                                                <select class="no-bor">
-                                                    <option>{{translation.Action}}</option>
-                                                </select>
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody ng-repeat="m in dashboardInfo">
-                                        <tr>
-                                            <td>
-                                                <span>站點名稱</span>
-                                            </td>
-                                            <td>
-                                                <span>{{m.Start_Date}}</span>
-                                            </td>
-                                            <td>
-                                                <span class="status orange">N/A</span>
-                                            </td>
-                                            <td>
-                                                <span>4:30</span>
-                                            </td>
-                                            <td>
-                                                <span>4:30</span>
-                                            </td>
-                                            <td>
-                                                <span>test </span>
-                                            </td>
-                                            
-                                            <td>
-
-                                                <a href="#/GaisStation/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/{{m.Id}}"> <img src="../../pwa/image/right_angle.png"></a>
-                                            </td>
-
-
-
-                                        </tr>
-
-
-                                    </tbody>
-                                </table>
                             </div>
                         </div>
                     </div>

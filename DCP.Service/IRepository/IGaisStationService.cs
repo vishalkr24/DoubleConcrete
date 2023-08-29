@@ -11,8 +11,8 @@ namespace DCP.Service.IRepository
 {
     public interface IGaisStationService
     {
-        
-        Task<AddUpdateDelete> GetOperatorNotification();
+
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorNotification(GenerateDynamicFormData data);
         Task<AddUpdateDelete> GetTicketDetails(int Id);
         Task<AddUpdateDelete> ClaimTicket(int Id);
 

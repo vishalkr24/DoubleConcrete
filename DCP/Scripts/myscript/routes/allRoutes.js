@@ -2299,7 +2299,7 @@
                 views: {
                     'content': {
                         templateUrl: 'Templates/GaisStation/dashboard.html?token=' + uuid,
-                        controller: 'OperatorDashboardController'
+                        controller: 'GasStationDashboardController'
                     }
                 },
                 ncyBreadcrumb: {

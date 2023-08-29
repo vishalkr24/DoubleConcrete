@@ -27,33 +27,94 @@ namespace DCP.Service.Repository
             this.formAPIRepository = formAPIRepository;
         }
 
-        
-
-       
-
-
-        public async Task<AddUpdateDelete> GetOperatorNotification()
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorNotification(GenerateDynamicFormData data)
         {
+
             try
             {
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
-                                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
 
-                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                if (result.Count() > 0)
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result };
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                    column = "created_at";
+                    dir = "desc";
                 }
+
+
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                     select Ticket.Start_Date,opr.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name, Ticket.created_at
+                                        ,pt.Pump_Type, mach.Pump_Number, ord.Pump_category, ord.Pump_number as 'Pump_number_Id'
+                                        ,case when (opr.Operator_Report_Refill_Time = 'Morning') then 'AM' else case when (opr.Operator_Report_Refill_Time = 'Lunch') then 'noon' else 'PM' end end as 'Refill_Time'
+                                        from Ticket_Master_1926 Ticket
+                                        join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
+                                        left join Pump_type_1927 pt on pt.Id = ord.Pump_category
+                                        left join Machine_master_1925 mach on mach.Id = ord.Pump_number
+                                        inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
+                                        join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = ticket.Id
+                                        where opr.Operator_Report_Gas_Refill = 'Yes' or opr.Operator_Report_Urine_Refill = 'Yes' or opr.Operator_Report_Waste_Oil = 'Yes' or opr.Operator_Report_Lubricant = 'Yes' {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+                }
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
+
             }
             catch (Exception ex)
             {
-
-                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
             }
+
         }
 
 
