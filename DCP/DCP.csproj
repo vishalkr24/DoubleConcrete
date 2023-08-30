@@ -3231,11 +3231,11 @@
     <Content Include="Views\Admin\GeneratePaySlip.cshtml" />
     <Content Include="service_account.json" />
     <Content Include="Views\Shared\_LayoutAnonymous.cshtml" />
-    <Content Include="Views\Template\Index.cshtml" />
     <Content Include="Views\Operator\Index.cshtml" />
     <Content Include="Views\Shared\_LayoutPwa.cshtml" />
     <Content Include="Views\Operator\workHistory.cshtml" />
     <Content Include="Views\Home\EditIndex.cshtml" />
+    <Content Include="Views\Template\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -133,6 +133,15 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         }
     }
 
+    if (formid == 208512) {
+        var value = $("#Status").val();
+        if (value == "" || value == null) {
+            $("#Status").val("In request");
+        }
+
+        $("#Status").prop("disabled", true);
+    }
+
 
     if (formid == 208506) {
         $("#select_1691489461354").change(function () {
@@ -697,7 +706,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
     }
 
-
     if (formid == 208494) {
         if (!isEdit) {
             ReferenceDropDown.OperatorsUsers().then(function (response) {
@@ -711,8 +719,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             });
         }
     }
-
-
 
     if (formid == 208500) {
         $('.border-Contract_Id').hide();
@@ -798,7 +804,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
     if (formid == 208513) {
-        $(".border-Trailer_Park_Address div").append(`<div class="mt-2"><button class="btn btn-primary" type="button" onclick="bindTrailerCurrentLocation()" style="float:right">Location</button></div>`);
+        var value = getParameterByName('value');
+        $(".border-Trailer_Park_Address div").append(`<div class="mt-2"><button class="btn btn-primary" type="button" onclick="bindTrailerCurrentLocation(${value})" style="float:right">Location</button></div>`);
+        bindTrailerCurrentLocation(value, true);
     }
 
     if (ticketOtherformlist.find(x => x == formid)) {
@@ -822,7 +830,56 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 }
 
-function bindTrailerCurrentLocation() {
+
+
+
+
+function bindTrailerCurrentLocation(value, initialCall = false) {
+
+    $.ajax({
+        url: "/TrailerDriver/GetTicketDetails/" + value,
+        method: "POST",
+        success: function (response) {
+            console.log(response);
+            if (initialCall) {
+                $("#Trailer_Start_Point").val(response.Data[0].OldLocation);
+                $("#Trailer_End_Point").val(response.Data[0].Site_Address);
+            } else {
+                var mapDivId = document.getElementById('MarkerMap_16915020611424556');
+
+                var latlng = new google.maps.LatLng(response.Data[0].Latitude, response.Data[0].Longitude);
+                var map = new google.maps.Map(mapDivId, {
+                    center: latlng,
+                    zoom: 12
+                });
+                var marker = new google.maps.Marker({
+                    map: map,
+                    position: latlng,
+                    draggable: true
+                });
+
+                $("#Longitude").val(response.Data[0].Longitude)
+                $("#Latitude").val(response.Data[0].Latitude)
+                $("#Trailer_Start_Point").val(response.Data[0].OldLocation);
+                $("#Trailer_End_Point").val(response.Data[0].Site_Address);
+
+                google.maps.event.addListener(marker, 'dragend', function (evt) {
+
+                    var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
+
+                    document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
+                    document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
+                    $('#Latitude').trigger('input');
+                    $('#Longitude').trigger('input');
+
+                    document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
+
+                });
+            }
+            
+        }
+    })
+
     
 }
 
@@ -848,7 +905,7 @@ function makeReadOnly() {
 
     $('#customFormNew input,select,textarea').each(function (i, v) {
         if ($(this).is('select')) {
-            debugger;
+            
             //let name = $(this).attr("name");
             //let value = $(this).find('option:selected').text();
             //let id = $(this).attr("id");
@@ -1267,14 +1324,38 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
 
 
     if (formid == 208506) {
-        if (columns.find(x => x.field == "Quantity")) {
 
-            var index = columns.findIndex(x => x.field == "Quantity");
-            var col = columns[index];
-            col.editor = "number";
-            columns[index] = col;
+        var data = getAccessibilityData();
+
+        if (data.result.Data[0] != undefined) {
+            if (data.result.Data[0].Role_Id == '2') {
+                if (columns.find(x => x.field == "Quantity")) {
+
+                    var index = columns.findIndex(x => x.field == "Quantity");
+                    var col = columns[index];
+                    col.editor = "number";
+                    columns[index] = col;
+                }
+                
+            }
+            
         }
         columns = columns.filter(x => x.field != 'editRow');
+        
+    }
+    
+    if (tabularId == "formGeneratorTabulatorPipeDetails_Tabulator") {
+        var addAccess = checkAccess(formid, "Add");
+        var delAccess = checkAccess(formid, "Delete");
+        
+        if (!addAccess) {
+            $("#btnAddRecord_tabulator_PipeDetails_Tabulator").hide();
+        }
+
+        if (!delAccess) {
+            $(".delete-tabulator-row-hard").hide();
+        }
+
     }
 
     if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {

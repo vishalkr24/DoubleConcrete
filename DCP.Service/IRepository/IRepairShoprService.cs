@@ -11,8 +11,8 @@ namespace DCP.Service.IRepository
 {
     public interface IRepairShoprService
     {
-        
-        Task<AddUpdateDelete> GetNotification();
+
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetNotification(GenerateDynamicFormData data);
         Task<AddUpdateDelete> GetUserDetails(int userId);
         Task<AddUpdateDelete> GetTicketDetails(int Id);
        

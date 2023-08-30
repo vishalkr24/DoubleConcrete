@@ -80,12 +80,12 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Latitude, Ticket.Longitude,ticket.Site_Address, dbo.GetMachinePreviousLocation(Ticket.Id, ord.Pump_number) as 'OldLocation',
                                         Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
                                         Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time  
                                         from Ticket_Master_1926 Ticket
-                                             inner join Contract_1922 Cont on 
-	                                         Ticket.Contract_No=cont.Id where Ticket.Id={Id}";
+                                             inner join Contract_1922 Cont on Ticket.Contract_No=cont.Id
+											 join Ticket_Order_Details_1941 ord on ord.Ticket_Id = Ticket.Id where Ticket.Id={Id}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
