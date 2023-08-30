@@ -632,15 +632,143 @@ FormGeneratorApp.controller('ParttimeDashboardController', function ($scope, $ht
 FormGeneratorApp.controller('RepairDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
     $("#OperatorDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
-    adminService.postAsync('RepairShop/GetDashboardInfo/', {}).then(function (res) {
-        $scope.dashboardInfo = res.data;
-        $scope.dashboardNotificationCount = res.data.count;
-        console.log($scope.dashboardInfo);
-        console.log($scope.dashboardNotificationCount);
-        $rootScope.$emit("HideLoading");
-    }, function (err) {
-        $rootScope.$emit("HideLoading");
-    });
+
+    $scope.GetRepairShopDashboardData = function () {
+        var columns = [
+            {
+                title: "Action", field: "Action", formatter: function (cell, formatter) {
+                    return `<a href="#/RepairShop/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/${cell.getData().Id}" class="btn btn-primary" style="padding-top: 2px;"><i class="bi bi-gear-fill" style="color:white;"></i></button>`
+                }
+            },
+            { title: 'Ticket#', field: 'Ticket_No' },
+            { title: 'Pump category', field: 'Pump_Type' },
+            { title: 'Pump#', field: 'Pump_Number' },
+            {
+                title: 'Report day', field: 'Start_Date', formatter: function (cell, formatter) {
+                    return moment(cell.getData().Start_Date).format("YYYY-MM-DD")
+                }
+            },
+            {
+                title: 'Wait day', field: 'Wait_Day'
+            },
+            {
+                title: 'Status', field: 'Status', formatter: function (cell, formatter) {
+
+                    return `<label style="color: ${(cell.getData().Status == "In request") ? "red" : "black"};">${cell.getData().Status}</label>`
+
+                }
+            }
+
+        ];
+
+        $timeout(function () {
+            var options = {
+                placeholder: "No Data.",
+                tooltips: function (cell) {
+                    return cell.getValue();
+                },
+                height: "530px",
+                layout: "fitDataFill",
+                responsiveLayout: false,
+                initialSort: [
+                    { column: "created_at", dir: "desc" }
+                ],
+                persistenceID: "persisrecords",
+                persistenceMode: true,
+                persistentLayout: true,
+                persistence: {
+                    sort: false, //persist column sorting
+                    filter: false, //persist filter sorting
+                    columns: false, //persist columns
+                },
+                persistenceWriterFunc: function (id, type, data) {
+                    localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                },
+                persistenceReaderFunc: function (id, type) {
+                    //id - tables persistence id
+                    //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                    var data = localStorage.getItem(id + "-" + type);
+                    var dataParse = JSON.parse(data);
+                    if (!DataService.isEmpty(data) && type == "columns") {
+                        _.each(headers, function (item) {
+                            var exists = _.findWhere(dataParse, {
+                                field: item.field
+                            });
+                            if (!DataService.isEmpty(exists)) {
+                                exists.visible = item.visible;
+                            }
+                        })
+                    }
+                    else if (type == "page") {
+                        if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                            dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                    }
+                    return data ? dataParse : false;
+                },
+                columns: columns,
+                footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                dataLoaded: function (data) {
+                    //data - all data loaded into the table                        
+                    var count = 0;
+                    if (data.length > 0)
+                        count = data[0].total_records;
+                    //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                },
+                /// pagination: "local",              
+                ajaxFiltering: true,
+                ajaxSorting: true,
+                ajaxLoader: true,
+                ajaxURL: BASE_URL + "RepairShop/GetDashboardInfo/",
+                ajaxConfig: "POST", //ajax HTTP request type
+                ajaxContentType: "json",
+                ajaxParams: {}, //ajax parameters
+                ajaxProgressiveLoad: "scroll",
+                ajaxProgressiveLoadScrollMargin: 75,
+                ajaxRequesting: function (url, params) {
+
+                    var called = true;
+                    if (params.sorters.length == 0) {
+                        params.sorters.push({ field: "created_at", dir: "desc" });
+                    }
+                    if (called)
+                        $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                    return called; //abort ajax request
+                },
+                ajaxResponse: function (url, params, response) {
+                    //url - the URL of the request
+                    //params - the parameters passed with the request
+                    //response - the JSON object returned in the body of the response.
+                    $('#form-records').unblock();
+                    $.unblockUI();
+                    if (!DataService.isEmpty(response.data)) {
+                        return response;
+                    }
+                    else {
+                        return response;
+                    }
+
+                },
+                paginationSize: $scope.paginationSizeFormRecords,
+
+            };
+            tabulator = initTabulator('form-records', options);
+            $('.form-builder-loader').hide();
+        }, 150);
+
+    };
+
+    $scope.GetRepairShopDashboardData();
+
+
+    //adminService.postAsync('RepairShop/GetDashboardInfo/', {}).then(function (res) {
+    //    $scope.dashboardInfo = res.data;
+    //    $scope.dashboardNotificationCount = res.data.count;
+    //    console.log($scope.dashboardInfo);
+    //    console.log($scope.dashboardNotificationCount);
+    //    $rootScope.$emit("HideLoading");
+    //}, function (err) {
+    //    $rootScope.$emit("HideLoading");
+    //});
 
 
     adminService.postAsync('RepairShop/GetUserDetails/', {}).then(function (res) {

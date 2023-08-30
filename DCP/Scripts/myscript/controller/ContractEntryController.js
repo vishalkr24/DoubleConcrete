@@ -1614,7 +1614,491 @@
 
     });
 
+    FormGeneratorApp.controller('RepairShopTicketViewController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $scope.CurrentIFrame = "";
+        $rootScope.$emit("ShowLoading");
+        if (!DataService.isEmpty($stateParams.Id)) {
+            $scope.isEdit = true;
+        } else {
+            $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
+            $scope.isEdit = false;
+        }
+
+        $scope.getUserAccessibility = function () {
+
+            adminService.postAsync('Accessibility/GetAccessibilityData/', {}).then(function (response) {
+
+                if (response.data.result.Status) {
+                    $rootScope.permissions = response.data.result.Data;
+                }
+
+            });
+
+        }
+
+
+        $scope.BindOtherFormDetails = function (id) {
+            $rootScope.$emit("ShowLoading");
+
+            adminService.postAsync('Operator/GetTicketOtherFormDetails/' + id, {}).then(function (response) {
+                $scope.OperatorName = "";
+
+                var result = response.data;
+
+                // for basic Info details
+                $scope.ticketPermit = $rootScope.permissions.filter(x => x.Form_Id == "208495");
+                if ($scope.ticketPermit != undefined) {
+
+
+                    if (!DataService.isEmpty(result.ticketMasterDetails)) {
+                        if ($scope.ticketPermit.find(x => x.Permissions.includes("Update")) || $scope.ticketPermit.find(x => x.Permissions.includes("Read"))) {
+                            var ticketMasterDetails = result.ticketMasterDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.basicInfoUrl = `/Template/Index/#/form/editEntry/${ticketMasterDetails.formID}/${ticketMasterDetails.formGroupKey}/${ticketMasterDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
+                        }
+
+                    } else {
+                        if ($scope.ticketPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.basicInfoUrl = "/Template/Index/#/form/saveEntry/208495";
+                        }
+
+                    }
+
+
+                }
+
+
+                // for order details
+                $scope.orderPermit = $rootScope.permissions.filter(x => x.Form_Id == "208506");
+                if ($scope.orderPermit != undefined) {
+                    if (!DataService.isEmpty(result.orderDetails)) {
+
+                        if ($scope.orderPermit.find(x => x.Permissions.includes("Update")) || $scope.orderPermit.find(x => x.Permissions.includes("Read"))) {
+                            var orderDetails = result.orderDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.OrderUrl = `/Template/Index/#/form/editEntry/${orderDetails.formID}/${orderDetails.formGroupKey}/${orderDetails.Id}?popup=1&cname=Ticket_Id&value=` + $stateParams.Id;
+                        }
+                    } else {
+                        if ($scope.orderPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.OrderUrl = "/Template/Index/#/form/saveEntry/208506?cname=Ticket_Id&value=" + $stateParams.Id;
+                        }
+                    }
+                }
+
+
+                // for operator details
+                $scope.operatorPermit = $rootScope.permissions.filter(x => x.Form_Id == "208508");
+                if ($scope.operatorPermit != undefined) {
+                    if (!DataService.isEmpty(result.operatorFormDetails)) {
+                        if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
+                            var operatorDetails = result.operatorFormDetails;
+                            $scope.OperatorName = result.operatorFormDetails.Operator_name;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            debugger;
+                            $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+                        if ($scope.operatorPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            debugger;
+                            $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
+                        }
+
+                    }
+                }
+
+
+
+
+                // for ticket remarks data
+                $scope.CanAddRemarks = false;
+                $scope.remarksList = null;
+                $scope.remarksPermit = $rootScope.permissions.filter(x => x.Form_Id == "208510");
+                if ($scope.remarksPermit != undefined) {
+                    if (!DataService.isEmpty(result.ticketRemarksMasterDetails)) {
+
+                        for (var i = 0; i < result.ticketRemarksMasterDetails.length; i++) {
+                            result.ticketRemarksMasterDetails[i].created_at = moment(result.ticketRemarksMasterDetails[i].created_at).format("hh:mm a")
+                        }
+                    }
+
+                    if ($scope.remarksPermit.find(x => x.Permissions.includes("Add"))) {
+                        $scope.CanAddRemarks = true;
+                    }
+
+                    if ($scope.remarksPermit.find(x => x.Permissions.includes("Read"))) {
+                        $scope.remarksList = result.ticketRemarksMasterDetails;
+                    }
+
+                    //console.log(result.ticketRemarksMasterDetails, "ff");
+                    //console.log($scope.remarksList, "fdfdfff");
+                }
+
+
+                // for ticket photo data
+
+                $scope.CanAddPhoto = false;
+                $scope.photoPermit = $rootScope.permissions.filter(x => x.Form_Id == "208511");
+                if ($scope.photoPermit != undefined) {
+                    if (!DataService.isEmpty(result.ticketPhotoMasterDetails)) {
+                        $("#photo-area").empty();
+
+                        $("#photo-area").append(`<div id="owl-demo2" class="owl-carousel owl-theme"></div>`);
+
+                        if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
+                            for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
+                                var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
+                                debugger;
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+                                    imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
+                                }
+                                $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
+                                                        <div class="item-inner">
+                                                            <a href="${result.ticketPhotoMasterDetails[i].Ticket_Media}" target="_blank">
+                                                                <div class="pro-im">
+                                                                    ${imgTag}
+                                                                </div>
+                                                            </a>
+                                                            <div class="pro-text">
+                                                                <div class="p1">${result.ticketPhotoMasterDetails[i].Created_User_Id}</div>
+                                                                <div class="p2">${moment(result.ticketPhotoMasterDetails[i].created_at).format("YYYY-MM-DD")}</div>
+                                                                <div class="p3">${moment(result.ticketPhotoMasterDetails[i].created_at).format("hh:mm a")}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>`);
+
+                            }
+                            $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
+                            $("#owl-demo2").owlCarousel({
+                                loop: true,
+                                margin: 10,
+                                dots: false,
+                                responsiveClass: true,
+                                responsive: {
+                                    0: {
+                                        items: 1,
+                                        nav: false
+                                    },
+                                    600: {
+                                        items: 3,
+                                        nav: false
+                                    },
+                                    1000: {
+                                        items: 6,
+                                        nav: true,
+                                        loop: false,
+                                        margin: 20
+                                    }
+                                }
+                            });
+                        }
+                    }
+
+                    if ($scope.photoPermit.find(x => x.Permissions.includes("Add"))) {
+                        $scope.CanAddPhoto = true;
+                    }
+
+                }
+
+
+
+                // for part time Master Details
+                $scope.partTimePermit = $rootScope.permissions.filter(x => x.Form_Id == "208509");
+                if ($scope.partTimePermit != undefined) {
+
+                    if (!DataService.isEmpty(result.partTimeMasterDetails)) {
+                        if ($scope.partTimePermit.find(x => x.Permissions.includes("Update")) || $scope.partTimePermit.find(x => x.Permissions.includes("Read"))) {
+                            var partTimeMasterDetails = result.partTimeMasterDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.partTimeUrl = `/Template/Index/#/form/editEntry/${partTimeMasterDetails.formID}/${partTimeMasterDetails.formGroupKey}/${partTimeMasterDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+                        if ($scope.partTimePermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.partTimeUrl = "/Template/Index/#/form/saveEntry/208509?cname=Ticket_Id&value=" + $stateParams.Id;
+                        }
+                    }
+
+                }
+
+
+
+                // for operator report Details
+                $scope.operatorReportPermit = $rootScope.permissions.filter(x => x.Form_Id == "208512");
+                if ($scope.operatorReportPermit != undefined) {
+
+                    if (!DataService.isEmpty(result.operatorReportDetails)) {
+                        if ($scope.operatorReportPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorReportPermit.find(x => x.Permissions.includes("Read"))) {
+                            var operatorReportDetails = result.operatorReportDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.operatorReportUrl = `/Template/Index/#/form/editEntry/${operatorReportDetails.formID}/${operatorReportDetails.formGroupKey}/${operatorReportDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+                        if ($scope.operatorReportPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.operatorReportUrl = "/Template/Index/#/form/saveEntry/208512?cname=Ticket_Id&value=" + $stateParams.Id;
+
+                            setTimeout(function () {
+
+                            }, 5000);
+
+                        }
+
+                    }
+
+                }
+
+
+
+                // for trailer Details
+                $scope.trailerPermit = $rootScope.permissions.filter(x => x.Form_Id == "208513");
+                if ($scope.trailerPermit != undefined) {
+                    if (!DataService.isEmpty(result.trailerMasterDetails)) {
+                        if ($scope.trailerPermit.find(x => x.Permissions.includes("Update")) || $scope.trailerPermit.find(x => x.Permissions.includes("Read"))) {
+                            var trailerMasterDetails = result.trailerMasterDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.trailerUrl = `/Template/Index/#/form/editEntry/${trailerMasterDetails.formID}/${trailerMasterDetails.formGroupKey}/${trailerMasterDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+                        if ($scope.trailerPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.trailerUrl = "/Template/Index/#/form/saveEntry/208513?cname=Ticket_Id&value=" + $stateParams.Id;
+                        }
+
+                    }
+                }
+
+
+
+                // for delivery Details
+                $scope.deliveryPermit = $rootScope.permissions.filter(x => x.Form_Id == "208514");
+                if ($scope.deliveryPermit != undefined) {
+                    if (!DataService.isEmpty(result.deliveryMasterDetails)) {
+                        if ($scope.deliveryPermit.find(x => x.Permissions.includes("Update")) || $scope.deliveryPermit.find(x => x.Permissions.includes("Read"))) {
+                            var deliveryMasterDetails = result.deliveryMasterDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.deliveryUrl = `/Template/Index/#/form/editEntry/${deliveryMasterDetails.formID}/${deliveryMasterDetails.formGroupKey}/${deliveryMasterDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+                        if ($scope.deliveryPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.deliveryUrl = "/Template/Index/#/form/saveEntry/208514?cname=Ticket_Id&value=" + $stateParams.Id;
+                        }
+
+                    }
+                }
+
+
+
+                // for claim form
+                $scope.claimPermit = $rootScope.permissions.filter(x => x.Form_Id == "208517");
+                if ($scope.claimPermit != undefined) {
+                    if (!DataService.isEmpty(result.claimFormMasterDetails)) {
+
+                        if ($scope.claimPermit.find(x => x.Permissions.includes("Update")) || $scope.claimPermit.find(x => x.Permissions.includes("Read"))) {
+                            var claimFormMasterDetails = result.claimFormMasterDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.claimFormUrl = `/Template/Index/#/form/editEntry/${claimFormMasterDetails.formID}/${claimFormMasterDetails.formGroupKey}/${claimFormMasterDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+
+                        if ($scope.claimPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.claimFormUrl = "/Template/Index/#/form/saveEntry/208517?cname=Ticket_Id&value=" + $stateParams.Id + "&popup=2";
+                        }
+
+                    }
+                }
+
+
+
+                // for gas refill form
+                $scope.gasRefillPermit = $rootScope.permissions.filter(x => x.Form_Id == "208518");
+                if ($scope.gasRefillPermit != undefined) {
+                    if (!DataService.isEmpty(result.gasRefillFormMasterDetails)) {
+
+                        if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Update")) || $scope.gasRefillPermit.find(x => x.Permissions.includes("Read"))) {
+                            var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.gasRefillFormUrl = `/Template/Index/#/form/editEntry/${gasRefillFormMasterDetails.formID}/${gasRefillFormMasterDetails.formGroupKey}/${gasRefillFormMasterDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+
+                        if ($scope.gasRefillPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.gasRefillFormUrl = "/Template/Index/#/form/saveEntry/208518?cname=Ticket_Id&value=" + $stateParams.Id;
+                        }
+
+                    }
+                }
+
+
+
+                // for repair form
+                $scope.repairPermit = $rootScope.permissions.filter(x => x.Form_Id == "208519");
+                if ($scope.repairPermit != undefined) {
+                    if (!DataService.isEmpty(result.repairFormMasterDetails)) {
+
+                        if ($scope.repairPermit.find(x => x.Permissions.includes("Update")) || $scope.repairPermit.find(x => x.Permissions.includes("Read"))) {
+                            var repairFormMasterDetails = result.repairFormMasterDetails;
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.repairFormUrl = `/Template/Index/#/form/editEntry/${repairFormMasterDetails.formID}/${repairFormMasterDetails.formGroupKey}/${repairFormMasterDetails.Id}?popup=1`;
+                        }
+
+                    } else {
+
+                        if ($scope.repairPermit.find(x => x.Permissions.includes("Add"))) {
+                            $scope.CustomEdit = true;
+                            $scope.CustomId = $stateParams.Id;
+                            $scope.repairFormUrl = "/Template/Index/#/form/saveEntry/208519?cname=Ticket_Id&value=" + $stateParams.Id;
+                        }
+
+                    }
+                }
+
+                setTimeout(function () {
+                    var iframes = document.querySelectorAll("iframe");
+                    for (var i = 0; i < iframes.length; i++) {
+                        resizeIFrameToFitContent(iframes[i]);
+                    }
+
+                }, 3000);
+
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.entryPageCustom = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+            var params = windowParams();
+
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+                    clearInterval(timer);
+                    $scope.BindOtherFormDetails($stateParams.Id);
+                    $rootScope.$emit("HideLoading");
+                }
+
+            }, 500);
+        };
+
+
+
+        $scope.ClientEndorse = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+            var params = windowParams();
+
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+
+            /*location.href = baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params;*/
+            newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
+            //Index#/ClientEndorse/208530?Id=14
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+                    clearInterval(timer);
+
+                }
+
+            }, 500);
+        };
+
+
+
+
+
+
+
+
+
+
+
+        $scope.CustomId = '';
+        $scope.CustomEdit = false;
+
+        $scope.openRemarksForm = function () {
+
+            $scope.entryPageCustom(208510, false, null, "Remarks", "&cname=Ticket_Id&value=" + $stateParams.Id);
+
+        }
+
+        $scope.openPhotosForm = function () {
+
+            $scope.entryPageCustom(208511, false, null, "Photos", "&cname=Ticket_Id&value=" + $stateParams.Id);
+
+        }
+
+        $scope.openClientEndorseForm = function () {
+            $scope.ClientEndorse(208530, false, null, "Client endorse", "&Id=" + $stateParams.Id);
+
+
+        }
+
+
+        $scope.getUserAccessibility();
+        let t = setInterval(function () {
+            $rootScope.$emit("ShowLoading");
+        }, 100);
+
+        if ($scope.isEdit) {
+            $scope.ticketNo = String("00000" + $stateParams.Id).slice(-5);
+            $("#ticket-no-area").show();
+
+            $scope.BindOtherFormDetails($stateParams.Id);
+
+
+            setTimeout(function () {
+                t = clearInterval(t);
+                $("div[loaderAttribute=IND_loading]").removeClass("active");
+                $rootScope.$emit("HideLoading");
+            }, 3000);
+
+        } else {
+            $("#ticket-no-area").hide();
+
+        }
+
+    });
+    
     FormGeneratorApp.controller('GetTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
         adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {

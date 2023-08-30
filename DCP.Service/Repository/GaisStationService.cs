@@ -88,7 +88,7 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select Ticket.Start_Date,opr.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name, Ticket.created_at
+                                     select Ticket.Start_Date,case when gsr.Status is null then opr.Status else gsr.Status end as 'Status',Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name, Ticket.created_at
                                         ,pt.Pump_Type, mach.Pump_Number, ord.Pump_category, ord.Pump_number as 'Pump_number_Id'
                                         ,case when (opr.Operator_Report_Refill_Time = 'Morning') then 'AM' else case when (opr.Operator_Report_Refill_Time = 'Lunch') then 'noon' else 'PM' end end as 'Refill_Time'
                                         from Ticket_Master_1926 Ticket
@@ -97,6 +97,7 @@ namespace DCP.Service.Repository
                                         left join Machine_master_1925 mach on mach.Id = ord.Pump_number
                                         inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
                                         join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = ticket.Id
+										left join Ticket_Gas_refill_1953 gsr on gsr.Ticket_Id = Ticket.Id
                                         where opr.Operator_Report_Gas_Refill = 'Yes' or opr.Operator_Report_Urine_Refill = 'Yes' or opr.Operator_Report_Waste_Oil = 'Yes' or opr.Operator_Report_Lubricant = 'Yes' {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
