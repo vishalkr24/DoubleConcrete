@@ -168,6 +168,36 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         });
     }
 
+    if (formid == 208519) {
+        $('#Pump_number').empty();
+        $("#Pump_number").append(`<option value="0">select</option>`);
+
+        $("#Pump_category").change(function () {
+            var id = $(this).val();
+            var data = {
+                "action": 32,
+                "formId": 208494,
+                "filter": { "field": "f.Pump_Type", "type": "=", "value": id }
+            };
+            $('#Pump_number').empty();
+            $("#Pump_number").append(`<option value="0">select</option>`);
+            ReferenceDropDown.ContractList(data).then(function (response) {
+                var result = response.data;
+                console.log(result);
+                if (Array.isArray(result) && result.length > 0) {
+                    for (var i = 0; i < result.length; i++) {
+                        $("#Pump_number").append(`<option value="${result[i].Id}">${result[i].Pump_Number}</option>`);
+                    }
+
+                }
+
+            });
+
+        });
+    }
+
+
+
 
     if (formid == 208495) {
 
