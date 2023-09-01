@@ -21,6 +21,7 @@ using Newtonsoft.Json.Linq;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DCP.Service.Repository;
 
+
 namespace DCP.Controllers
 {
     //[MyAuthorize(Roles = "ADMIN")]
@@ -29,12 +30,14 @@ namespace DCP.Controllers
     {
         private readonly IFormAPIRepository formAPIRepository;
         private readonly IAdminService adminService;
+        private readonly ISqlFunction sqlFunction;
 
         // GET: FormAPI
-        public FormAPIController(IFormAPIRepository formAPIRepository,IAdminService adminService)
+        public FormAPIController(IFormAPIRepository formAPIRepository,IAdminService adminService, ISqlFunction sqlFunction)
         {
             this.formAPIRepository = formAPIRepository;
             this.adminService = adminService;
+            this.sqlFunction = sqlFunction;
         }
 
         [HttpPost]
@@ -110,6 +113,9 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GeneratedFormData(Form_DataTable data)
         {
+
+            
+
             if (data.formId== 208484 && (data.action==1 || data.action==2))
             {
                
@@ -129,9 +135,56 @@ namespace DCP.Controllers
                 data.formfieldDataListTemp=ObjData;
 
             }
-            
-            
-            return Json((await formAPIRepository.GeneratedFormData(data)).Data);
+
+            var result = (await formAPIRepository.GeneratedFormData(data)).Data;
+
+            if ((data.formId == 208518 || data.formId == 208519) && (data.action == 1 || data.action == 2))
+            {
+                var formdata = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
+                string Ticket_Id = "";
+
+                foreach (var item in formdata)
+                {
+                    var name = item.name;
+                    if (name == "Ticket_Id")
+                    {
+                        Ticket_Id = item.value.ToString();
+                        break;
+                    }
+                }
+
+                string sqlString = $@"declare @GasStatus bit
+                                        declare @RepairStatus bit
+                                        declare @Ticket_Id int
+                                        set @Ticket_Id = {Ticket_Id}
+
+                                        set @GasStatus = (select top 1 case when gsr.Status = 'Completed' then 1 else 0 end from Ticket_Master_1926 ticket
+                                        left join Ticket_Gas_refill_1953 gsr on gsr.Ticket_Id = ticket.Id
+                                        left join Ticket_repair_1954 tr on tr.Ticket_Id = ticket.Id
+                                        where ticket.Id = @Ticket_Id
+                                        order by gsr.created_at desc)
+
+                                        set @RepairStatus = (select top 1 case when tr.Status = 'Completed' then 1 else 0 end from Ticket_Master_1926 ticket
+                                        left join Ticket_Gas_refill_1953 gsr on gsr.Ticket_Id = ticket.Id
+                                        left join Ticket_repair_1954 tr on tr.Ticket_Id = ticket.Id
+                                        where ticket.Id = @Ticket_Id
+                                        order by tr.created_at desc)
+
+
+                                        if(@GasStatus=1 and @RepairStatus=1)
+                                        begin
+	                                        update Ticket_Operator_Report_1947 set Status = 'Completed' where Ticket_Id = @Ticket_Id
+                                        end
+                                        else
+                                        begin
+	                                        update Ticket_Operator_Report_1947 set Status = 'In request' where Ticket_Id = @Ticket_Id
+                                        end";
+
+                var checkResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+
+            }
+
+            return Json(result);
         }
 
 

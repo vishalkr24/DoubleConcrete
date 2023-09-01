@@ -1382,6 +1382,8 @@
 
 
                 // for trailer Details
+
+                debugger;
                 $scope.trailerPermit = $rootScope.permissions.filter(x => x.Form_Id == "208513");
                 if ($scope.trailerPermit != undefined) {
                     if (!DataService.isEmpty(result.trailerMasterDetails)) {
@@ -2227,7 +2229,7 @@
             $scope.OperatorName = "";
 
             var result = response.data;
-            
+            debugger;
             // for gas refill form
             $scope.gasRefillPermit = $rootScope.permissions.filter(x => x.Form_Id == "208518");
             if ($scope.gasRefillPermit != undefined) {
@@ -2237,7 +2239,7 @@
                         var gasRefillFormMasterDetails = result.gasRefillFormMasterDetails;
                         $scope.CustomEdit = true;
                         $scope.CustomId = $stateParams.Id;
-                        //$scope.gasRefillFormUrl = `/Template/Index/#/form/editEntry/${gasRefillFormMasterDetails.formID}/${gasRefillFormMasterDetails.formGroupKey}/${gasRefillFormMasterDetails.Id}?popup=1`;
+                        $scope.gasRefillFormUrl = `/Template/Index/#/form/editEntry/${gasRefillFormMasterDetails.formID}/${gasRefillFormMasterDetails.formGroupKey}/${gasRefillFormMasterDetails.Id}?popup=1`;
                     }
 
                 } else {
