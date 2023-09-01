@@ -74,10 +74,10 @@ namespace DCP.Service.Repository
             var ticketOperatorReportDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select f.Trailer_Start_Point 'TrailerStartPoint', f.Trailer_End_Point 'TrailerEndPoint', f.Trailer_Park_Address 'TrailerParkAddress', f.Status 'Status', trailer.Trailer_Name 'Trailer', um.Mobile_No 'DriverPhone', ord.Trailer_remark 'TrailerRemarks'
+            sqlString = $@"select f.formGroupKey, f.formID, f.Id, f.Trailer_Start_Point 'TrailerStartPoint', f.Trailer_End_Point 'TrailerEndPoint', f.Trailer_Park_Address 'TrailerParkAddress', f.Status 'Status', trailer.Trailer_Name 'Trailer', um.Mobile_No 'DriverPhone', ord.Trailer_remark 'TrailerRemarks'
                             from [Trailer_Master_1948] f
                             join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
-                            join Trailer_1967 trailer on trailer.Id = f.Trailer_Id
+                            left join Trailer_1967 trailer on trailer.Id = f.Trailer_Id
                             join UsersMaster_1938 um on um.Id = ord.Trailer_driver
                             where f.Ticket_Id = {id}";
 
@@ -138,7 +138,7 @@ namespace DCP.Service.Repository
             var ticketPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"select f.Gais_refill_date 'GasRefillDate', f.Gais_request_date 'GasRequestDate', f.Oil_Quantity 'OilQuantity', f.Oil_car_number 'OilCarNumber', f.Meter_reading 'MeterReading', f.Status 'Status' 
+            sqlString = $@"select f.formGroupKey, f.formID, f.Id, f.Gais_refill_date 'GasRefillDate', f.Gais_request_date 'GasRequestDate', f.Oil_Quantity 'OilQuantity', f.Oil_car_number 'OilCarNumber', f.Meter_reading 'MeterReading', f.Status 'Status' 
                             from [Ticket_Gas_refill_1953] f
                             where Ticket_Id={id} 
                             order by created_at desc";
