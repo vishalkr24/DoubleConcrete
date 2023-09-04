@@ -43,8 +43,8 @@ namespace DCP.Service.Repository
                 //                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
                 //                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Part_time_pipe_fixer_name like '%{userId},%' or  Tio.Part_time_pipe_fixer_name like '%,{userId}%'";
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
-                                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
-                                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where 
+                                    join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
+                                    join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where 
 									EXISTS (SELECT 1
                                     FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',') AS part_time
                                     WHERE CAST(part_time.Item AS INTEGER) IN ({userId}))";
