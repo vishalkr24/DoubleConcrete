@@ -295,6 +295,15 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to User ID.
+        /// </summary>
+        public static string User_ID {
+            get {
+                return ResourceManager.GetString("User ID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to User Master.
         /// </summary>
         public static string User_Master {

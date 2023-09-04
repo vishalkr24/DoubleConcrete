@@ -367,5 +367,11 @@ namespace DCP.Controllers
         {
             return Json(await adminService.GetPumpCategoryFromContract(id));
         }
+
+        [HttpPost]
+        public async Task<ActionResult> UpdateTicketStatus(int TicketId, string Status)
+        {
+            return Json(await adminService.UpdateTicketStatus(TicketId, Status));
+        }
     }
 }

@@ -195,6 +195,9 @@
   <data name="Trailer Master" xml:space="preserve">
     <value>Trailer Master</value>
   </data>
+  <data name="User ID" xml:space="preserve">
+    <value>User ID</value>
+  </data>
   <data name="User Master" xml:space="preserve">
     <value>User Master</value>
   </data>

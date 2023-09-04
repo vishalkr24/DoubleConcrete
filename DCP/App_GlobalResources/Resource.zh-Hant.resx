@@ -195,6 +195,9 @@
   <data name="Trailer Master" xml:space="preserve">
     <value>拖車</value>
   </data>
+  <data name="User ID" xml:space="preserve">
+    <value>用戶 ID</value>
+  </data>
   <data name="User Master" xml:space="preserve">
     <value>用戶列表</value>
   </data>

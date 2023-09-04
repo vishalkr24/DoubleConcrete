@@ -47,7 +47,7 @@ namespace DCP.Service.Repository
                                     join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where 
 									EXISTS (SELECT 1
                                     FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',') AS part_time
-                                    WHERE CAST(part_time.Item AS INTEGER) IN ({userId}))";
+                                    WHERE CAST(part_time.Item AS INTEGER) IN ({userId})) and Ticket.Status <> 'Completed'";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -129,7 +129,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Td.Part_time_start,Td.Part_time_end,pt.Part_time_start as Part_time_OperationStart,pt.Part_time_end as Part_time_OperationEnd,
+                string sqlQuery = $@"select Format(cast(pt.Part_time_start as datetime),'HH:mm','en-us') as Part_time_OperationStart,Format(cast(pt.Part_time_end as datetime),'HH:mm','en-us') as Part_time_OperationEnd,
                                         pt.Part_time_pipe_fixer_name,pt.Part_time_remarks,pt.Id
                                         from Ticket_Order_Details_1941 Td
                                         left join  Ticket_part_time_1944 pt on pt.Ticket_Id=Td.Ticket_Id
@@ -242,7 +242,7 @@ namespace DCP.Service.Repository
                 {
                     string time = DateTime.Now.ToString("hh:mm tt");
                     int Id = int.Parse(ClientEndorse["Id"].ToString());
-                    string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished',Part_time_remarks='{data.Part_time_remarks}' where Id={Id}";
+                    string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished',Part_time_remarks='{data.Part_time_remarks}',Part_time_end='{data.Part_time_end}' ,Part_time_start='{data.Part_time_start}' where Id={Id}";
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
                 }

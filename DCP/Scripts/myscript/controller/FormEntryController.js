@@ -4493,7 +4493,7 @@
             temp.formId = formId;
             temp.fieldName = fieldName;
             temp.formGroupKey = angular.copy(localStorage.getItem("formGroupKey" + $scope.currentFormId));
-            temp.MasterFormID = $scope.currentFormId;
+            temp.MasterFormId = $scope.currentFormId;
             $scope.strReferenceForm = formId;
             localStorage.setItem("insertReferrence", JSON.stringify(temp));
             var freshEntryformGroupKeyTemp = create_UUID();
@@ -4759,7 +4759,7 @@
             $scope.primaryFormId = temp.formId;
             temp.fieldName = fieldName;
             temp.formGroupKey = $scope.freshEntryformGroupKey;
-            temp.MasterFormID = $scope.currentFormId;
+            temp.MasterFormId = $scope.currentFormId;
             var param = {};
             param.action = 2;
             param.formId = formId;
@@ -5587,7 +5587,7 @@
                         param.formGroupKey = temp.formGroupKey;
                     else
                         param.formGroupKey = $scope.freshEntryformGroupKey;
-                    param.MasterFormID = temp.MasterFormID;
+                    param.MasterFormId = temp.MasterFormID;
                 }
             }
             else if (type == 2 && $scope.isEdit == true) {
@@ -6082,7 +6082,7 @@
                         temp[0].Id = selectedRecordOneToMany[0].Id;
                         temp[0].formID = selectedRecordOneToMany[0].formID;
                         temp[0].MasterFormRow = selectedRecordOneToMany[0].Id;
-                        temp[0].MasterFormID = selectedRecordOneToMany[0].formID;
+                        temp[0].MasterFormId = selectedRecordOneToMany[0].formID;
                         temp[0].formGroupKey = selectedRecordOneToMany[0].formGroupKey;
                         temp[0].oldValue = selectedRecordOneToMany[0][temp[0].Update_Form_Field];
                         $scope.listOfReferrenceFields.push(temp[0]);
@@ -6464,9 +6464,9 @@
                     param.MasterFormId = $scope.listOfReferrenceFields[0].MasterFormID;
                     param.MasterFormRow = $scope.listOfReferrenceFields[0].MasterFormRow;
 
-                    if (param.formId == 208525) {
-                        param.MasterformId = 208493;
-                    }
+                    //if (param.formId == 208525) {
+                    //    param.MasterformId = 208493;
+                    //}
                 }
 
 
@@ -6486,7 +6486,7 @@
                     debugger;
                     if (!DataService.isEmpty(temp1.formGroupKey)) {
                         if (temp1.formId == $scope.importFormSettings.formId) {
-                            param.MasterFormID = temp1.MasterFormID;
+                            param.MasterFormId = temp1.MasterFormID;
                         }
                     }
                 }
@@ -6612,7 +6612,7 @@
                                         dataParam.formGroupKey = temp.formGroupKey;
                                     else
                                         dataParam.formGroupKey = $scope.freshEntryformGroupKey;
-                                    dataParam.MasterFormID = temp.MasterFormID;
+                                    dataParam.MasterFormId = temp.MasterFormID;
                                 }
                             }
 

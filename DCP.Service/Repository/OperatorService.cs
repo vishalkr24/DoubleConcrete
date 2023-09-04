@@ -168,7 +168,7 @@ namespace DCP.Service.Repository
 
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
-                                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Operator_Name={userId}";
+                                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Operator_Name={userId} and Ticket.Status <> 'Completed'";
 
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);

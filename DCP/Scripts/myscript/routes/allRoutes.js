@@ -2076,8 +2076,8 @@
                 }
 
             }).state('ViewSalesPersionTicket', {
-                url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
-                onEnter: function ($window) { $window.document.title = "Ticket"; },
+                url: '/salesticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
+                onEnter: function ($window) { $window.document.title = "Sales person Ticket"; },
                 views: {
                     'content': {
                         templateUrl: 'Templates/SalesPerson/ViewTicket.html?token=' + uuid,

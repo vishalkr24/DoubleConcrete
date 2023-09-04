@@ -414,190 +414,228 @@
         </div>
 
         <style>
-            .master-scroller.active {
+
+            .master-scroller {
                 max-height: 135px;
                 overflow-y: scroll;
             }
 
-            .master-scroller.inactive {
-                max-height: 135px;
-                overflow-y: unset;
-            }
+                .master-scroller .draggable.active {
+                    position: relative !important;
+                    margin-top: unset;
+                }
+
+                .master-scroller .draggable.inactive {
+                    /*position: absolute !important;*/
+                    /*margin-top: 100px !important;*/
+                    position: relative !important;
+                }
         </style>
 
         <div class="row mt-2">
             <div class="col-md-12">
-                <div id="lablelist" class="master-scroller active">
+                <div id="lablelist">
                     <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList">{{item.Pump_Number}} {{item.location}}</label>
-                    <div style="margin-top:0.6rem;">
-                        <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
-                            Operators
+
+                    <div style="margin-top:0.6rem;" ng-if="MasterForm=='208484'">
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <button class="nav-link active" id="nav-operator-filter-tab" data-bs-toggle="tab" data-bs-target="#nav-operator-filter" type="button" role="tab" aria-controls="nav-operator-filter" aria-selected="true">Operators</button>
+                                <button class="nav-link" id="nav-worker-filter-tab" data-bs-toggle="tab" data-bs-target="#nav-worker-filter" type="button" role="tab" aria-controls="nav-worker-filter" aria-selected="false">Workers</button>
+                                <button class="nav-link" id="nav-trailer-filter-tab" data-bs-toggle="tab" data-bs-target="#nav-trailer-filter" type="button" role="tab" aria-controls="nav-trailer-filter" aria-selected="false">Trailers</button>
+                            </div>
+                        </nav>
+                        <div class="tab-content" id="nav-tabContent">
+
+
+                            <div class="tab-pane fade show active" id="nav-operator-filter" role="tabpanel" aria-labelledby="nav-operator-filter-tab">
+
+                                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '4'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+
+                            </div>
+                            <div class="tab-pane fade" id="nav-worker-filter" role="tabpanel" aria-labelledby="nav-worker-filter-tab">
+
+
+                                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '5'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+
+                            </div>
+                            <div class="tab-pane fade" id="nav-trailer-filter" role="tabpanel" aria-labelledby="nav-trailer-filter-tab">
+
+                                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '7'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                            </div>
                         </div>
-                        <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '4'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
                     </div>
 
-                    <div style="margin-top:0.6rem;">
-                        <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
-                            Workers
+
+                    <!--<div style="margin-top:0.6rem;">
+                            <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
+                                Operators
+                            </div>
+                            <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '4'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
                         </div>
-                        <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '5'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
-                    </div>
 
-                    <div style="margin-top:0.6rem;">
-                        <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
-                            Trailers
+                        <div style="margin-top:0.6rem;">
+                            <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
+                                Workers
+                            </div>
+                            <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '5'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
                         </div>
-                        <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '7'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
-                    </div>
-                </div>
-                
-                
-            </div>
-        </div>
-    </div>
-</div>
 
-<div class="card card-default">
-    <div class="card-body p-3">
-        <div class="row">
-            <div class="col-md-12">
-                <nav>
-                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                        <button class="nav-link active" id="nav-site-tab" data-bs-toggle="tab" ng-click="bindSiteCalendar()" data-bs-target="#nav-site" type="button" role="tab" aria-controls="nav-site" aria-selected="true">{{translation.Per_Site}}</button>
-                        <button class="nav-link" id="nav-machine-tab" ng-click="getMachineResource()" data-bs-toggle="tab" data-bs-target="#nav-machine" type="button" role="tab" aria-controls="nav-machine" aria-selected="false">{{translation.Per_machine}}</button>
-                        <button class="nav-link" id="nav-staff-tab" ng-click="getStaffResource()" data-bs-toggle="tab" data-bs-target="#nav-staff" type="button" role="tab" aria-controls="nav-staff" aria-selected="false">{{translation.Per_staff}}</button>
-                    </div>
-                </nav>
-                <div class="tab-content" id="nav-tabContent">
+                        <div style="margin-top:0.6rem;">
+                            <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
+                                Trailers
+                            </div>
+                            <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '7'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                        </div>
+                    </div>-->
 
 
-                    <div class="tab-pane fade show active" id="nav-site" role="tabpanel" aria-labelledby="nav-site-tab">
-
-                        <div ng-include src="'Templates/calendar/siteview.html?v=5'"></div>
-
-                    </div>
-                    <div class="tab-pane fade" id="nav-machine" role="tabpanel" aria-labelledby="nav-machine-tab">
-
-
-                        <div ng-include src="'Templates/calendar/machineview.html?v=1'"></div>
-
-                    </div>
-                    <div class="tab-pane fade" id="nav-staff" role="tabpanel" aria-labelledby="nav-staff-tab">
-
-                        <div ng-include src="'Templates/calendar/staffview.html?v=1'"></div>
-                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+    <hr />
+    <div class="card card-default">
+        <div class="card-body p-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <nav>
+                        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="nav-site-tab" data-bs-toggle="tab" ng-click="bindSiteCalendar()" data-bs-target="#nav-site" type="button" role="tab" aria-controls="nav-site" aria-selected="true">{{translation.Per_Site}}</button>
+                            <button class="nav-link" id="nav-machine-tab" ng-click="getMachineResource()" data-bs-toggle="tab" data-bs-target="#nav-machine" type="button" role="tab" aria-controls="nav-machine" aria-selected="false">{{translation.Per_machine}}</button>
+                            <button class="nav-link" id="nav-staff-tab" ng-click="getStaffResource()" data-bs-toggle="tab" data-bs-target="#nav-staff" type="button" role="tab" aria-controls="nav-staff" aria-selected="false">{{translation.Per_staff}}</button>
+                        </div>
+                    </nav>
+                    <div class="tab-content" id="nav-tabContent">
 
-<div class="modal fade" id="dispacthModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="dispacthModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="dispacthModalLabel">{{translation.Dispatch}}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ng-click="ChangeMaster()"></button>
+
+                        <div class="tab-pane fade show active" id="nav-site" role="tabpanel" aria-labelledby="nav-site-tab">
+
+                            <div ng-include src="'Templates/calendar/siteview.html?v=5'"></div>
+
+                        </div>
+                        <div class="tab-pane fade" id="nav-machine" role="tabpanel" aria-labelledby="nav-machine-tab">
+
+
+                            <div ng-include src="'Templates/calendar/machineview.html?v=1'"></div>
+
+                        </div>
+                        <div class="tab-pane fade" id="nav-staff" role="tabpanel" aria-labelledby="nav-staff-tab">
+
+                            <div ng-include src="'Templates/calendar/staffview.html?v=1'"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="modal-body">
+        </div>
+    </div>
 
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <label>Site name</label>
-                            <div class="fw-bold fs-5">{{Sitename}}</div>
-                        </div>
-                    </div>
+    <div class="modal fade" id="dispacthModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="dispacthModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dispacthModalLabel">{{translation.Dispatch}}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ng-click="ChangeMaster()"></button>
+                </div>
+                <div class="modal-body">
 
-                    <div class="col-md-12" ng-if="dragType=='operator'">
-                        <div class="form-group">
-                            <label>Existing Operator</label>
-                            <div class="fw-bold fs-5">
-                                <label class="badge" id="existing_operator_badge_{{subItem.id}}" ng-repeat="subItem in existingOperatorsList" style="background: rgb(149, 186, 222); margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Site name</label>
+                                <div class="fw-bold fs-5">{{Sitename}}</div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col-md-12" ng-if="dragType=='operator'">
-                        <div class="form-group">
-                            <label>Operator</label>
-                            <div class="fw-bold fs-5">
-                                <label class="badge badge-placeholder" id="new_operator_badge_{{subItem.id}}" ng-repeat="subItem in pendingOperatorsList" style="margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                        <div class="col-md-12" ng-if="dragType=='operator'">
+                            <div class="form-group">
+                                <label>Existing Operator</label>
+                                <div class="fw-bold fs-5">
+                                    <label class="badge" id="existing_operator_badge_{{subItem.id}}" ng-repeat="subItem in existingOperatorsList" style="background: rgb(149, 186, 222); margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-
-                    <div class="col-md-12" ng-if="dragType=='pump-machine'">
-                        <div class="form-group">
-                            <label>Pump Machine</label>
-                            <div class="fw-bold fs-5">{{dragText}}</div>
-                        </div>
-                    </div>
-
-
-
-                    <div class="col-md-12" ng-if="dragType=='trailer'">
-                        <div class="form-group">
-                            <label>Existing Trailer</label>
-                            <div class="fw-bold fs-5">
-                                <label class="badge" id="existing_trailer_badge_{{subItem.id}}" ng-repeat="subItem in existingTrailersList" style="background: rgb(0, 128, 0); margin-left: 0.5rem; color: black; ">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                        <div class="col-md-12" ng-if="dragType=='operator'">
+                            <div class="form-group">
+                                <label>Operator</label>
+                                <div class="fw-bold fs-5">
+                                    <label class="badge badge-placeholder" id="new_operator_badge_{{subItem.id}}" ng-repeat="subItem in pendingOperatorsList" style="margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col-md-12" ng-if="dragType=='trailer'">
-                        <div class="form-group">
-                            <label>Trailer</label>
-                            <div class="fw-bold fs-5">
-                                <label class="badge badge-placeholder" id="new_trailer_badge_{{subItem.id}}" ng-repeat="subItem in pendingTrailersList" style="margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+
+                        <div class="col-md-12" ng-if="dragType=='pump-machine'">
+                            <div class="form-group">
+                                <label>Pump Machine</label>
+                                <div class="fw-bold fs-5">{{dragText}}</div>
                             </div>
                         </div>
-                    </div>
 
 
-                    <style>
-                        .badge-cross {
-                            /*color: white;*/
-                            color: black;
-                            /*background: black;*/
-                            padding: 3px 7px;
-                            /*border-radius: 30px;*/
-                            /*position: absolute;
+
+                        <div class="col-md-12" ng-if="dragType=='trailer'">
+                            <div class="form-group">
+                                <label>Existing Trailer</label>
+                                <div class="fw-bold fs-5">
+                                    <label class="badge" id="existing_trailer_badge_{{subItem.id}}" ng-repeat="subItem in existingTrailersList" style="background: rgb(0, 128, 0); margin-left: 0.5rem; color: black; ">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12" ng-if="dragType=='trailer'">
+                            <div class="form-group">
+                                <label>Trailer</label>
+                                <div class="fw-bold fs-5">
+                                    <label class="badge badge-placeholder" id="new_trailer_badge_{{subItem.id}}" ng-repeat="subItem in pendingTrailersList" style="margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <style>
+                            .badge-cross {
+                                /*color: white;*/
+                                color: black;
+                                /*background: black;*/
+                                padding: 3px 7px;
+                                /*border-radius: 30px;*/
+                                /*position: absolute;
                             margin-top: -12px;
                             margin-left: -1px;*/
-                            cursor: pointer;
-                            font-size: larger;
-                        }
-                    </style>
+                                cursor: pointer;
+                                font-size: larger;
+                            }
+                        </style>
 
-                    <div class="col-md-12" ng-if="dragType=='workres'">
-                        <div class="form-group">
-                            <label>Existing Workers</label>
-                            <div class="fw-bold fs-5">
-                                <!--{{existingWorkers}}-->
-                                <label class="badge" id="existing_worker_badge_{{subItem.id}}" ng-repeat="subItem in existingWorkersList" style="background: rgb(232, 143, 33); margin-left: 0.5rem; color:black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                        <div class="col-md-12" ng-if="dragType=='workres'">
+                            <div class="form-group">
+                                <label>Existing Workers</label>
+                                <div class="fw-bold fs-5">
+                                    <!--{{existingWorkers}}-->
+                                    <label class="badge" id="existing_worker_badge_{{subItem.id}}" ng-repeat="subItem in existingWorkersList" style="background: rgb(232, 143, 33); margin-left: 0.5rem; color:black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col-md-12" ng-if="dragType=='workres'">
-                        <div class="form-group">
-                            <label>Workers</label>
-                            <div class="fw-bold fs-5">
-                                <!--{{dragText}}-->
-                                <label class="badge badge-placeholder" id="new_worker_badge_{{subItem.id}}" ng-repeat="subItem in pendingWorkersList" style="border: 1px dashed rgb(232, 143, 33); margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                        <div class="col-md-12" ng-if="dragType=='workres'">
+                            <div class="form-group">
+                                <label>Workers</label>
+                                <div class="fw-bold fs-5">
+                                    <!--{{dragText}}-->
+                                    <label class="badge badge-placeholder" id="new_worker_badge_{{subItem.id}}" ng-repeat="subItem in pendingWorkersList" style="border: 1px dashed rgb(232, 143, 33); margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
+                                </div>
                             </div>
                         </div>
+
                     </div>
 
                 </div>
-
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" ng-click="ChangeMaster()">Close</button>
-                <button type="button" class="btn btn-primary" ng-click="Disptach()">{{translation.Dispatch}}</button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" ng-click="ChangeMaster()">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="Disptach()">{{translation.Dispatch}}</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
