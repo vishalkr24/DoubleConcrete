@@ -92,7 +92,6 @@ function removeActionButtion(formid) {
 
 }
 
-
 $(document).on("change", "#ContractStatusSelector", function () {
 
     var StatusValue = $("#ContractStatusSelector option:selected").val();
@@ -204,6 +203,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         setTimeout(function () {
             if ($('#Status').val() == "Deleted") {
                 window.location.replace("/Home/Index#/form/records/208495");
+            } else {
+
+                if (!isEdit) {
+                    $("#Status").val("Draft");
+                }
+
             }
         }, 500)
 
@@ -297,6 +302,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                             var result = response.data[0];
                             var selectField = ['Customer_Company'];
                             var radioField = ['Cement_Mortar_Alternate', 'Towing', 'Whole_Day', 'Include_Oil'];
+                            var latitude = "";
+                            var longitude = "";
+
                             $.each(result, function (key, value) {
                                 if (selectField.find(x => x == key)) {
                                     //$('#' + key).val(result[key + "_Id"]);
@@ -310,7 +318,47 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                                 }
                                 else {
                                     $('#' + key).val(value);
+
+                                    if (key == "Latitude") {
+                                        latitude = value;
+                                        
+                                    }
+
+                                    if (key == "Longitude") {
+                                        longitude = value;
+                                        
+                                    }
+
                                 }
+                            });
+
+                            var mapDivId = document.getElementById('MarkerMap_1689057789245');
+
+                            var latlng = new google.maps.LatLng(latitude, longitude);
+                            var map = new google.maps.Map(mapDivId, {
+                                center: latlng,
+                                zoom: 12
+                            });
+                            var marker = new google.maps.Marker({
+                                map: map,
+                                position: latlng,
+                                draggable: true
+                            });
+
+                            $("#Longitude").val(longitude)
+                            $("#Latitude").val(latitude)
+                            
+                            google.maps.event.addListener(marker, 'dragend', function (evt) {
+
+                                var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
+
+                                document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
+                                document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
+                                $('#Latitude').trigger('input');
+                                $('#Longitude').trigger('input');
+
+                                document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
+
                             });
 
                         }
@@ -507,7 +555,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             }
         }
         
-        var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump"];
+        var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump", "Extra_Pillar"];
 
         //hide category changes apply fields 
         $.each(hiddenField, function (i, v) {
@@ -593,7 +641,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $('.border-Line_Pump').show();
                 $('.border-header_FloorPump').show();
                 $('.border-header_SkyPump').hide();
-
+                $('.border-Extra_Pillar').hide();
                 $('.border-Movement').show();
                 $('.border-From_floor').hide();
                 $('.border-To_floor').hide();
@@ -604,10 +652,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $('.border-header_SkyPump').show();
                 $('.border-header_FloorPump').hide();
 
-
+                $('.border-Extra_Pillar').show();
                 $('.border-From_floor').show();
                 $('.border-To_floor').show();
-                $('.border-Movement').hide();
+                $('.border-Movement').show();
             } else {
                 $.each(hiddenField, function (i, v) {
                     $('.border-' + v).hide();
@@ -830,11 +878,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         $("#Role_Id").attr("onchange", "togglSpecialityeRoleBased(this)")
         console.log(scope);
         togglSpecialityeRoleBased($("#Role_Id"), scope.formDataInfo.Role_Id_Id);
-
+        $("#bs-select-1-1").remove();
     }
 
     if (formid == 208513) {
-        var value = getParameterByName('value');
+        var value = scope.formDataList[0].Ticket_Id_Id;
+        
         $(".border-Trailer_Park_Address div").append(`<div class="mt-2"><button class="btn btn-primary" type="button" onclick="bindTrailerCurrentLocation(${value})" style="float:right">Location</button></div>`);
         bindTrailerCurrentLocation(value, true);
     }
@@ -860,10 +909,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 }
 
-
-
-
-
 function bindTrailerCurrentLocation(value, initialCall = false) {
 
     $.ajax({
@@ -875,42 +920,70 @@ function bindTrailerCurrentLocation(value, initialCall = false) {
                 $("#Trailer_Start_Point").val(response.Data[0].OldLocation);
                 $("#Trailer_End_Point").val(response.Data[0].Site_Address);
             } else {
-                var mapDivId = document.getElementById('MarkerMap_16915020611424556');
+                if (navigator.geolocation) {
+                    // Call getCurrentPosition with success and failure callbacks
+                    navigator.geolocation.getCurrentPosition(function (position) {
+                        var mapDivId = document.getElementById('MarkerMap_16915020611424556');
 
-                var latlng = new google.maps.LatLng(response.Data[0].Latitude, response.Data[0].Longitude);
-                var map = new google.maps.Map(mapDivId, {
-                    center: latlng,
-                    zoom: 12
-                });
-                var marker = new google.maps.Marker({
-                    map: map,
-                    position: latlng,
-                    draggable: true
-                });
+                        var latlng = new google.maps.LatLng(position.coords.latitude, position.coords.longitude);
+                        var map = new google.maps.Map(mapDivId, {
+                            center: latlng,
+                            zoom: 12
+                        });
+                        var marker = new google.maps.Marker({
+                            map: map,
+                            position: latlng,
+                            draggable: true
+                        });
 
-                $("#Longitude").val(response.Data[0].Longitude)
-                $("#Latitude").val(response.Data[0].Latitude)
-                $("#Trailer_Start_Point").val(response.Data[0].OldLocation);
-                $("#Trailer_End_Point").val(response.Data[0].Site_Address);
+                        $("#Longitude").val(position.coords.longitude)
+                        $("#Latitude").val(position.coords.latitude)
+                        $("#Trailer_Start_Point").val(response.Data[0].OldLocation);
+                        $("#Trailer_End_Point").val(response.Data[0].Site_Address);
 
-                google.maps.event.addListener(marker, 'dragend', function (evt) {
+                        google.maps.event.addListener(marker, 'dragend', function (evt) {
 
-                    var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
+                            var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
 
-                    document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
-                    document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
-                    $('#Latitude').trigger('input');
-                    $('#Longitude').trigger('input');
+                            document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
+                            document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
+                            $('#Latitude').trigger('input');
+                            $('#Longitude').trigger('input');
 
-                    document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
+                            document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
 
-                });
+                        });
+                    }, function (position) {
+                        alert("Please turn on your location or allow location permission.")
+                    });
+                }
+                else {
+                    alert("Sorry, your browser does not support geolocation services.");
+                }
+                
+                
+                
             }
             
         }
     })
 
     
+}
+
+
+function initGeolocation() {
+    
+}
+
+function bindLocationOnly(position) {
+    console.log(position);
+    
+
+}
+
+function fail() {
+    alert();// Could not obtain location
 }
 
 var childForms = [208525, 208535];
@@ -1013,7 +1086,6 @@ function getParameterByName(name, url = window.location.href) {
     return decodeURIComponent(results[2].replace(/\+/g, ' '));
 }
 
-
 function formGenerateDataAfterCall(formid, data) {
 
     if (formid == 208525) {
@@ -1060,6 +1132,13 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
     //if (ticketOtherformlist.find(x => x == formid)) {
     //    window.location.reload();
     //}
+    debugger;
+    if (formid = 208506) {
+        if (!isEdit) {
+            ticketId = $("#Ticket_Id").val();
+            UpdateTicketStatus(ticketId, "In progress")
+        }
+    }
 
     var formids = [208491, 208501, 208495, 208506, 208508, 208512, 208517, 208530, 208518, 208513, 208519];
 
@@ -1277,14 +1356,11 @@ function EditDataModify(formid, tempEditData, isEdit) {
     }
 }
 
-
 function isNumeric(str) {
     if (typeof str != "string") return false // we only process strings!  
     return !isNaN(str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
         !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
 }
-
-
 
 var ReferenceDropDown = {
 
@@ -1349,6 +1425,25 @@ var ReferenceDropDown = {
 
 };
 
+function UpdateTicketStatus(ticketId, status) {
+    var data = null;
+    $.ajax({
+        url: "/Admin/UpdateTicketStatus",
+        method: "POST",
+        async: false,
+        data: {
+            TicketId: ticketId,
+            Status: status
+        },
+        success: function (response) {
+            data = response;
+        },
+        error: function () {
+            data = null 
+        }
+    })
+    return data;
+}
 
 function OnetoManyTabulatorHeader(formid, columns, tabularId) {
 

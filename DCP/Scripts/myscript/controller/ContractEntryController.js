@@ -689,6 +689,55 @@
     FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.CurrentIFrame = "";
+        if ($stateParams.Id != undefined) {
+            adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+                $scope.TicketDetails = response.data.Data[0];
+                $("#TicketStatusSelector").val($scope.TicketDetails.Status);
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        }
+        
+        $scope.DispatchTicket = function () {
+
+            if ($scope.TicketDetails.Status == "Published" || $scope.TicketDetails.Status == "Wait for sign" || $scope.TicketDetails.Status == "Completed" || $scope.TicketDetails.Status == "Cancelled") {
+
+                if ($scope.TicketDetails.Status == "Cancelled") {
+                    notifierService.notifyMessage('warning', 'Warning', 'Ticket is Cancelled!');
+                    return;
+                }
+
+                if ($scope.TicketDetails.Status == "Published" || $scope.TicketDetails.Status == "Wait for sign") {
+                    notifierService.notifyMessage('warning', 'Warning', 'Ticket is already Dispatched!');
+                    return;
+                }
+
+                if ($scope.TicketDetails.Status == "Completed") {
+                    notifierService.notifyMessage('warning', 'Warning', 'Ticket is already Completed!');
+                    return;
+                }
+            }
+
+            if (confirm("Are you sure you want to dispatch this ticket?")) {
+
+                var resp = UpdateTicketStatus($scope.TicketDetails.Id, "Published");
+
+                if (resp.Status) {
+                    notifierService.notifyMessage('success', 'Success', 'Ticket Dispatched Successfully');
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 2500)
+                }
+
+            }
+        }
+
+        $scope.UpdateTicketStatus = function () {
+            var status = $("#TicketStatusSelector option:selected").val();
+            UpdateTicketStatus($scope.TicketDetails.Id, status);
+            window.location.reload();
+        }
 
         //$rootScope.$emit("ShowLoading");
         if (!DataService.isEmpty($stateParams.Id)) {
@@ -1152,6 +1201,23 @@
 
         }
 
+        $scope.SaveOperatorData = function () {
+            console.log($scope.PartTimeUserDetails, "fdata");
+
+            var data = { TicketId: $stateParams.Id, Stone_quantity: $("#Stone_quantity").val(), Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
+
+
+            adminService.postAsync('Operator/SaveOperatorData', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
 
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
@@ -1213,7 +1279,9 @@
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorFormDetails)) {
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
+                            debugger
                             var operatorDetails = result.operatorFormDetails;
+                            $scope.operatorDetails = result.operatorFormDetails;
                             $scope.OperatorName = result.operatorFormDetails.Operator_name;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -1547,22 +1615,20 @@
 
 
             /*location.href = baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params;*/
-             newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
+            newWindow = window.open(baseUrl + "#/ClientEndorse/" + formId + '?popup=2' + extraParam, 'example', params, true);
             //Index#/ClientEndorse/208530?Id=14
             newWindow.focus();
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-                   
                 }
-
             }, 500);
         };
 
 
 
-        
-        
+
+
 
 
 
@@ -2100,15 +2166,18 @@
         }
 
     });
-    
+
     FormGeneratorApp.controller('GetTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
-        adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
-            $scope.TicketDetails = response.data.Data[0];
-        }, function (err) {
-            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-            $rootScope.$emit("HideLoading");
-        });
+        if ($stateParams.Id != undefined) {
+            adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+                $scope.TicketDetails = response.data.Data[0];
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        }
+        
         $scope.ClaimTiket = function () {
             adminService.postAsync('Operator/ClaimTicket/' + $stateParams.Id, {}).then(function (response) {
 
@@ -2173,8 +2242,8 @@
         };
 
 
-        $scope.SaveOperatorClientEndorse = function () {  
-            alert();
+        $scope.SaveOperatorClientEndorse = function () {
+            
             if ($("#Password").val() == "") {
                 swal("warning!", "Please enter Password!", "warning")
                 return false;
@@ -2195,7 +2264,11 @@
             adminService.postAsync('Operator/SaveClienEndorse', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
-                    setTimeout(function () { window.close(); }, 2000);
+                    setTimeout(function () {
+                        var data = UpdateTicketStatus($stateParams.Id, "Completed");
+                        if (data.Status)
+                            window.close();
+                    }, 2000);
 
                 }
 
@@ -2213,6 +2286,158 @@
 
 
     });
+
+    FormGeneratorApp.controller('GetSalesPersonTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        $rootScope.$emit("ShowLoading");
+        adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+            $scope.TicketDetails = response.data.Data[0];
+
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+        $scope.DispatchTicket = function () {
+
+            if ($scope.TicketDetails.Status == "Published" || $scope.TicketDetails.Status == "Wait for sign" || $scope.TicketDetails.Status == "Completed" || $scope.TicketDetails.Status == "Cancelled") {
+
+                if ($scope.TicketDetails.Status == "Cancelled") {
+                    notifierService.notifyMessage('warning', 'Warning', 'Ticket is Cancelled!');
+                    return;
+                }
+
+                if ($scope.TicketDetails.Status == "Published" || $scope.TicketDetails.Status == "Wait for sign") {
+                    notifierService.notifyMessage('warning', 'Warning', 'Ticket is already Dispatched!');
+                    return;
+                }
+
+                if ($scope.TicketDetails.Status == "Completed") {
+                    notifierService.notifyMessage('warning', 'Warning', 'Ticket is already Completed!');
+                    return;
+                }
+            }
+
+            if (confirm("Are you sure you want to dispatch this ticket?")) {
+
+                var resp = UpdateTicketStatus($scope.TicketDetails.Id, "Published");
+
+                if (resp.Status) {
+                    notifierService.notifyMessage('success', 'Success', 'Ticket Dispatched Successfully');
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 2500)
+                }
+
+            }
+        }
+
+        $scope.ClaimTiket = function () {
+            adminService.postAsync('Operator/ClaimTicket/' + $stateParams.Id, {}).then(function (response) {
+
+
+                //console.log(response,"response");
+
+                if (response.data.Status == true) {
+                    alert("Ticket claimed");
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.ClaimTiketParttimeUser = function () {
+            adminService.postAsync('PartTimeUser/ClaimTicketParttime/' + $stateParams.Id, {}).then(function (response) {
+
+
+                //console.log(response,"response");
+
+                if (response.data.Status == true) {
+                    alert("Ticket claimed");
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.OperationStart = function () {
+            adminService.postAsync('Operator/OperationStart/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+
+                    $("#Operaton_start").val(response.data.Data);
+                    notifierService.notifyMessage('success', 'success', 'Operation started !');
+
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.OperationFnish = function () {
+            adminService.postAsync('Operator/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+                    $("#Operaton_End").val(response.data.Data);
+                    notifierService.notifyMessage('success', 'success', 'Operation finished !');
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.SaveOperatorClientEndorse = function () {
+
+            if ($("#Password").val() == "") {
+                swal("warning!", "Please enter Password!", "warning")
+                return false;
+            }
+
+            if (signaturePad.isEmpty()) {
+
+                swal("warning!", "Please provide signature!", "warning")
+                return false;
+            }
+
+            var Signature = signaturePad.toDataURL('image/png');
+
+
+
+
+            var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
+            adminService.postAsync('Operator/SaveClienEndorse', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    setTimeout(function () {
+                        window.close();
+                    }, 2000);
+
+                }
+
+                else {
+                    notifierService.notifyMessage('error', 'error', response.data.Message);
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+
+
+
+    });
+
 
 
     FormGeneratorApp.controller('GetGasStationTicketDetailsController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
@@ -2356,7 +2581,7 @@
             console.log($scope.PartTimeUserDetails, "fdata");
 
 
-            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val() };
+            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
 
 
             adminService.postAsync('PartTimeUser/SaveParttimeData', data).then(function (response) {
@@ -2742,13 +2967,13 @@
             var Signature = signaturePad.toDataURL('image/png');
 
 
-
-
             var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
             adminService.postAsync('DeliveryDriver/SaveClienEndorse', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
-                    setTimeout(function () { window.close(); }, 2000);
+                    setTimeout(function () {
+                        window.close();
+                    }, 2000);
 
                 }
 

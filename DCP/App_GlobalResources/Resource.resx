@@ -141,6 +141,9 @@
   <data name="Gas Refill Transaction" xml:space="preserve">
     <value>Gas Refill Transaction</value>
   </data>
+  <data name="Invoice Master" xml:space="preserve">
+    <value>Invoice master</value>
+  </data>
   <data name="Item Master" xml:space="preserve">
     <value>Item Master</value>
   </data>
@@ -194,6 +197,9 @@
   </data>
   <data name="Trailer Master" xml:space="preserve">
     <value>Trailer Master</value>
+  </data>
+  <data name="User ID" xml:space="preserve">
+    <value>User ID</value>
   </data>
   <data name="User Master" xml:space="preserve">
     <value>User Master</value>

@@ -436,7 +436,7 @@
                                                         </div>
 
                                                         <div class="row">
-                                                            <div class="col-sm-6">
+                                                            <!--<div class="col-sm-6">
                                                                 <div class="">
                                                                     <address class="m-t-5 m-b-5 ng-binding">
                                                                         <strong class="text-inverse">{{translation.Operation_Start}}</strong>
@@ -449,7 +449,25 @@
                                                                 <div class="">
                                                                     <address class="m-t-5 m-b-5 ng-binding">
                                                                         <strong class="text-inverse">{{translation.Operation_End}}</strong>
-                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{TicketDetails.Operation_End_Time}}" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_End_Time}}" id="Operaton_End" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                                    </address>
+                                                                </div>
+                                                            </div>-->
+
+                                                            <div class="col-sm-6">
+                                                                <div class="">
+                                                                    <address class="m-t-5 m-b-5 ng-binding">
+                                                                        <strong class="text-inverse">{{translation.Operation_Start}}</strong>
+                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                                    </address>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-sm-6">
+                                                                <div class="">
+                                                                    <address class="m-t-5 m-b-5 ng-binding">
+                                                                        <strong class="text-inverse">{{translation.Operation_End}}</strong>
+                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{TicketDetails.Operation_End_Time}}" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
                                                                     </address>
                                                                 </div>
                                                             </div>
@@ -480,13 +498,30 @@
                                                                 </div>
                                                             </div>
 
+                                                            <div class="form-group col-sm-6 border-Stone_quantity">
+                                                                <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Stone_quantity">Stone quantity(M<strong class="Latn headword" lang="mul" style="font-weight: bold; color: rgb(32, 33, 34); font-family: sans-serif; background-color: rgb(255, 255, 255);"><sup style="line-height: 1em;">3</sup></strong>)</label><input type="number" style="width :%" name="Stone_quantity" id="Stone_quantity" min="0" max="100" step="any" value="{{operatorDetails.Stone_quantity}}" placeholder="" class="form-control inputClass"></div>
+                                                            </div>
 
+                                                            <div class="form-group col-sm-6 border-Part_time_remarks">
+                                                                <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Part_time_remarks">Part time remarks</label><input name="Part_time_remarks" id="Part_time_remarks" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="{{operatorDetails.Part_time_remarks}}" maxlength="255" minlength="1"></div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="row align-items-center g-3">
+                                                                    <div class="col-12 col-lg-6">
+                                                                    </div>
+                                                                    <div class="col-12 col-lg-6 text-md-end">
+                                                                        <!--<button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>-->
+                                                                        <button class="btn btn-primary" style=" padding: 6px 20px;">{{translation.Cancel}}</button>
+                                                                        <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px;" onclick="angular.element(this).scope().SaveOperatorData()">{{translation.Save}}</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                         </div>
 
                                                     </div>
                                                     <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208508"></iframe>-->
 
-                                                    <iframe id="frame-pills-operator" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>
+                                                    <!--<iframe id="frame-pills-operator" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>-->
 
 
                                                 </div>

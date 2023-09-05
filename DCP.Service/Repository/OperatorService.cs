@@ -32,7 +32,23 @@ namespace DCP.Service.Repository
         }
 
 
+        public async Task<AddUpdateDelete> SaveOperatorData(OperatorData data, int userId)
+        {
+            try
+            {
+                string sqlQuery = $@"update Operator_1943 set Stone_quantity = '{data.Stone_quantity}', Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.TicketId}'
+                                    update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.TicketId}'";
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = AppMessage.Success };
 
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
 
         public async Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id)
         {
@@ -168,7 +184,7 @@ namespace DCP.Service.Repository
 
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
-                                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Operator_Name={userId}";
+                                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Operator_Name={userId} and Ticket.Status <> 'Completed'";
 
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);

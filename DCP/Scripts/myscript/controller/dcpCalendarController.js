@@ -762,12 +762,12 @@
                                         appendTo: 'body',
                                         containment: 'window',
                                         start: function () {
-                                            $(".master-scroller").removeClass("active")
-                                            $(".master-scroller").addClass("inactive")
+                                            $(this).removeClass("active")
+                                            $(this).addClass("inactive")
                                         },
                                         stop: function () {
-                                            $(".master-scroller").removeClass("inactive")
-                                            $(".master-scroller").addClass("active")
+                                            $(this).removeClass("inactive")
+                                            $(this).addClass("active")
                                         }
                                     });
                                 } else {
@@ -779,12 +779,13 @@
                                         appendTo: 'body',
                                         containment: 'window',
                                         start: function () {
-                                            $(".master-scroller").removeClass("active")
-                                            $(".master-scroller").addClass("inactive")
+                                            
+                                            $(this).removeClass("active")
+                                            $(this).addClass("inactive")
                                         },
                                         stop: function () {
-                                            $(".master-scroller").removeClass("inactive")
-                                            $(".master-scroller").addClass("active")
+                                            $(this).removeClass("inactive")
+                                            $(this).addClass("active")
                                         }
                                     });
 

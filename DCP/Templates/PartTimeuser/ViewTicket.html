@@ -182,10 +182,10 @@
         height: 58px;
         padding: 7px;
     }
-    .Ticketinfo{
-        max-width:10%
-    }
 
+    .Ticketinfo {
+        max-width: 10%
+    }
 </style>
 
 
@@ -243,11 +243,11 @@
                                 <!--<h5 class="mb-0">Company Name, Inc</h5>-->
                             </div>
 
-                            <div class="col-12 col-lg-6 text-md-end">                                
+                            <div class="col-12 col-lg-6 text-md-end">
                                 <!--<button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiketParttimeUser()"> {{translation.Claim_Ticket}} </button>-->
 
-                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
-                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
+                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
+                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-primary"><i class="lni lni-delivery"></i></button>
 
                             </div>
                         </div>
@@ -303,7 +303,7 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">                               
+                            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
                                 <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
                                     <li class="nav-item" role="presentation">
                                         <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
@@ -313,10 +313,10 @@
                                     </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
-                                    </li>                                    
+                                    </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">{{translation.Part_time}}</button>
-                                    </li>                                   
+                                    </li>
                                 </ul>
 
 
@@ -330,7 +330,7 @@
                                         <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
 
                                             <!--{{myForm.$valid}}-->
-                                           
+
                                             <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
 
                                             <div ng-bind-html="htmlContentData | to_trustedControl"></div>
@@ -342,12 +342,12 @@
 
 
                                         <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
-                                            
+
                                             <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
                                         </div>
 
                                         <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
-                                            
+
                                             <br />
                                             <div class="content">
                                                 <div class="row">
@@ -362,11 +362,11 @@
                                         </div>
 
                                         <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
-                                            
+
                                             <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
                                         </div>
 
-                                       
+
                                         <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
 
 
@@ -374,7 +374,7 @@
                                                 <div class="row">
                                                     <div class="row align-items-center g-3">
                                                         <div class="col-12 col-lg-6">
-                                                        </div>                                                       
+                                                        </div>
                                                         <div class="col-12 col-lg-6 text-md-end">
                                                             <button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="PartTimeUserDetails.Part_time_OperationStart ==null" style="background: #27bc00; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStart()">{{translation.Part_time}} {{translation.Start}}</button>
                                                             <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" ng-if="PartTimeUserDetails.Part_time_OperationStart !=null && PartTimeUserDetails.Part_time_OperationEnd ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
@@ -426,13 +426,13 @@
                                                     </div>
 
 
-                                                </div>                                                
+                                                </div>
                                                 <div class="row">
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">{{translation.Part_time_start}}</strong>
-                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{PartTimeUserDetails.Part_time_OperationStart}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{PartTimeUserDetails.Part_time_OperationStart}}" id="Operaton_start" ng-disabled="PartTimeUserDetails.Part_time_OperationStart ==null" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
                                                             </address>
                                                         </div>
                                                     </div>
@@ -441,15 +441,15 @@
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">{{translation.Part_time_end}}</strong>
-                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{PartTimeUserDetails.Part_time_OperationEnd}}" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{PartTimeUserDetails.Part_time_OperationEnd}}" ng-disabled="PartTimeUserDetails.Part_time_OperationEnd ==null" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
                                                             </address>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group borderSet col-sm-12 border-Part_time_pipe_fixer_name">
+                                                    <!--<div class="form-group borderSet col-sm-12 border-Part_time_pipe_fixer_name">
 
                                                         <div class="col-sm-12"><label style="display: block;text-align: left !important" class="pull-left" for="Part_time_pipe_fixer_name">{{translation.Part_time_pipe_fixer_name}}</label><input name="Part_time_pipe_fixer_name" id="Part_time_pipe_fixer_name" value="{{PartTimeUserDetails.Part_time_pipe_fixer_name}}" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="tfed3"></div>
 
-                                                    </div>
+                                                    </div>-->
 
                                                     <div class="form-group borderSet col-sm-12 border-Part_time_remarks">
                                                         <div class="col-sm-12"><label style="display: block;text-align: left!important" class="pull-left" for="Part_time_remarks">{{translation.Part_time_remarks}}</label><input name="Part_time_remarks" id="Part_time_remarks" value="{{PartTimeUserDetails.Part_time_remarks}}" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="bgcohz"></div>
@@ -472,7 +472,7 @@
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
                                             <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
-                                        </div>  
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -513,7 +513,7 @@
         $(document).ready(function () {
             $('[data-toggle="tooltip"]').tooltip();
         });
-        
+
         $(".delete-tabulator-row-hard").click(function (event) {
             event.preventDefault();
             var tabulatorID = $(this).data('tabulator');

@@ -204,6 +204,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IRepository\IInvoiceService.cs" />
     <Compile Include="IRepository\IDeliveryDriverService.cs" />
     <Compile Include="IRepository\IParttimeUserService.cs" />
     <Compile Include="IRepository\ITrailerDriverService.cs" />
@@ -218,6 +219,7 @@
     <Compile Include="IRepository\ISqlFunction.cs" />
     <Compile Include="IRepository\IUserIdentity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\InvoiceService.cs" />
     <Compile Include="Repository\CustomerService.cs" />
     <Compile Include="Repository\GaisStationService.cs" />
     <Compile Include="Repository\DeliveryDriverService.cs" />

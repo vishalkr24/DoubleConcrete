@@ -858,7 +858,7 @@ namespace DCP.Service.Repository
             sqlString = $@"select usr.English_Name 'OperatorName', usr.Mobile_No 'OperatorPhone'
                             , tckt.Start_Time 'TimeStart', tckt.End_Time 'TimeEnd'
                             , tckt.Operation_Start_Time 'OperationStart', tckt.Operation_End_Time 'OperationEnd'
-                            , f.Number_of_part_time 'NumberOfPartTime', f.Stone_quantity 'StoneQuantity'
+                            , f.Number_of_part_time 'NumberOfPartTime', opr.Stone_quantity 'StoneQuantity'
 
                             ,STUFF((SELECT ', ' + R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
                              FROM dbo.SplitString(f.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
@@ -868,6 +868,7 @@ namespace DCP.Service.Repository
                             from Ticket_Order_Details_1941 f
                             join UsersMaster_1938 usr on usr.Id = f.Operator_Name
                             join Ticket_Master_1926 tckt on tckt.Id = f.Ticket_Id
+                            left join Operator_1943 opr on opr.Ticket_Id = f.Ticket_Id
                             where f.Ticket_Id = {id}";
 
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
@@ -1960,6 +1961,21 @@ namespace DCP.Service.Repository
             }
             catch (Exception ex) {
                 return new AddUpdateDelete() { Status = false, Message=ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> UpdateTicketStatus(int TicketId, string Status)
+        {
+            try
+            {
+                string sqlString = $@"Update Ticket_Master_1926 set Status = '{Status}' where Id = {TicketId}";
+
+                var data = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                return new AddUpdateDelete() { Status = true, Message = "Success", Data = data };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
 
