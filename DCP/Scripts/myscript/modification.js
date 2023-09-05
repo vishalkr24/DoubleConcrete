@@ -555,7 +555,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             }
         }
         
-        var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump"];
+        var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump", "Extra_Pillar"];
 
         //hide category changes apply fields 
         $.each(hiddenField, function (i, v) {
@@ -641,7 +641,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $('.border-Line_Pump').show();
                 $('.border-header_FloorPump').show();
                 $('.border-header_SkyPump').hide();
-
+                $('.border-Extra_Pillar').hide();
                 $('.border-Movement').show();
                 $('.border-From_floor').hide();
                 $('.border-To_floor').hide();
@@ -652,10 +652,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $('.border-header_SkyPump').show();
                 $('.border-header_FloorPump').hide();
 
-
+                $('.border-Extra_Pillar').show();
                 $('.border-From_floor').show();
                 $('.border-To_floor').show();
-                $('.border-Movement').hide();
+                $('.border-Movement').show();
             } else {
                 $.each(hiddenField, function (i, v) {
                     $('.border-' + v).hide();

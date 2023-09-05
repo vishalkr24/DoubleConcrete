@@ -133,6 +133,15 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invoice master.
+        /// </summary>
+        public static string Invoice_Master {
+            get {
+                return ResourceManager.GetString("Invoice Master", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Item Master.
         /// </summary>
         public static string Item_Master {

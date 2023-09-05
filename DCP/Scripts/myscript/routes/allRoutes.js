@@ -2542,7 +2542,34 @@
                     parent: 'home'
                 }
             })
-
+            .state('dcpinvoice', {
+                url: '/dcp/invoice',
+                onEnter: function ($window) { $window.document.title = "Invoicing"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/InvoiceMaster/index.html?token=' + uuid,
+                        controller: 'dcpInvoiceController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('dcpnewinvoice', {
+                url: '/dcp/invoice/new',
+                onEnter: function ($window) { $window.document.title = "New Invoice"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/InvoiceMaster/NewInvoice.html?token=' + uuid,
+                        controller: 'dcpNewInvoiceController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
 
 
 

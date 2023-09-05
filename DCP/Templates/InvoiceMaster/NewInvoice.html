@@ -1,0 +1,73 @@
+﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
+<link href="../../pwa/css/style.css" rel="stylesheet" />
+<script src="../../pwa/js/main.js"></script>
+
+<style>
+    .p-4 select {
+        min-width: 250px;
+    }
+
+    .btn-primary {
+        padding: 8px 24px;
+    }
+
+    .btn.btn-default {
+        background-color: white !important;
+        background: white !important;
+        padding: 8px 24px !important;
+        width: unset !important;
+        box-shadow: none !important;
+        border: 1px solid #BCB3CC !important;
+        color: #BCB3CC !important;
+    }
+
+        .btn.btn-default:hover {
+            background-color: #BCB3CC !important;
+            background: #BCB3CC !important;
+            color: white !important;
+        }
+</style>
+<div class="p-4" style="background: white; border-radius: 6px; box-shadow: 0px 4px 4px #8080804a;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="heading" style="float:unset">
+                <h1>New Invoice</h1>
+            </div>
+            <div class="w-100 pt-2">
+                <div class="row">
+                    <div class="col-md-auto">
+                        <label>Select Customer</label>
+                        <select class="form-control" id="ddlCustomerSelector" onchange="angular.element(this).scope().BindContractMaster()">
+                            <option selected value="-1">Select Customer</option>
+                            <option ng-repeat="item in CustomerList" value="{{item.Id}}">{{item.Customer_Name}} [{{item.Customer_No}}]</option>
+                        </select>
+                    </div>
+                    <div class="col-md-auto">
+                        <label>Select Contract</label>
+                        <select class="form-control" id="ddlContractSelector" onchange="angular.element(this).scope().BindContractItemsMaster()">
+                            <option selected value="-1">Select Contract</option>
+                            <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}}</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-auto" style="margin-left:auto;">
+                        <label class="item-counter">{{SelectedItemList.length}} Items selected</label><br />
+                        <button class="btn btn-primary" ng-click="CreateInvoice()">Create Invoice</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ticket-tabulator-area">
+                <hr class="w-100" />
+                
+                <div class="tabulator-section">
+                    <div class="form-builder-loader text-center">
+                        
+                    </div>
+                    <div id="form-records" style="width:100%;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

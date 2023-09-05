@@ -1,0 +1,128 @@
+﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
+<link href="../../pwa/css/style.css" rel="stylesheet" />
+<script src="../../pwa/js/main.js"></script>
+
+<style>
+    .p-4 select {
+        min-width: 250px;
+    }
+
+    .btn-primary {
+        padding: 8px 24px;
+    }
+
+    .btn.btn-default {
+        background-color: white !important;
+        background: white !important;
+        padding: 8px 24px !important;
+        width: unset !important;
+        box-shadow: none !important;
+        border: 1px solid #BCB3CC !important;
+        color: #BCB3CC !important;
+    }
+
+        .btn.btn-default:hover {
+            background-color: #BCB3CC !important;
+            background: #BCB3CC !important;
+            color: white !important;
+        }
+</style>
+<div class="p-4" style="background: white; border-radius: 6px; box-shadow: 0px 4px 4px #8080804a;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="heading" style="float:unset">
+                <h1>Invoicing</h1>
+            </div>
+            <div class="w-100 pt-2">
+                <div class="row">
+                    <div class="col-md-auto">
+                        <label>Customer name</label>
+                        <select class="form-control">
+                            <option selected value="-1">Select Customer</option>
+                            <option ng-repeat="item in CustomerList" value="{{item.Id}}">{{item.Name}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-auto">
+                        <label>From date</label>
+                        <input class="form-control" type="date" />
+                    </div>
+                    <div class="col-md-auto">
+                        <label>To Date</label>
+                        <input class="form-control" type="date" />
+                    </div>
+                    <div class="col-md-auto">
+                        <br />
+                        <button class="btn btn-primary">PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ticket-tabulator-area">
+                <hr class="w-100" />
+                <div class="table-controls-legend form-inline pageActions action-btns w-100">
+                    <div class="tabulator-section w-100">
+                        <div class="row mb-3">
+                            <div class="col-xl-4 mb-2 mb-lg-0">
+                                <!--<form class="form-inline" id="search-form">
+                                    <div class="form-group" style="padding-left:0px!important;">
+                                        <label for="filter-field" class="pe-2">
+                                            {{translation.Default_Grouping}}:
+                                        </label>
+                                        <select id="grouping-field" style="max-width: 150px;" class="form-control">
+                                            <option></option>
+                                            <option value="{{f.field}}"
+                                                    ng-repeat="f in filterFieldsList">
+                                                {{f.title}}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </form>-->
+                            </div>
+                            <div class="col-xl-8 text-lg-end text-md-start">
+
+                                <a data-action="entry" class="btn btn-default mb-2 mb-lg-0">
+                                    <span class="action-name">EXCEL</span>
+                                </a>
+
+                                <a data-action="entry" ui-sref="dcpnewinvoice()" class="btn btn-primary mb-2 mb-lg-0">
+                                    <span class="action-name">ADD NEW</span>
+                                </a>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="tabulator-section">
+                    <div id="page-tabs"
+                         class="ui-tabs ui-corner-all ui-widget ui-widget-content"
+                         ng-if="tabList.length>0">
+                        <ul class="ui-tabs-nav ui-corner-all ui-helper-reset ui-helper-clearfix ui-widget-header">
+                            <li tabindex="-1"
+                                class="ui-tabs-tab ui-corner-top ui-state-default ui-tab"
+                                id="tab-{{$index}}"
+                                ng-repeat="l in tabList track by $index"
+                                ng-click="selectedTabFilter(l,$index)">
+                                <a data-target="#{{l.value}}"
+                                   tabindex="-1"
+                                   class="ui-tabs-anchor">{{l.label}}</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="form-builder-loader text-center">
+                        <div class="loader">
+                            <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                            <div>
+                                {{translation.Loading_Form_Tabulator}}...
+                            </div>
+                        </div>
+                    </div>
+                    <div id="form-records" style="width:100%;"></div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

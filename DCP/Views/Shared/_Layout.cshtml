@@ -651,7 +651,7 @@
                                 </div>
                             </a>
                         </li>
-                        
+
                         <li>
                         <li>
                             <form id="LogoutForm" method="post" action="/Account/Logout">
@@ -811,6 +811,17 @@
                         </div>
 
                         <div class="menu-title">@Resource.Contract_Master</div>
+                    </a>
+
+                </li>
+
+                <li class="" id="InvoiceMaster">
+                    <a href="/Home/Index#/dcp/invoice">
+                        <div class="parent-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <div class="menu-title">@Resource.Invoice_Master</div>
                     </a>
 
                 </li>
@@ -1066,7 +1077,7 @@
     <script src="~/Scripts/myscript/controller/ContractEntryController.js?token=@token"></script>
 
     <script src="~/Scripts/myscript/controller/dcpCalendarController.js?token=@token"></script>
-
+    <script src="~/Scripts/myscript/controller/dcpInvoiceController.js?token=@token"></script>
     <script src="~/Scripts/myscript/routes/allRoutes.js?token=@token"></script>
     <script src="~/Scripts/myscript/services/services.js?token=@token"></script>
     <script src="~/Scripts/myscript/directives/directives.js?token=@token"></script>
@@ -1089,7 +1100,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js"></script>
 
-    
+
     <script>
         (function () {
             window.onload = function () {
@@ -1197,6 +1208,21 @@
                     }
                     $("#ContractMaster").hide();
                 }
+
+                if (access.Data.find(x => x.Form_Id == "208543")) {
+                    $("#InvoiceMaster").show();
+
+                    if (window.location.href.includes("dcp/invoice")) {
+                        $("#InvoiceMaster").addClass("mm-active");
+                    }
+                } else {
+                    if (window.location.href.includes("208543")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#InvoiceMaster").hide();
+                }
+
+
 
                 // Ticket Master access
                 if (access.Data.find(x => x.Form_Id == "208495")) {

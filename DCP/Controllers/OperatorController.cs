@@ -136,7 +136,15 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> SaveOperatorData(OperatorData Data)
+        {
 
+            UserIdentity userIdentity = new UserIdentity();
+            var identity = userIdentity.GetUserId();
+            var result = await OperatorService.SaveOperatorData(Data, identity);
+            return Json(result);
+        }
 
     }
 }

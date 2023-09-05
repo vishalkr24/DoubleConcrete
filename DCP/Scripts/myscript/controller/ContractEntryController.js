@@ -1201,6 +1201,23 @@
 
         }
 
+        $scope.SaveOperatorData = function () {
+            console.log($scope.PartTimeUserDetails, "fdata");
+
+            var data = { TicketId: $stateParams.Id, Stone_quantity: $("#Stone_quantity").val(), Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
+
+
+            adminService.postAsync('Operator/SaveOperatorData', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
 
         $scope.BindOtherFormDetails = function (id) {
             $rootScope.$emit("ShowLoading");
@@ -1262,7 +1279,9 @@
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorFormDetails)) {
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
+                            debugger
                             var operatorDetails = result.operatorFormDetails;
+                            $scope.operatorDetails = result.operatorFormDetails;
                             $scope.OperatorName = result.operatorFormDetails.Operator_name;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
@@ -1602,9 +1621,7 @@
             var timer = setInterval(function () {
                 if (newWindow.closed) {
                     clearInterval(timer);
-
                 }
-
             }, 500);
         };
 

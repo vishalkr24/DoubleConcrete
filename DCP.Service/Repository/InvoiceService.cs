@@ -1,0 +1,287 @@
+﻿using Dapper;
+using FormGeneratorDTOs.DTOs;
+using DCP.DTO.Common;
+using DCP.Service.IRepository;
+using DCP.Utility.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Mvc;
+using DCP.DTO.Contract;
+using System.Reflection;
+using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
+using DCP.DTO.Calendar;
+using static Microsoft.IO.RecyclableMemoryStreamManager;
+using DCP.DTO.Invoice;
+
+namespace DCP.Service.Repository
+{
+    public class InvoiceService : IInvoiceService
+    {
+        private readonly ISqlFunction sqlFunction;
+        private readonly IFormAPIRepository formAPIRepository;
+
+        public InvoiceService(ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository)
+        {
+            this.sqlFunction = sqlFunction;
+            this.formAPIRepository = formAPIRepository;
+        }
+
+        public async Task<AddUpdateDelete> GetAllCustomers()
+        {
+            try
+            {
+                string sqlQuery = $@"select f.* from Client_Master_1924 f";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.ToList() };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetAllContractsByClient(string ClientId)
+        {
+            try
+            {
+                string sqlQuery = $@"select * from Contract_1922 where Customer_Company = {ClientId}";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.ToList() };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllPipeDetailItems(GenerateDynamicFormData data, string ContractId)
+        {
+            try
+            {
+
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "created_at";
+                    dir = "desc";
+                }
+
+
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                string strSql = $@"declare @OrderIds varchar(max)
+                                    set @OrderIds = (select STUFF((SELECT ',' + cast(ord.Id as varchar) from Ticket_Master_1926 t join Ticket_Order_Details_1941 ord on ord.Ticket_Id = t.Id where Contract_No = {ContractId} FOR XML PATH('') ) ,1,1,''))
+                                    declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                     select Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, p.* from Pipe_details_1942 p 
+                                    join Ticket_Order_Details_1941 ord on ord.Id = p.Order_Details_Id 
+                                    join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
+                                    join Item_type_master_1956 it on it.Id = p.Item_category
+                                    where p.Order_Details_Id in (SELECT CAST(Item AS INTEGER)
+                                     FROM dbo.SplitString(@OrderIds, ',')) {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+                }
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllInvoiceItems(GenerateDynamicFormData data)
+
+        {
+            try
+            {
+
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "created_at";
+                    dir = "desc";
+                }
+
+
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                     select f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, pipe.* from Invoice_master_1979 f
+                                        join Pipe_details_1942 pipe on pipe.Id = f.Item
+                                        join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
+                                        join Item_type_master_1956 it on it.Id = pipe.Item_category
+                                        join Contract_1922 cont on cont.Id = Ticket.Contract_No
+                                        join Client_Master_1924 client on client.Id = cont.Customer_Company 
+                                        {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+                }
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
+
+        public async Task<AddUpdateDelete> CreateInvoice(List<InvoiceMaster> model)
+        {
+            try
+            {
+
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                model.ForEach(template =>
+                {
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.InvoiceMaster;
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                if (formResult.res == 1)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = formResult.Id };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+    }
+}

@@ -32,7 +32,23 @@ namespace DCP.Service.Repository
         }
 
 
+        public async Task<AddUpdateDelete> SaveOperatorData(OperatorData data, int userId)
+        {
+            try
+            {
+                string sqlQuery = $@"update Operator_1943 set Stone_quantity = '{data.Stone_quantity}', Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.TicketId}'
+                                    update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.TicketId}'";
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = AppMessage.Success };
 
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
 
         public async Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id)
         {

@@ -62,8 +62,9 @@ namespace DCP
             container.RegisterType<IRepairShoprService, RepairShopService>(); 
             container.RegisterType<ITrailerDriverService, TrailerDriverService>(); 
             container.RegisterType<IDeliveryDriverService, DeliveryDriverService>(); 
-            container.RegisterType<IParttimeUserService, ParttimeUserService>(); 
-           
+            container.RegisterType<IParttimeUserService, ParttimeUserService>();
+            container.RegisterType<IInvoiceService, InvoiceService>();
+
 
             //DependencyResolver.SetResolver(new Unity.Mvc5.UnityDependencyResolver(container));
             GlobalConfiguration.Configuration.DependencyResolver = new UnityDependencyResolver(container);
