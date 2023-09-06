@@ -36,8 +36,23 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"update Operator_1943 set Stone_quantity = '{data.Stone_quantity}', Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.TicketId}'
-                                    update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.TicketId}'";
+                string sqlString = $@"select * from Operator_1943 where Ticket_Id = {data.Ticket_Id}";
+
+                var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+                if (operatorDetails == null)
+                {
+                    Form_DataTable dataTable = new Form_DataTable();
+                    dataTable.action = (int)FormAction.Save;
+                    dataTable.formId = (int)FormSetting.Operator;
+                    dataTable.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(data.ToDictionary());
+                    dataTable.formGroupKey = Guid.NewGuid().ToString();
+
+                    var formResult = (await formAPIRepository.GeneratedFormData(dataTable)).Data;
+                }
+
+                string sqlQuery = $@"update Operator_1943 set Stone_quantity = '{data.Stone_quantity}', Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.Ticket_Id}'
+                                    update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.Ticket_Id}'";
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = AppMessage.Success };
 
@@ -393,20 +408,6 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }

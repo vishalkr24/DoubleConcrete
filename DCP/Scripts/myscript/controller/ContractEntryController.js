@@ -1204,7 +1204,7 @@
         $scope.SaveOperatorData = function () {
             console.log($scope.PartTimeUserDetails, "fdata");
 
-            var data = { TicketId: $stateParams.Id, Stone_quantity: $("#Stone_quantity").val(), Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
+            var data = { Ticket_Id: $stateParams.Id, Stone_quantity: $("#Stone_quantity").val(), Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
 
 
             adminService.postAsync('Operator/SaveOperatorData', data).then(function (response) {
