@@ -1685,6 +1685,107 @@
 
     });
 
+    FormGeneratorApp.controller('OperatorClaimFormController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        $rootScope.$emit("ShowLoading");
+
+        var a = window.location.href.split('/')
+
+        $scope.removeRow = function (ind) {
+            
+            $scope.ClaimList.splice(ind, 1);
+
+            if ($scope.ClaimList.length == 0)
+            {
+                var Claim = angular.copy($scope.ClaimObject);
+                $scope.ClaimList.push(Claim);
+            }
+
+        }
+
+        $scope.SubmitClaims = function () {
+
+            $scope.finalList = $scope.ClaimList.filter(x => x.isNew);
+
+            if ($scope.finalList.length == 0) {
+                alert("No claims to submit.");
+                return;
+            } else {
+
+                if ($scope.finalList.find(x => x.Start_point == "" || x.End_point == "" || x.Amount == "")) {
+                    alert("Claims can not be saved empty")
+                    return;
+                }
+
+            }
+
+            adminService.postAsync('Operator/SaveClaimFormData/', { model: $scope.finalList }).then(function (response) {
+
+                if (response.data.Status) {
+                    notifierService.notifyMessage("success", "Success", "Claims saved successfully!")
+                    $scope.getClaims();
+
+                }
+
+            });
+
+        }
+
+        $scope.getClaims = function () {
+            $scope.ClaimObject = {
+                Start_point: "",
+                End_point: "",
+                Amount: "",
+                Amount_recipt: "",
+                Ticket_Id: a[a.length - 1],
+                isNew: true,
+                isRemovable: true
+            };
+
+            $scope.ClaimList = [];
+
+            adminService.postAsync('Operator/GetClaimFormData/', { TicketId: a[a.length - 1] }).then(function (response) {
+                debugger;
+                if (response.data.Status) {
+                    for (var i = 0; i < response.data.Data.length; i++) {
+                        $scope.ClaimList.push(response.data.Data[i])
+                        $scope.ClaimList[i].isNew = false;
+                        $scope.ClaimList[i].isRemovable = false;
+                        
+                    }
+
+                    if ($scope.ClaimList.length == 0) {
+                        var Claim = angular.copy($scope.ClaimObject);
+                        $scope.ClaimList.push(Claim);
+                        $scope.ClaimList[0].isRemovable = false;
+                    }
+
+                }
+
+            });
+        }
+
+        $scope.getClaims();
+
+        $scope.addNewLine = function () {
+            if ($scope.ClaimList.length < 4) {
+                var Claim = angular.copy($scope.ClaimObject);
+                $scope.ClaimList.push(Claim);
+            } else {
+                alert("You have already added 4 claims!");
+            }
+            
+        }
+
+        if ($scope.isEdit) {
+            
+        } else {
+            
+        }
+
+    });
+    
+
     FormGeneratorApp.controller('RepairShopTicketViewController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.CurrentIFrame = "";

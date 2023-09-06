@@ -146,5 +146,19 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> GetClaimFormData(string TicketId)
+        {
+            var result = await OperatorService.GetClaimFormData(TicketId);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> SaveClaimFormData(List<OperatorClaimForm> model)
+        {
+            var result = await OperatorService.SaveClaimForm(model);
+            return Json(result);
+        }
+
     }
 }

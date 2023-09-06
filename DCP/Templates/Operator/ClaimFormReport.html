@@ -1,0 +1,83 @@
+﻿<style>
+    .new-row-button-area{
+        text-align:right;
+    }
+
+    .new-line-button{
+        background:dodgerblue;
+        border-radius:30px;
+        margin-top:8px;
+        padding:6px 12px;
+    }
+
+    .remove-btn {
+        position: absolute;
+        background: red;
+        color: white;
+        padding: 4px;
+        margin-left: -16px;
+        margin-top: -69px;
+        border-top-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="row" style="margin: auto 15px; min-height:300px;" ng-controller="OperatorClaimFormController">
+
+    <div class="col-lg-12" style="padding-bottom: 20px;">
+
+        <div class="mt-4" style="margin-left:8px; border: 1px solid lightgrey; border-radius:6px; padding:16px; padding-top: 32px;" ng-repeat="item in ClaimList track by $index">
+            <div style="width:100%; padding-bottom:4px;">
+                <h4>Claim {{$index+1}}</h4>
+                
+                <span class="remove-btn" ng-if="item.isRemovable" ng-click="removeRow($index)">Remove</span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="operator-label">Start point</label>
+                    <div class="operator-detail">
+                        <input class="form-control" type="text" ng-model="item.Start_point" value="{{item.Start_point}}" ng-disabled="!item.isNew" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="operator-label">End point</label>
+                    <div class="operator-detail">
+                        <input class="form-control" type="text" ng-model="item.End_point" value="{{item.End_point}}" ng-disabled="!item.isNew" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="operator-label">Claim amount</label>
+                    <div class="operator-detail">
+                        <table>
+                            <tr>
+                                <td>
+                                    <input class="form-control" type="text" ng-model="item.Amount" value="{{item.Amount}}" ng-disabled="!item.isNew" />
+                                </td>
+                                <td>
+                                    <input class="form-control" type="file" value="Uplaod receipt" ng-disabled="!item.isNew" />
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <table width="100%">
+            <tr>
+                <td width="50%" style="padding-left:8px;">
+                    <button class="btn btn-primary" ng-click="SubmitClaims()" style="margin-top: 8px;">Submit Claims</button>
+                </td>
+                <td width="50%">
+                    <div class="new-row-button-area">
+                        <button class="btn btn-primary new-line-button" ng-click="addNewLine()" ng-disabled="ClaimList.length >= 4">+ New line</button>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        
+        
+    </div>
+</div>

@@ -66,6 +66,43 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> SaveClaimForm(List<OperatorClaimForm> model)
+        {
+            try
+            {
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                model.ForEach(template =>
+                {
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.ClaimForm;
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                if (formResult.res == 1)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = formResult.Id };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+                }
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
         public async Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id)
         {
 
@@ -371,6 +408,25 @@ namespace DCP.Service.Repository
 
 
             return new { ClientEndorse }.ToDictionary();
+        }
+
+        public async Task<AddUpdateDelete> GetClaimFormData(string TicketId)
+        {
+            try
+            {
+                string sqlQuery = $@"select top 4 Id, Start_point, End_point, Amount, Amount_recipt, Ticket_Id from Claim_form_1952 where Ticket_Id = '{TicketId}' order by Id";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
         }
 
 

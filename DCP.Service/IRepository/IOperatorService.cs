@@ -22,11 +22,14 @@ namespace DCP.Service.IRepository
 
         Task<IDictionary<string, object>> GetEndorseFormDetails(int id);
 
+        Task<AddUpdateDelete> GetClaimFormData(string TicketId);
+
          Task<AddUpdateDelete> OperationStrat(int Id);
         Task<AddUpdateDelete> OperationFnish(int Id);
 
         Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorse data);
+        Task<AddUpdateDelete> SaveClaimForm(List<OperatorClaimForm> model);
 
-         Task<AddUpdateDelete> GetUserDetails(int userId);
+        Task<AddUpdateDelete> GetUserDetails(int userId);
     }
 }
