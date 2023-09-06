@@ -5,11 +5,50 @@
 
         $scope.CustomerList = [];
 
+        $scope.showModalForEditInvoice = function (id) {
+            adminService.postAsync('Invoice/GetSingleInvoiceItem', { id: id}).then(function (response) {
+
+                var result = response.data;
+
+                if (result.Status) {
+                    result.Data.TicketDate = moment(result.Data.TicketDate).format("YYYY-MM-DD")
+                    $("#modalStatusSelector").val(result.Data.Status)
+                    $scope.InvoiceItem = result.Data;
+                    $("#EditInvoiceModal").modal("show");
+                }
+
+            })
+        }
+
+        $scope.CloseInvoiceUpdateModal = function () {
+            $("#EditInvoiceModal").modal("hide");
+            $scope.InvoiceItem = "";
+            $scope.InvoiceMaster();
+        }
+
+        $scope.UpdateInvoiceStatus = function (id) {
+            adminService.postAsync('Invoice/UpdateInvoiceStatus', { id: $scope.InvoiceItem.InvoiceId, Status: $("#modalStatusSelector option:selected").val() }).then(function (response) {
+
+                var result = response.data;
+
+                if (result.Status) {
+                    $scope.InvoiceItem = result.Data;
+                    notifierService.notifyMessage('success', 'Success', "Status Updated Successfully");
+                    $("#EditInvoiceModal").modal("hide");
+                    $scope.InvoiceItem = "";
+                    $scope.InvoiceMaster();
+                }
+
+            })
+
+
+        }
+
         $scope.InvoiceMaster = function () {
             var columns = [
                 {
                     title: "Action", field: "Action", formatter: function (cell, formatter) {
-                        return `<button class="btn btn-primary" style="color:white;">Edit</button>`
+                        return `<button onclick="angular.element(this).scope().showModalForEditInvoice(${cell.getData().InvoiceId})" class="btn btn-primary" style="color:white;">Edit</button>`
                     }
                 },
                 { title: 'Customer Name', field: 'Customer_Name' },
@@ -27,9 +66,7 @@
                 { title: 'Net', field: 'Pump_Number' },
                 {
                     title: 'Status', field: 'Status', formatter: function (cell, formatter) {
-
-                        return `<label style="color: ${(cell.getData().Status == "Cancel") ? "#ff7373" : "black"};">${cell.getData().Status}</label>`
-
+                        return `<label style="color: ${(cell.getData().Status == "Cancelled") ? "#ff7373" : "black"};">${cell.getData().Status}</label>`
                     }
                 }
 
@@ -153,7 +190,7 @@
                     paginationSize: $scope.paginationSizeFormRecords,
 
                 };
-                tabulator = initTabulator('form-records', options);
+                var tabulator = initTabulator('form-records', options);
                 
             }, 150);
             $('.form-builder-loader').hide();

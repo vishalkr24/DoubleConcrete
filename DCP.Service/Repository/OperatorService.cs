@@ -36,6 +36,7 @@ namespace DCP.Service.Repository
         {
             try
             {
+                
                 string sqlString = $@"select * from Operator_1943 where Ticket_Id = {data.Ticket_Id}";
 
                 var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();

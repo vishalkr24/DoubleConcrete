@@ -222,7 +222,7 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, pipe.* from Invoice_master_1979 f
+                                     select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, pipe.* from Invoice_master_1979 f
                                         join Pipe_details_1942 pipe on pipe.Id = f.Item
                                         join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
                                         join Item_type_master_1956 it on it.Id = pipe.Item_category
@@ -246,6 +246,53 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
             }
 
+        }
+
+        public async Task<AddUpdateDelete> GetSingleInvoiceItem(string id)
+        {
+            try
+            {
+                string strSql = $@"select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, pipe.* from Invoice_master_1979 f
+                                        join Pipe_details_1942 pipe on pipe.Id = f.Item
+                                        join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
+                                        join Item_type_master_1956 it on it.Id = pipe.Item_category
+                                        join Contract_1922 cont on cont.Id = Ticket.Contract_No
+                                        join Client_Master_1924 client on client.Id = cont.Customer_Company where f.Id = {id}";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Data = listresult.FirstOrDefault() };
+                }
+
+                return new AddUpdateDelete() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> UpdateInvoiceStatus(string id, string Status)
+        {
+            try
+            {
+                string strSql = $@"update Invoice_master_1979 set Status = '{Status}' where Id = {id}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(strSql);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Data = "Success" };
+                }
+
+                return new AddUpdateDelete() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
         }
 
         public async Task<AddUpdateDelete> CreateInvoice(List<InvoiceMaster> model)

@@ -141,6 +141,9 @@
   <data name="Gas Refill Transaction" xml:space="preserve">
     <value>加油記錄</value>
   </data>
+  <data name="Invoice Master" xml:space="preserve">
+    <value>發票大師</value>
+  </data>
   <data name="Item Master" xml:space="preserve">
     <value>產品列表</value>
   </data>

@@ -141,6 +141,7 @@ namespace DCP.Controllers
         {
             UserIdentity userIdentity = new UserIdentity();
             var identity = userIdentity.GetUserId();
+            Data.Created_User_Id = (string.IsNullOrEmpty(Data.Created_User_Id)) ? userIdentity.UserName : Data.Created_User_Id;
             var result = await OperatorService.SaveOperatorData(Data, identity);
             return Json(result);
         }

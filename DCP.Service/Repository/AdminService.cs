@@ -1667,7 +1667,7 @@ namespace DCP.Service.Repository
 
                     sqlString = $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}', Pump_category = '{tempData[0]["Pump_Type"]?.ToString()}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
-                                   update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'
+                                   update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'
                                    ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
@@ -1682,7 +1682,7 @@ namespace DCP.Service.Repository
 
                     sqlString = $@"update Ticket_Order_Details_1941 set Operator_Name='{data.id}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
-                                    update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'                                   
+                                    update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'                                   
                                     ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
@@ -1698,7 +1698,7 @@ namespace DCP.Service.Repository
 
                     sqlString = $@"update Ticket_Order_Details_1941 set Trailer_driver='{data.id}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
-                                   update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'
+                                   update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'
                                    ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
@@ -1723,7 +1723,7 @@ namespace DCP.Service.Repository
 	                                        set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
 								            update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
                                             update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
-                                            update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'
+                                            update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'
                                    
                                         end
                                         end
@@ -1851,7 +1851,7 @@ namespace DCP.Service.Repository
 
                         sqlString += $@"update Ticket_Order_Details_1941 set Pump_number='{data.id}', Pump_category = '{tempData[0]["Pump_Type"]?.ToString()}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
-                                   update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'
+                                   update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'
                                    ";
 
                     }
@@ -1861,7 +1861,7 @@ namespace DCP.Service.Repository
 
                         sqlString += $@"update Ticket_Order_Details_1941 set Operator_Name='{data.id}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
-                                   update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'
+                                   update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'
                                    ";
 
                     }
@@ -1871,7 +1871,7 @@ namespace DCP.Service.Repository
 
                         sqlString += $@"update Ticket_Order_Details_1941 set Trailer_driver='{data.id}' where Ticket_Id='{ticketId}'
                                    update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id = '{data.id}' and Dispatch_Type = '{data.type}'
-                                   update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'
+                                   update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'
                                    ";
 
                     }
@@ -1890,7 +1890,7 @@ namespace DCP.Service.Repository
 	                                        set @value = (select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id='{ticketId}')
 	                                        update Ticket_Order_Details_1941 set Part_time_pipe_fixer_name = case when (@value IS NULL or @value = '') then '{data.id}' else Part_time_pipe_fixer_name + ',{data.id}' end where Ticket_Id='{ticketId}'                                   
                                             update DispatchLogMaster_1977 set Dispatch_Status='Dispatched' where Ticket_Id = '{ticketId}' and Dispatch_Status = 'Pending' and Type_Id in ({data.id}) and Dispatch_Type = '{data.type}'
-                                            update Ticket_Master_1926 set Status = 'Published' where Ticket_Id = '{ticketId}'
+                                            update Ticket_Master_1926 set Status = 'Published' where Id = '{ticketId}'
                                         end
                                         end								   
                                    ";
