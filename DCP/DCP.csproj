@@ -3134,6 +3134,7 @@
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
     <Content Include="Templates\InvoiceMaster\NewInvoice.html" />
+    <Content Include="Templates\Operator\ClaimFormReport.html" />
     <Content Include="Templates\RepairShop\dashboard.html" />
     <Content Include="Templates\RepairShop\UpdateProfile.html" />
     <Content Include="Templates\RepairShop\ViewTicket.html" />

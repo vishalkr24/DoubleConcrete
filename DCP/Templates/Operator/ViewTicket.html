@@ -549,7 +549,7 @@
                                                 </div>
                                                 <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
 
-                                                    <div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
+                                                    <!--<div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
                                                         <div class="row">
                                                             <div class="col-sm-6">
                                                                 <div class="">
@@ -572,9 +572,19 @@
 
 
                                                         </div>
+                                                    </div>-->
+
+                                                    <br />
+                                                    <div class="content">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div ng-include src="'Templates/Operator/ClaimFormReport.html?v=5'"></div>
+                                                            </div>
+                                                        </div>
                                                     </div>
 
-                                                    <iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>
+
+                                                    <!--<iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>-->
                                                 </div>
                                                 <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
 
