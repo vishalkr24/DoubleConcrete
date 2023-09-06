@@ -101,6 +101,22 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetsingleInvoiceItem(string id)
+        {
+            var result = await invoiceService.GetSingleInvoiceItem(id);
+            
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> UpdateInvoiceStatus(string id, string Status)
+        {
+            var result = await invoiceService.UpdateInvoiceStatus(id, Status);
+
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> CreateInvoice(List<InvoiceMaster> model)
         {
             var result = await invoiceService.CreateInvoice(model);

@@ -14,5 +14,6 @@ namespace DCP.DTO.Operator
         public int Ticket_Id { get; set; }
         public string Part_time_start { get; set; }
         public string Part_time_end { get; set; }
+        public string Created_User_Id { get; set; }
     }
 }

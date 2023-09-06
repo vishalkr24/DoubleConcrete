@@ -26,7 +26,74 @@
             background: #BCB3CC !important;
             color: white !important;
         }
+
+    #EditInvoiceModal .modal-body label {
+        
+    }
+
+    #EditInvoiceModal .modal-body span {
+        display: block;
+        width: 100%;
+        font-weight: 600;
+        padding-top: 0px;
+        padding-bottom: 12px;
+    }
 </style>
+
+<div id="EditInvoiceModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Item Details</h4>
+                <button type="button" class="btn btn-close" ng-click="CloseInvoiceUpdateModal()"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Customer</label>
+                        <span>{{InvoiceItem.Customer_Name}}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Contract #</label>
+                        <span>{{InvoiceItem.Contract_Ref}}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Ticket Date</label>
+                        <span>{{InvoiceItem.TicketDate}}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Ticket #</label>
+                        <span>{{InvoiceItem.Ticket_No}}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Item Type</label>
+                        <span>{{InvoiceItem.Item_Type}}</span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Item name</label>
+                        <span>{{InvoiceItem.Item_name}}</span>
+                    </div>
+                    <div class="col-sm-auto">
+                        <label>Status</label>
+                        <span>
+                            <select class="form-control" id="modalStatusSelector"style="width: 200px;">
+                                <option>Manual</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </span>
+                    </div>
+                    <div class="col-sm-auto">
+                        <br />
+                        <span>
+                            <button type="button" class="btn btn-success" ng-click="UpdateInvoiceStatus()">Update status</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="p-4" style="background: white; border-radius: 6px; box-shadow: 0px 4px 4px #8080804a;">
     <div class="row">
         <div class="col-md-12">
@@ -78,6 +145,7 @@
                                     </div>
                                 </form>-->
                             </div>
+                            
                             <div class="col-xl-8 text-lg-end text-md-start">
 
                                 <a data-action="entry" class="btn btn-default mb-2 mb-lg-0">
