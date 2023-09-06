@@ -139,7 +139,6 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> SaveOperatorData(OperatorData Data)
         {
-
             UserIdentity userIdentity = new UserIdentity();
             var identity = userIdentity.GetUserId();
             var result = await OperatorService.SaveOperatorData(Data, identity);

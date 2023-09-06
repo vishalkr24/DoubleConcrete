@@ -882,7 +882,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
     if (formid == 208513) {
-        var value = scope.formDataList[0].Ticket_Id_Id;
+        debugger;
+        //var a = window.location.href.split('/')
+        //var value = a[a.length - 1];
+
+        var value = getParameterByName("value", window.location.hash)
         
         $(".border-Trailer_Park_Address div").append(`<div class="mt-2"><button class="btn btn-primary" type="button" onclick="bindTrailerCurrentLocation(${value})" style="float:right">Location</button></div>`);
         bindTrailerCurrentLocation(value, true);
@@ -1482,8 +1486,9 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
         }
 
     }
-
+    
     if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
+    
         var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Type', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard','Item_Remarks'];
         var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate','Item_Unit_Rate'];
 
