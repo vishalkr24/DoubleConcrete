@@ -1620,7 +1620,9 @@
             newWindow.focus();
             var timer = setInterval(function () {
                 if (newWindow.closed) {
+
                     clearInterval(timer);
+                    window.location.reload();
                 }
             }, 500);
         };
@@ -1651,6 +1653,7 @@
         }
 
         $scope.openClientEndorseForm = function () {
+
             $scope.ClientEndorse(208530, false, null, "Client endorse", "&Id=" + $stateParams.Id);
 
 

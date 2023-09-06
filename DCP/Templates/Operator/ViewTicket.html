@@ -385,7 +385,7 @@
                                                                 <div class="col-12 col-lg-6 text-md-end">
                                                                     <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operation_End_Time ==null" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
                                                                     <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operation_End_Time ==null" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
-                                                                    <button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
+                                                                    <button class="btn btn-primary" ng-if="TicketDetails.Status != 'Completed' && TicketDetails.Status != 'Cancelled' " style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
                                                                 </div>
                                                             </div>
                                                         </div>
