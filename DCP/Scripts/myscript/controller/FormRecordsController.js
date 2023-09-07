@@ -3865,41 +3865,53 @@
         function bindTabulatorColumnsHeader(formDetails, tabularId, formId, fieldName) {
             //
             // angular.forEach(formDetails, function (pageData, pageKey) {
+
+            var langId = "1";
+            if (localStorage.getItem("globalLang") != null) {
+                langId = localStorage.getItem("globalLang");
+            }
+
             var finalArray = [];
             angular.forEach(formDetails, function (item, key) {
                 // var type = _.find(item, function (itemitem, keykey) { return keykey == "type" });
                 var type = item.columnType;
                 item.name = item.field;
+                var translateLabel = "";
+               
+
                 item.label = item.title;
+                if (!DataService.isEmpty(item.label))
+                    translateLabel = getStringFromMultiligualText(item.label, langId);
+
 
                 if (type == "radio-group" || type == "textarea" || type == "text-with-input" || type == "number" || type == "text" || type == "file" || type == "date"
                     || type == "autocomplete" || type == "checkbox-group" || type == "select") {
                     if (type == "file") {
                         if (type == "file" && item.multiple == true) {
                             finalArray.push({
-                                title: item.label, formatter: multilFiles, width: 200, headerFilter: false, headerSort: false, align: "center", field: item.name, align: "left", cellClick: function (e, cell) {
+                                title: translateLabel, formatter: multilFiles, width: 200, headerFilter: false, headerSort: false, align: "center", field: item.name, align: "left", cellClick: function (e, cell) {
                                     getAllFiles1(cell.getValue(), cell.getField()); console.log('cell-clicked')
                                 }
                             });
                         }
                         else {
                             finalArray.push({
-                                title: item.label, formatter: arrowImage, width: 200, formatterParams: { height: 50, width: 50 }, headerSort: false, align: "center", field: item.name, align: "left", headerFilter: false
+                                title: translateLabel, formatter: arrowImage, width: 200, formatterParams: { height: 50, width: 50 }, headerSort: false, align: "center", field: item.name, align: "left", headerFilter: false
                             });
                         }
                     }
                     else {
                         if (DataService.isEmpty(item.Display_tab)) {
                             if (!DataService.isEmpty(item.Inline_Edit) && item.Inline_Edit == "Yes") {
-                                finalArray.push({ title: item.label, width: 200, bottomCalc: showFooter(item), field: item.name, align: "left", headerFilter: false, visible: false });
+                                finalArray.push({ title: translateLabel, width: 200, bottomCalc: showFooter(item), field: item.name, align: "left", headerFilter: false, visible: false });
                                 finalArray.push({
-                                    title: item.label, bottomCalc: showFooter(item), width: 200, field: "RowID-" + item.name, align: "left", headerFilter: false, editor: "input", cellEdited: function (cell) {
+                                    title: translateLabel, bottomCalc: showFooter(item), width: 200, field: "RowID-" + item.name, align: "left", headerFilter: false, editor: "input", cellEdited: function (cell) {
                                         console.log("cell" + cell)
                                     }
                                 });
                             }
                             else {
-                                finalArray.push({ title: item.label, width: 200, bottomCalc: showFooter(item), field: item.name, align: "left", headerFilter: false });
+                                finalArray.push({ title: translateLabel, width: 200, bottomCalc: showFooter(item), field: item.name, align: "left", headerFilter: false });
                             }
                         }
                         else {

@@ -126,7 +126,7 @@ namespace DCP.Controllers
                     return Redirect("/#/PartTimeDasboard");
                 }
 
-                if (user["Role_Name"].ToString() == "Sales person/ Logistic department (ticket creator)")
+                if (user["Role_Name"].ToString().Contains("Sales person"))
                 {
                     return Redirect("/#/Home");
                 }
@@ -135,7 +135,6 @@ namespace DCP.Controllers
                 {
                     return Redirect("/#/TraileryDriverDasboard");
                 }
-
                 else
                 {
                     return Redirect("/#/Home");
