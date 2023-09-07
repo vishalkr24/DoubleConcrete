@@ -188,7 +188,7 @@
 
 </style>
 
-
+<div ng-include src="'Templates/MapModals/LocationMaps.html?v=5'"></div>
 <div ng-controller="GetRepairShopTicketDetailsController">
 
     <div class="page-header">
@@ -237,15 +237,15 @@
                 </div>-->
 
                 <div class="card border shadow-none">
-                    <div class="card-header py-3 p-none">
+                    <div class="card-header py-3">
                         <div class="row align-items-center g-3">
-                            <div class="col-12 col-lg-6 dm-none">
+                            <div class="col-12 col-lg-6 no-mob">
                                 <!--<h5 class="mb-0">Company Name, Inc</h5>-->
                             </div>
-                            <div class="col-12 col-lg-6 text-md-end">                                
-                                
-                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
-                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
+                            <div class="col-12 col-lg-6 text-md-end">
+                                <!--<button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiket()"> {{translation.Claim_Ticket}} </button>-->
+                                <button type="submit" id="button_site_location_primary" name="button_save" value="Submit" class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
+                                <button type="submit" id="button_machine_location_primary" name="button_save" value="Submit" class="btn btn-primary"><i class="lni lni-delivery"></i></button>
 
                             </div>
                         </div>

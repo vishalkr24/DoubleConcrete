@@ -4,55 +4,73 @@
 
     <div class="col-lg-12 mt-4" style="margin-left:8px;">
 
-        <div style="width:100%; padding:8px;">
-            <h4>{{translation.Claim_form}}</h4>
+        <div class="mt-4" style="margin-left:8px; border: 1px solid lightgrey; border-radius:6px; padding:16px; padding-top: 32px;" ng-repeat="item in currentClaimFormDetails track by $index">
+            <div style="width:100%; padding-bottom:4px;">
+                <h4>Claim {{$index+1}}</h4>
+
+                <span class="remove-btn" ng-if="item.isRemovable" ng-click="removeRow($index)">x</span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="operator-label">{{translation.Start_Point}}</label>
+                    <div class="operator-detail">
+                        <input class="form-control" disabled type="text" name="Start_point_{{$index}}" required ng-model="item.Start_point" value="{{item.Start_point}}" />
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="operator-label">End Point</label>
+                    <div class="operator-detail">
+                        <input class="form-control" disabled type="text" name="End_point_{{$index}}" required ng-model="item.End_point" value="{{item.End_point}}" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="operator-label">Claim amount </label>
+                    <div class="operator-detail">
+                        <input class="form-control" disabled type="text" name="Amount_{{$index}}" required ng-model="item.Amount" value="{{item.Amount}}" />
+                        
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="operator-label">Claim receipt </label>
+                    <div class="operator-detail">
+                        <a class="btn btn-primary" ng-if="item.Amount_recipt != '' && item.Amount_recipt != null && item.Amount_recipt != 'null'" href="{{item.Amount_recipt}}" download>Download receipt</a>
+                    </div>
+                </div>
+            </div>
         </div>
-        <br />
-        <div class="row" style="padding-left: 8px;">
-            <div class="col-md-3">
-                <label class="operator-label">{{translation.Time_Start}}</label>
-                <div class="operator-detail">
-                    <span id="lblOperatorName">{{currentClaimFormDetails.Time_start}}</span>
-                </div>
+        <!--<div class="row mt-4" style="padding-left: 8px;" ng-repeat="item in currentClaimFormDetails track by $index">
+            <div class="col-md-12" style="padding-top:8px;">
+                <h4>{{translation.Claim_form}} {{$index}}</h4>
             </div>
+            <br />
             <div class="col-md-3">
-                <label class="operator-label">{{translation.Time_End}}</label>
-                <div class="operator-detail">
-                    <span id="lblOperatorName">{{currentClaimFormDetails.Time_end}}</span>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <label class="operator-label">{{translation.Start_Point}}</label>
+                <label class="operator-label"></label>
                 <div class="operator-detail">
                     <span id="lblOperatorName">{{currentClaimFormDetails.Start_point}}</span>
                 </div>
             </div>
             <div class="col-md-3">
-                <label class="operator-label">{{translation.End_Point}}</label>
+                <label class="operator-label"></label>
                 <div class="operator-detail">
                     <span id="lblOperatorName">{{currentClaimFormDetails.End_point}}</span>
                 </div>
             </div>
 
             <div class="col-md-3">
-                <label class="operator-label">{{translation.Go_way_amount}}</label>
+                <label class="operator-label">{{translation.Amount}}</label>
                 <div class="operator-detail">
                     <span id="lblOperatorName">{{currentClaimFormDetails.Go_way_amount}}</span> <a ng-if="showReceiptButton" target="_blank" href="{{currentClaimFormDetails.Goway_amount_recipt}}"><button class="btn btn-primary" style="margin-left: 4rem">Receipt</button></a>
                 </div>
             </div>
             <div class="col-md-3">
-                <label class="operator-label">{{translation.Back_way_amount}}</label>
+                <label class="operator-label">{{translation.Receipt}}</label>
                 <div class="operator-detail">
                     <span id="lblOperatorName">{{currentClaimFormDetails.Back_way_amount}}</span> <a ng-if="showReceiptButton2" target="_blank" href="{{currentClaimFormDetails.back_way_amount_recipt}}"><button class="btn btn-primary" style="margin-left: 4rem">Receipt</button></a>
                 </div>
             </div>
-            <div class="col-md-3">
-                <label class="operator-label">{{translation.Claim_Status}}</label>
-                <div class="operator-detail">
-                    <span id="lblOperatorName">{{currentClaimFormDetails.Claim_status}}</span>
-                </div>
-            </div>
-        </div>
+        </div>-->
         
     </div>
 

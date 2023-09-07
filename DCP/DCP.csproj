@@ -3134,6 +3134,7 @@
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
     <Content Include="Templates\InvoiceMaster\NewInvoice.html" />
+    <Content Include="Templates\MapModals\LocationMaps.html" />
     <Content Include="Templates\Operator\ClaimFormReport.html" />
     <Content Include="Templates\RepairShop\dashboard.html" />
     <Content Include="Templates\RepairShop\UpdateProfile.html" />
@@ -3244,6 +3245,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="ClaimReceipt\" />
     <Folder Include="Content\assets\images\icons\" />
     <Folder Include="fg-newAssets\icons\" />
     <Folder Include="uploadImages\" />

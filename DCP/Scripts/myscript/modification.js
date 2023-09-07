@@ -1,4 +1,80 @@
 ﻿
+$(document).on("click", "#button_site_location_primary", function () {
+    var a = window.location.href.split('/');
+    var ticketId = a[a.length - 1];
+
+    $.ajax({
+        url: "/Admin/GetTicketOtherFormDetails",
+        method: "POST",
+        data: {
+            id: ticketId
+        },
+        success: function (data) {
+            console.log(data);
+            var longitude = data.ticketMasterDetails.Longitude;
+            var latitude = data.ticketMasterDetails.Latitude;
+
+            var mapDivId = document.getElementById('MarkerMap_SiteLocation');
+
+            var latlng = new google.maps.LatLng(latitude, longitude);
+
+            var map = new google.maps.Map(mapDivId, {
+                center: latlng,
+                zoom: 12
+            });
+
+            var marker = new google.maps.Marker({
+                map: map,
+                position: latlng,
+                draggable: false
+            });
+
+            $("#SiteMapModal").modal("show");
+        }
+    })
+
+})
+
+$(document).on("click", "#button_machine_location_primary", function () {
+    var a = window.location.href.split('/');
+    var ticketId = a[a.length - 1];
+
+    $.ajax({
+        url: "/Admin/GetTicketOtherFormDetails",
+        method: "POST",
+        data: {
+            id: ticketId
+        },
+        success: function (data) {
+            console.log(data);
+            if (data.trailerMasterDetails == null || data.trailerMasterDetails == "") {
+                alert("Trailer driver has not updated machine location yet.");
+                return;
+            }
+            var longitude = data.trailerMasterDetails.Longitude;
+            var latitude = data.trailerMasterDetails.Latitude;
+
+            var mapDivId = document.getElementById('MarkerMap_MachineLocation');
+
+            var latlng = new google.maps.LatLng(latitude, longitude);
+
+            var map = new google.maps.Map(mapDivId, {
+                center: latlng,
+                zoom: 12
+            });
+
+            var marker = new google.maps.Marker({
+                map: map,
+                position: latlng,
+                draggable: false
+            });
+
+            $("#MachineMapModal").modal("show");
+        }
+    })
+
+})
+
 function IsJsonString(str) {
     try {
         JSON.parse(str);
@@ -117,7 +193,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $(el).attr("data-bs-target", data_traget);
                 $(el).attr("data-bs-toggle", "pill");
 
-                
+
                 $(el).text(getStringFromMultiligualText($(el).text(), langId));
             });
         }
@@ -235,7 +311,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         //    angular.element(document.getElementById('Contract_No')).scope().BindContracts($("#Customer_Company option:selected").val());
         //}, 500)
 
-        
+
 
         $("#Customer_Company").change(function () {
             var id = $(this).val();
@@ -263,7 +339,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         });
 
         if (window.location.href.includes("cname=Contract_No")) {
-            
+
             setTimeout(function () {
                 $('#Contract_No').change();
                 $.ajax({
@@ -278,7 +354,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 })
             }, 1000)
 
-            
+
         }
 
         $('#Contract_No').change(function () {
@@ -321,12 +397,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
                                     if (key == "Latitude") {
                                         latitude = value;
-                                        
+
                                     }
 
                                     if (key == "Longitude") {
                                         longitude = value;
-                                        
+
                                     }
 
                                 }
@@ -347,7 +423,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
                             $("#Longitude").val(longitude)
                             $("#Latitude").val(latitude)
-                            
+
                             google.maps.event.addListener(marker, 'dragend', function (evt) {
 
                                 var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
@@ -554,7 +630,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $(".border-Trailer_Id").hide()
             }
         }
-        
+
         var hiddenField = ["Pump_Type_Details", "From_floor", "To_floor", "Movement", "Line_Pump", "header_FloorPump", "header_SkyPump", "Extra_Pillar"];
 
         //hide category changes apply fields 
@@ -666,7 +742,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         });
 
 
-        
+
         //$('#Pump_number').change(function () {
         //    var id = $(this).val();
         //    if (id && id != '' && id != '0') {
@@ -702,10 +778,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         //})
 
 
-       
 
 
-        
+
+
 
 
 
@@ -887,7 +963,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         //var value = a[a.length - 1];
 
         var value = getParameterByName("value", window.location.hash)
-        
+
         $(".border-Trailer_Park_Address div").append(`<div class="mt-2"><button class="btn btn-primary" type="button" onclick="bindTrailerCurrentLocation(${value})" style="float:right">Location</button></div>`);
         bindTrailerCurrentLocation(value, true);
     }
@@ -964,25 +1040,25 @@ function bindTrailerCurrentLocation(value, initialCall = false) {
                 else {
                     alert("Sorry, your browser does not support geolocation services.");
                 }
-                
-                
-                
+
+
+
             }
-            
+
         }
     })
 
-    
+
 }
 
 
 function initGeolocation() {
-    
+
 }
 
 function bindLocationOnly(position) {
     console.log(position);
-    
+
 
 }
 
@@ -1012,7 +1088,7 @@ function makeReadOnly() {
 
     $('#customFormNew input,select,textarea').each(function (i, v) {
         if ($(this).is('select')) {
-            
+
             //let name = $(this).attr("name");
             //let value = $(this).find('option:selected').text();
             //let id = $(this).attr("id");
@@ -1443,7 +1519,7 @@ function UpdateTicketStatus(ticketId, status) {
             data = response;
         },
         error: function () {
-            data = null 
+            data = null
         }
     })
     return data;
@@ -1465,18 +1541,18 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
                     col.editor = "number";
                     columns[index] = col;
                 }
-                
+
             }
-            
+
         }
         columns = columns.filter(x => x.field != 'editRow');
-        
+
     }
-    
+
     if (tabularId == "formGeneratorTabulatorPipeDetails_Tabulator") {
         var addAccess = checkAccess(formid, "Add");
         var delAccess = checkAccess(formid, "Delete");
-        
+
         if (!addAccess) {
             $("#btnAddRecord_tabulator_PipeDetails_Tabulator").hide();
         }
@@ -1486,15 +1562,15 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
         }
 
     }
-    
+
     if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
-    
-        var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Type', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard','Item_Remarks'];
-        var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate','Item_Unit_Rate'];
+
+        var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Type', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
+        var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate', 'Item_Unit_Rate'];
 
         editinputcolumns.forEach(col => {
 
-            if (columns.find(x => x.field ==col)) {
+            if (columns.find(x => x.field == col)) {
 
                 var index = columns.findIndex(x => x.field == col);
                 var col = columns[index];
@@ -1517,7 +1593,7 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
         });
 
     }
-    
+
 
     return columns;
 

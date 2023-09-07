@@ -6,6 +6,7 @@ using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
@@ -154,8 +155,49 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> SaveClaimFormData(List<OperatorClaimForm> model)
+        public async Task<ActionResult> SaveClaimFormData()
         {
+            var counter = Convert.ToInt32(HttpContext.Request.Form["DataCount"]);
+            var files = Request.Files;
+
+            List<OperatorClaimForm> model = new List<OperatorClaimForm>();
+
+            for (int i = 0; i < counter; i++)
+            {
+                HttpPostedFileBase file = files["Amount_recipt_" + i];
+
+                string filePath = "";
+
+                if (file != null)
+                {
+                    string folderPath = Server.MapPath("~/ClaimReceipt/" + HttpContext.Request.Form["Ticket_Id_" + i]?.ToString());
+
+                    if (!Directory.Exists(folderPath))
+                    {
+                        Directory.CreateDirectory(folderPath);
+                    }
+
+                    filePath = "~/ClaimReceipt/" + HttpContext.Request.Form["Ticket_Id_" + i]?.ToString() + "/Amount_recipt_" + (i + 1) + file.FileName;
+
+                    file.SaveAs(folderPath + "/Amount_recipt_" + (i + 1) + file.FileName);
+                }
+                
+
+                OperatorClaimForm form = new OperatorClaimForm()
+                {
+                    Id = HttpContext.Request.Form["Id_" + i]?.ToString(),
+                    Ticket_Id = HttpContext.Request.Form["Ticket_Id_" + i]?.ToString(),
+                    Amount = HttpContext.Request.Form["Amount_" + i]?.ToString(),
+                    End_point = HttpContext.Request.Form["End_point_" + i]?.ToString(),
+                    Start_point = HttpContext.Request.Form["Start_point_" + i]?.ToString(),
+                    Amount_recipt = filePath
+                };
+
+                model.Add(form);
+            }
+
+            
+            
             var result = await OperatorService.SaveClaimForm(model);
             return Json(result);
         }
