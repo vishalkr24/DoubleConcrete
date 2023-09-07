@@ -1733,10 +1733,13 @@
                 var formData = new FormData();
                 /*formData = angular.copy($scope.ClaimList);*/
                 for (var i = 0; i < $scope.ClaimList.length; i++) {
-                    if (!($("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("image") || $("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("pdf"))) {
-                        alert("Please select image or pdf file only.")
-                        return;
+                    if ($("input[name=Amount_recipt_" + i + "]").get(0).files.length > 0) {
+                        if (!($("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("image") || $("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("pdf"))) {
+                            alert("Please select image or pdf file only.")
+                            return;
+                        }
                     }
+                    
                     formData.append("Start_point_" + i, $scope.ClaimList[i].Start_point)
                     formData.append("End_point_" + i, $scope.ClaimList[i].End_point)
                     formData.append("Amount_" + i, $scope.ClaimList[i].Amount)
