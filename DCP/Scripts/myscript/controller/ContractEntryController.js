@@ -1058,6 +1058,9 @@
 
                         if ($scope.claimPermit.find(x => x.Permissions.includes("Read"))) {
                             $scope.currentClaimFormDetails = result.claimFormMasterDetails;
+
+                            $scope.currentClaimFormDetails.forEach(x => x.Amount_recipt = x.Amount_recipt.replace("~", ".."))
+
                             if (result.claimFormMasterDetails.Goway_amount_recipt != "" || result.claimFormMasterDetails.Goway_amount_recipt != null) {
                                 $scope.showReceiptButton = true;
                             }
@@ -1703,42 +1706,82 @@
 
         }
 
-        $scope.SubmitClaims = function () {
+        //$("#myForm").on("submit", function () {
+        //    $scope.SubmitClaims();
+        //})
 
-            $scope.finalList = $scope.ClaimList.filter(x => x.isNew);
+        $scope.SubmitClaims = function (form) {
+            
+            //$scope.finalList = $scope.ClaimList.filter(x => x.isNew);
 
-            if ($scope.finalList.length == 0) {
-                alert("No claims to submit.");
-                return;
-            } else {
+            //if ($scope.finalList.length == 0) {
+            //    alert("No claims to submit.");
+            //    return;
+            //} else {
 
-                if ($scope.finalList.find(x => x.Start_point == "" || x.End_point == "" || x.Amount == "")) {
-                    alert("Claims can not be saved empty")
-                    return;
+            //    if ($scope.finalList.find(x => x.Start_point == "" || x.End_point == "" || x.Amount == "")) {
+            //        alert("Claims can not be saved empty")
+            //        return;
+            //    }
+
+            //}
+            
+            if (form.$valid) {
+                
+                $scope.invalid = false;
+
+                var formData = new FormData();
+                /*formData = angular.copy($scope.ClaimList);*/
+                for (var i = 0; i < $scope.ClaimList.length; i++) {
+                    if (!($("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("image") || $("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("pdf"))) {
+                        alert("Please select image or pdf file only.")
+                        return;
+                    }
+                    formData.append("Start_point_" + i, $scope.ClaimList[i].Start_point)
+                    formData.append("End_point_" + i, $scope.ClaimList[i].End_point)
+                    formData.append("Amount_" + i, $scope.ClaimList[i].Amount)
+                    formData.append("Ticket_Id_" + i, $scope.ClaimList[i].Ticket_Id)
+                    formData.append("Id_" + i, $scope.ClaimList[i].Id)
+                    formData.append("Amount_recipt_" + i, $("input[name=Amount_recipt_" + i + "]").get(0).files[0])
+                   /* $scope.ClaimList[i].Amount_recipt = $("input[name=Amount_recipt_" + i + "]").get(0).files[0];*/
                 }
 
+                formData.append("DataCount", $scope.ClaimList.length);
+
+                console.log(formData);
+
+                $.ajax({
+                    url: "Operator/SaveClaimFormData/",
+                    method: "POST",
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (response) {
+                        if (response.Status) {
+                            notifierService.notifyMessage("success", "Success", "Claims saved successfully!")
+                            $scope.getClaims();
+                        }
+                    },
+                    error: function () {
+
+                    }
+                })
+            } else {
+                $scope.invalid = true;
             }
 
-            adminService.postAsync('Operator/SaveClaimFormData/', { model: $scope.finalList }).then(function (response) {
-
-                if (response.data.Status) {
-                    notifierService.notifyMessage("success", "Success", "Claims saved successfully!")
-                    $scope.getClaims();
-
-                }
-
-            });
+            
 
         }
 
         $scope.getClaims = function () {
             $scope.ClaimObject = {
+                Id: null,
                 Start_point: "",
                 End_point: "",
                 Amount: "",
                 Amount_recipt: "",
                 Ticket_Id: a[a.length - 1],
-                isNew: true,
                 isRemovable: true
             };
 
@@ -1749,7 +1792,6 @@
                 if (response.data.Status) {
                     for (var i = 0; i < response.data.Data.length; i++) {
                         $scope.ClaimList.push(response.data.Data[i])
-                        $scope.ClaimList[i].isNew = false;
                         $scope.ClaimList[i].isRemovable = false;
                         
                     }

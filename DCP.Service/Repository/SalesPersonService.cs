@@ -59,7 +59,9 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select * from Contract_1922 order by Id desc";
+                UserIdentity user = new UserIdentity();
+
+                string sqlQuery = $@"select * from Contract_1922 where Sales_Person = '{user.GetUserId()}' order by Id desc ";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)

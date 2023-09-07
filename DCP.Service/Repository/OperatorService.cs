@@ -70,30 +70,46 @@ namespace DCP.Service.Repository
         {
             try
             {
+
                 List<string> requestList = new List<string>();
                 List<string> formGroupKeyListTemp = new List<string>();
 
-                model.ForEach(template =>
-                {
-                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
-                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
-                });
 
-                Form_DataTable request = new Form_DataTable();
-                request.action = (int)FormAction.Save;
-                request.formId = (int)FormSetting.ClaimForm;
-                request.formfieldDataListTempList = requestList.ToArray();
-                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
-                var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+                foreach (var template in model)
+                {
+                    if (string.IsNullOrEmpty(template.Id) || template.Id == "null")
+                    {
+                        requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                        formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                    }
+                };
 
-                if (formResult.res == 1)
+                if (requestList.Count > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = formResult.Id };
+                    Form_DataTable request = new Form_DataTable();
+                    request.action = (int)FormAction.Save;
+                    request.formId = (int)FormSetting.ClaimForm;
+                    request.formfieldDataListTempList = requestList.ToArray();
+                    request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                    var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
                 }
-                else
+
+                string sqlQuery = $@"";
+                
+                foreach (var template in model)
                 {
-                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
-                }
+                    string updateFile = (!string.IsNullOrEmpty(template.Amount_recipt)) ? ", Amount_recipt = '" + template.Amount_recipt + "'": "";
+                    if (!(string.IsNullOrEmpty(template.Id) || template.Id == "null"))
+                    {
+                        sqlQuery += $@"update Claim_form_1952 set Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile} where Id = '{template.Id}'
+                                        ";
+                    }
+                };
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
 
             }
             catch (Exception ex)

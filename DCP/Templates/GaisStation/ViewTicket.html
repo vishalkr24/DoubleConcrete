@@ -188,7 +188,7 @@
     }
 </style>
 
-
+<div ng-include src="'Templates/MapModals/LocationMaps.html?v=5'"></div>s
 <div ng-controller="GetGasStationTicketDetailsController">
 
     <div class="page-header">
@@ -239,59 +239,63 @@
                 <div class="card border shadow-none">
                     <div class="card-header py-3">
                         <div class="row align-items-center g-3">
-                            <div class="col-12 col-lg-6">
+                            <div class="col-12 col-lg-6 no-mob">
                                 <!--<h5 class="mb-0">Company Name, Inc</h5>-->
                             </div>
+                            <div class="col-12 col-lg-6 text-md-end">
+                                <!--<button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiket()"> {{translation.Claim_Ticket}} </button>-->
+                                <button type="submit" id="button_site_location_primary" name="button_save" value="Submit" class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
+                                <button type="submit" id="button_machine_location_primary" name="button_save" value="Submit" class="btn btn-primary"><i class="lni lni-delivery"></i></button>
 
-                            <!--<div class="col-12 col-lg-6 text-md-end">                                
-                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().ClaimTiket()"> {{translation.Claim_Ticket}} </button>
-                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
-                                <button type="submit" id="button_save" name="button_save" value="Submit"  class="btn btn-primary"><i class="lni lni-delivery"></i></button>
-
-
-                            </div>-->
+                            </div>
                         </div>
                     </div>
                     <div class="card-header py-2 bg-light">
+
                         <div class="row">
-                            <div class="col-sm-2">
-                                <div class="">
-
-                                    <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">{{translation.Start_Date}}</strong>
-                                        <br>{{TicketDetails.Start_Date}}
-                                    </address>
-                                </div>
-
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="">
-
-                                    <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">{{translation.Contract}} #</strong>
-                                        <br>{{TicketDetails.Contract_Ref}}
-                                    </address>
-                                </div>
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="">
-
-                                    <div class=""><b>{{translation.Site_name}}</b></div>
-                                    <div class="invoice-detail">
-                                        {{TicketDetails.Site_Name}}<br>
+                            <div class="col-lg-6 xs-half">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="">
+                                            <address class="m-t-5 m-b-5">
+                                                <strong class="text-inverse">{{translation.Start_Date}}</strong>
+                                                <br>{{TicketDetails.Start_Date}}
+                                            </address>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="">
+                                            <address class="m-t-5 m-b-5">
+                                                <strong class="text-inverse">{{translation.Contract}} #</strong>
+                                                <br>{{TicketDetails.Contract_Ref}}
+                                            </address>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-2">
-                                <div class="">
+                            <div class="col-lg-6 xs-half">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="">
+                                            <div class=""><b>{{translation.Site_name}}</b></div>
+                                            <div class="invoice-detail">
+                                                {{TicketDetails.Site_Name}}<br>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="">
 
-                                    <div class=""><b>{{translation.Status}}</b></div>
-                                    <div class="invoice-detail">
-                                        {{TicketDetails.Status}}<br>
+                                            <div class=""><b>{{translation.Status}}</b></div>
+                                            <div class="invoice-detail">
+                                                {{TicketDetails.Status}}<br>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

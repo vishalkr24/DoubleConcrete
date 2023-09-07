@@ -63,6 +63,7 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GetAllContractsList()
         {
+            
             var result = await SalespersonServic.GetAllContractsList();
             return Json(result.Data);
         }
