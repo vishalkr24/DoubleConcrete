@@ -1634,7 +1634,40 @@
 
 
 
+        $scope.OperationStart = function () {
+            adminService.postAsync('Operator/OperationStart/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
 
+                    $("#Operaton_start").val(response.data.Data);
+                    $("#button_Start").hide();
+                    $("#button_End").show();
+                    notifierService.notifyMessage('success', 'success', 'Operation started !');
+
+                    setTimeout(function () { location.reload(); }, 2000);
+
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+
+        $scope.OperationFnish = function () {
+            adminService.postAsync('Operator/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
+                if (response.data.Status == true) {
+                    $("#Operaton_End").val(response.data.Data);
+                    $("#button_End").hide();
+                    setTimeout(function () { location.reload(); }, 2000);
+                    notifierService.notifyMessage('success', 'success', 'Operation finished !');
+                }
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
 
 
 

@@ -308,7 +308,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                string sqlQuery = $@"select Ticket.Operator_start_recorded, Ticket.Operator_end_recorded, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
                                     Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
                                     Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time ,Tio.Number_of_part_time,
                                     (SELECT STUFF ( (   select ','+ English_Name +'('+ text_1688926847710+')' from UsersMaster_1938  us left join District_Master_1966 Dis on us.Address_District=Dis.Id where us.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ),1,1,'') )as Part_time_pipe_fixer_name 
@@ -364,9 +364,9 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string time = DateTime.Now.ToString("hh:mm tt");
+                string time = DateTime.Now.ToString("HH:mm");
                 //string time = DateTime.Now.ToString("HH:mm");
-                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_Start_Time='{time}' where Id={Id}";
+                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_Start_Time='{time}', Operator_start_recorded = 'Y' where Id={Id}";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
             }
@@ -382,8 +382,8 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string time = DateTime.Now.ToString("hh:mm tt");
-                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}' where Id={Id}";
+                string time = DateTime.Now.ToString("HH:mm");
+                string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}', Operator_end_recorded = 'Y' where Id={Id}";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success ,Data = time };
 
