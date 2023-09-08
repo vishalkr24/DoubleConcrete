@@ -383,8 +383,8 @@
                                                                 <div class="col-12 col-lg-6">
                                                                 </div>
                                                                 <div class="col-12 col-lg-6 text-md-end">
-                                                                    <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operation_End_Time ==null" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
-                                                                    <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operation_End_Time ==null" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
+                                                                    <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
+                                                                    <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_end_recorded =='N' && TicketDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
                                                                     <button class="btn btn-primary" ng-if="TicketDetails.Status != 'Completed' && TicketDetails.Status != 'Cancelled' " style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
                                                                 </div>
                                                             </div>
@@ -437,27 +437,27 @@
 
                                                         <div class="row">
                                                             <!--<div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Operation_Start}}</strong>
-                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                                                    </address>
-                                                                </div>
-                                                            </div>
+            <div class="">
+                <address class="m-t-5 m-b-5 ng-binding">
+                    <strong class="text-inverse">{{translation.Operation_Start}}</strong>
+                    <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                </address>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <div class="">
+                <address class="m-t-5 m-b-5 ng-binding">
+                    <strong class="text-inverse">{{translation.Operation_End}}</strong>
+                    <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_End_Time}}" id="Operaton_End" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                </address>
+            </div>
+        </div>-->
 
                                                             <div class="col-sm-6">
                                                                 <div class="">
                                                                     <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Operation_End}}</strong>
-                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_End_Time}}" id="Operaton_End" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                                                    </address>
-                                                                </div>
-                                                            </div>-->
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Operation_Start}}</strong>
+                                                                        <strong class="text-inverse">Clock in</strong>
                                                                         <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
                                                                     </address>
                                                                 </div>
@@ -466,7 +466,7 @@
                                                             <div class="col-sm-6">
                                                                 <div class="">
                                                                     <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Operation_End}}</strong>
+                                                                        <strong class="text-inverse">Clock out</strong>
                                                                         <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{TicketDetails.Operation_End_Time}}" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
                                                                     </address>
                                                                 </div>
