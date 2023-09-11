@@ -41,7 +41,7 @@ namespace DCP.Service.Repository
 									join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id 
 									join Pump_type_1927 pump_type on pump_type.Id = od.Pump_category
 									left join Trailer_Master_1948 trailer on trailer.Ticket_Id = Ticket.Id
-									where tio.Trailer_driver={UserId}";
+									where tio.Trailer_driver={UserId} and trailer.Ticket_Id is null";
                 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 

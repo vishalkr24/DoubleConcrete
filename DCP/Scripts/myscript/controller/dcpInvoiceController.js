@@ -11,7 +11,8 @@
                 var result = response.data;
 
                 if (result.Status) {
-                    result.Data.TicketDate = moment(result.Data.TicketDate).format("YYYY-MM-DD")
+                    result.Data.TicketDate = (result.Data.TicketDate != null) ? moment(result.Data.TicketDate).format("YYYY-MM-DD") : "--";
+                    result.Data.Ticket_No = (result.Data.Ticket_No != null) ? result.Data.Ticket_No : "--";
                     $("#modalStatusSelector").val(result.Data.Status)
                     $scope.InvoiceItem = result.Data;
                     $("#EditInvoiceModal").modal("show");
@@ -55,10 +56,14 @@
                 { title: 'Contract #', field: 'Contract_Ref' },
                 {
                     title: 'Ticket Date', field: 'TicketDate', formatter: function (cell, formatter) {
-                        return moment(cell.getData().TicketDate).format("YYYY-MM-DD")
+                        return (cell.getData().TicketDate != null) ? moment(cell.getData().TicketDate).format("YYYY-MM-DD") : "--";
                     }
                 },
-                { title: 'Ticket #', field: 'Ticket_No' },
+                {
+                    title: 'Ticket #', field: 'Ticket_No', formatter: function (cell, formatter) {
+                        return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
+                    }
+                },
                 { title: 'Item Type', field: 'Item_Type' },
                 { title: 'Item Description', field: 'Item_name' },
                 { title: 'Price', field: 'Pump_Number' },
@@ -261,14 +266,13 @@
 
         }
 
-        $scope.UpdateContractItem = function (Action, Item, Ticket) {
-
+        $scope.UpdateContractItem = function (Action, Item) {
+            debugger;
             if (Action == 'Add') {
 
-                if (!($scope.SelectedItemList.find(x => x.Item == Item))) {
+                if (!($scope.SelectedItemList.find(x => x.Quotation_Item_Id == Item))) {
                     $scope.SelectedItemList.push({
-                        Item: Item,
-                        Ticket: Ticket
+                        Quotation_Item_Id: Item
                     });
                     $("#ItemAdd_" + Item).hide();
                     $("#ItemRemove_" + Item).show();
@@ -276,7 +280,7 @@
 
             } else {
                 
-                $scope.SelectedItemList = $scope.SelectedItemList.filter(x => x.Item != Item);
+                $scope.SelectedItemList = $scope.SelectedItemList.filter(x => x.Quotation_Item_Id != Item);
                 $("#ItemAdd_" + Item).show();
                 $("#ItemRemove_" + Item).hide();
             }
@@ -319,19 +323,13 @@
                 var columns = [
                     {
                         title: "Action", field: "Action", formatter: function (cell, formatter) {
-                            return `<button class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem('Add', ${cell.getData().Id}, ${cell.getData().TicketId})" id="ItemAdd_${cell.getData().Id}" style="color:white;">Select</button><button class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem('Remove', ${cell.getData().Id})" id="ItemRemove_${cell.getData().Id}" style="color:white; display:none">Remove</button>`
+                            return `<button class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem('Add', ${cell.getData().Id})" id="ItemAdd_${cell.getData().Id}" style="color:white;">Select</button><button class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem('Remove', ${cell.getData().Id})" id="ItemRemove_${cell.getData().Id}" style="color:white; display:none">Remove</button>`
                         }
                     },
-                    {
-                        title: 'Ticket Date', field: 'TicketDate', formatter: function (cell, formatter) {
-                            return moment(cell.getData().TicketDate).format("YYYY-MM-DD")
-                        }
-                    },
-                    { title: 'Ticket #', field: 'Ticket_No' },
-                    { title: 'Item Type', field: 'Item_Type' },
-                    { title: 'Item Description', field: 'Item_name' },
-                    { title: 'Day rate', field: 'Day_rate' },
-                    { title: 'Month rate', field: 'Month_rate' },
+                    { title: 'Item Type', field: 'Item_Type_TM' },
+                    { title: 'Item Description', field: 'Item_description' },
+                    { title: 'Day rate', field: 'Item_Day_Rate' },
+                    { title: 'Month rate', field: 'Item_Month_Rate' },
                     { title: 'Discount', field: 'Discount' }
                 ];
 
@@ -341,8 +339,8 @@
                         tooltips: function (cell) {
                             return cell.getValue();
                         },
-                        groupBy: "Ticket_No",
-                        groupStartOpen: false,
+                        //groupBy: "Ticket_No",
+                        //groupStartOpen: false,
                         height: "530px",
                         layout: "fitDataFill",
                         responsiveLayout: false,

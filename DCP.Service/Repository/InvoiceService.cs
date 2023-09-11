@@ -133,15 +133,10 @@ namespace DCP.Service.Repository
                 int PageSize = data.size > 0 ? data.size : 20;
                 int PageNumber = data.page > 0 ? data.page : 1;
 
-                string strSql = $@"declare @OrderIds varchar(max)
-                                    set @OrderIds = (select STUFF((SELECT ',' + cast(ord.Id as varchar) from Ticket_Master_1926 t join Ticket_Order_Details_1941 ord on ord.Ticket_Id = t.Id where Contract_No = {ContractId} FOR XML PATH('') ) ,1,1,''))
-                                    declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, p.* from Pipe_details_1942 p 
-                                    join Ticket_Order_Details_1941 ord on ord.Id = p.Order_Details_Id 
-                                    join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
-                                    join Item_type_master_1956 it on it.Id = p.Item_category
-                                    where p.Order_Details_Id in (SELECT CAST(Item AS INTEGER)
-                                     FROM dbo.SplitString(@OrderIds, ',')) {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                     select it.Item_Type as 'Item_Type_TM', p.* from Contract_Quotation_1931 p
+                                    join Item_type_master_1956 it on it.Id = p.Item_type
+                                    where p.Contract_Id = {ContractId} {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
 
@@ -222,12 +217,22 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, pipe.* from Invoice_master_1979 f
-                                        join Pipe_details_1942 pipe on pipe.Id = f.Item
-                                        join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
-                                        join Item_type_master_1956 it on it.Id = pipe.Item_category
-                                        join Contract_1922 cont on cont.Id = Ticket.Contract_No
-                                        join Client_Master_1924 client on client.Id = cont.Customer_Company 
+                                     select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
+                                    pipe.Id, pipe.Item_name, pipe.Item_category, pipe.Day_rate, pipe.Month_rate, pipe.Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                                    from Invoice_master_1979 f
+                                    join Pipe_details_1942 pipe on pipe.Id = f.Item
+                                    join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
+                                    join Item_type_master_1956 it on it.Id = pipe.Item_category
+                                    join Contract_1922 cont on cont.Id = Ticket.Contract_No
+                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    union all
+                                    select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
+                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_type as 'Item_category', pipe.Item_Day_Rate as 'Day_rate', pipe.Item_Month_Rate as 'Month_rate', 0 as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
+                                    from Invoice_master_1979 f
+                                    join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
+                                    join Item_type_master_1956 it on it.Id = pipe.Item_type
+                                    join Contract_1922 cont on cont.Id = pipe.Contract_Id
+                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
@@ -252,12 +257,24 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string strSql = $@"select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, pipe.* from Invoice_master_1979 f
-                                        join Pipe_details_1942 pipe on pipe.Id = f.Item
-                                        join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
-                                        join Item_type_master_1956 it on it.Id = pipe.Item_category
-                                        join Contract_1922 cont on cont.Id = Ticket.Contract_No
-                                        join Client_Master_1924 client on client.Id = cont.Customer_Company where f.Id = {id}";
+                string strSql = $@"with formdata as (select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
+                                    pipe.Id, pipe.Item_name, pipe.Item_category, pipe.Day_rate, pipe.Month_rate, pipe.Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                                    from Invoice_master_1979 f
+                                    join Pipe_details_1942 pipe on pipe.Id = f.Item
+                                    join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
+                                    join Item_type_master_1956 it on it.Id = pipe.Item_category
+                                    join Contract_1922 cont on cont.Id = Ticket.Contract_No
+                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    union all
+                                    select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
+                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_type as 'Item_category', pipe.Item_Day_Rate as 'Day_rate', pipe.Item_Month_Rate as 'Month_rate', 0 as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
+                                    from Invoice_master_1979 f
+                                    join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
+                                    join Item_type_master_1956 it on it.Id = pipe.Item_type
+                                    join Contract_1922 cont on cont.Id = pipe.Contract_Id
+                                    join Client_Master_1924 client on client.Id = cont.Customer_Company)
+									select * from formdata
+                                    where InvoiceId = {id}";
 
                 var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
                 if (listresult.Count() > 0)

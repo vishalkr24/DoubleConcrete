@@ -920,13 +920,13 @@
                             }
                             $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
                             $("#owl-demo2").owlCarousel({
-                                loop: true,
+                                loop: false,
                                 margin: 10,
                                 dots: false,
                                 responsiveClass: true,
                                 responsive: {
                                     0: {
-                                        items: 1,
+                                        items: 1.5,
                                         nav: false
                                     },
                                     600: {
@@ -1366,13 +1366,13 @@
                             }
                             $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
                             $("#owl-demo2").owlCarousel({
-                                loop: true,
+                                loop: false,
                                 margin: 10,
                                 dots: false,
                                 responsiveClass: true,
                                 responsive: {
                                     0: {
-                                        items: 1,
+                                        items: 1.5,
                                         nav: false
                                     },
                                     600: {
@@ -2030,13 +2030,13 @@
                             }
                             $scope.ticketPhotoList = result.ticketPhotoMasterDetails;
                             $("#owl-demo2").owlCarousel({
-                                loop: true,
+                                loop: false,
                                 margin: 10,
                                 dots: false,
                                 responsiveClass: true,
                                 responsive: {
                                     0: {
-                                        items: 1,
+                                        items: 1.5,
                                         nav: false
                                     },
                                     600: {

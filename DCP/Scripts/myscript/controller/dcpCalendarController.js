@@ -779,7 +779,7 @@
                                         appendTo: 'body',
                                         containment: 'window',
                                         start: function () {
-                                            
+
                                             $(this).removeClass("active")
                                             $(this).addClass("inactive")
                                         },
@@ -795,7 +795,7 @@
                             });
 
                             $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
-
+                            $scope.applyFilter();
                         }, 500);
 
 
@@ -843,7 +843,8 @@
                 if ($scope.MasterForm == '208494') {
                     if ($scope.searchText) {
                         $scope.filteredlabelList = $scope.labelList.filter(function (item) {
-                            return item.Pump_Type.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase()) || item.Pump_Number.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase());
+                            //return item.Pump_Type.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase()) || item.Pump_Number.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase());
+                            return item.Pump_Type.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase());
                         });
                     } else {
                         $scope.filteredlabelList = $scope.labelList; // If searchText is empty, show all strings
