@@ -396,6 +396,9 @@
                                                                                     <span class="d-block">{{translation.Item_Name}}</span>
                                                                                 </th>
                                                                                 <th>
+                                                                                    <span class="d-block">{{translation.Quantity_this_round}}</span>
+                                                                                </th>
+                                                                                <th>
                                                                                     <span class="d-block">{{translation.Order_Quantity}}</span>
                                                                                 </th>
                                                                                 <th>
@@ -405,9 +408,7 @@
                                                                                 <th>
                                                                                     <span class="d-block">{{translation.Quantity_remaining}}</span>
                                                                                 </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Quantity_this_round}}</span>
-                                                                                </th>
+
                                                                                 <th>
                                                                                     <span class="d-block">{{translation.U_M}}</span>
                                                                                 </th>
@@ -422,6 +423,10 @@
                                                                                     <span>{{item.Item_name}}</span>
                                                                                 </td>
                                                                                 <td>
+                                                                                    <input type="hidden" value="{{item.Id}}" />
+                                                                                    <input type="text" id="EQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
+                                                                                </td>
+                                                                                <td>
                                                                                     <span>{{item.OrderQuantity}}</span>
                                                                                 </td>
                                                                                 <td>
@@ -430,10 +435,7 @@
                                                                                 <td>
                                                                                     <span>{{item.Remaining}}</span>
                                                                                 </td>
-                                                                                <td>
-                                                                                    <input type="hidden" value="{{item.Id}}" />
-                                                                                    <input type="text" id="EQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
-                                                                                </td>
+
                                                                                 <td>
                                                                                     <span>{{item.UM}}</span>
                                                                                 </td>
@@ -539,11 +541,14 @@
                                                                         <thead>
                                                                             <tr>
                                                                                 <th>
-                                                                                    <span class="d-block">{{item.SKU}} #</span>
+                                                                                    <span class="d-block">{{translation.SKU}} #</span>
                                                                                 </th>
                                                                                 <th>
 
-                                                                                    <span class="d-block">{{item.Item_Name}}</span>
+                                                                                    <span class="d-block">{{translation.Item_Name}}</span>
+                                                                                </th>
+                                                                                <th>
+                                                                                    <span class="d-block">{{translation.Return_this_round}}</span>
                                                                                 </th>
                                                                                 <th>
                                                                                     <span class="d-block">{{translation.Total_amount}}</span>
@@ -555,9 +560,7 @@
                                                                                 <th>
                                                                                     <span class="d-block">{{translation.Total_remaining}}</span>
                                                                                 </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Return_this_round}}</span>
-                                                                                </th>
+
                                                                                 <th>
                                                                                     <span class="d-block">{{translation.U_M}}</span>
                                                                                 </th>
@@ -572,6 +575,10 @@
                                                                                     <span>{{itemR.Item_name}}</span>
                                                                                 </td>
                                                                                 <td>
+                                                                                    <input type="hidden" value="{{itemR.Id}}" />
+                                                                                    <input type="text" id="RQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.Remaining,$index+1)" ng-model="ReturningValue" />
+                                                                                </td>
+                                                                                <td>
                                                                                     <span>{{itemR.TotalDelivered}}</span>
                                                                                 </td>
                                                                                 <td>
@@ -580,10 +587,7 @@
                                                                                 <td>
                                                                                     <span>{{itemR.Remaining}}</span>
                                                                                 </td>
-                                                                                <td>
-                                                                                    <input type="hidden" value="{{itemR.Id}}" />
-                                                                                    <input type="text" id="RQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.Remaining,$index+1)" ng-model="ReturningValue" />
-                                                                                </td>
+
                                                                                 <td>
                                                                                     <span>{{itemR.UM}}</span>
                                                                                 </td>

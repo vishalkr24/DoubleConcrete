@@ -1213,7 +1213,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
     //    window.location.reload();
     //}
     debugger;
-    if (formid = 208506) {
+    if (formid == 208506) {
         if (!isEdit) {
             ticketId = $("#Ticket_Id").val();
             UpdateTicketStatus(ticketId, "In progress")
@@ -1238,6 +1238,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
                 $state.go("orderDetailsEdit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else if (formid == 208508 || formid == 208512 || formid == 208517 || formid == 208530 || formid == 208518 || formid == 208513 || formid == 208519) {
+                debugger;
                 $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else {
