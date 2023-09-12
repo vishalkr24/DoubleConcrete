@@ -1,0 +1,186 @@
+﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
+<link href="../../pwa/css/style.css" rel="stylesheet" />
+<script src="../../pwa/js/main.js"></script>
+
+<style>
+    /*    nav[aria-label="breadcrumb"] {
+        position: absolute;
+        top: -40px;
+    }*/
+
+    .w-60p {
+        width: 60px;
+        min-width: 60px;
+    }
+
+    .lightbox {
+        display: none;
+    }
+
+    .upload-file-btn {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .upload-file-btn input {
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            left: 0;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+    .chatboot__form {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 5px 0 0 0;
+    }
+
+    .custom_row_margin {
+        margin-left: -15px;
+        margin-right: -15px;
+    }
+
+    .btnalign > div {
+        display: inline-block;
+    }
+
+    .btn-group > .btn-group:not(:first-child) > .btn,
+    .btn-group > .btn:not(:first-child) {
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        margin-right: 0px;
+    }
+
+    .btn-group > .btn-group:not(:last-child) > .btn,
+    .btn-group > .btn:not(:last-child):not(.dropdown-toggle) {
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .btn.btn-outline-success {
+        color: #3e246b;
+        border: 1px solid #3e246b;
+        background-color: transparent;
+    }
+
+        .btn.btn-outline-success:hover {
+            background-color: #3e246b !important;
+            color: #fff;
+        }
+
+    .custom-chat-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgb(62 36 107);
+        /* color: #fff !important; */
+        position: fixed;
+        right: 50px;
+        bottom: 11px;
+        z-index: 1;
+        box-shadow: 0px 0px 15px rgba(62, 36, 107, 0.35) !important;
+        background-color: #bcb3cc;
+        color: #3e246b !important;
+        cursor: pointer;
+    }
+
+    body .mCSB_inside > .mCSB_container {
+        margin-right: 0px;
+    }
+
+    body .chatPopup .card .chatListContainer {
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .custom-br {
+        font-size: 14px;
+        font-style: italic;
+        font-family: Roboto;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+    }
+
+    .btn.btn-default {
+        background-color: white !important;
+        background: white !important;
+        padding: 8px 24px !important;
+        width: unset !important;
+        box-shadow: none !important;
+        border: 1px solid #BCB3CC !important;
+        color: #BCB3CC !important;
+    }
+
+        .btn.btn-default:hover {
+            background-color: #BCB3CC !important;
+            background: #BCB3CC !important;
+            color: white !important;
+        }
+
+</style>
+
+<div class="page-header">
+    <div class="row align-items-end">
+        <div class="col-sm mb-2 mb-sm-0">
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Claim Transaction</h5></div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="#/home"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page"> <a href="javascript:void(0)"> Claim Transaction</a></li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-default">
+            <div class="card-body pt-0 mp-0 p-1">
+                <div id="pageActions">
+                    <div class="table-controls-legend form-inline pageActions action-btns w-100">
+                        <div class="tabulator-section w-100">
+                            <div class="row">
+                                
+                                <div class="col-xl-12 text-lg-end text-md-start">
+
+                                    <a data-action="entry" class="btn btn-default mb-2 mb-lg-0">
+                                        <span class="action-name">EXCEL</span>
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="tabulator-section">
+                        <div class="form-builder-loader text-center">
+                            <div class="loader">
+                                <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                                <div>
+                                    {{translation.Loading_Form_Tabulator}}...
+                                </div>
+                            </div>
+                        </div>
+                        <div id="form-records"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

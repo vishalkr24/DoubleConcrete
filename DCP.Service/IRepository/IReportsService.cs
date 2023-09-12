@@ -1,0 +1,22 @@
+﻿using FormGeneratorDTOs.DTOs;
+using DCP.DTO.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DCP.DTO.Contract;
+using DCP.DTO.Calendar;
+using DCP.DTO.Invoice;
+
+namespace DCP.Service.IRepository
+{
+    public interface IReportsService
+    {
+        Task<AddUpdateDelete> GetSingleReportDetails(string id);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetClaimTransactionReport(GenerateDynamicFormData data);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetGasRefillTransactionReport(GenerateDynamicFormData data);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetRepairTransactionReport(GenerateDynamicFormData data);
+
+    }
+}

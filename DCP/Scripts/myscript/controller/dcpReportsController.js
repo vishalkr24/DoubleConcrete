@@ -1,0 +1,452 @@
+﻿(function () {
+
+    'use strict';
+    FormGeneratorApp.controller('ClaimTransactionController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        $scope.CustomerList = [];
+
+        $scope.ClaimTransaction = function () {
+            var columns = [
+                { title: 'Staff Name', field: 'English_Name', headerFilter: "input" },
+                { title: 'Staff ID', field: 'Staff_Id', headerFilter: "input" },
+                { title: 'Contract #', field: 'Contract_Ref', headerFilter: "input" },
+                {
+                    title: 'Ticket #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
+                    }
+                },
+                { title: 'Site Name', field: 'Site_Name', headerFilter: "input" },
+                {
+                    title: 'Claim Date', field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
+                    }
+                },
+                { title: 'Start Point', field: 'Start_point', headerFilter: "input" },
+                { title: 'End Point', field: 'End_point', headerFilter: "input" },
+                { title: 'Amount', field: 'Amount', headerFilter: "input" },
+                {
+                    title: 'Receipt', field: 'Amount_recipt', formatter: function (cell, formatter) {
+                        return (cell.getData().Amount_recipt != null)? `<a class="btn btn-primary" style="color:white;" href="${cell.getData().Amount_recipt.replace("~", "..")}" download>Download</a>`: 'No receipt'
+                    }
+                },
+                {
+                    title: 'Submit Date', field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
+                    }
+                },
+                {
+                    title: 'Status', field: 'Claim_status', headerFilter: "input"
+                }
+            ];
+
+            $timeout(function () {
+                var options = {
+                    placeholder: "No Data.",
+                    tooltips: function (cell) {
+                        return (cell.getValue() == null) ? "" : cell.getValue();
+                    },
+                    height: "530px",
+                    layout: "fitDataFill",
+                    responsiveLayout: false,
+                    initialSort: [
+                        { column: "created_at", dir: "desc" }
+                    ],
+                    persistenceID: "persisrecords",
+                    persistenceMode: true,
+                    persistentLayout: true,
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    },
+                    persistenceWriterFunc: function (id, type, data) {
+                        localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                    },
+                    persistenceReaderFunc: function (id, type) {
+                        //id - tables persistence id
+                        //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                        var data = localStorage.getItem(id + "-" + type);
+                        var dataParse = JSON.parse(data);
+                        if (!DataService.isEmpty(data) && type == "columns") {
+                            _.each(headers, function (item) {
+                                var exists = _.findWhere(dataParse, {
+                                    field: item.field
+                                });
+                                if (!DataService.isEmpty(exists)) {
+                                    exists.visible = item.visible;
+                                }
+                            })
+                        }
+                        else if (type == "page") {
+                            if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                                dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                        }
+                        return data ? dataParse : false;
+                    },
+                    columns: columns,
+                    footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    dataLoaded: function (data) {
+                        //data - all data loaded into the table                        
+                        var count = 0;
+                        if (data.length > 0)
+                            count = data[0].total_records;
+                        //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    },
+                    /// pagination: "local",              
+                    ajaxFiltering: true,
+                    ajaxSorting: true,
+                    ajaxLoader: true,
+                    ajaxURL: BASE_URL + "Reports/GetClaimTransactionReport/",
+                    ajaxConfig: "POST", //ajax HTTP request type
+                    ajaxContentType: "json",
+                    ajaxParams: {}, //ajax parameters
+                    ajaxProgressiveLoad: "scroll",
+                    ajaxProgressiveLoadScrollMargin: 75,
+                    ajaxRequesting: function (url, params) {
+
+                        var called = true;
+                        if (params.sorters.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        }
+                        if (called)
+                            $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                        return called; //abort ajax request
+                    },
+                    ajaxResponse: function (url, params, response) {
+                        //url - the URL of the request
+                        //params - the parameters passed with the request
+                        //response - the JSON object returned in the body of the response.
+                        $('#form-records').unblock();
+                        $.unblockUI();
+                        if (!DataService.isEmpty(response.data)) {
+
+                            
+
+                            return response;
+                        }
+                        else {
+                            return response;
+                        }
+
+                    },
+                    paginationSize: $scope.paginationSizeFormRecords,
+
+                };
+                var tabulator = initTabulator('form-records', options);
+                
+            }, 150);
+            $('.form-builder-loader').hide();
+        };
+
+        $scope.ClaimTransaction();
+    });
+    FormGeneratorApp.controller('GasRefillTransactionController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        $scope.CustomerList = [];
+
+        $scope.ClaimTransaction = function () {
+            var columns = [
+                {
+                    title: 'Pump Category', field: 'Pump_Type', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Pump_Type != null) ? cell.getData().Pump_Type : "--";
+                    }
+                },
+                {
+                    title: 'Pump Number', field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Pump_Number != null) ? cell.getData().Pump_Number : "--";
+                    }
+                },
+                {
+                    title: 'Gas Refill Date', field: 'Gais_refill_date', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Gais_refill_date != null) ? moment(cell.getData().Gais_refill_date).format("YYYY-MM-DD") : "--";
+                    }
+                },
+                
+                { title: 'Oil Qty', field: 'Oil_Quantity', headerFilter: "input" },
+                
+                { title: 'Oil Car #', field: 'Oil_car_number', headerFilter: "input" },
+                { title: 'Meter Reading', field: 'Meter_reading', headerFilter: "input" },
+                {
+                    title: 'Status', field: 'Status', headerFilter: "input"
+                },
+                {
+                    title: 'Ticket #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
+                    }
+                },
+            ];
+
+            $timeout(function () {
+                var options = {
+                    placeholder: "No Data.",
+                    tooltips: function (cell) {
+                        return (cell.getValue() == null) ? "" : cell.getValue();
+                    },
+                    height: "530px",
+                    layout: "fitDataFill",
+                    responsiveLayout: false,
+                    initialSort: [
+                        { column: "created_at", dir: "desc" }
+                    ],
+                    persistenceID: "persisrecords",
+                    persistenceMode: true,
+                    persistentLayout: true,
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    },
+                    persistenceWriterFunc: function (id, type, data) {
+                        localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                    },
+                    persistenceReaderFunc: function (id, type) {
+                        //id - tables persistence id
+                        //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                        var data = localStorage.getItem(id + "-" + type);
+                        var dataParse = JSON.parse(data);
+                        if (!DataService.isEmpty(data) && type == "columns") {
+                            _.each(headers, function (item) {
+                                var exists = _.findWhere(dataParse, {
+                                    field: item.field
+                                });
+                                if (!DataService.isEmpty(exists)) {
+                                    exists.visible = item.visible;
+                                }
+                            })
+                        }
+                        else if (type == "page") {
+                            if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                                dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                        }
+                        return data ? dataParse : false;
+                    },
+                    columns: columns,
+                    footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    dataLoaded: function (data) {
+                        //data - all data loaded into the table                        
+                        var count = 0;
+                        if (data.length > 0)
+                            count = data[0].total_records;
+                        //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    },
+                    /// pagination: "local",              
+                    ajaxFiltering: true,
+                    ajaxSorting: true,
+                    ajaxLoader: true,
+                    ajaxURL: BASE_URL + "Reports/GetGasRefillTransactionReport/",
+                    ajaxConfig: "POST", //ajax HTTP request type
+                    ajaxContentType: "json",
+                    ajaxParams: {}, //ajax parameters
+                    ajaxProgressiveLoad: "scroll",
+                    ajaxProgressiveLoadScrollMargin: 75,
+                    ajaxRequesting: function (url, params) {
+
+                        var called = true;
+                        if (params.sorters.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        }
+                        if (called)
+                            $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                        return called; //abort ajax request
+                    },
+                    ajaxResponse: function (url, params, response) {
+                        //url - the URL of the request
+                        //params - the parameters passed with the request
+                        //response - the JSON object returned in the body of the response.
+                        $('#form-records').unblock();
+                        $.unblockUI();
+                        if (!DataService.isEmpty(response.data)) {
+
+
+
+                            return response;
+                        }
+                        else {
+                            return response;
+                        }
+
+                    },
+                    paginationSize: $scope.paginationSizeFormRecords,
+
+                };
+                var tabulator = initTabulator('form-records', options);
+
+            }, 150);
+            $('.form-builder-loader').hide();
+        };
+
+        $scope.ClaimTransaction();
+    });
+    FormGeneratorApp.controller('RepairTransactionController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        $scope.CustomerList = [];
+
+        $scope.closeRepairModal = function () {
+            $scope.RepairRecord = {};
+            $("#RepairRecordModal").modal("hide");
+        }
+
+        $scope.ViewRepairRecord = function (RepairId) {
+            
+            adminService.postAsync('Reports/GetSingleReportDetails', { id: RepairId }).then(function (response) {
+
+                var result = response.data;
+                if (result.Status == true) {
+                    result.Data.created_at = moment(result.Data.created_at).format("YYYY-MM-DD")
+                    $scope.RepairRecord = result.Data;
+                    var details = [];
+
+                    (result.Data.Operator_Report_Details.includes(",")) ? details = result.Data.Operator_Report_Details.split(",") : details.push(result.Data.Operator_Report_Details);
+
+                    $(".checkbox-tab input").removeAttr("checked");
+
+                    for (var i = 0; i < details.length; i++) {
+                        $("#checkbox_" + details[i].replace(" ", "_")).prop("checked", true);
+                    }
+                    
+                    $("#RepairRecordModal").modal("show");
+                } else {
+                    alert(result.Message);
+                }
+
+            })
+
+        }
+
+        $scope.ClaimTransaction = function () {
+            var columns = [
+                {
+                    title: 'Action', field: '', formatter: function (cell, formatter) {
+                        return `<button class="btn btn-primary" onclick="angular.element(this).scope().ViewRepairRecord(${cell.getData().Id})">View</button>`;
+                    }
+                },
+                {
+                    title: 'Pump Category', field: 'Pump_Type', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Pump_Type != null) ? cell.getData().Pump_Type : "--";
+                    }
+                },
+                {
+                    title: 'Pump Number', field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Pump_Number != null) ? cell.getData().Pump_Number : "--";
+                    }
+                },
+                {
+                    title: 'Report Date', field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
+                    }
+                },
+                { title: 'Wait Days', field: 'Wait_Day' },
+                { title: 'Remarks', field: 'Operator_Report_Remarks' },
+                { title: 'Reported By', field: 'English_Name', headerFilter: "input" },
+                {
+                    title: 'Status', field: 'Status', headerFilter: "input"
+                },
+                {
+                    title: 'Ticket #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
+                    }
+                },
+            ];
+
+            $timeout(function () {
+                var options = {
+                    placeholder: "No Data.",
+                    tooltips: function (cell) {
+                        return (cell.getValue() == null) ? "" : cell.getValue();
+                    },
+                    height: "530px",
+                    layout: "fitDataFill",
+                    responsiveLayout: false,
+                    initialSort: [
+                        { column: "created_at", dir: "desc" }
+                    ],
+                    persistenceID: "persisrecords",
+                    persistenceMode: true,
+                    persistentLayout: true,
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    },
+                    persistenceWriterFunc: function (id, type, data) {
+                        localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                    },
+                    persistenceReaderFunc: function (id, type) {
+                        //id - tables persistence id
+                        //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                        var data = localStorage.getItem(id + "-" + type);
+                        var dataParse = JSON.parse(data);
+                        if (!DataService.isEmpty(data) && type == "columns") {
+                            _.each(headers, function (item) {
+                                var exists = _.findWhere(dataParse, {
+                                    field: item.field
+                                });
+                                if (!DataService.isEmpty(exists)) {
+                                    exists.visible = item.visible;
+                                }
+                            })
+                        }
+                        else if (type == "page") {
+                            if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                                dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                        }
+                        return data ? dataParse : false;
+                    },
+                    columns: columns,
+                    footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    dataLoaded: function (data) {
+                        //data - all data loaded into the table                        
+                        var count = 0;
+                        if (data.length > 0)
+                            count = data[0].total_records;
+                        //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    },
+                    /// pagination: "local",              
+                    ajaxFiltering: true,
+                    ajaxSorting: true,
+                    ajaxLoader: true,
+                    ajaxURL: BASE_URL + "Reports/GetRepairTransactionReport/",
+                    ajaxConfig: "POST", //ajax HTTP request type
+                    ajaxContentType: "json",
+                    ajaxParams: {}, //ajax parameters
+                    ajaxProgressiveLoad: "scroll",
+                    ajaxProgressiveLoadScrollMargin: 75,
+                    ajaxRequesting: function (url, params) {
+
+                        var called = true;
+                        if (params.sorters.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        }
+                        if (called)
+                            $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                        return called; //abort ajax request
+                    },
+                    ajaxResponse: function (url, params, response) {
+                        //url - the URL of the request
+                        //params - the parameters passed with the request
+                        //response - the JSON object returned in the body of the response.
+                        $('#form-records').unblock();
+                        $.unblockUI();
+                        if (!DataService.isEmpty(response.data)) {
+
+
+
+                            return response;
+                        }
+                        else {
+                            return response;
+                        }
+
+                    },
+                    paginationSize: $scope.paginationSizeFormRecords,
+
+                };
+                var tabulator = initTabulator('form-records', options);
+
+            }, 150);
+            $('.form-builder-loader').hide();
+        };
+
+        $scope.ClaimTransaction();
+    });
+}(FormGeneratorApp));

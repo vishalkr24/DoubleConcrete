@@ -190,7 +190,10 @@ namespace DCP.Controllers
                     Amount = HttpContext.Request.Form["Amount_" + i]?.ToString(),
                     End_point = HttpContext.Request.Form["End_point_" + i]?.ToString(),
                     Start_point = HttpContext.Request.Form["Start_point_" + i]?.ToString(),
-                    Amount_recipt = filePath
+                    Amount_recipt = filePath,
+                    Claim_status = "",
+                    Created_User_Id = User.Identity.Name,
+                    Updated_User_Id = User.Identity.Name,
                 };
 
                 model.Add(form);

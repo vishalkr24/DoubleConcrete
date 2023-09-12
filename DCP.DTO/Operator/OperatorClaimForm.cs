@@ -16,6 +16,8 @@ namespace DCP.DTO.Operator
         public string Amount_recipt { get; set; }
         public string Claim_status { get; set; }
         public string Ticket_Id { get; set; }
+        public string Created_User_Id { get; set; }
+        public string Updated_User_Id { get; set; }
     }
 
     public class OperatorClaimFormViewModel
