@@ -2723,7 +2723,7 @@
         });
 
 
-        $scope.OperationStart = function () {
+        $scope.OperationStartPartTime = function () {
             adminService.postAsync('PartTimeUser/OperationStart/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
 
@@ -2743,7 +2743,7 @@
         };
 
 
-        $scope.OperationFnish = function () {
+        $scope.OperationFnishPartTime = function () {
             adminService.postAsync('PartTimeUser/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
                     $("#Operaton_End").val(response.data.Data);

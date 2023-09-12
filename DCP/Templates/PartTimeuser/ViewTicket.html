@@ -374,8 +374,8 @@
                                                         <div class="col-12 col-lg-6">
                                                         </div>
                                                         <div class="col-12 col-lg-6 text-md-end">
-                                                            <button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="PartTimeUserDetails.Part_time_OperationStart ==null" style="background: #27bc00; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStart()">{{translation.Part_time}} {{translation.Start}}</button>
-                                                            <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" ng-if="PartTimeUserDetails.Part_time_OperationStart !=null && PartTimeUserDetails.Part_time_OperationEnd ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
+                                                            <button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="PartTimeUserDetails.Part_time_OperationStart ==null" style="background: #27bc00; padding: 7px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStartPartTime()">{{translation.Part_time}} {{translation.Start}}</button>
+                                                            <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" ng-if="PartTimeUserDetails.Part_time_OperationStart !=null && PartTimeUserDetails.Part_time_OperationEnd ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnishPartTime()">{{translation.Finish}}</button>
 
                                                         </div>
                                                     </div>
