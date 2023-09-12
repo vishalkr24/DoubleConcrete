@@ -79,6 +79,7 @@ namespace DCP.Service.Repository
                 {
                     if (string.IsNullOrEmpty(template.Id) || template.Id == "null")
                     {
+                        template.Updated_User_Id = null;
                         requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
                         formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
                     }
@@ -102,7 +103,7 @@ namespace DCP.Service.Repository
                     string updateFile = (!string.IsNullOrEmpty(template.Amount_recipt)) ? ", Amount_recipt = '" + template.Amount_recipt + "'": "";
                     if (!(string.IsNullOrEmpty(template.Id) || template.Id == "null"))
                     {
-                        sqlQuery += $@"update Claim_form_1952 set Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile} where Id = {template.Id}
+                        sqlQuery += $@"update Claim_form_1952 set Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Id = {template.Id}
                                         ";
                     }
                 };

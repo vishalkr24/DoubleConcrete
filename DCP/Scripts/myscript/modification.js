@@ -209,12 +209,15 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
     if (formid == 208512) {
+        debugger;
         var value = $("#Status").val();
         if (value == "" || value == null) {
             $("#Status").val("In request");
         }
 
         $("#Status").prop("disabled", true);
+
+        $("#Operator_Report_Audio_File").prop("accept", ".mp3,audio/*")
     }
 
 

@@ -900,7 +900,7 @@
                 </li>
 
                 <li id="ClaimTransaction">
-                    <a href="/Home/Index#/form/records/208517">
+                    <a href="javascipt:void(0)" ui-sref="ClaimTransaction()">
                         <div class="parent-icon">
 
                             <i class="bi bi-file-earmark-spreadsheet-fill"></i>
@@ -913,7 +913,7 @@
 
 
                 <li id="GasRefillTransaction">
-                    <a href="/Home/Index#/form/records/208518">
+                    <a href="javascript:void(0)" ui-sref="GasRefillTransaction()">
                         <div class="parent-icon">
                             <i class="bi bi-droplet-fill"></i>
                         </div>
@@ -933,7 +933,7 @@
                 </li>
 
                 <li id="RepairTransaction">
-                    <a href="/Home/Index#/form/records/208519">
+                    <a href="javascript:void(0)" ui-sref="RepairTransaction()">
                         <div class="parent-icon">
                             <i class="fadeIn animated bx bx-wrench"></i>
                         </div>
@@ -1078,6 +1078,7 @@
 
     <script src="~/Scripts/myscript/controller/dcpCalendarController.js?token=@token"></script>
     <script src="~/Scripts/myscript/controller/dcpInvoiceController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/dcpReportsController.js?token=@token"></script>
     <script src="~/Scripts/myscript/routes/allRoutes.js?token=@token"></script>
     <script src="~/Scripts/myscript/services/services.js?token=@token"></script>
     <script src="~/Scripts/myscript/directives/directives.js?token=@token"></script>
@@ -1326,11 +1327,11 @@
                 if (access.Data.find(x => x.Form_Id == "208497")) {
                     $("#ClaimTransaction").show();
 
-                    if (window.location.href.includes("208497")) {
+                    if (window.location.href.includes("ClaimTransaction")) {
                         $("#ClaimTransaction").addClass("mm-active");
                     }
                 } else {
-                    if (window.location.href.includes("208497")) {
+                    if (window.location.href.includes("ClaimTransaction") || window.location.href.includes("208497")) {
                         window.location.href = "/Home/Index#/home";
                     }
                     $("#ClaimTransaction").hide();
@@ -1340,11 +1341,11 @@
                 if (access.Data.find(x => x.Form_Id == "208498")) {
                     $("#GasRefillTransaction").show();
 
-                    if (window.location.href.includes("208498")) {
+                    if (window.location.href.includes("GasRefillTransaction")) {
                         $("#GasRefillTransaction").addClass("mm-active");
                     }
                 } else {
-                    if (window.location.href.includes("208498")) {
+                    if (window.location.href.includes("GasRefillTransaction") || window.location.href.includes("208498")) {
                         window.location.href = "/Home/Index#/home";
                     }
                     $("#GasRefillTransaction").hide();
@@ -1354,11 +1355,11 @@
                 if (access.Data.find(x => x.Form_Id == "208499")) {
                     $("#RepairTransaction").show();
 
-                    if (window.location.href.includes("208499")) {
+                    if (window.location.href.includes("RepairTransaction")) {
                         $("#RepairTransaction").addClass("mm-active");
                     }
                 } else {
-                    if (window.location.href.includes("208499")) {
+                    if (window.location.href.includes("RepairTransaction") || window.location.href.includes("208499")) {
                         window.location.href = "/Home/Index#/home";
                     }
                     $("#RepairTransaction").hide();

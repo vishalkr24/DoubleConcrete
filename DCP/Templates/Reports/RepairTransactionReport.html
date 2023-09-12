@@ -1,0 +1,297 @@
+﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
+<link href="../../pwa/css/style.css" rel="stylesheet" />
+<script src="../../pwa/js/main.js"></script>
+<style>
+    .operator-label {
+        color: #0075BC;
+        padding-bottom: 6px;
+        font-size: 16px;
+    }
+
+    .header-label {
+        color: #0075BC;
+        padding-bottom: 3px;
+        font-size: 16px;
+    }
+
+    .operator-detail {
+        color: #2b2b2b;
+        padding-bottom: 20px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .header-detail {
+        color: #2b2b2b;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .part-time-box {
+        margin-bottom: 16px;
+        border: 1px solid #0075BC;
+        padding: 20px;
+        font-size: 16px;
+    }
+
+    .operator-detail .checkbox-tab {
+        padding-right:12px;
+    }
+</style>
+<div id="RepairRecordModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Repair Record</h4>
+                <button type="button" class="close" ng-click="closeRepairModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="operator-label">Pump Category</label>
+                        <div class="operator-detail">
+                            <span id="lblOperatorName">{{RepairRecord.Pump_Type}}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="operator-label">Pump Number</label>
+                        <div class="operator-detail">
+                            <span id="lblOperatorName">{{RepairRecord.Pump_Number}}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="operator-label">Reported By</label>
+                        <div class="operator-detail">
+                            <span id="lblOperatorName">{{RepairRecord.English_Name}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="operator-label">Report Date</label>
+                        <div class="operator-detail">
+                            <span id="lblOperatorName">{{RepairRecord.created_at}}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="operator-label">Report Status</label>
+                        <div class="operator-detail">
+                            <span id="lblOperatorName">{{RepairRecord.Status}}</span>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-12 pb-2">
+                        <b>Report from Operator</b>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="operator-label">Details</label>
+                        <div class="operator-detail">
+                            <div>
+                                <span id="lblOperatorName">
+                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Broken" disabled /> Broken</span>
+                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Stuck_pipe" disabled /> Stuck pipe</span>
+                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Broken_pipe" disabled /> Broken pipe</span>
+                                </span>
+                            </div>
+                            <a class="btn btn-primary" ng-if="RepairRecord.Operator_Report_Audio_File != null" href="{{RepairRecord.Operator_Report_Audio_File}}" style="color:white; margin-top: 12px;" target="_blank" download>Audio</a>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <label class="operator-label">Remarks</label>
+                        <div class="operator-detail">
+                            <span id="lblOperatorName">{{RepairRecord.Operator_Report_Remarks}}</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    /*    nav[aria-label="breadcrumb"] {
+        position: absolute;
+        top: -40px;
+    }*/
+
+    .w-60p {
+        width: 60px;
+        min-width: 60px;
+    }
+
+    .lightbox {
+        display: none;
+    }
+
+    .upload-file-btn {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .upload-file-btn input {
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            left: 0;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+    .chatboot__form {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 5px 0 0 0;
+    }
+
+    .custom_row_margin {
+        margin-left: -15px;
+        margin-right: -15px;
+    }
+
+    .btnalign > div {
+        display: inline-block;
+    }
+
+    .btn-group > .btn-group:not(:first-child) > .btn,
+    .btn-group > .btn:not(:first-child) {
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        margin-right: 0px;
+    }
+
+    .btn-group > .btn-group:not(:last-child) > .btn,
+    .btn-group > .btn:not(:last-child):not(.dropdown-toggle) {
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .btn.btn-outline-success {
+        color: #3e246b;
+        border: 1px solid #3e246b;
+        background-color: transparent;
+    }
+
+        .btn.btn-outline-success:hover {
+            background-color: #3e246b !important;
+            color: #fff;
+        }
+
+    .custom-chat-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgb(62 36 107);
+        /* color: #fff !important; */
+        position: fixed;
+        right: 50px;
+        bottom: 11px;
+        z-index: 1;
+        box-shadow: 0px 0px 15px rgba(62, 36, 107, 0.35) !important;
+        background-color: #bcb3cc;
+        color: #3e246b !important;
+        cursor: pointer;
+    }
+
+    body .mCSB_inside > .mCSB_container {
+        margin-right: 0px;
+    }
+
+    body .chatPopup .card .chatListContainer {
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .custom-br {
+        font-size: 14px;
+        font-style: italic;
+        font-family: Roboto;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+    }
+
+    .btn.btn-default {
+        background-color: white !important;
+        background: white !important;
+        padding: 8px 24px !important;
+        width: unset !important;
+        box-shadow: none !important;
+        border: 1px solid #BCB3CC !important;
+        color: #BCB3CC !important;
+    }
+
+        .btn.btn-default:hover {
+            background-color: #BCB3CC !important;
+            background: #BCB3CC !important;
+            color: white !important;
+        }
+
+</style>
+
+<div class="page-header">
+    <div class="row align-items-end">
+        <div class="col-sm mb-2 mb-sm-0">
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Repair Transaction</h5></div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="#/home"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page"> <a href="javascript:void(0)"> Repair Transaction</a></li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-default">
+            <div class="card-body pt-0 mp-0 p-1">
+                <div id="pageActions">
+                    <div class="table-controls-legend form-inline pageActions action-btns w-100">
+                        <div class="tabulator-section w-100">
+                            <div class="row">
+                                
+                                <div class="col-xl-12 text-lg-end text-md-start">
+
+                                    <a data-action="entry" class="btn btn-default mb-2 mb-lg-0">
+                                        <span class="action-name">EXCEL</span>
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="tabulator-section">
+                        <div class="form-builder-loader text-center">
+                            <div class="loader">
+                                <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                                <div>
+                                    {{translation.Loading_Form_Tabulator}}...
+                                </div>
+                            </div>
+                        </div>
+                        <div id="form-records"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

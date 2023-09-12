@@ -2570,6 +2570,48 @@
                     parent: 'home'
                 }
             })
+            .state('ClaimTransaction', {
+                url: '/dcp/reports/ClaimTransaction',
+                onEnter: function ($window) { $window.document.title = "Claim Transaction"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Reports/ClaimTransactionReport.html?token=' + uuid,
+                        controller: 'ClaimTransactionController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('GasRefillTransaction', {
+                url: '/dcp/reports/GasRefillTransaction',
+                onEnter: function ($window) { $window.document.title = "Gas Refill Transaction"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Reports/GasRefillTransactionReport.html?token=' + uuid,
+                        controller: 'GasRefillTransactionController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('RepairTransaction', {
+                url: '/dcp/reports/RepairTransaction',
+                onEnter: function ($window) { $window.document.title = "Repair Transaction"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Reports/RepairTransactionReport.html?token=' + uuid,
+                        controller: 'RepairTransactionController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
 
 
 

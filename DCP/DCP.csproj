@@ -297,6 +297,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccessibilityController.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\InvoiceController.cs" />
     <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\API\v1\AuthenticateController.cs" />
@@ -356,6 +357,7 @@
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
     <Content Include="fg-assets\tinymce\langs\zh_TW.js" />
     <Content Include="fg-newAssets\Loader.png" />
+    <Content Include="Scripts\myscript\controller\dcpReportsController.js" />
     <Content Include="Scripts\myscript\controller\dcpInvoiceController.js" />
     <Content Include="Scripts\myscript\controller\dcpCalendarController.js" />
     <Content Include="Scripts\myscript\modification.js" />
@@ -3145,6 +3147,9 @@
     <Content Include="Templates\GaisStation\ViewTicket.html" />
     <Content Include="Templates\GaisStation\WorkHistory.html" />
     <Content Include="Templates\InvoiceMaster\Index.html" />
+    <Content Include="Templates\Reports\RepairTransactionReport.html" />
+    <Content Include="Templates\Reports\GasRefillTransactionReport.html" />
+    <Content Include="Templates\Reports\ClaimTransactionReport.html" />
     <Content Include="Templates\TicketTemplate\Ticket_return_details.html" />
     <Content Include="Templates\TicketTemplate\Ticket_delivery_details.html" />
     <Content Include="Templates\TicketTemplate\Ticket_claim_form.html" />
