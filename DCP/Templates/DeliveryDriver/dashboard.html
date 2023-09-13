@@ -1,75 +1,114 @@
 ﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
 <link href="../../pwa/css/style.css" rel="stylesheet" />
 <script src="../../pwa/js/main.js"></script>
+<style>
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        border-top-right-radius: 10px;
+        border-top-left-radius: 10px;
+    }
+
+    .nav-pills .nav-link, .nav-pills .show > .nav-link {
+        width: 100%;
+        outline:none;
+    }
+
+    @media (min-width: 1200px) {
+        .container {
+            max-width: 100%;
+        }
+    }
+
+    @media screen and (max-width: 767px){
+        #pills-basic-info-tab{
+            line-height:unset;
+        }
+    }
+</style>
 <div class="container">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="heading">
+    <div class="p-4" style="background: white; border-radius: 6px; box-shadow: 0px 4px 4px #8080804a,0px -2px 4px #80808029; ">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="heading">
 
-                <h3>Hi {{UserInfo.English_Name}}</h3>
+                    <h3>Hi, {{UserInfo.English_Name}}</h3>
 
-            </div>
-            <!--<div class="ticketday">
-                <p><a href="#">{{dashboardInfo.length}} {{translation.tickets_you_need_to_claim_your_expense}} <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
-            </div>-->
-            <div class="maintanance" ng-repeat="m in dashboardInfo">
+                </div>
+                <br />
+                <div class="card-body">
+                    <div class="all-inn-tab">
+                        <div id="tabs" class="col-sm-12 col-lg-12 text-left mt-4 p-0">
 
-                <div class="da-de">
-                    <p>{{m.Start_Date}}</p>
-                    <div class="det-tab">
-                        <table>
-                            <tbody>
-                                <tr><td><h4>{{translation.Delivery}}</h4></td></tr>
-                                <tr>
-                                    <td class="mdb">{{translation.Contract}} #</td>
-                                    <td>{{m.Contract_Ref}}</td>
-                                    <td rowspan="3"><a href="#/DriveryDriverticket/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/{{m.Id}}"> <img src="../../pwa/image/right_angle.png"></a></td>
-                                </tr>
-                                <tr>
-
-                                    <td class="mdb">{{translation.Site_name}}</td>
-                                    <td>{{m.Site_Name}}</td>
-
-                                </tr>
-                                <tr>
-                                    <td class="mdb">Ticket No</td>
-                                    <td>{{m.Ticket_No}}</td>
-                                </tr>
-
-                                <tr>
-                                    <td class="mdb">{{translation.Status}}</td>
-                                    <td>{{m.Status}}</td>
-                                </tr>
-                                <tr>
-                                    <td class="mdb">{{translation.Claim_status}}</td>
-                                    <td>N/A</td>
-                                </tr>
-
-                                <tr>
-                                    <td class="mdb">Delivery date</td>
-                                    <td>{{m.Pipe_delivery_date}}</td>
-                                </tr>
-
-                                <tr>
-                                    <td class="mdb">Return date</td>
-                                    <td>{{m.Pipe_return_date}}</td>
-                                </tr>
-
-                                <tr>
-                                    <td class="mdb" style=" font-weight: bold; font-size: 16px; ">Delivery status</td>
-
-                                </tr>
-
-                                <tr ng-repeat="d in m.DeliveryStatus">
-                                    <td class="mdb">{{d.Transection_date}}</td>
-                                    <td>
-                                        <span class="badge rounded-pill bg-success ng-binding ng-scope" ng-if="d.Status =='Signed'">Signed</span>
-                                        <span class="badge rounded-pill bg-orange ng-binding ng-scope" ng-if="d.Status =='Unsigned'">Unsigned</span>
-                                    </td>
-
-                                </tr>
+                            <ul class="nav nav-pills mb-3  w-100" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">Delivery</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" role="tab" aria-controls="pills-order-details" aria-selected="false">Return</button>
+                                </li>
 
 
+                            </ul>
+
+
+                            <div class="tab-content" id="pills-tabContent">
+
+                                <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
+                                    <div class="maintanance" ng-repeat="m in dashboardInfo" ng-if="m.Header=='Delivery'">
+
+                                        <div class="da-de">
+                                            <p>{{m.Start_Date}}</p>
+                                            <div class="det-tab">
+                                                <table>
+                                                    <tbody>
+                                                        <tr><td><h4>{{m.Header}}</h4></td></tr>
+                                                        <tr>
+                                                            <td class="mdb" width="50%">{{translation.Contract}} #</td>
+                                                            <td width="45%">{{m.Contract_Ref}}</td>
+                                                            <td rowspan="3"><a href="#/DriveryDriverticket/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/{{m.Id}}"> <img src="../../pwa/image/right_angle.png"></a></td>
+                                                        </tr>
+                                                        <tr>
+
+                                                            <td class="mdb">{{translation.Site_name}}</td>
+                                                            <td>{{m.Site_Name}}</td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="mdb">Ticket No</td>
+                                                            <td>{{m.Ticket_No}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="mdb">{{translation.Status}}</td>
+                                                            <td>{{m.Status}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="mdb">{{translation.Claim_status}}</td>
+                                                            <td>N/A</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="mdb">Delivery date</td>
+                                                            <td>{{m.Pipe_delivery_date}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="mdb">Return date</td>
+                                                            <td>{{m.Pipe_return_date}}</td>
+                                                        </tr>
+
+                                                        <tr ng-if="m.DeliveryStatus!=null">
+                                                            <td class="mdb" style=" font-weight: bold; font-size: 16px; ">Delivery status</td>
+
+                                                        </tr>
+
+                                                        <tr ng-repeat="d in m.DeliveryStatus">
+                                                            <td class="mdb">{{d.Transection_date}}</td>
+                                                            <td>
+                                                                <span class="badge rounded-pill bg-success ng-binding ng-scope" ng-if="d.Status =='Signed'">Signed</span>
+                                                                <span class="badge rounded-pill bg-orange ng-binding ng-scope" ng-if="d.Status =='Unsigned'">Unsigned</span>
+                                                            </td>
+
+                                                        </tr>
 
 
 
@@ -77,13 +116,100 @@
 
 
 
-                            </tbody>
-                        </table>
+
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
+                                    <div class="maintanance" ng-repeat="m in dashboardInfo" ng-if="m.Header=='Return'">
+
+                                        <div class="da-de">
+                                            <p>{{m.Start_Date}}</p>
+                                            <div class="det-tab">
+                                                <table>
+                                                    <tbody>
+                                                        <tr><td colspan="5"><h4>{{m.Header}} <span style="font-size:small;">({{m.DaysAgo}} Days Ago)</span></h4></td></tr>
+                                                        <tr>
+                                                            <td class="mdb" width="50%">{{translation.Contract}} #</td>
+                                                            <td width="45%">{{m.Contract_Ref}}</td>
+                                                            <td rowspan="3"><a href="#/DriveryDriverticket/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/{{m.Id}}"> <img src="../../pwa/image/right_angle.png"></a></td>
+                                                        </tr>
+                                                        <tr>
+
+                                                            <td class="mdb">{{translation.Site_name}}</td>
+                                                            <td>{{m.Site_Name}}</td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="mdb">Ticket No</td>
+                                                            <td>{{m.Ticket_No}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="mdb">{{translation.Status}}</td>
+                                                            <td>{{m.Status}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="mdb">{{translation.Claim_status}}</td>
+                                                            <td>N/A</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="mdb">Delivery date</td>
+                                                            <td>{{m.Pipe_delivery_date}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td class="mdb">Return date</td>
+                                                            <td>{{m.Pipe_return_date}}</td>
+                                                        </tr>
+
+                                                        <tr ng-if="m.DeliveryStatus!=null">
+                                                            <td class="mdb" style=" font-weight: bold; font-size: 16px; ">Return status</td>
+
+                                                        </tr>
+
+                                                        <tr ng-repeat="d in m.DeliveryStatus">
+                                                            <td class="mdb">{{d.Transection_date}}</td>
+                                                            <td>
+                                                                <span class="badge rounded-pill bg-success ng-binding ng-scope" ng-if="d.Status =='Signed'">Signed</span>
+                                                                <span class="badge rounded-pill bg-orange ng-binding ng-scope" ng-if="d.Status =='Unsigned'">Unsigned</span>
+                                                            </td>
+
+                                                        </tr>
+
+
+
+
+
+
+
+
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
+                <!--<div class="ticketday">
+                <p><a href="#">{{dashboardInfo.length}} {{translation.tickets_you_need_to_claim_your_expense}} <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
+            </div>-->
 
             </div>
         </div>
     </div>
+    
 </div>

@@ -3167,7 +3167,37 @@
                 $rootScope.$emit("HideLoading");
             });
         };
+        $scope.ChaeckQuantityReturn = function (ReturningValue, RemaingQuantity, index) {
+            
+            if (parseInt(ReturningValue) > parseInt(RemaingQuantity)) {
+                notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
+                $("#RQ" + index).val('');
+            }
+        };
+        $scope.SaveReturn = function () {
+            var orderArr = [];
+            orderArr.length = 0;
 
+
+            $.each($("#Delivery tbody tr"), function () {
+                orderArr.push({
+                    ItemId: $(this).find("input:eq(0)").val(),
+                    Quantity: $(this).find("input:eq(1)").val()
+
+                });
+            });
+            // console.log(orderArr, "orderArr");
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Itemms: orderArr };
+            adminService.postAsync('DeliveryDriver/UpdateReturnItems', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    window.close();
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
 
     });
 
@@ -3254,8 +3284,40 @@
             }, 500);
         };
 
+        $scope.ChaeckQuantity = function (myValue, RemaingQuantity, index) {
+            
+            if (parseInt(myValue) > (parseInt(RemaingQuantity))) {
+                notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
 
+                $("#EQ" + index).val('');
+            }
+        };
 
+        
+
+        $scope.SaveDelivery = function () {
+            var orderArr = [];
+            orderArr.length = 0;
+           
+            $.each($("#Delivery tbody tr"), function () {
+                orderArr.push({
+                    ItemId: $(this).find("input:eq(0)").val(),
+                    Quantity: $(this).find("input:eq(1)").val()
+                });
+            });
+
+            var data = { TicketId: $stateParams.Id, LogId: $stateParams.LogId, Itemms: orderArr };
+            adminService.postAsync('DeliveryDriver/UpdateDeilivery', data).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    window.close();
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+        
     });
 
 

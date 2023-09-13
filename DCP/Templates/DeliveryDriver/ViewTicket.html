@@ -369,14 +369,23 @@
                                                 <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
                                                     <div class="container">
                                                         <div class="row">
-                                                            <div class="col-sm-8">
+                                                            <div class="col-sm-9">
                                                             </div>
-                                                            <div class="col-sm-4">
-                                                                <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">{{translation.Delivery_date}}</label>
-                                                                <div class="input-group date Pipe_delivery_date" style="width :%">
-                                                                    <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" type="text" placeholder="" value="">
-                                                                    <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
-                                                                </div>
+                                                            <div class="col-sm-3">
+                                                                <!--<label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">{{translation.Delivery_date}}</label>-->
+                                                                <table>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;">Complete</button>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="input-group date Pipe_delivery_date" style="width :%">
+                                                                                <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" type="text" placeholder="" value="">
+                                                                                <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
                                                             </div>
                                                         </div>
                                                         <div class="row">
@@ -524,11 +533,21 @@
                                                             <div class="col-sm-3">
 
                                                                 <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="Pipe_Return_date">{{item.Return_date}}</label>
+                                                                <table>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;">Complete</button>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="input-group date Pipe_Return_date" style="width :%">
 
-                                                                <div class="input-group date Pipe_Return_date" style="width :%">
-                                                                    <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date" type="text" placeholder="" value="">
-                                                                    <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
-                                                                </div>
+                                                                                <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date" type="text" placeholder="" value="">
+                                                                                <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                                
                                                             </div>
                                                         </div>
                                                         <div class="row">

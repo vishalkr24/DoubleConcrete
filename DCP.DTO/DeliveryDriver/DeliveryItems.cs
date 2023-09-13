@@ -11,6 +11,12 @@ namespace DCP.DTO.DeliveryDriver
         public int TicketId { get; set; }
         public Itemms[] Itemms { get; set; }
     }
+    public class OperatorItemsUpdate
+    {
+        public int TicketId { get; set; }
+        public int LogId { get; set; }
+        public Itemms[] Itemms { get; set; }
+    }
 
 
     public class Itemms
@@ -20,12 +26,18 @@ namespace DCP.DTO.DeliveryDriver
         public int ItemId { get; set; }
         public int Quantity { get; set; }
 
-
     }
 
     public class ReturnItems
     {
         public int TicketId { get; set; }
+        public ReturnItemms[] Itemms { get; set; }
+    }
+
+    public class ReturnItemsUpdate
+    {
+        public int TicketId { get; set; }
+        public int LogId { get; set; }
         public ReturnItemms[] Itemms { get; set; }
     }
 
