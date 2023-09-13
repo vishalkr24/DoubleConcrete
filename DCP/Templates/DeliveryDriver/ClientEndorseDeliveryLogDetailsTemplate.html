@@ -274,6 +274,7 @@
                             <div class="col-sm-4">
                                 <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">Delivery date</label>
                                 <div class="input-group date Pipe_delivery_date" style="width :%">
+                                    
                                     <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" value="{{ClientEndorseDetails.Transection_date}}" type="text" disabled placeholder="" value="" fdprocessedid="f4f0eb">
                                     <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
                                 </div>
@@ -314,7 +315,7 @@
 
                                             <tbody ng-repeat="item in ClientEndorseDeliveryItem">
                                                 <tr>
-                                                    <td>
+                                                    <td ng->
                                                         <span>{{$index+1 }}</span>
                                                     </td>
                                                     <td>
@@ -326,7 +327,11 @@
                                                     <td>
                                                         <span>{{item.QuantityDelivered}}</span>
                                                     </td>
-                                                    <td>
+                                                    <td ng-if="ClientEndorseDetails.Status=='Unsigned'">
+                                                        <input type="hidden" value="{{item.Id}}" />
+                                                        <input type="text" id="EQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantity(item.QuantityThisRound, item.Remaining, $index+1)" ng-model="item.QuantityThisRound" />
+                                                    </td>
+                                                    <td ng-if="ClientEndorseDetails.Status=='Signed'">
                                                         <span>{{item.QuantityThisRound}}</span>
                                                     </td>
                                                     <td>
@@ -336,14 +341,17 @@
 
                                             </tbody>
                                         </table>
-                                    </div>
-                                    
-                                </div>
 
+                                    </div>
+
+                                </div>
+                                <div class="col-md-12 text-md-end" style="padding-bottom: 10px;" ng-if="ClientEndorseDetails.Status=='Unsigned'">
+                                    <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">{{translation.Save}}</button>
+                                </div>
 
                             </div>
 
-                            
+
                         </div>
                     </div>
                 </div>

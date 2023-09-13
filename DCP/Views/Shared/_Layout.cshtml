@@ -836,14 +836,41 @@
 
                 </li>
 
-                <li id="WorkHistory">
+                <li id="OPWorkHistory">
                     <a href="/Home/Index#/form/records/208524">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
                         </div>
-                        <div class="menu-title">@Resource.Work_History</div>
+                        <div class="menu-title">Operator @Resource.Work_History</div>
                     </a>
                 </li>
+
+                @*<li id="PTWorkHistory">
+                    <a href="/Home/Index#/form/records/208534">
+                        <div class="parent-icon">
+                            <i class="bi bi-file-earmark-break-fill"></i>
+                        </div>
+                        <div class="menu-title">Part time @Resource.Work_History</div>
+                    </a>
+                </li>
+
+                <li id="DDWorkHistory">
+                    <a href="/Home/Index#/form/records/208536">
+                        <div class="parent-icon">
+                            <i class="bi bi-file-earmark-break-fill"></i>
+                        </div>
+                        <div class="menu-title">Delivery @Resource.Work_History</div>
+                    </a>
+                </li>
+
+                <li id="SPWorkHistory">
+                    <a href="/Home/Index#/form/records/208533">
+                        <div class="parent-icon">
+                            <i class="bi bi-file-earmark-break-fill"></i>
+                        </div>
+                        <div class="menu-title">Sales @Resource.Work_History</div>
+                    </a>
+                </li>*@
 
 
                 <li id="Calendar">
@@ -1269,16 +1296,55 @@
 
                 // operator work history access
                 if (access.Data.find(x => x.Form_Id == "208524")) {
-                    $("#WorkHistory").show();
+                    $("#OPWorkHistory").show();
 
                     if (window.location.href.includes("208524")) {
-                        $("#WorkHistory").addClass("mm-active");
+                        $("#OPWorkHistory").addClass("mm-active");
                     }
                 } else {
                     if (window.location.href.includes("208524")) {
                         window.location.href = "/Home/Index#/home";
                     }
-                    $("#WorkHistory").hide();
+                    $("#OPWorkHistory").hide();
+                }
+
+                if (access.Data.find(x => x.Form_Id == "208533")) {
+                    $("#SPWorkHistory").show();
+
+                    if (window.location.href.includes("208533")) {
+                        $("#SPWorkHistory").addClass("mm-active");
+                    }
+                } else {
+                    if (window.location.href.includes("208533")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#SPWorkHistory").hide();
+                }
+
+                if (access.Data.find(x => x.Form_Id == "208534")) {
+                    $("#PTWorkHistory").show();
+
+                    if (window.location.href.includes("208534")) {
+                        $("#PTWorkHistory").addClass("mm-active");
+                    }
+                } else {
+                    if (window.location.href.includes("208534")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#PTWorkHistory").hide();
+                }
+
+                if (access.Data.find(x => x.Form_Id == "208536")) {
+                    $("#DDWorkHistory").show();
+
+                    if (window.location.href.includes("208536")) {
+                        $("#DDWorkHistory").addClass("mm-active");
+                    }
+                } else {
+                    if (window.location.href.includes("208536")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#DDWorkHistory").hide();
                 }
 
                 // Client master access
@@ -1431,6 +1497,10 @@
                 $("#OperatorDashboard").addClass("mm-active");
             }
 
+            if (window.location.href.includes("/DeliveryDriverDasboard")) {
+                $("#DeliveryDriverDasboard").addClass("mm-active");
+            }
+            
             if (window.location.href.includes("/SalesPersonDasboard")) {
                 $("#SalesPersonDasboard").addClass("mm-active");
             }

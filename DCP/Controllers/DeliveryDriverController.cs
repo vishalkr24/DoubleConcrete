@@ -105,12 +105,30 @@ namespace DCP.Controllers
 
 
         [HttpPost]
+        public async Task<ActionResult> UpdateDeilivery(OperatorItemsUpdate items)
+        {
+
+            var result = await DeliveryDriverService.UpdateDeliveryItems(items);
+            return Json(result);
+        }
+
+
+        [HttpPost]
         public async Task<ActionResult> SaveReturnItems(ReturnItems items, DateTime date)
         {
 
             var result = await DeliveryDriverService.SaveReturnItems(items,date);
             return Json(result);
         }
+
+        [HttpPost]
+        public async Task<ActionResult> UpdateReturnItems(ReturnItemsUpdate items)
+        {
+
+            var result = await DeliveryDriverService.UpdateReturnItems(items);
+            return Json(result);
+        }
+        
 
 
         [HttpPost]
