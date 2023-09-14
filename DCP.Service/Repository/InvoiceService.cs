@@ -156,8 +156,7 @@ namespace DCP.Service.Repository
 
         }
 
-        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllInvoiceItems(GenerateDynamicFormData data)
-
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllInvoiceItems(GenerateDynamicFormData data, string customer, DateTime? fromDate, DateTime? toDate)
         {
             try
             {
@@ -216,17 +215,51 @@ namespace DCP.Service.Repository
                 int PageSize = data.size > 0 ? data.size : 20;
                 int PageNumber = data.page > 0 ? data.page : 1;
 
+                string customerFilter = "";
+                string DateFilter = "";
+
+                if (!string.IsNullOrEmpty(customer))
+                {
+                    customerFilter = $@"client.Id = '{customer}'";
+                }
+
+                if (fromDate != null || toDate != null)
+                {
+                    if (fromDate != null && toDate == null){
+                        DateFilter = $@"cast(created_at as date) >= '{fromDate?.ToString("yyyy-MM-dd")}'";
+                    }
+
+                    if (toDate != null && fromDate == null)
+                    {
+                        DateFilter = $@"cast(created_at as date) <= '{toDate?.ToString("yyyy-MM-dd")}'";
+                    }
+
+                    if (toDate != null && fromDate != null)
+                    {
+                        DateFilter = $@"(cast(created_at as date) >= '{fromDate?.ToString("yyyy-MM-dd")}' and cast(created_at as date) <= '{toDate?.ToString("yyyy-MM-dd")}')";
+                    }
+
+                }
+                if (!string.IsNullOrEmpty(customerFilter))
+                {
+                    applyFilterQuery = (string.IsNullOrEmpty(applyFilterQuery)) ? applyFilterQuery = customerFilter : applyFilterQuery += " and " + customerFilter;
+                }
+                
+
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
+                                     select machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
                                     pipe.Id, pipe.Item_name, pipe.Item_category, pipe.Day_rate, pipe.Month_rate, pipe.Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
                                     join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
+									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_category
                                     join Contract_1922 cont on cont.Id = Ticket.Contract_No
                                     join Client_Master_1924 client on client.Id = cont.Customer_Company
+									join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                                        {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     union all
-                                    select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
+                                    select null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
                                     pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_type as 'Item_category', pipe.Item_Day_Rate as 'Day_rate', pipe.Item_Month_Rate as 'Month_rate', 0 as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
@@ -235,15 +268,11 @@ namespace DCP.Service.Repository
                                     join Client_Master_1924 client on client.Id = cont.Customer_Company
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     )
-                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata {(!string.IsNullOrEmpty(DateFilter) ? " where " + DateFilter : "")} ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
 
                 var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
-                if (listresult.Count() > 0)
-                {
-                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
-                }
-
-                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
+                
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
 
             }
             catch (Exception ex)

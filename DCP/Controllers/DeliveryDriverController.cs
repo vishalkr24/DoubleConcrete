@@ -112,6 +112,22 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> ClientEndorseAllDelivery(string TicketId)
+        {
+
+            var result = await DeliveryDriverService.ClientEndorseAllDelivery(TicketId);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> ClientEndorseAllReturn(string TicketId)
+        {
+
+            var result = await DeliveryDriverService.ClientEndorseAllReturn(TicketId);
+            return Json(result);
+        }
+
 
         [HttpPost]
         public async Task<ActionResult> SaveReturnItems(ReturnItems items, DateTime date)

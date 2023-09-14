@@ -2912,6 +2912,61 @@
             });
         };
 
+        $scope.ClientEndorseAllDelivery = function () {
+
+            var remainingQtyWarning = "";
+
+            if ($scope.DeliverItem.find(x => parseInt(x.Remaining) > 0)) {
+                var sum = 0;
+                $scope.DeliverItem.find(x => parseInt(x.Remaining) > 0).forEach(x => {
+                    sum += parseInt(x.Remaining)
+                });
+                remainingQtyWarning = sum + " Quantity are still remaining to be delivered for this ticket order.";
+            }
+            
+            if (confirm(remainingQtyWarning + " \n\nAre you sure you want to Complete this delivery?")) {
+                adminService.postAsync('DeliveryDriver/ClientEndorseAllDelivery/', { TicketId: $stateParams.Id }).then(function (response) {
+                    if (response.data.Status) {
+                        notifierService.notifyMessage('success', 'Success', 'All Deliveries Endorsed');
+                        setTimeout(function () {
+                            window.location.reload();
+                        }, 2000);
+                    }
+                }, function (err) {
+                    notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                    $rootScope.$emit("HideLoading");
+                });
+            }
+
+            
+        }
+
+        $scope.ClientEndorseAllReturn = function () {
+
+            var remainingQtyWarning = "";
+
+            if ($scope.ReturnItem.find(x => parseInt(x.Remaining) > 0)) {
+                var sum = 0;
+                $scope.ReturnItem.filter(x => parseInt(x.Remaining) > 0).forEach(x => {
+                    sum += parseInt(x.Remaining)
+                });
+                remainingQtyWarning = sum + " Quantity are still remaining to be returned for this ticket order.";
+            }
+
+            if (confirm(remainingQtyWarning + " \n\nAre you sure you want to Complete this return?")) {
+                adminService.postAsync('DeliveryDriver/ClientEndorseAllReturn/', { TicketId: $stateParams.Id }).then(function (response) {
+                    if (response.data.Status) {
+                        notifierService.notifyMessage('success', 'Success', 'All Returns Endorsed');
+                        setTimeout(function () {
+                            window.location.reload();
+                        }, 2000);
+                    }
+                }, function (err) {
+                    notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                    $rootScope.$emit("HideLoading");
+                });
+            }
+        }
 
 
         $scope.SaveReturn = function () {
