@@ -376,7 +376,7 @@
                                                                 <table>
                                                                     <tr>
                                                                         <td>
-                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;">Complete</button>
+                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Delivery_Status=='Pending'" ng-click="ClientEndorseAllDelivery()">Complete</button>
                                                                         </td>
                                                                         <td>
                                                                             <div class="input-group date Pipe_delivery_date" style="width :%">
@@ -536,7 +536,7 @@
                                                                 <table>
                                                                     <tr>
                                                                         <td>
-                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;">Complete</button>
+                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Return_Status=='Pending'" ng-click="ClientEndorseAllReturn()">Complete</button>
                                                                         </td>
                                                                         <td>
                                                                             <div class="input-group date Pipe_Return_date" style="width :%">

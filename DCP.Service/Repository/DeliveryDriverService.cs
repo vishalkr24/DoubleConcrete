@@ -42,6 +42,7 @@ namespace DCP.Service.Repository
                                         Ticket.Site_Contact_person,cont.Site_Name,od.Pipe_return_date,od.Pipe_delivery_date,
 										'Delivery' as 'Header',
 										od.Rate_by,
+										od.Delivery_Status,
 										null as 'DaysAgo',
 										(select Transection_type,convert(varchar, Transection_date, 31) as Transection_date,Status from Pipe_transection_log_1975 where Transection_type = 'Delivery' and Ticket_Id=od.Ticket_Id  FOR JSON AUTO ) as  DeliveryStatus
 										from Ticket_Order_Details_1941 od
@@ -51,6 +52,7 @@ namespace DCP.Service.Repository
                                         Ticket.Site_Contact_person,cont.Site_Name,od.Pipe_return_date,od.Pipe_delivery_date,
 										'Return' as 'Header',
 										od.Rate_by,
+										od.Return_Status,
 										case when (od.Rate_by = 'Day') 
 											then
 												case when (od.Pipe_return_date <> 'Invalid date' and od.Pipe_return_date <> '') then DATEDIFF(day, convert(date, od.Pipe_return_date), getdate()) else null end 
@@ -62,9 +64,9 @@ namespace DCP.Service.Repository
                                         inner join Ticket_Master_1926 Ticket on  od.Ticket_Id=Ticket.Id
                                         inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
 										  )
-										  select * from formdata where DeliveryStatus like '%unsigned%' or DeliveryStatus is null
+										  select * from formdata where (DeliveryStatus like '%unsigned%' or DeliveryStatus is null) and Delivery_Status = 'Pending'
 										  union
-										  select * from formdata2 where (DeliveryStatus like '%unsigned%' or DeliveryStatus is null) and DaysAgo >= 0 order by DaysAgo desc";
+										  select * from formdata2 where (DeliveryStatus like '%unsigned%' or DeliveryStatus is null) and DaysAgo >= 0  and Return_Status = 'Pending' order by DaysAgo desc";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -131,7 +133,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref, td.Delivery_Status, td.Return_Status,
                                         Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
                                         Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time  
                                         ,td.Pipe_delivery_date,td.Pipe_return_date
@@ -208,6 +210,40 @@ namespace DCP.Service.Repository
                     var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                 }
                 
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> ClientEndorseAllDelivery(string TicketId)
+        {
+            try
+            {
+                string sqlQuery = $@"update Ticket_Order_Details_1941 set Delivery_Status = 'Completed' where Ticket_Id = {TicketId}
+                                     update Pipe_transection_log_1975 set Status = 'Signed', System_Status = 'System' where Status = 'Unsigned' and Ticket_Id = {TicketId} and Transection_type = 'Delivery'";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> ClientEndorseAllReturn(string TicketId)
+        {
+            try
+            {
+                string sqlQuery = $@"update Ticket_Order_Details_1941 set Return_Status = 'Completed' where Ticket_Id = {TicketId}
+                                     update Pipe_transection_log_1975 set Status = 'Signed', System_Status = 'System' where Status = 'Unsigned' and Ticket_Id = {TicketId} and Transection_type = 'Return'";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
             }
             catch (Exception ex)

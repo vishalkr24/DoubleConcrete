@@ -83,9 +83,9 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> GetAllInvoiceItems(GenerateDynamicFormData data)
+        public async Task<ActionResult> GetAllInvoiceItems(GenerateDynamicFormData data, string customer, DateTime? fromDate, DateTime? toDate)
         {
-            var locationListData = await invoiceService.GetAllInvoiceItems(data);
+            var locationListData = await invoiceService.GetAllInvoiceItems(data, customer, fromDate, toDate);
             var locationList = locationListData.Data;
             double last_page = 0;
             if (locationList != null && locationList.Count() > 0)
