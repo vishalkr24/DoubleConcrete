@@ -134,7 +134,7 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select it.Item_Type as 'Item_Type_TM', p.* from Contract_Quotation_1931 p
+                                     select 1 as 'Quantity', it.Item_Type as 'Item_Type_TM', p.* from Contract_Quotation_1931 p
                                     join Item_type_master_1956 it on it.Id = p.Item_type
                                     where p.Contract_Id = {ContractId} {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
                                     )
@@ -248,7 +248,7 @@ namespace DCP.Service.Repository
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
                                      select machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
-                                    pipe.Id, pipe.Item_name, pipe.Item_category, pipe.Day_rate, pipe.Month_rate, pipe.Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, pipe.Day_rate, pipe.Month_rate, f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
                                     join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
@@ -260,7 +260,7 @@ namespace DCP.Service.Repository
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     union all
                                     select null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
-                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_type as 'Item_category', pipe.Item_Day_Rate as 'Day_rate', pipe.Item_Month_Rate as 'Month_rate', 0 as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
+                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_description, pipe.Item_type as 'Item_category', pipe.Item_Day_Rate as 'Day_rate', pipe.Item_Month_Rate as 'Month_rate', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_type
@@ -319,6 +319,64 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
+        public async Task<AddUpdateDelete> GenerateInvoiceNumber()
+        {
+            try
+            {
+                string strSql = $@"select case when (max(Id) is null) then 0 else max(Id) end as 'MaxItem' from Invoice_PDF_Master_1980";
+
+                var result = (await sqlFunction.ExecuteSqlQuery(strSql)).FirstOrDefault();
+
+                string invoice_no = "INV/" + (Convert.ToInt32(result["MaxItem"]) + 1).ToString().PadLeft(5, '0');
+
+                return new AddUpdateDelete() { Status = true, Data = invoice_no };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> CreateNewInvoicePDf(InvoicePDFViewModel model)
+        {
+            try
+            {
+                Form_DataTable dataTable = new Form_DataTable();
+                dataTable.action = (int)FormAction.Save;
+                dataTable.formId = (int)FormSetting.InvoicePDFMaster;
+                dataTable.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(model.invoice.ToDictionary());
+                dataTable.formGroupKey = Guid.NewGuid().ToString();
+
+                var formResult = (await formAPIRepository.GeneratedFormData(dataTable)).Data;
+                
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                model.items.ForEach(template =>
+                {
+                    template.Pdf_Id = formResult.Id.ToString();
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.InvoicePDFItemMaster;
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult2 = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
 
         public async Task<AddUpdateDelete> UpdateInvoiceStatus(string id, string Status)
         {

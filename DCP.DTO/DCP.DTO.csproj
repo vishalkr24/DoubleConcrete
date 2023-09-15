@@ -55,6 +55,7 @@
     <Compile Include="Common\AppMessage.cs" />
     <Compile Include="Contract\ContractItemTemplModel.cs" />
     <Compile Include="Invoice\InvoiceMaster.cs" />
+    <Compile Include="Invoice\InvoicePDfModel.cs" />
     <Compile Include="Operator\OperatorClaimForm.cs" />
     <Compile Include="Operator\OperatorItems.cs" />
     <Compile Include="DeliveryDriver\DeliveryItems.cs" />

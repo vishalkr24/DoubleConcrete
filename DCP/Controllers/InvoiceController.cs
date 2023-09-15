@@ -101,6 +101,28 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GenerateInvoiceNumber()
+        {
+            var result = await invoiceService.GenerateInvoiceNumber();
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> CreateNewInvoicePDf(InvoicePDFViewModel model)
+        {
+            model.invoice.Created_By_User_Id = User.Identity.Name;
+
+            var result = await invoiceService.CreateNewInvoicePDf(model);
+
+            return Json(result);
+        }
+
+        public ActionResult InvoicePdf(InvoicePDFViewModel model)
+        {
+            return View(model);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> GetsingleInvoiceItem(string id)
         {
             var result = await invoiceService.GetSingleInvoiceItem(id);
