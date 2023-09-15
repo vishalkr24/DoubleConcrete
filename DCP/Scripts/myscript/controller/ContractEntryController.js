@@ -2918,7 +2918,7 @@
 
             if ($scope.DeliverItem.find(x => parseInt(x.Remaining) > 0)) {
                 var sum = 0;
-                $scope.DeliverItem.find(x => parseInt(x.Remaining) > 0).forEach(x => {
+                $scope.DeliverItem.filter(x => parseInt(x.Remaining) > 0).forEach(x => {
                     sum += parseInt(x.Remaining)
                 });
                 remainingQtyWarning = sum + " Quantity are still remaining to be delivered for this ticket order.";

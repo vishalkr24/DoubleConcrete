@@ -23,7 +23,9 @@ namespace DCP.Utility.Common
         DispatchLogMasterForm = 208541,
         SiteContactPersonForm= 208535,
         InvoiceMaster = 208543,
-        ClaimForm  = 208517
+        ClaimForm  = 208517,
+        InvoicePDFMaster = 208544,
+        InvoicePDFItemMaster = 208545
     }
 
     public enum FormAction

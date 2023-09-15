@@ -3,8 +3,11 @@
     'use strict';
     FormGeneratorApp.controller('dcpInvoiceController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
-        $scope.CustomerList = [];
+
         $scope.InvoiceData = [];
+        $scope.InvoiceNo = "";
+        $scope.CustomerList = [];
+        $scope.UpdateCustomers = true;
 
         $scope.showModalForEditInvoice = function (id) {
             adminService.postAsync('Invoice/GetSingleInvoiceItem', { id: id }).then(function (response) {
@@ -42,22 +45,77 @@
                 }
 
             })
-
-
         }
+
+        $scope.GenerateInvoiceNumber = function () {
+            adminService.postAsync('Invoice/GenerateInvoiceNumber', {}).then(function (response) {
+                $scope.InvoiceNo = response.data.Data;
+            })
+        }
+
+        $scope.GenerateInvoiceNumber();
 
         $scope.BindCustomerContracts = function () {
             var cust = $("#customer-selector option:selected").val();
             var fromDate = $("#from-date").val();
             var toDate = $("#to-date").val();
 
-            $scope.InvoiceMaster((cust == '-1') ? null : cust, (fromDate == '') ? null : fromDate, (toDate == '') ? null : toDate);
+            if ($("#combine-checkbox").is(":checked")) {
+                $scope.InvoiceMaster((cust == '-1') ? null : cust, (fromDate == '') ? null : fromDate, (toDate == '') ? null : toDate, ["Item_name"]);
+            } else {
+                $scope.InvoiceMaster((cust == '-1') ? null : cust, (fromDate == '') ? null : fromDate, (toDate == '') ? null : toDate);
+            }
         }
-
 
         $scope.GeneratePDF = function () {
+
+            var customer = $("#customer-selector option:selected").val();
+            if (customer == "-1" || customer == "") {
+                alert("Please select a customer!");
+                return;
+            }
+
             var selectedRows = $scope.tabulator.getSelectedData();
+            if (selectedRows.length == 0) {
+                alert("Please select at least 1 item for the invoice!");
+                return;
+            }
+
+            var invoiceNumber = $scope.InvoiceNo.trim();
+            if (invoiceNumber == "-1" || invoiceNumber == "") {
+                alert("Please enter a invoice number!");
+                return;
+            }
+
+            if (confirm("You are about to create a Invoice with " + selectedRows.length + " Items. Are you sure to create invoice?")) {
+
+                var ItemsList = [];
+
+                selectedRows.forEach(x => {
+                    ItemsList.push({
+                        Invoice_Item_Id: x.InvoiceId,
+                        Contract_Id: x.Contract_Id,
+                        Original_Item_Id: x.Id,
+                        Quantity: x.Quantity
+                    })
+                })
+
+                var formdata = {
+                    invoice: {
+                        Invoice_Number: invoiceNumber,
+                        Customer_Id: customer
+                    },
+                    items: ItemsList
+                }
+
+                adminService.postAsync('Invoice/CreateNewInvoicePDf', { model: formdata }).then(function (response) {
+                    $scope.InvoiceNo = response.data.Data;
+                });
+            }
+            
+            
         }
+
 
         $scope.manageSelectAll = function () {
 
@@ -82,7 +140,7 @@
 
 
 
-        $scope.InvoiceMaster = function (customer = null, fromDate = null, toDate = null) {
+        $scope.InvoiceMaster = function (customer = null, fromDate = null, toDate = null, groupBy = ["Customer_Name", "Contract_Ref"]) {
             var columns = [
                 {
                     title: "Action", field: "Action", formatter: function (cell, formatter) {
@@ -107,7 +165,7 @@
                 { title: 'Quantity', field: 'Quantity', headerFilter: "input" },
                 { title: 'Item #', field: 'Item_name', headerFilter: "input" },
                 { title: 'Pump Machine #', field: 'Pump_Number', headerFilter: "input" },
-                { title: 'Item Description', field: '--', headerFilter: "input" },
+                { title: 'Item Description', field: 'Item_description', headerFilter: "input" },
                 { title: 'Price', field: 'Pump_Number', headerFilter: "input" },
                 { title: 'Discount', field: 'Discount', headerFilter: "input" },
                 { title: 'Net', field: 'Pump_Number', headerFilter: "input" },
@@ -124,36 +182,35 @@
                     tooltips: function (cell) {
                         return cell.getValue();
                     },
-                    dataTree: true,
-                    groupBy: "Customer_Name",
-                    groupStartOpen: function (value, count, data, group) {
-                        //value - the value all members of this group share
-                        //count - the number of rows in this group
-                        //data - an array of all the row data objects in this group
-                        //group - the group component for the group
-                        return data[0].Customer_Id == getParameterByName("Customer_Id");
-                    },
+                    groupBy: groupBy,
+                    //groupStartOpen: function (value, count, data, group) {
+                    //    //value - the value all members of this group share
+                    //    //count - the number of rows in this group
+                    //    //data - an array of all the row data objects in this group
+                    //    //group - the group component for the group
+                    //    return data[0].Customer_Id == getParameterByName("Customer_Id");
+                    //},
                     rowClick: function (e, row) {
                         //e - the click event object
                         //row - row component
 
                         row.toggleSelect(); //toggle row selected state on row click
                     },
-                    groupHeader: function (value, count, data, group) {
-                        //value - the value all members of this group share
-                        //count - the number of rows in this group
-                        //data - an array of all the row data objects in this group
-                        //group - the group component for the group
+                    //groupHeader: function (value, count, data, group) {
+                    //    //value - the value all members of this group share
+                    //    //count - the number of rows in this group
+                    //    //data - an array of all the row data objects in this group
+                    //    //group - the group component for the group
 
-                        if (!($scope.CustomerList.find(x => x.Id == data[0].Customer_Id))) {
-                            $scope.CustomerList.push({
-                                Id: data[0].Customer_Id,
-                                Name: data[0].Customer_Name
-                            })
-                        }
+                    //    if (!($scope.CustomerList.find(x => x.Id == data[0].Customer_Id))) {
+                    //        $scope.CustomerList.push({
+                    //            Id: data[0].Customer_Id,
+                    //            Name: data[0].Customer_Name
+                    //        })
+                    //    }
 
-                        return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
-                    },
+                    //    return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
+                    //},
                     height: "530px",
                     layout: "fitDataFill",
                     responsiveLayout: false,
@@ -247,32 +304,54 @@
 
                 };
                 $scope.tabulator = initTabulator('form-records', options);
+                setTimeout(function () {
+                    var groups = $scope.tabulator.getGroups();
+                    var subGroups = [];
+                    var rows = [];
 
+                    groups.forEach(x => {
+                        subGroups.push(x.getSubGroups())
+                    })
+
+                    subGroups.forEach(x => {
+                        var temp = [];
+                        x.forEach(y => {
+                            temp.push(y.getRows());
+                        })
+                        rows.push(temp);
+                    })
+
+                    
+
+                    rows.forEach(x => {
+                        x[0].forEach(y => {
+                            var data = y.getData();
+                            if (!($scope.CustomerList.find(x => x.Id == data.Customer_Id))) {
+                                $scope.CustomerList.push({
+                                    Id: data.Customer_Id,
+                                    Name: data.Customer_Name
+                                })
+                            }
+                        })
+
+                    })
+
+                    if ($scope.UpdateCustomers) {
+                        $("#customer-selector").empty();
+                        $("#customer-selector").append(`<option value="-1">Select Customer</option>`);
+                        $scope.CustomerList.forEach(x => {
+                            $("#customer-selector").append(`<option value="${x.Id}">${x.Name}</option>`);
+                        })
+                        $scope.UpdateCustomers = false;
+                    }
+                    
+
+                }, 500);
             }, 150);
             $('.form-builder-loader').hide();
         };
 
         $scope.InvoiceMaster();
-
-
-
-
-        $scope.CreateDispatchLog = function (TicketId, Type, TypeId, PreviousId, displayText) {
-
-            //adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText, Remove_After_drag: removeAfterDrop, Dispatch_Date: $scope.DispatchAllDate }).then(function (response) {
-
-            //    var result = response.data;
-            //    if (result.Status == true) {
-            //        $scope.ChangeMaster();
-            //        $scope.bindSiteCalendar();
-            //        //$(`td[data-id=${TicketId}_${Type}]`).append(`<label class="badge" style="background-color:${$scope.lableColor[Object.keys($scope.lableColor).filter(x => x == "Temp_" + Type)]}">${displayText}</label>`);
-            //    } else {
-            //        alert(result.Message);
-            //    }
-
-            //})
-
-        }
 
     });
 
@@ -320,32 +399,47 @@
         $scope.UpdateContractItem = function (Action, Item) {
             debugger;
             if (Action == 'Add') {
-
-                if (!($scope.SelectedItemList.find(x => x.Quotation_Item_Id == Item))) {
-                    $scope.SelectedItemList.push({
-                        Quotation_Item_Id: Item
-                    });
-                    $("#ItemAdd_" + Item).hide();
-                    $("#ItemRemove_" + Item).show();
-                }
+                $scope.tabulatorNew.selectRow($scope.tabulatorNew.getRows().filter(row => row.getData().Id == Item))
+                $(".item-counter").text(($scope.tabulatorNew.getSelectedData().length) + " Items selected")
+                $("#ItemAdd_" + Item).hide();
+                $("#ItemRemove_" + Item).show();
 
             } else {
-
-                $scope.SelectedItemList = $scope.SelectedItemList.filter(x => x.Quotation_Item_Id != Item);
+                $scope.tabulatorNew.deselectRow($scope.tabulatorNew.getRows().filter(row => row.getData().Id == Item))
+                $(".item-counter").text(($scope.tabulatorNew.getSelectedData().length) + " Items selected")
                 $("#ItemAdd_" + Item).show();
                 $("#ItemRemove_" + Item).hide();
             }
 
 
-            $(".item-counter").text($scope.SelectedItemList.length + " Items selected")
+            
         }
 
         $scope.CreateInvoice = function () {
 
-            if ($scope.SelectedItemList.length <= 0) {
+            debugger;
+            var selectedData = $scope.tabulatorNew.getSelectedData();
+
+            if (selectedData.length <= 0) {
                 alert("Select atleast 1 Item.");
                 return;
+            } else {
+                if (selectedData.find(x => x.Quantity == '' || x.Quantity < 1 || x.Quantity == null)) {
+                    alert("Enter a valid quantity");
+                    return;
+                }
             }
+
+
+            $scope.SelectedItemList = [];
+
+            selectedData.forEach(x => {
+                $scope.SelectedItemList.push({
+                    Quotation_Item_Id: x.Id,
+                    Invoice_Item_Quantity: x.Quantity
+                })
+            })
+            
 
             let Customer_Id = $("#ddlCustomerSelector option:selected").val();
 
@@ -371,6 +465,44 @@
 
             if ($scope.ContractId != "" && $scope.ContractId != null && $scope.ContractId != undefined) {
 
+                var QuantityEditor = function (cell, onRendered, success, cancel, editorParams) {
+                    //cell - the cell component for the editable cell
+                    //onRendered - function to call when the editor has been rendered
+                    //success - function to call to pass thesuccessfully updated value to Tabulator
+                    //cancel - function to call to abort the edit and return to a normal cell
+                    //editorParams - params object passed into the editorParams column definition property
+
+                    var editor = document.createElement("input");
+
+                    editor.setAttribute("type", "number");
+
+                    //create and style input
+                    editor.style.padding = "3px";
+                    editor.style.width = "100%";
+                    editor.style.boxSizing = "border-box";
+
+                    //Set value of editor to the current value of the cell
+                    editor.value = cell.getValue()
+
+                    //set focus on the select box when the editor is selected (timeout allows for editor to be added to DOM)
+                    onRendered(function () {
+                        editor.focus();
+                        editor.style.css = "100%";
+                    });
+
+                    //when the value has been set, trigger the cell to update
+                    function successFunc() {
+
+                        success(editor.value);
+                    }
+
+                    editor.addEventListener("change", successFunc);
+                    editor.addEventListener("blur", successFunc);
+
+                    //return the editor element
+                    return editor;
+                };
+
                 var columns = [
                     {
                         title: "Action", field: "Action", formatter: function (cell, formatter) {
@@ -380,8 +512,12 @@
                     { title: 'Item Type', field: 'Item_Type_TM' },
                     { title: 'Item Description', field: 'Item_description' },
                     { title: 'Day rate', field: 'Item_Day_Rate' },
-                    { title: 'Month rate', field: 'Item_Month_Rate' },
-                    { title: 'Discount', field: 'Discount' }
+                    {
+                        title: 'Month rate', field: 'Item_Month_Rate'},
+                    { title: 'Discount', field: 'Discount' },
+                    {
+                        title: 'Quantity', field: 'Quantity', editor: QuantityEditor
+                    }
                 ];
 
                 $timeout(function () {
@@ -478,7 +614,7 @@
                         paginationSize: $scope.paginationSizeFormRecords,
 
                     };
-                    tabulator = initTabulator('form-records', options);
+                    $scope.tabulatorNew = initTabulator('form-records', options);
 
                 }, 150);
 

@@ -145,7 +145,7 @@
                                 </label>
                                 <select class="form-control" id="customer-selector" onchange="angular.element(this).scope().BindCustomerContracts()">
                                     <option selected value="-1">Select Customer</option>
-                                    <option ng-repeat="item in CustomerList" value="{{item.Id}}">{{item.Name}}</option>
+                                    <option ng-repeat="item in CustomerList track by Id" value="{{item.Id}}">{{item.Name}}</option>
                                 </select>
                                 
                             </div>
@@ -160,12 +160,12 @@
                         </div>
                         <div class="col-md-auto">
                             <label>Invoice No.</label>
-                            <input class="form-control" type="text" />
+                            <input class="form-control" type="text" ng-model="InvoiceNo" />
                         </div>
                         <div class="col-md-auto">
                             <br />
                             <div style="padding-top: 8px;">
-                                <input type="checkbox" name="combine-checkbox" id="combine-checkbox" /> <label for="combine-checkbox" style="position:relative; top:-2px;">combine by pump number</label>
+                                <input type="checkbox" name="combine-checkbox" id="combine-checkbox"   onclick="angular.element(this).scope().BindCustomerContracts()" /> <label for="combine-checkbox" style="position:relative; top:-2px;">combine by pump number</label>
                             </div>
 
                         </div>

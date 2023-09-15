@@ -1,0 +1,144 @@
+﻿@model DCP.DTO.Invoice.InvoicePDFViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Invoice Pdf</title>
+</head>
+<body>
+    <style>
+        .invoice-header{
+            margin-bottom: 1rem;
+        }
+
+        .invoice-header-table td {
+            padding: 4px 0px;
+        }
+
+        .items-header{
+            font-size: 18px;
+            text-align: center;
+            padding: 4px;
+            border-bottom:1px solid black;
+        }
+
+        .item-table thead td{
+            vertical-align:top;
+            text-align:center;
+            border-bottom:1px solid black;
+        }
+
+        .item-table tbody{
+            border-bottom:1px solid black;
+        }
+    </style>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="invoice-header">
+                    <div class="invoice-image">
+                        <img src="~/Content/assets/images/logo-icon.png" style="height: 80px; width:auto;"/>
+                    </div>
+                    <table width="100%" class="invoice-header-table">
+                        <tr>
+                            <td width="60%">
+                                Customer Company:
+                            </td>
+                            <td width="40%">
+                                Sales Person:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="60%">
+                                Contact Person:
+                            </td>
+                            <td width="40%">
+                                Payment Term:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="60%">
+                                Contact Person Phone:
+                            </td>
+                            <td width="40%">
+                                PO#:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="60%">
+                                Contact Person Fax:
+                            </td>
+                            <td width="40%">
+                                Contract#:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="60%">
+                                Site Name:
+                            </td>
+                            <td width="40%">
+                                Invoice#:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="60%">
+                                Site Location:
+                            </td>
+                            <td width="40%">
+                                Invoice Date:
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="invoice-items">
+                    <div class="items-header">
+                        CREDIT MEMO
+                    </div>
+                    <div class="item-table">
+                        <table width="100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        ITEM#
+                                    </td>
+                                    <td>
+                                        Description
+                                    </td>
+                                    <td>
+                                        PUMP MACHINE#
+                                    </td>
+                                    <td>
+                                        QTY
+                                    </td>
+                                    <td>
+                                        UNIT PRICE (HK$)
+                                    </td>
+                                    <td>
+                                        TOTAL AMOUNT (HK$)
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
