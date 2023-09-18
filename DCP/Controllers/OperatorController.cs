@@ -130,9 +130,9 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult> SaveClienEndorse(OperatorEndorse data)
+        public async Task<ActionResult> SaveClienEndorse(OperatorEndorseViewModel data)
         {
-
+            
             var result = await OperatorService.SaveClienEndorse(data);
             return Json(result);
         }
