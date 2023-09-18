@@ -227,7 +227,47 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id)
+        {
+            string sqlString = $@"select usr.English_Name 'OperatorName', usr.Mobile_No 'OperatorPhone'
+                            , tckt.Start_Time 'TimeStart', tckt.End_Time 'TimeEnd'
+                            , tckt.Operation_Start_Time 'OperationStart', tckt.Operation_End_Time 'OperationEnd'
+                            , f.Number_of_part_time 'NumberOfPartTime', f.Stone_quantity 'StoneQuantity'
 
+                            ,STUFF((SELECT ', ' + R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
+                             FROM dbo.SplitString(f.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
+
+                            , STUFF((SELECT ', ' + prt.Part_time_remarks FROM Ticket_part_time_1944 AS prt FOR XML PATH('') ) ,1,1,'') 'PartTimeRemarks'
+
+                            from Ticket_Order_Details_1941 f
+                            join UsersMaster_1938 usr on usr.Id = f.Operator_Name
+                            join Ticket_Master_1926 tckt on tckt.Id = f.Ticket_Id
+                            where f.Ticket_Id = {id}";
+
+            var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+
+            sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id} and Endorse_Type = 'Part-time'";
+
+            var clientEndorseDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+            sqlString = $@"select ce.Client_remark, ce.Client_Signature, f.Operator_end_recorded, f.Operator_start_recorded, machine.Pump_Number, pt.Pump_Type, user_m.English_Name, f.Operation_End_Time, f.Operation_Start_Time, ord.Number_of_part_time, Format(cast(parttime.Part_time_start as datetime),'HH:mm','en-us') Part_time_start, Format(cast(parttime.Part_time_end as datetime),'HH:mm','en-us') Part_time_end,
+                            Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
+                            , opr.Stone_quantity
+                            from Ticket_Master_1926 f
+                            join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
+                            left join (select * from Client_Endorse_1965 where (Endorse_Type = 'Part-time' or Endorse_Type is null) ) ce on ce.Ticket_Id = f.Id
+                            left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                            left join Pump_type_1927 pt on pt.Id = machine.Pump_Type
+                            left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
+                            left join Ticket_part_time_1944 parttime on parttime.Ticket_Id = f.Id
+                            left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Id
+                            where f.Id = {id}";
+
+            var clientEndorseFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+            return new { operatorDetails, clientEndorseDetails, clientEndorseFormDetails }.ToDictionary();
+        }
 
         public async Task<AddUpdateDelete> SavePartTimeData(ParttimeData data,int userId )
         {
@@ -242,7 +282,8 @@ namespace DCP.Service.Repository
                 {
                     string time = DateTime.Now.ToString("hh:mm tt");
                     int Id = int.Parse(ClientEndorse["Id"].ToString());
-                    string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished',Part_time_remarks='{data.Part_time_remarks}',Part_time_end='{data.Part_time_end}' ,Part_time_start='{data.Part_time_start}' where Id={Id}";
+                    //string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished', Part_time_remarks='{data.Part_time_remarks}', Part_time_end='{data.Part_time_end}', Part_time_start='{data.Part_time_start}' where Id={Id}";
+                    string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished', Part_time_remarks='{data.Part_time_remarks}' where Id={Id}";
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
                 }

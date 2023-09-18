@@ -81,6 +81,13 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetTicketOtherFormDetails(int id)
+        {
+            var result = await ParttimeUserService.GetTicketOtherFormDetails(id);
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> GetParttimedetailsbyTicketId(int id)
         {
             UserIdentity userIdentity = new UserIdentity();

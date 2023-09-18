@@ -20,6 +20,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> OperationStrat(int TicketId, int userId);
         Task<AddUpdateDelete> OperationFnish(int Id, int userId);
         Task<AddUpdateDelete> GetParttimedetailsbyTicketId(int Id, int userId);
+        Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id);
         Task<AddUpdateDelete> SavePartTimeData(ParttimeData data, int userId);
 
 

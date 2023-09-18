@@ -25,10 +25,11 @@
         flex-wrap: wrap !important;
     }
 
-   
+
     span.input-group-append {
         background-color: #ebebeb;
     }
+
     .tab-content .tab-pane .clearfix {
         width: 100%;
     }
@@ -186,9 +187,11 @@
         height: 58px;
         padding: 7px;
     }
-    .Ticketinfo{
-        max-width:10%
+
+    .Ticketinfo {
+        max-width: 10%
     }
+
     @media screen and (max-width:767px) {
         .tab-content .tab-pane.active {
             width: 100%;
@@ -208,11 +211,11 @@
         .no-mob {
             display: none;
         }
+
         .col-12.col-lg-6.text-md-end {
             margin-top: 0px;
         }
     }
-    
 </style>
 
 <div ng-include src="'Templates/MapModals/LocationMaps.html?v=5'"></div>
@@ -230,7 +233,7 @@
                                 </li>
                                 <li class="breadcrumb-item active" aria-current="page">{{translation.Ticket_Details}}</li>
                                 <li class="breadcrumb-item" aria-current="page">{{translation.Ticket}} #:<span style="font-weight:bold;"> {{TicketDetails.Ticket_No}}</span></li>
-                             </ol>
+                            </ol>
                         </nav>
                     </div>
                 </div>
@@ -305,320 +308,467 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>    
-                                </div>
                             </div>
-                            <div class="card-body">
-                                <div class="">
-                                    <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="">
+                            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
 
-                                        <ul class="nav nav-pills mar-1" id="pills-tab" role="tablist">
-                                            <li class="nav-item" role="presentation">
-                                                <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">{{translation.Operator}}</button>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">{{translation.Operator_report}}</button>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">{{translation.Claim_form}}</button>
-                                            </li>
+                                <ul class="nav nav-pills mar-1" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" type="button" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">{{translation.Operator}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">{{translation.Operator_report}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">{{translation.Claim_form}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-client-endorse-tab" data-bs-toggle="pill" data-bs-target="#pills-client-endorse" type="button" role="tab" aria-controls="pills-client-endorse" aria-selected="false">{{translation.Client_Endorse}}</button>
+                                    </li>
+
+                                </ul>
 
 
-                                        </ul>
+                                <div class="tab-content" id="pills-tabContent">
+
+                                    <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
+
+                                        <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
+                                        <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
+                                            <!--{{myForm.$valid}}-->
+
+                                            <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
+
+                                            <div ng-bind-html="htmlContentData | to_trustedControl"></div>
+
+                                        </form>
+
+                                    </div>
+                                    <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="OperatorTicketViewController">
+
+                                        <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
+                                            <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
+                                        </div>
+
+                                        <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
+                                            <br />
+                                            <div class="content">
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html?v=5'"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
 
 
-                                        <div class="tab-content" id="pills-tabContent">
+                                            <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
+                                        </div>
 
-                                            <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
+                                        <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
 
-                                                <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
-                                                <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
-                                                    <!--{{myForm.$valid}}-->
+                                            <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
+                                        </div>
 
-                                                    <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
+                                        <div class="tab-pane hide fade" id="pills-client-endorse" role="tabpanel" aria-labelledby="pills-client-endorse-tab">
 
-                                                    <div ng-bind-html="htmlContentData | to_trustedControl"></div>
+                                            <div class="card-header py-2" style="width: 100%; max-width:900px; border-bottom: none; padding-left: 3%; ">
 
-                                                </form>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Pump machine and number</strong>
+                                                                <br>{{clientEndorseFormDetails.Pump_Number}} ({{clientEndorseFormDetails.Pump_Type}})
+                                                            </address>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Operator name</strong>
+                                                                <br>{{clientEndorseFormDetails.English_Name}}
+                                                            </address>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-12" style="text-align:right;">
+                                                        <table width="100%">
+                                                            <tr>
+                                                                <td style="padding-right: 12px;">
+                                                                    <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Operation_Start">Operation Start</label>
+                                                                    <input name="CE_Operation_Start" id="CE_Operation_Start" value="{{clientEndorseFormDetails.Operation_Start_Time}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
+                                                                </td>
+                                                                <td style="padding-right: 12px;">
+                                                                    <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="CE_Operation_End">Operation End</label>
+                                                                    <input name="CE_Operation_End" id="CE_Operation_End" value="{{clientEndorseFormDetails.Operation_End_Time}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px; margin-right:12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_end_recorded =='N' && clientEndorseFormDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-12">
+                                                        <address class="m-t-5 m-b-5 ng-binding">
+                                                            <strong class="text-inverse">Pipe fixer number</strong>
+                                                            <br>{{clientEndorseFormDetails.Number_of_part_time}}
+                                                        </address>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-12">
+                                                        <address class="m-t-5 m-b-5 ng-binding">
+                                                            <strong class="text-inverse">Pipe fixer name</strong>
+                                                            <br>{{clientEndorseFormDetails.PipeFixerName}}
+                                                        </address>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-12">
+                                                        <table width="100%">
+                                                            <tr>
+                                                                <td style="padding-right: 12px;">
+                                                                    <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_PartTime_Start">Part time Start</label>
+                                                                    <input name="CE_PartTime_Start" id="CE_PartTime_Start" value="{{clientEndorseFormDetails.Part_time_start}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
+                                                                </td>
+                                                                <td style="padding-right: 12px;">
+                                                                    <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="CE_PartTime_End">Part time End</label>
+                                                                    <input name="CE_PartTime_End" id="CE_PartTime_End" value="{{clientEndorseFormDetails.Part_time_end}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                        <!--<button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="clientEndorseFormDetails.Part_time_start ==null" style="background: #27bc00; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStartPartTime()">{{translation.Part_time}} {{translation.Start}}</button>
+            <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" ng-if="clientEndorseFormDetails.Part_time_start !=null && clientEndorseFormDetails.Part_time_end ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnishPartTime()">{{translation.Finish}}</button>-->
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-12">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Stone_quantity">Stone quantity</label>
+                                                        <input name="CE_Stone_quantity" id="CE_Stone_quantity" value="{{clientEndorseFormDetails.Stone_quantity}}" type="text" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-12">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Password">Password</label>
+                                                        <input name="CE_Password" id="CE_Password" value="" type="text" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-12">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_remarks">Client Remarks</label>
+                                                        <input name="CE_Client_remarks" id="CE_Client_remarks" placeholder="" style="resize:vertical;" class="inputClass form-control" maxlength="255" minlength="1" value="{{clientEndorseFormDetails.Client_remark}}" />
+                                                    </div>
+                                                </div>
+
+                                                <div class="row for-new" style="display:none;">
+                                                    <div class="col-sm-12">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">Client Signature</label>
+                                                        <br />
+                                                        <canvas id="signature" width="450" height="150" style="border: 1px solid #ddd;"></canvas>
+                                                        <br>
+                                                        <button id="clear-signature" class="btn btn-danger">Clear</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row for-update" style="display:none;">
+                                                    <div class="col-sm-12">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">Client Signature</label>
+                                                        <br />
+                                                        <img src="{{clientEndorseFormDetails.Client_Signature}}" style="width: 100%; max-width:400px; height:auto;" />
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="row align-items-center g-3">
+                                                        <div class="col-12 col-lg-6">
+                                                        </div>
+                                                        <div class="col-12 col-lg-6 text-md-end">
+                                                            <!--<button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>-->
+                                                            <!--<button class="btn btn-primary" style=" padding: 6px 20px;">{{translation.Cancel}}</button>-->
+                                                            <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px; display:none;" id="operator-client-endorse-button" onclick="angular.element(this).scope().SaveOperatorClientEndorse()">{{translation.Submit}}</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <script>
+                                                    var canvas = document.getElementById("signature");
+                                                    var signaturePad = new SignaturePad(canvas);
+
+                                                    $('#clear-signature').on('click', function () {
+                                                        signaturePad.clear();
+                                                    });
+                                                </script>
 
                                             </div>
-                                            <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="OperatorTicketViewController">
 
-                                                <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
-                                                    <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
+                                            <!--<iframe style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="{{clientEndorseUrl}}"></iframe>-->
+                                            
+
+                                        </div>
+
+                                        <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
+                                            <div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
+                                                <div class="row">
+                                                    <!--<div class="row align-items-center g-3">
+                                                        <div class="col-12 col-lg-6">
+                                                        </div>
+                                                        <div class="col-12 col-lg-6 text-md-end">
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_end_recorded =='N' && TicketDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
+                                                            <button class="btn btn-primary" ng-if="TicketDetails.Status != 'Completed' && TicketDetails.Status != 'Cancelled' " style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
+                                                        </div>
+                                                    </div>-->
                                                 </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Operator_name}}</strong>
+                                                                <br>RR
+                                                            </address>
+                                                        </div>
+                                                    </div>
 
-                                                <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
-                                                    <br />
-                                                    <div class="content">
-                                                        <div class="row">
-                                                            <div class="col-lg-12">
-                                                                <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html?v=5'"></div>
-                                                            </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Operator_Phone}}</strong>
+                                                                <br>754434
+                                                            </address>
                                                         </div>
                                                     </div>
 
 
-                                                    <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
                                                 </div>
 
-                                                <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
-
-                                                    <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
-                                                </div>
-
-                                                <div class="tab-pane hide fade" id="pills-operator" role="tabpanel" aria-labelledby="pills-operator-tab">
-                                                    <div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
-                                                        <div class="row">
-                                                            <div class="row align-items-center g-3">
-                                                                <div class="col-12 col-lg-6">
-                                                                </div>
-                                                                <div class="col-12 col-lg-6 text-md-end">
-                                                                    <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
-                                                                    <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_end_recorded =='N' && TicketDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
-                                                                    <button class="btn btn-primary" ng-if="TicketDetails.Status != 'Completed' && TicketDetails.Status != 'Cancelled' " style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Operator_name}}</strong>
-                                                                        <br>RR
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Operator_Phone}}</strong>
-                                                                        <br>754434
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-
-                                                        </div>
-
-                                                        <div class="row">
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Time_Start}}</strong>
-                                                                        <br>{{TicketDetails.Start_Time}}
-                                                                    </address>
-                                                                </div>
-
-                                                            </div>
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Time_End}}</strong>
-                                                                        <br>{{TicketDetails.End_Time}}
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-
-                                                        </div>
-
-                                                        <div class="row">
-                                                            <!--<div class="col-sm-6">
-            <div class="">
-                <address class="m-t-5 m-b-5 ng-binding">
-                    <strong class="text-inverse">{{translation.Operation_Start}}</strong>
-                    <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                </address>
-            </div>
-        </div>
-
-        <div class="col-sm-6">
-            <div class="">
-                <address class="m-t-5 m-b-5 ng-binding">
-                    <strong class="text-inverse">{{translation.Operation_End}}</strong>
-                    <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_End_Time}}" id="Operaton_End" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                </address>
-            </div>
-        </div>-->
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">Clock in</strong>
-                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">Clock out</strong>
-                                                                        <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{TicketDetails.Operation_End_Time}}" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">Part time pipe fixer name</strong>
-                                                                        <br><div class="col-sm-12">
-                                                                            <div class="input-group date Operaton_start">
-                                                                                <h5>{{TicketDetails.Part_time_pipe_fixer_name}}</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">Number of part time</strong>
-                                                                        <br><div class="col-sm-12">
-                                                                            <div class="input-group date Operaton_start">
-                                                                                <h5>{{TicketDetails.Number_of_part_time}}</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="form-group col-sm-6 border-Stone_quantity">
-                                                                <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Stone_quantity">Stone quantity(M<strong class="Latn headword" lang="mul" style="font-weight: bold; color: rgb(32, 33, 34); font-family: sans-serif; background-color: rgb(255, 255, 255);"><sup style="line-height: 1em;">3</sup></strong>)</label><input type="number" style="width :%" name="Stone_quantity" id="Stone_quantity" min="0" max="100" step="any" value="{{operatorDetails.Stone_quantity}}" placeholder="" class="form-control inputClass"></div>
-                                                            </div>
-
-                                                            <div class="form-group col-sm-6 border-Part_time_remarks">
-                                                                <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Part_time_remarks">Part time remarks</label><input name="Part_time_remarks" id="Part_time_remarks" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="{{operatorDetails.Part_time_remarks}}" maxlength="255" minlength="1"></div>
-                                                            </div>
-                                                            <div class="row">
-                                                                <div class="row align-items-center g-3">
-                                                                    <div class="col-12 col-lg-6">
-                                                                    </div>
-                                                                    <div class="col-12 col-lg-6 text-md-end">
-                                                                        <!--<button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>-->
-                                                                        <button class="btn btn-primary" style=" padding: 6px 20px;">{{translation.Cancel}}</button>
-                                                                        <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px;" onclick="angular.element(this).scope().SaveOperatorData()">{{translation.Save}}</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Time_Start}}</strong>
+                                                                <br>{{TicketDetails.Start_Time}}
+                                                            </address>
                                                         </div>
 
                                                     </div>
-                                                    <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208508"></iframe>-->
 
-                                                    <!--<iframe id="frame-pills-operator" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>-->
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Time_End}}</strong>
+                                                                <br>{{TicketDetails.End_Time}}
+                                                            </address>
+                                                        </div>
+                                                    </div>
 
 
                                                 </div>
-                                                <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
 
-                                                    <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
-                                                </div>
-                                                <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
+                                                <div class="row">
+                                                    <!--<div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Operation_Start}}</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+                                                    </div>
 
-                                                    <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
-                                                </div>
-                                                <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Operation_End}}</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_End_Time}}" id="Operaton_End" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+                                                    </div>-->
+                                                    <!--<div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Clock in</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+                                                    </div>
 
-                                                    <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>
-                                                </div>
-                                                <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
-
-                                                    <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
-
-                                                </div>
-                                                <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
-
-                                                    <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
-
-                                                </div>
-                                                <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
-
-                                                    <!--<div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
-                                                        <div class="row">
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Time_Start}}</strong>
-                                                                        <br>{{TicketDetails.Start_Time}}
-                                                                    </address>
-                                                                </div>
-
-                                                            </div>
-
-                                                            <div class="col-sm-6">
-                                                                <div class="">
-                                                                    <address class="m-t-5 m-b-5 ng-binding">
-                                                                        <strong class="text-inverse">{{translation.Time_End}}</strong>
-                                                                        <br>{{TicketDetails.End_Time}}
-                                                                    </address>
-                                                                </div>
-                                                            </div>
-
-
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Clock out</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{TicketDetails.Operation_End_Time}}" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
                                                         </div>
                                                     </div>-->
 
-                                                    <br />
-                                                    <div class="content">
-                                                        <div class="row">
-                                                            <div class="col-lg-12">
-                                                                <div ng-include src="'Templates/Operator/ClaimFormReport.html?v=5'"></div>
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Part time pipe fixer name</strong>
+                                                                <br><div class="col-sm-12">
+                                                                    <div class="input-group">
+                                                                        
+                                                                        {{operatorPrimaryDetails.PartTimeFixerName}}
+                                                                    </div>
+                                                                </div>
+                                                            </address>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Number of part time</strong>
+                                                                <br><div class="col-sm-12">
+                                                                    <div class="input-group date Operaton_start">
+                                                                        <h5>{{TicketDetails.Number_of_part_time}}</h5>
+                                                                    </div>
+                                                                </div>
+                                                            </address>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--<div class="form-group col-sm-6 border-Stone_quantity">
+                                                        <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Stone_quantity">Stone quantity(M<strong class="Latn headword" lang="mul" style="font-weight: bold; color: rgb(32, 33, 34); font-family: sans-serif; background-color: rgb(255, 255, 255);"><sup style="line-height: 1em;">3</sup></strong>)</label><input type="number" style="width :%" name="Stone_quantity" id="Stone_quantity" min="0" max="100" step="any" value="{{operatorDetails.Stone_quantity}}" placeholder="" class="form-control inputClass"></div>
+                                                    </div>-->
+
+                                                    <!--<div class="form-group col-sm-6 border-Part_time_remarks">
+                                                        <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Part_time_remarks">Part time remarks</label><input name="Part_time_remarks" id="Part_time_remarks" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="{{operatorDetails.Part_time_remarks}}" maxlength="255" minlength="1"></div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="row align-items-center g-3">
+                                                            <div class="col-12 col-lg-6">
                                                             </div>
+                                                            <div class="col-12 col-lg-6 text-md-end">-->
+                                                                <!--<button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>-->
+                                                                <!--<button class="btn btn-primary" style=" padding: 6px 20px;">{{translation.Cancel}}</button>
+                                                                <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px;" onclick="angular.element(this).scope().SaveOperatorData()">{{translation.Save}}</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>-->
+                                                </div>
+
+                                            </div>
+                                            <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/saveEntry/208508"></iframe>-->
+                                            <!--<iframe id="frame-pills-operator" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{operatorUrl}}"></iframe>-->
+
+
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-part-time" role="tabpanel" aria-labelledby="pills-part-time-tab">
+
+                                            <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
+
+                                            <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
+
+                                            <iframe id="frame-pills-trailer" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{trailerUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
+
+                                            <iframe id="frame-pills-delivery" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{deliveryUrl}}"></iframe>
+
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
+
+                                            <iframe id="frame-pills-return" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208516"></iframe>
+
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
+
+                                            <!--<div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Time_Start}}</strong>
+                                                                <br>{{TicketDetails.Start_Time}}
+                                                            </address>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Time_End}}</strong>
+                                                                <br>{{TicketDetails.End_Time}}
+                                                            </address>
                                                         </div>
                                                     </div>
 
 
-                                                    <!--<iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>-->
                                                 </div>
-                                                <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
+                                            </div>-->
 
-                                                    <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
+                                            <br />
+                                            <div class="content">
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div ng-include src="'Templates/Operator/ClaimFormReport.html?v=5'"></div>
+                                                    </div>
                                                 </div>
-                                                <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
-
-                                                    <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
-                                                </div>
-
-                                                <!--<div class="tab-pane hide fade" id="Client_Endorse" role="tabpanel" aria-labelledby="pills-repair-tab">
-                            <iframe id="frame-Client_Endors" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{Client_endorse}}"></iframe>
-                        </div>-->
                                             </div>
+
+
+                                            <!--<iframe id="frame-pills-claim-form" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{claimFormUrl}}"></iframe>-->
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-gas-refill" role="tabpanel" aria-labelledby="pills-gas-refill-tab">
+
+                                            <iframe id="frame-pills-gas-refill" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{gasRefillFormUrl}}"></iframe>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-repair" role="tabpanel" aria-labelledby="pills-repair-tab">
+
+                                            <iframe id="frame-pills-repair" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{repairFormUrl}}"></iframe>
                                         </div>
 
-
-
+                                        <!--<div class="tab-pane hide fade" id="Client_Endorse" role="tabpanel" aria-labelledby="pills-repair-tab">
+                                            <iframe id="frame-Client_Endors" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{Client_endorse}}"></iframe>
+                                        </div>-->
                                     </div>
                                 </div>
 
-                                <div class="row bg-light align-items-center m-0">
-                                    <div class="col col-auto p-4">
-                                        <p class="mb-0">{{translation.Claim_Status}}</p>
-                                        <h4 class="mb-0">N/A</h4>
-                                    </div>
-
-                                </div><!--end row-->
 
 
                             </div>
-
-
                         </div>
+
+                        <div class="row bg-light align-items-center m-0">
+                            <div class="col col-auto p-4">
+                                <p class="mb-0">{{translation.Claim_Status}}</p>
+                                <h4 class="mb-0">N/A</h4>
+                            </div>
+
+                        </div><!--end row-->
+
+
+                    </div>
+
+
+                </div>
 
 
 
@@ -659,7 +809,7 @@
         $(document).ready(function () {
             $('[data-toggle="tooltip"]').tooltip();
         });
-        
+
         $(".delete-tabulator-row-hard").click(function (event) {
             event.preventDefault();
             var tabulatorID = $(this).data('tabulator');

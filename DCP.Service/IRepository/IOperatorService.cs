@@ -27,7 +27,7 @@ namespace DCP.Service.IRepository
          Task<AddUpdateDelete> OperationStrat(int Id);
         Task<AddUpdateDelete> OperationFnish(int Id);
 
-        Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorse data);
+        Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorseViewModel data);
         Task<AddUpdateDelete> SaveClaimForm(List<OperatorClaimForm> model);
 
         Task<AddUpdateDelete> GetUserDetails(int userId);

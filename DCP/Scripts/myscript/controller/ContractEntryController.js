@@ -698,7 +698,7 @@
                 $rootScope.$emit("HideLoading");
             });
         }
-        
+
         $scope.DispatchTicket = function () {
 
             if ($scope.TicketDetails.Status == "Published" || $scope.TicketDetails.Status == "Wait for sign" || $scope.TicketDetails.Status == "Completed" || $scope.TicketDetails.Status == "Cancelled") {
@@ -1207,7 +1207,7 @@
         $scope.SaveOperatorData = function () {
             console.log($scope.PartTimeUserDetails, "fdata");
 
-            var data = { Ticket_Id: $stateParams.Id, Stone_quantity: $("#Stone_quantity").val(), Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
+            var data = { Ticket_Id: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
 
 
             adminService.postAsync('Operator/SaveOperatorData', data).then(function (response) {
@@ -1229,6 +1229,20 @@
                 $scope.OperatorName = "";
 
                 var result = response.data;
+
+                $scope.clientEndorseDetails = result.clientEndorseDetails;
+                $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
+
+                if (result.clientEndorseDetails == null) {
+                    $("#operator-client-endorse-button").show();
+                    $(".for-new").show();
+                    $(".for-update").hide();
+                } else {
+                    $("#operator-client-endorse-button").hide();
+                    $(".for-new").hide();
+                    $(".for-update").show();
+                }
+
 
                 // for basic Info details
                 $scope.ticketPermit = $rootScope.permissions.filter(x => x.Form_Id == "208495");
@@ -1277,10 +1291,17 @@
                 }
 
 
+                debugger;
+                if (result.operatorDetails != null) {
+                    $scope.operatorPrimaryDetails = result.operatorDetails;
+                }
+
+
                 // for operator details
                 $scope.operatorPermit = $rootScope.permissions.filter(x => x.Form_Id == "208508");
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorFormDetails)) {
+
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
                             debugger
                             var operatorDetails = result.operatorFormDetails;
@@ -1632,6 +1653,47 @@
 
 
 
+        $scope.SaveOperatorClientEndorse = function () {
+
+            if ($("#CE_Password").val() == "") {
+                swal("warning!", "Please enter Password!", "warning")
+                return false;
+            }
+
+            if (signaturePad.isEmpty()) {
+
+                swal("warning!", "Please provide signature!", "warning")
+                return false;
+            }
+
+            var Signature = signaturePad.toDataURL('image/png');
+
+
+
+            var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#CE_Client_remarks").val(), Password: $("#CE_Password").val(), Signature: Signature };
+            var finalData = {
+                StoneQuantity: $("#CE_Stone_quantity").val(),
+                endorse: data
+            };
+
+            adminService.postAsync('Operator/SaveClienEndorse', finalData).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 2000);
+
+                }
+
+                else {
+                    notifierService.notifyMessage('error', 'error', response.data.Message);
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
 
 
         $scope.OperationStart = function () {
@@ -1728,11 +1790,10 @@
         var a = window.location.href.split('/')
 
         $scope.removeRow = function (ind) {
-            
+
             $scope.ClaimList.splice(ind, 1);
 
-            if ($scope.ClaimList.length == 0)
-            {
+            if ($scope.ClaimList.length == 0) {
                 var Claim = angular.copy($scope.ClaimObject);
                 $scope.ClaimList.push(Claim);
             }
@@ -1744,7 +1805,7 @@
         //})
 
         $scope.SubmitClaims = function (form) {
-            
+
             //$scope.finalList = $scope.ClaimList.filter(x => x.isNew);
 
             //if ($scope.finalList.length == 0) {
@@ -1758,9 +1819,9 @@
             //    }
 
             //}
-            
+
             if (form.$valid) {
-                
+
                 $scope.invalid = false;
 
                 var formData = new FormData();
@@ -1772,14 +1833,14 @@
                             return;
                         }
                     }
-                    
+
                     formData.append("Start_point_" + i, $scope.ClaimList[i].Start_point)
                     formData.append("End_point_" + i, $scope.ClaimList[i].End_point)
                     formData.append("Amount_" + i, $scope.ClaimList[i].Amount)
                     formData.append("Ticket_Id_" + i, $scope.ClaimList[i].Ticket_Id)
                     formData.append("Id_" + i, $scope.ClaimList[i].Id)
                     formData.append("Amount_recipt_" + i, $("input[name=Amount_recipt_" + i + "]").get(0).files[0])
-                   /* $scope.ClaimList[i].Amount_recipt = $("input[name=Amount_recipt_" + i + "]").get(0).files[0];*/
+                    /* $scope.ClaimList[i].Amount_recipt = $("input[name=Amount_recipt_" + i + "]").get(0).files[0];*/
                 }
 
                 formData.append("DataCount", $scope.ClaimList.length);
@@ -1806,7 +1867,7 @@
                 $scope.invalid = true;
             }
 
-            
+
 
         }
 
@@ -1829,7 +1890,7 @@
                     for (var i = 0; i < response.data.Data.length; i++) {
                         $scope.ClaimList.push(response.data.Data[i])
                         $scope.ClaimList[i].isRemovable = false;
-                        
+
                     }
 
                     if ($scope.ClaimList.length == 0) {
@@ -1852,17 +1913,17 @@
             } else {
                 alert("You have already added 4 claims!");
             }
-            
+
         }
 
         if ($scope.isEdit) {
-            
+
         } else {
-            
+
         }
 
     });
-    
+
 
     FormGeneratorApp.controller('RepairShopTicketViewController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
@@ -2359,7 +2420,7 @@
                 $rootScope.$emit("HideLoading");
             });
         }
-        
+
         $scope.ClaimTiket = function () {
             adminService.postAsync('Operator/ClaimTicket/' + $stateParams.Id, {}).then(function (response) {
 
@@ -2425,7 +2486,7 @@
 
 
         $scope.SaveOperatorClientEndorse = function () {
-            
+
             if ($("#Password").val() == "") {
                 swal("warning!", "Please enter Password!", "warning")
                 return false;
@@ -2443,6 +2504,7 @@
 
 
             var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
+
             adminService.postAsync('Operator/SaveClienEndorse', data).then(function (response) {
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
@@ -2707,7 +2769,10 @@
 
 
         adminService.postAsync('PartTimeUser/GetParttimedetailsbyTicketId/' + $stateParams.Id, {}).then(function (response) {
-            $scope.PartTimeUserDetails = response.data.Data[0];
+            if (response.data.Status) {
+                $scope.PartTimeUserDetails = response.data.Data[0];
+            }
+
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
@@ -2743,6 +2808,9 @@
         };
 
 
+
+
+
         $scope.OperationFnishPartTime = function () {
             adminService.postAsync('PartTimeUser/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
@@ -2762,9 +2830,8 @@
         $scope.SavePartTimeData = function () {
             console.log($scope.PartTimeUserDetails, "fdata");
 
-
-            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };
-
+            /*var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };*/
+            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val() };
 
             adminService.postAsync('PartTimeUser/SaveParttimeData', data).then(function (response) {
                 if (response.data.Status == true) {
@@ -2777,8 +2844,71 @@
             });
         };
 
+        $scope.SaveOperatorClientEndorse = function () {
+
+            if ($("#CE_Password").val() == "") {
+                swal("warning!", "Please enter Password!", "warning")
+                return false;
+            }
+
+            if (signaturePad.isEmpty()) {
+
+                swal("warning!", "Please provide signature!", "warning")
+                return false;
+            }
+
+            var Signature = signaturePad.toDataURL('image/png');
 
 
+
+            var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#CE_Client_remarks").val(), Password: $("#CE_Password").val(), Signature: Signature };
+            var finalData = {
+                StoneQuantity: $("#CE_Stone_quantity").val(),
+                endorse: data
+            };
+
+            adminService.postAsync('Operator/SaveClienEndorse', finalData).then(function (response) {
+                if (response.data.Status == true) {
+                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 2000);
+
+                }
+
+                else {
+                    notifierService.notifyMessage('error', 'error', response.data.Message);
+                }
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+        };
+
+        adminService.postAsync('PartTimeUser/GetTicketOtherFormDetails/' + $stateParams.Id, {}).then(function (response) {
+
+            var result = response.data;
+            debugger;
+            // for part time Master Details
+            $scope.operatorDetails_parttime = result.operatorDetails;
+            $scope.clientEndorseDetails = result.clientEndorseDetails;
+            $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
+
+            if (!result.clientEndorseDetails) {
+                $("#part-time-client-endorse-button").show();
+                $(".for-new-part-time").show();
+                $(".for-update-part-time").hide();
+            } else {
+                $("#part-time-client-endorse-button").hide();
+                $(".for-new-part-time").hide();
+                $(".for-update-part-time").show();
+            }
+
+        }, function (err) {
+
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
 
 
     });
@@ -2923,7 +3053,7 @@
                 });
                 remainingQtyWarning = sum + " Quantity are still remaining to be delivered for this ticket order.";
             }
-            
+
             if (confirm(remainingQtyWarning + " \n\nAre you sure you want to Complete this delivery?")) {
                 adminService.postAsync('DeliveryDriver/ClientEndorseAllDelivery/', { TicketId: $stateParams.Id }).then(function (response) {
                     if (response.data.Status) {
@@ -2938,7 +3068,7 @@
                 });
             }
 
-            
+
         }
 
         $scope.ClientEndorseAllReturn = function () {
@@ -3223,7 +3353,7 @@
             });
         };
         $scope.ChaeckQuantityReturn = function (ReturningValue, RemaingQuantity, index) {
-            
+
             if (parseInt(ReturningValue) > parseInt(RemaingQuantity)) {
                 notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
                 $("#RQ" + index).val('');
@@ -3340,7 +3470,7 @@
         };
 
         $scope.ChaeckQuantity = function (myValue, RemaingQuantity, index) {
-            
+
             if (parseInt(myValue) > (parseInt(RemaingQuantity))) {
                 notifierService.notifyMessage('error', 'Warning', 'Can not enter more than Remainig Quantity');
 
@@ -3348,12 +3478,12 @@
             }
         };
 
-        
+
 
         $scope.SaveDelivery = function () {
             var orderArr = [];
             orderArr.length = 0;
-           
+
             $.each($("#Delivery tbody tr"), function () {
                 orderArr.push({
                     ItemId: $(this).find("input:eq(0)").val(),
@@ -3372,7 +3502,7 @@
                 $rootScope.$emit("HideLoading");
             });
         };
-        
+
     });
 
 

@@ -25,7 +25,7 @@ namespace DCP.Service.Repository
         private readonly IFormAPIRepository formAPIRepository;
         private dynamic time;
 
-        public OperatorService(ISqlFunction sqlFunction,IFormAPIRepository formAPIRepository)
+        public OperatorService(ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository)
         {
             this.sqlFunction = sqlFunction;
             this.formAPIRepository = formAPIRepository;
@@ -36,7 +36,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                
+
                 string sqlString = $@"select * from Operator_1943 where Ticket_Id = {data.Ticket_Id}";
 
                 var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
@@ -52,7 +52,10 @@ namespace DCP.Service.Repository
                     var formResult = (await formAPIRepository.GeneratedFormData(dataTable)).Data;
                 }
 
-                string sqlQuery = $@"update Operator_1943 set Stone_quantity = '{data.Stone_quantity}', Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.Ticket_Id}'
+                //string sqlQuery = $@"update Operator_1943 set Stone_quantity = '{data.Stone_quantity}', Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.Ticket_Id}'
+                //                    update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.Ticket_Id}'";
+
+                string sqlQuery = $@"update Operator_1943 set Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.Ticket_Id}'
                                     update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.Ticket_Id}'";
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = AppMessage.Success };
@@ -97,10 +100,10 @@ namespace DCP.Service.Repository
                 }
 
                 string sqlQuery = $@"";
-                
+
                 foreach (var template in model)
                 {
-                    string updateFile = (!string.IsNullOrEmpty(template.Amount_recipt)) ? ", Amount_recipt = '" + template.Amount_recipt + "'": "";
+                    string updateFile = (!string.IsNullOrEmpty(template.Amount_recipt)) ? ", Amount_recipt = '" + template.Amount_recipt + "'" : "";
                     if (!(string.IsNullOrEmpty(template.Id) || template.Id == "null"))
                     {
                         sqlQuery += $@"update Claim_form_1952 set Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Id = {template.Id}
@@ -112,7 +115,7 @@ namespace DCP.Service.Repository
                 {
                     var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                 }
-                
+
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
 
             }
@@ -239,8 +242,26 @@ namespace DCP.Service.Repository
 
             var repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
+            sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id} and Endorse_Type = 'Operator'";
 
-            return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
+            var clientEndorseDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+            sqlString = $@"select ce.Client_remark, ce.Client_Signature, f.Operator_end_recorded, f.Operator_start_recorded, machine.Pump_Number, pt.Pump_Type, user_m.English_Name, f.Operation_End_Time, f.Operation_Start_Time, ord.Number_of_part_time, Format(cast(parttime.Part_time_start as datetime),'HH:mm','en-us') Part_time_start, Format(cast(parttime.Part_time_end as datetime),'HH:mm','en-us') Part_time_end,
+                            Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
+                            , opr.Stone_quantity
+                            from Ticket_Master_1926 f
+                            join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
+                            left join (select * from Client_Endorse_1965 where (Endorse_Type = 'Operator' or Endorse_Type is null) ) ce on ce.Ticket_Id = f.Id
+                            left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                            left join Pump_type_1927 pt on pt.Id = machine.Pump_Type
+                            left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
+                            left join Ticket_part_time_1944 parttime on parttime.Ticket_Id = f.Id
+                            left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Id
+                            where f.Id = {id}";
+
+            var clientEndorseFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+            return new { clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
 
@@ -263,7 +284,7 @@ namespace DCP.Service.Repository
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success,Data=result };
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
                 }
                 else
                 {
@@ -282,7 +303,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                
+
                 string sqlQuery = $@"select Id,User_Name,Email_Id,Mobile_No,English_Name,Chinese_Name from UsersMaster_1938 where Id={userId}";
 
 
@@ -347,10 +368,10 @@ namespace DCP.Service.Repository
                            Values('3a500b838234',208524,30314,0,0,0,0,1,0,NULL,CONVERT(varchar,getdate(),23),(select Contract_No from  Ticket_Master_1926 where Id={Id}),(select Contract_No from  Ticket_Master_1926 where Id={Id}),'Claimed',Getdate(),Getdate(),	NULL,NULL)";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                
-                
-               return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
-                
+
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+
             }
             catch (Exception ex)
             {
@@ -386,7 +407,7 @@ namespace DCP.Service.Repository
                 string time = DateTime.Now.ToString("HH:mm");
                 string sqlQuery = $@"update  Ticket_Master_1926 set Operation_End_Time='{time}', Operator_end_recorded = 'Y' where Id={Id}";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success ,Data = time };
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
 
             }
             catch (Exception ex)
@@ -452,24 +473,32 @@ namespace DCP.Service.Repository
 
 
 
-        public async Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorse data)
+        public async Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorseViewModel dataRaw)
         {
             try
             {
-                string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
+                OperatorEndorse data = dataRaw.endorse;
 
+                string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
 
                 var Pass = (await sqlFunction.ExecuteSqlQuery(Quer)).FirstOrDefault();
 
                 var password = Pass["Text_password"].ToString();
 
+                UserIdentity user = new UserIdentity();
+                var role = user.GetRole();
+                
                 if (password == data.Password)
                 {
-                  
-                    string sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_Signature,Ticket_Id) 
-                                        values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Signature}',{data.TicketId})";
+                    string sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_password,Client_Signature,Ticket_Id,Endorse_Type,Created_User_Id) 
+                                        values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Password}','{data.Signature}',{data.TicketId}, '{role}', '{user.UserName}')";
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+
+                    sqlQuery = $@"update Ticket_Operator_Report_1947 set Stone_quantity = '{dataRaw.StoneQuantity}' where Ticket_Id = {data.TicketId}";
+
+                    var result2 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                 }

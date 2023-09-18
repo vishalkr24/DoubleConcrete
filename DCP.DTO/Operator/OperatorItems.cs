@@ -21,5 +21,11 @@ namespace DCP.DTO.Operator
         public int TicketId { get; set; }
     }
 
+    public class OperatorEndorseViewModel
+    {
+        public string StoneQuantity { get; set; }
+        public OperatorEndorse endorse { get; set; }
+    }
+
 
 }
