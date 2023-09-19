@@ -9,29 +9,44 @@
         $scope.CustomerList = [];
         $scope.UpdateCustomers = true;
 
-        $scope.showModalForEditInvoice = function (id) {
+        $scope.showModalForEditInvoice = function (id, type, quotation, ticket) {
             adminService.postAsync('Invoice/GetSingleInvoiceItem', { id: id }).then(function (response) {
 
                 var result = response.data;
-
+                $scope.InvoiceItem = null;
                 if (result.Status) {
-                    result.Data.TicketDate = (result.Data.TicketDate != null) ? moment(result.Data.TicketDate).format("YYYY-MM-DD") : "--";
-                    result.Data.Ticket_No = (result.Data.Ticket_No != null) ? result.Data.Ticket_No : "--";
-                    $("#modalStatusSelector").val(result.Data.Status)
-                    $scope.InvoiceItem = result.Data;
-                    $("#EditInvoiceModal").modal("show");
+
+                    if (result.Data.Invoice_Item_Type == 'Ticket') {
+                        result.Data.TicketDate = (result.Data.TicketDate != null) ? moment(result.Data.TicketDate).format("YYYY-MM-DD") : "--";
+                        result.Data.Ticket_No = (result.Data.Ticket_No != null) ? result.Data.Ticket_No : "--";
+                        $("#modalStatusSelector").val(result.Data.Status)
+                        $scope.InvoiceItem = result.Data;
+                        $("#EditInvoiceModal").modal("show");
+                    } else {
+
+                        $scope.InvoiceItem = result.Data;
+                        $("#modalStatusSelector").val(result.Data.Status);
+                        $("#EditInvoiceModal2").modal("show");
+                    }
+
                 }
 
-            })
+            });
         }
 
         $scope.CloseInvoiceUpdateModal = function () {
             $("#EditInvoiceModal").modal("hide");
             $scope.InvoiceItem = "";
-            $scope.InvoiceMaster();
+            
         }
 
-        $scope.UpdateInvoiceStatus = function (id) {
+        $scope.CloseInvoiceUpdateModal2 = function () {
+            $("#EditInvoiceModal2").modal("hide");
+            $scope.InvoiceItem = "";
+            
+        }
+
+        $scope.UpdateInvoiceStatus = function () {
             adminService.postAsync('Invoice/UpdateInvoiceStatus', { id: $scope.InvoiceItem.InvoiceId, Status: $("#modalStatusSelector option:selected").val() }).then(function (response) {
 
                 var result = response.data;
@@ -40,6 +55,31 @@
                     $scope.InvoiceItem = result.Data;
                     notifierService.notifyMessage('success', 'Success', "Status Updated Successfully");
                     $("#EditInvoiceModal").modal("hide");
+                    $scope.InvoiceItem = "";
+                    $scope.InvoiceMaster();
+                }
+
+            })
+        }
+
+        $scope.UpdateInvoiceItem = function () {
+            debugger;
+            var finalData = {
+                Id: $scope.InvoiceItem.InvoiceId,
+                Invoice_Item_Quantity: $("#txtItemQuantity").val(),
+                Invoice_Item_Price: $("#txtItemPrice").val(),
+                Quotation_Item_Id: $scope.InvoiceItem.Quotation_Item_Id,
+                Invoice_Item_Rate_By: $scope.InvoiceItem.Invoice_Item_Rate_By
+            }
+
+            adminService.postAsync('Invoice/UpdateInvoiceItem', { model: finalData , Status: $("#modalStatusSelector option:selected").val() }).then(function (response) {
+
+                var result = response.data;
+
+                if (result.Status) {
+                    $scope.InvoiceItem = result.Data;
+                    notifierService.notifyMessage('success', 'Success', "Status Updated Successfully");
+                    $("#EditInvoiceModal2").modal("hide");
                     $scope.InvoiceItem = "";
                     $scope.InvoiceMaster();
                 }
@@ -65,6 +105,43 @@
             } else {
                 $scope.InvoiceMaster((cust == '-1') ? null : cust, (fromDate == '') ? null : fromDate, (toDate == '') ? null : toDate);
             }
+        }
+
+        $scope.DeleteManualRows = function () {
+            debugger;
+            var selectedRows = $scope.tabulator.getSelectedData();
+
+            if (selectedRows.length == 0) {
+                alert("Please select atleast 1 Manually generated invoice item.");
+                return;
+            }
+
+            if (selectedRows.filter(x => x.Invoice_Item_Type == "Ticket").length > 0) {
+                swal({
+                    icon: "error",
+                    title: "Warning",
+                    text: "Only Manually generated Invoice items can be deleted\n\nPlease select manually generated invoice items only."
+                })
+                return;
+            }
+
+            var selectedIds = "";
+
+            selectedRows.forEach(x => {
+                selectedIds += "," + x.InvoiceId
+            });
+
+            if (selectedIds != "") {
+
+                selectedIds = selectedIds.substring(1, selectedIds.length);
+
+                adminService.postAsync('Invoice/DeleteInvoiceRows', { Ids: selectedIds }).then(function (response) {
+                    notifierService.notifyMessage((response.data.Status) ? 'success' : 'error', (response.data.Status) ? 'Success' : 'Error', response.data.Message);
+                    $scope.InvoiceMaster();
+                })
+            }
+
+
         }
 
         $scope.GeneratePDF = function () {
@@ -112,8 +189,8 @@
                     $scope.InvoiceNo = response.data.Data;
                 });
             }
-            
-            
+
+
         }
 
 
@@ -166,9 +243,13 @@
                 { title: 'Item #', field: 'Item_name', headerFilter: "input" },
                 { title: 'Pump Machine #', field: 'Pump_Number', headerFilter: "input" },
                 { title: 'Item Description', field: 'Item_description', headerFilter: "input" },
-                { title: 'Price', field: 'Pump_Number', headerFilter: "input" },
+                { title: 'Price', field: 'Item_Price', headerFilter: "input" },
                 { title: 'Discount', field: 'Discount', headerFilter: "input" },
-                { title: 'Net', field: 'Pump_Number', headerFilter: "input" },
+                {
+                    title: 'Net', field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
+                        return (parseFloat(cell.getData().Item_Price) * parseFloat(cell.getData().Quantity)) - parseFloat(cell.getData().Discount);
+                    }
+                },
                 {
                     title: 'Status', field: 'Status', headerFilter: "input", formatter: function (cell, formatter) {
                         return `<label style="color: ${(cell.getData().Status == "Cancelled") ? "#ff7373" : "black"};">${cell.getData().Status}</label>`
@@ -321,7 +402,7 @@
                         rows.push(temp);
                     })
 
-                    
+
 
                     rows.forEach(x => {
                         x[0].forEach(y => {
@@ -344,7 +425,7 @@
                         })
                         $scope.UpdateCustomers = false;
                     }
-                    
+
 
                 }, 500);
             }, 150);
@@ -412,7 +493,7 @@
             }
 
 
-            
+
         }
 
         $scope.CreateInvoice = function () {
@@ -436,10 +517,11 @@
             selectedData.forEach(x => {
                 $scope.SelectedItemList.push({
                     Quotation_Item_Id: x.Id,
-                    Invoice_Item_Quantity: x.Quantity
+                    Invoice_Item_Quantity: x.Quantity,
+                    Invoice_Item_Rate_By: x.Rate_By
                 })
             })
-            
+
 
             let Customer_Id = $("#ddlCustomerSelector option:selected").val();
 
@@ -503,6 +585,45 @@
                     return editor;
                 };
 
+                var RateByEditor = function (cell, onRendered, success, cancel, editorParams) {
+                    //cell - the cell component for the editable cell
+                    //onRendered - function to call when the editor has been rendered
+                    //success - function to call to pass thesuccessfully updated value to Tabulator
+                    //cancel - function to call to abort the edit and return to a normal cell
+                    //editorParams - params object passed into the editorParams column definition property
+
+                    var editor = document.createElement("select");
+
+                    editor.setAttribute("type", "number");
+                    $(editor).append("<option selected>Month</option>");
+                    $(editor).append("<option>Day</option>");
+                    //create and style input
+                    editor.style.padding = "3px";
+                    editor.style.width = "100%";
+                    editor.style.boxSizing = "border-box";
+
+                    //Set value of editor to the current value of the cell
+                    editor.value = cell.getValue()
+
+                    //set focus on the select box when the editor is selected (timeout allows for editor to be added to DOM)
+                    onRendered(function () {
+                        editor.focus();
+                        editor.style.css = "100%";
+                    });
+
+                    //when the value has been set, trigger the cell to update
+                    function successFunc() {
+
+                        success(editor.value);
+                    }
+
+                    editor.addEventListener("change", successFunc);
+                    editor.addEventListener("blur", successFunc);
+
+                    //return the editor element
+                    return editor;
+                };
+
                 var columns = [
                     {
                         title: "Action", field: "Action", formatter: function (cell, formatter) {
@@ -513,7 +634,11 @@
                     { title: 'Item Description', field: 'Item_description' },
                     { title: 'Day rate', field: 'Item_Day_Rate' },
                     {
-                        title: 'Month rate', field: 'Item_Month_Rate'},
+                        title: 'Month rate', field: 'Item_Month_Rate'
+                    },
+                    {
+                        title: 'Item price By', field: 'Rate_By', editor: RateByEditor
+                    },
                     { title: 'Discount', field: 'Discount' },
                     {
                         title: 'Quantity', field: 'Quantity', editor: QuantityEditor

@@ -8,6 +8,7 @@ namespace DCP.DTO.Invoice
 {
     public class InvoiceMaster
     {
+        public string Id { get; set; }
         public string Item { get; set; }
         public string Ticket { get; set; }
         public string Status { get; set; } = "Manual";
@@ -15,5 +16,6 @@ namespace DCP.DTO.Invoice
         public string Invoice_Item_Price { get; set; }
         public string Invoice_Item_Type { get; set; } = "Quotation";
         public string Quotation_Item_Id { get; set; }
+        public string Invoice_Item_Rate_By { get; set; }
     }
 }

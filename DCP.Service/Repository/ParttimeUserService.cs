@@ -138,7 +138,7 @@ namespace DCP.Service.Repository
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
                 }
                 else
                 {
@@ -229,6 +229,7 @@ namespace DCP.Service.Repository
 
         public async Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id)
         {
+
             string sqlString = $@"select usr.English_Name 'OperatorName', usr.Mobile_No 'OperatorPhone'
                             , tckt.Start_Time 'TimeStart', tckt.End_Time 'TimeEnd'
                             , tckt.Operation_Start_Time 'OperationStart', tckt.Operation_End_Time 'OperationEnd'
@@ -301,10 +302,6 @@ namespace DCP.Service.Repository
             }
         }
 
-
-
-
-
         public async Task<AddUpdateDelete> ClaimTicketParttime(int Id)
         {
             try
@@ -325,27 +322,6 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
-
-
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }
