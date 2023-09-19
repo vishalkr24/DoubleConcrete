@@ -232,47 +232,7 @@ namespace DCP.Service.Repository
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
-                // Add Items to Invoice Master
-                if (!string.IsNullOrEmpty(LogData[0]["LogIds"]?.ToString()))
-                {
-                    string logIds = LogData[0]["LogIds"]?.ToString();
-                    List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
-
-                    sqlQuery = $@"select pipe.Day_rate, pipe.Month_rate, f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
-                                        join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
-                                         where LogId in ({logIds})";
-
-                    var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-
-                    for (int i = 0; i < result2.Count; i++)
-                    {
-                        invoiceList.Add(new InvoiceMaster()
-                        {
-                            Invoice_Item_Price = result2[i]["Day_rate"]?.ToString(),
-                            Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
-                            Invoice_Item_Type = "Ticket",
-                            Item = result2[i]["OrderItem_Id"]?.ToString(),
-                            Status = "System",
-                            Ticket = result2[i]["Ticket_no"]?.ToString()
-                        });
-                    }
-
-                    List<string> requestList = new List<string>();
-                    List<string> formGroupKeyListTemp = new List<string>();
-
-                    invoiceList.ForEach(template =>
-                    {
-                        requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
-                        formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
-                    });
-
-                    Form_DataTable request = new Form_DataTable();
-                    request.action = (int)FormAction.Save;
-                    request.formId = (int)FormSetting.InvoiceMaster;
-                    request.formfieldDataListTempList = requestList.ToArray();
-                    request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
-                    var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
-                }
+                
 
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
             }
@@ -423,45 +383,7 @@ namespace DCP.Service.Repository
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
-                    // Add Items to Invoice Master
-
-                    List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
-
-                    sqlQuery = $@"select pipe.Day_rate, pipe.Month_rate, f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
-                                        join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
-                                         where LogId = {data.LogId}";
-
-                    var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-
-                    for (int i = 0; i < result2.Count; i++)
-                    {
-                        invoiceList.Add(new InvoiceMaster()
-                        {
-                            Invoice_Item_Price = result2[i]["Day_rate"]?.ToString(),
-                            Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
-                            Invoice_Item_Type = "Ticket",
-                            Item = result2[i]["OrderItem_Id"]?.ToString(),
-                            Status = "System",
-                            Ticket = result2[i]["Ticket_no"]?.ToString()
-                        });
-                    }
-
-                    List<string> requestList = new List<string>();
-                    List<string> formGroupKeyListTemp = new List<string>();
-
-                    invoiceList.ForEach(template =>
-                    {
-                        requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
-                        formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
-                    });
-
-                    Form_DataTable request = new Form_DataTable();
-                    request.action = (int)FormAction.Save;
-                    request.formId = (int)FormSetting.InvoiceMaster;
-                    request.formfieldDataListTempList = requestList.ToArray();
-                    request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
-                    var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
-
+                   
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                 }
                 else

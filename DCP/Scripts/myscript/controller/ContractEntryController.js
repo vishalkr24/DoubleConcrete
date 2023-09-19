@@ -1678,7 +1678,7 @@
 
             adminService.postAsync('Operator/SaveClienEndorse', finalData).then(function (response) {
                 if (response.data.Status == true) {
-                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    notifierService.notifyMessage('success', 'success', response.data.Message);
                     setTimeout(function () {
                         window.location.reload();
                     }, 2000);
@@ -2769,9 +2769,8 @@
 
 
         adminService.postAsync('PartTimeUser/GetParttimedetailsbyTicketId/' + $stateParams.Id, {}).then(function (response) {
-            if (response.data.Status) {
-                $scope.PartTimeUserDetails = response.data.Data[0];
-            }
+            
+            $scope.PartTimeUserDetails = response.data.Data;
 
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -2807,16 +2806,14 @@
             });
         };
 
-
-
-
-
         $scope.OperationFnishPartTime = function () {
             adminService.postAsync('PartTimeUser/OperationFnish/' + $stateParams.Id, {}).then(function (response) {
                 if (response.data.Status == true) {
                     $("#Operaton_End").val(response.data.Data);
                     $("#button_End").hide();
                     notifierService.notifyMessage('success', 'success', 'Operation finished !');
+
+                    setTimeout(function () { location.reload(); }, 2000);
                 }
 
             }, function (err) {
@@ -2825,23 +2822,29 @@
             });
         };
 
-
-
         $scope.SavePartTimeData = function () {
-            console.log($scope.PartTimeUserDetails, "fdata");
-
             /*var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val(), Part_time_start: $("#Operaton_start").val(), Part_time_end: $("#Operaton_End").val() };*/
-            var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val() };
+            
+            var TempPartTimeUserDetails = angular.copy($scope.PartTimeUserDetails);
 
-            adminService.postAsync('PartTimeUser/SaveParttimeData', data).then(function (response) {
-                if (response.data.Status == true) {
-                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
-                }
+            if (TempPartTimeUserDetails == null) {
+                alert('This operation is not started or finished !');
+                
+            } else {
+                var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val() };
 
-            }, function (err) {
-                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
-            });
+                adminService.postAsync('PartTimeUser/SaveParttimeData', data).then(function (response) {
+                    if (response.data.Status == true) {
+                        notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
+                    }
+
+                }, function (err) {
+                    notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                    $rootScope.$emit("HideLoading");
+                });
+            }
+
+           
         };
 
         $scope.SaveOperatorClientEndorse = function () {
@@ -2884,15 +2887,15 @@
                 $rootScope.$emit("HideLoading");
             });
         };
-
+        
         adminService.postAsync('PartTimeUser/GetTicketOtherFormDetails/' + $stateParams.Id, {}).then(function (response) {
 
             var result = response.data;
             debugger;
             // for part time Master Details
             $scope.operatorDetails_parttime = result.operatorDetails;
-            $scope.clientEndorseDetails = result.clientEndorseDetails;
-            $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
+            
+            $scope.clientEndorseFormDetails_parttime = result.clientEndorseFormDetails;
 
             if (!result.clientEndorseDetails) {
                 $("#part-time-client-endorse-button").show();

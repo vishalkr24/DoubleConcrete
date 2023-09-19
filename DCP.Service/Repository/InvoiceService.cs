@@ -134,7 +134,7 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select 1 as 'Quantity', it.Item_Type as 'Item_Type_TM', p.* from Contract_Quotation_1931 p
+                                     select 'Month' as 'Rate_By', 1 as 'Quantity', it.Item_Type as 'Item_Type_TM', p.* from Contract_Quotation_1931 p
                                     join Item_type_master_1956 it on it.Id = p.Item_type
                                     where p.Contract_Id = {ContractId} {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
                                     )
@@ -247,8 +247,8 @@ namespace DCP.Service.Repository
                 
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
-                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, pipe.Day_rate, pipe.Month_rate, f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                                     select f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
+                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, pipe.Month_rate as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
                                     join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
@@ -259,8 +259,8 @@ namespace DCP.Service.Repository
 									join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     union all
-                                    select null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
-                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_description, pipe.Item_type as 'Item_category', pipe.Item_Day_Rate as 'Day_rate', pipe.Item_Month_Rate as 'Month_rate', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
+                                    select f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
+                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_type
@@ -286,17 +286,19 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string strSql = $@"with formdata as (select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
-                                    pipe.Id, pipe.Item_name, pipe.Item_category, pipe.Day_rate, pipe.Month_rate, pipe.Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                string strSql = $@"with formdata as (select f.Invoice_Item_Rate_By, f.Invoice_Item_Type, f.Quotation_Item_Id, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
+                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, pipe.Month_rate as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
                                     join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
+									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_category
                                     join Contract_1922 cont on cont.Id = Ticket.Contract_No
                                     join Client_Master_1924 client on client.Id = cont.Customer_Company
+									join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                     union all
-                                    select f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
-                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_type as 'Item_category', pipe.Item_Day_Rate as 'Day_rate', pipe.Item_Month_Rate as 'Month_rate', 0 as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
+                                    select f.Invoice_Item_Rate_By, f.Invoice_Item_Type, f.Quotation_Item_Id, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
+                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_type
@@ -338,6 +340,32 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
+        public async Task<AddUpdateDelete> DeleteInvoiceRows(string Ids)
+        {
+            try
+            {
+                string strSql = $@"Delete from Invoice_master_1979 where Id in ({Ids}) and Invoice_Item_Type = 'Quotation'";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(strSql);
+
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = "Items deleted successfully!" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Items not deleted!" };
+                }
+                
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+        
 
         public async Task<AddUpdateDelete> CreateNewInvoicePDf(InvoicePDFViewModel model)
         {
@@ -383,6 +411,28 @@ namespace DCP.Service.Repository
             try
             {
                 string strSql = $@"update Invoice_master_1979 set Status = '{Status}' where Id = {id}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(strSql);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Data = "Success" };
+                }
+
+                return new AddUpdateDelete() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> UpdateInvoiceItem(InvoiceMaster model, string Status)
+        {
+            try
+            {
+                string strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}' where Id = {model.Id}
+                                   update Contract_Quotation_1931 set Item_{model.Invoice_Item_Rate_By}_Rate = '{model.Invoice_Item_Price}' where Id = {model.Quotation_Item_Id}";
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(strSql);
                 if (result > 0)

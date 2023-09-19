@@ -19,8 +19,10 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllInvoiceItems(GenerateDynamicFormData data, string customer, DateTime? fromDate, DateTime? toDate);
         Task<AddUpdateDelete> GetSingleInvoiceItem(string id);
         Task<AddUpdateDelete> GenerateInvoiceNumber();
+        Task<AddUpdateDelete> DeleteInvoiceRows(string Ids);
         Task<AddUpdateDelete> CreateNewInvoicePDf(InvoicePDFViewModel model);
         Task<AddUpdateDelete> UpdateInvoiceStatus(string id, string Status);
+        Task<AddUpdateDelete> UpdateInvoiceItem(InvoiceMaster model, string Status);
         Task<AddUpdateDelete> CreateInvoice(List<InvoiceMaster> model);
 
     }

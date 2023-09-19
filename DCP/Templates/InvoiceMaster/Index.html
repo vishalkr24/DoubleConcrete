@@ -42,6 +42,17 @@
         padding-bottom: 12px;
     }
 
+    #EditInvoiceModal2 .modal-body label {
+    }
+
+    #EditInvoiceModal2 .modal-body span {
+        display: block;
+        width: 100%;
+        font-weight: 600;
+        padding-top: 0px;
+        padding-bottom: 12px;
+    }
+
     .custom-check {
         position: relative;
         left: 6px;
@@ -103,6 +114,73 @@
     </div>
 </div>
 
+<div id="EditInvoiceModal2" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Item Details</h4>
+                <button type="button" class="btn btn-close" ng-click="CloseInvoiceUpdateModal2()"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>Customer</label>
+                        <span>{{InvoiceItem.Customer_Name}}</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Contract #</label>
+                        <span>{{InvoiceItem.Contract_Ref}}</span>
+                    </div>
+                    <!--<div class="col-sm-3">
+                        <label>Ticket Date</label>
+                        <span>{{InvoiceItem.TicketDate}}</span>
+                    </div>-->
+                    <!--<div class="col-sm-4">
+                        <label>Ticket #</label>
+                        <span>{{InvoiceItem.Ticket_No}}</span>
+                    </div>-->
+                    <div class="col-sm-3">
+                        <label>Item Type</label>
+                        <span>{{InvoiceItem.Item_Type}}</span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Item name</label>
+                        <span>{{InvoiceItem.Item_name}}</span>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label>Status</label>
+                        <span>
+                            <select class="form-control" id="modalStatusSelector2" style="width: 200px;">
+                                <option>Manual</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Price</label>
+                        <span>
+                            <input class="form-control" type="number" value="{{InvoiceItem.Item_Price}}" id="txtItemPrice" style="width: 200px;" />
+                        </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Quantity</label>
+                        <span>
+                            <input class="form-control" type="text" value="{{InvoiceItem.Quantity}}" id="txtItemQuantity" style="width: 200px;" />
+                        </span>
+                    </div>
+                    <div class="col-sm-auto">
+                        <br />
+                        <span>
+                            <button type="button" class="btn btn-success" ng-click="UpdateInvoiceItem()">Update</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="p-4" style="background: white; border-radius: 6px; box-shadow: 0px 4px 4px #8080804a;">
     <div class="row">
         <div class="col-md-12">
@@ -147,16 +225,16 @@
                                     <option selected value="-1">Select Customer</option>
                                     <option ng-repeat="item in CustomerList track by Id" value="{{item.Id}}">{{item.Name}}</option>
                                 </select>
-                                
+
                             </div>
                         </div>
                         <div class="col-md-auto">
                             <label>From date</label>
-                            <input class="form-control" type="date" id="from-date"  onchange="angular.element(this).scope().BindCustomerContracts()"/>
+                            <input class="form-control" type="date" id="from-date" onchange="angular.element(this).scope().BindCustomerContracts()" />
                         </div>
                         <div class="col-md-auto">
                             <label>To Date</label>
-                            <input class="form-control" type="date" id="to-date"  onchange="angular.element(this).scope().BindCustomerContracts()"/>
+                            <input class="form-control" type="date" id="to-date" onchange="angular.element(this).scope().BindCustomerContracts()" />
                         </div>
                         <div class="col-md-auto">
                             <label>Invoice No.</label>
@@ -165,14 +243,15 @@
                         <div class="col-md-auto">
                             <br />
                             <div style="padding-top: 8px;">
-                                <input type="checkbox" name="combine-checkbox" id="combine-checkbox"   onclick="angular.element(this).scope().BindCustomerContracts()" /> <label for="combine-checkbox" style="position:relative; top:-2px;">combine by pump number</label>
+                                <input type="checkbox" name="combine-checkbox" id="combine-checkbox" onclick="angular.element(this).scope().BindCustomerContracts()" /> <label for="combine-checkbox" style="position:relative; top:-2px;">combine by pump number</label>
                             </div>
 
                         </div>
                         <div class="col-md-auto">
                             <br />
-                            <button class="btn btn-primary" ng-click="GeneratePDF()">PDF</button>
+                            <button class="btn btn-primary" ng-click="GeneratePDF()">PDF</button> <button class="btn btn-danger" style="margin-right: 16px;" ng-click="DeleteManualRows()"><i class="fa fa-trash" style=" font-size: 18px;" aria-hidden="true"></i></button>
                         </div>
+
 
                     </div>
                 </div>

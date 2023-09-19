@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 using DCP.DTO.DeliveryDriver;
 using DCP.DTO.Operator;
+using DCP.DTO.Invoice;
 
 namespace DCP.Service.Repository
 {
@@ -490,17 +491,93 @@ namespace DCP.Service.Repository
                 
                 if (password == data.Password)
                 {
-                    string sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_password,Client_Signature,Ticket_Id,Endorse_Type,Created_User_Id) 
+                    string sqlQuery = $@"update Ticket_Operator_Report_1947 set Stone_quantity = '{dataRaw.StoneQuantity}' where Ticket_Id = {data.TicketId}";
+
+                    var result3 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+                    if (result3 < 1)
+                    {
+                        return new AddUpdateDelete() { Status = false, Message = "Unable to save the Stone Quantity, Operator report not found." };
+                    }
+
+                    sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_password,Client_Signature,Ticket_Id,Endorse_Type,Created_User_Id) 
                                         values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Password}','{data.Signature}',{data.TicketId}, '{role}', '{user.UserName}')";
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
+                    sqlQuery = $@"select Stuff((select ',' + cast(Id as varchar) from Pipe_transection_log_1975 f
+                                    where Transection_type = 'Delivery' and f.Ticket_Id = {data.TicketId} for xml path('')) , 1, 1, '') as LogIds";
 
-                    sqlQuery = $@"update Ticket_Operator_Report_1947 set Stone_quantity = '{dataRaw.StoneQuantity}' where Ticket_Id = {data.TicketId}";
+                    var LogData = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
-                    var result2 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                    // Add Items to Invoice Master
+                    if (!string.IsNullOrEmpty(LogData[0]["LogIds"]?.ToString()))
+                    {
+                        string logIds = LogData[0]["LogIds"]?.ToString();
+                        List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                        sqlQuery = $@"select 
+                                        case when (it.Item_Type_EN = 'Pump machine')
+                                        then 
+	                                        case when ord.Rate_by = 'Month' then pipe.Month_rate else pipe.Day_rate end
+                                        else 
+	                                        case when (it.Item_Type_EN = 'Operator')
+	                                        then
+		                                        0 -- pump category price
+	                                        else 
+		                                        case when (it.Item_Type_EN = 'Pipe fixer')
+		                                        then
+			                                        0 -- price of pipe fixer * no. of pipe fixer	
+		                                        else 
+			                                        case when (it.Item_Type_EN = 'Trailer')
+			                                        then
+				                                        0 -- price of [Trailer] * Number of [Towing]
+			                                        else 
+				                                        case when ord.Rate_by_2 = 'Month' then pipe.Month_rate*f.Quantity else pipe.Day_rate*f.Quantity end  
+			                                        end
+		                                        end
+	                                        end	
+                                        end
+                                        as 'Item_Price'
+                                        , it.Item_Type_EN, f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
+                                        join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
+										join Item_type_master_1956 it on it.Id = pipe.Item_category
+										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_no
+                                         where LogId in ({logIds})";
+
+                        var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                        for (int i = 0; i < result2.Count; i++)
+                        {
+                            invoiceList.Add(new InvoiceMaster()
+                            {
+                                Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
+                                Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
+                                Invoice_Item_Type = "Ticket",
+                                Item = result2[i]["OrderItem_Id"]?.ToString(),
+                                Status = "System",
+                                Ticket = result2[i]["Ticket_no"]?.ToString()
+                            });
+                        }
+
+                        List<string> requestList = new List<string>();
+                        List<string> formGroupKeyListTemp = new List<string>();
+
+                        invoiceList.ForEach(template =>
+                        {
+                            requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                            formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                        });
+
+                        Form_DataTable request = new Form_DataTable();
+                        request.action = (int)FormAction.Save;
+                        request.formId = (int)FormSetting.InvoiceMaster;
+                        request.formfieldDataListTempList = requestList.ToArray();
+                        request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                        var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+                    }
+
+                    return new AddUpdateDelete() { Status = true, Message = "Submitted Successfully!" };
                 }
                 else
                 {
