@@ -1,4 +1,4 @@
-﻿@model DCP.DTO.Invoice.InvoicePDFViewModel
+﻿@model DCP.DTO.Invoice.InvoicePDF
 
 @{
     Layout = null;
@@ -6,92 +6,164 @@
 
 <!DOCTYPE html>
 
-<html>
+<html lang="zh-Hant">
 <head>
     <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <link rel="icon" href="~/Content/assets/images/logo-icon.png" type="image/png" />
+    <!--plugins-->
+    <link href="~/Content/assets/plugins/vectormap/jquery-jvectormap-2.0.2.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+    <!-- Bootstrap CSS -->
+    <link href="~/Content/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/bootstrap-extended.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/style.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/assets/Icon/font/bootstrap-icons.css">
+
+    <!-- loader-->
+    <link href="~/Content/assets/css/pace.min.css" rel="stylesheet" />
+
+    <!--Theme Styles-->
+    <link href="~/Content/assets/css/dark-theme.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/light-theme.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/semi-dark.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/header-colors.css" rel="stylesheet" />
+
+
+    <link href="fg-assets/css/waves.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/3.0.0/toaster.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+    <link href="fg-newAssets/css/style.css" rel="stylesheet" />
+    <link href="fg-assets/css/app.css" rel="stylesheet" />
+    <link href="fg-assets/tabulator/css/tabulator_site.min.css" rel="stylesheet" />
+    <link href="Content/myStyle.css" rel="stylesheet" />
+
+    <link href="~/Content/assets/owl/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/owl/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/jquery.nestable.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/nestable.cleanui.css" rel="stylesheet" />
+    <link href="~/fg-assets/bootstrap-select/bootstrap-select.css" rel="stylesheet" />
+    <link href="~/fg-assets/sweetalert2/sweetalert2.css" rel="stylesheet" />
+    <link href="~/fg-assets/jquery-ui-signature/css/jquery.signature.css" rel="stylesheet" />
     <title>Invoice Pdf</title>
 </head>
-<body>
+<body style="background:white!important;">
     <style>
-        .invoice-header{
-            margin-bottom: 1rem;
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'WenQuanYi Zen Hei', '微軟正黑體', '蘋果儷中黑', Helvetica, Arial, sans-serif;
         }
 
-        .invoice-header-table td {
-            padding: 4px 0px;
-        }
-
-        .items-header{
+        td {
+            border: none !important;
             font-size: 18px;
+        }
+
+        tr {
+            border: 0px solid white !important;
+        }
+
+        table {
+            border: none !important;
+        }
+
+        .invoice-header {
+            margin-bottom: 1rem !important;
+        }
+
+        .invoice-header-table {
+            border-top: 1px solid black !important;
+        }
+
+            .invoice-header-table td {
+                padding-top: 15px !important;
+            }
+
+
+        .items-header {
+            font-size: 20px !important;
+            text-align: center !important;
+            padding: 4px !important;
+            border-bottom: 2px solid black !important;
+            font-weight: bold;
+        }
+
+        .item-table thead td {
+            vertical-align: top !important;
             text-align: center;
-            padding: 4px;
-            border-bottom:1px solid black;
+            font-weight: bold;
+            border-bottom: 1px solid black !important;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            font-size: 17px;
         }
 
-        .item-table thead td{
-            vertical-align:top;
-            text-align:center;
-            border-bottom:1px solid black;
+        .item-table tbody td {
+            font-size: 17px;
+            padding: 4px 6px;
         }
 
-        .item-table tbody{
-            border-bottom:1px solid black;
+        .item-table tbody tr:last-child {
+            border-bottom: 1px solid black !important;
         }
     </style>
-    <div class="container">
+    <div class="container" style="background:white;">
         <div class="row">
             <div class="col-12">
                 <div class="invoice-header">
-                    <div class="invoice-image">
-                        <img src="~/Content/assets/images/logo-landscape.png" style="height: 80px; width:auto;"/>
+                    <div class="invoice-image" style="text-align:center; margin-top:24px; margin-bottom:24px;">
+                        <img src="~/Content/assets/images/logo-landscape.png" style="height: 90px; width:auto;" />
                     </div>
                     <table width="100%" class="invoice-header-table">
                         <tr>
                             <td width="60%">
-                                Customer Company:
+                                Customer Company: @Model.invoice.Customer_Name
                             </td>
                             <td width="40%">
-                                Sales Person:
+                                Sales Person: @Model.invoice.Sales_Person
                             </td>
                         </tr>
                         <tr>
                             <td width="60%">
-                                Contact Person:
+                                Contact Person: @Model.invoice.Contact_Person_Name
                             </td>
                             <td width="40%">
-                                Payment Term:
+                                Payment Term: @Model.invoice.Payment_Terms
                             </td>
                         </tr>
                         <tr>
                             <td width="60%">
-                                Contact Person Phone:
+                                Contact Person Phone: @Model.invoice.Contact_Person_Phone
                             </td>
                             <td width="40%">
-                                PO#:
+                                PO#: @Model.invoice.Order_Number
                             </td>
                         </tr>
                         <tr>
                             <td width="60%">
-                                Contact Person Fax:
+                                Contact Person Fax: @Model.invoice.Contact_Person_Fax
                             </td>
                             <td width="40%">
-                                Contract#:
+                                Contract#: @Model.invoice.Contract_Number
                             </td>
                         </tr>
                         <tr>
                             <td width="60%">
-                                Site Name:
+                                Site Name: @Model.invoice.Site_Name
                             </td>
                             <td width="40%">
-                                Invoice#:
+                                Invoice#: @Model.invoice.Invoice_Number
                             </td>
                         </tr>
                         <tr>
                             <td width="60%">
-                                Site Location:
+                                Site Location: @Model.invoice.Site_Location
                             </td>
                             <td width="40%">
-                                Invoice Date:
+                                Invoice Date: @Model.invoice.PDF_Date
                             </td>
                         </tr>
                     </table>
@@ -100,41 +172,49 @@
                     <div class="items-header">
                         CREDIT MEMO
                     </div>
-                    <div class="item-table">
+                    <div class="item-table" style="border-top:1px solid black!important;">
                         <table width="100%">
                             <thead>
                                 <tr>
-                                    <td>
+                                    <td width="15%" style="text-align:left">
                                         ITEM#
                                     </td>
-                                    <td>
+                                    <td width="25%" style="text-align:left">
                                         Description
                                     </td>
-                                    <td>
-                                        PUMP MACHINE#
-                                    </td>
-                                    <td>
+                                    <td width="20%">
                                         QTY
                                     </td>
-                                    <td>
+                                    <td width="20%">
                                         UNIT PRICE (HK$)
                                     </td>
-                                    <td>
+                                    <td width="20%">
                                         TOTAL AMOUNT (HK$)
                                     </td>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
+                                @foreach (var item in Model.items)
+                                {
+                                    <tr>
+                                        <td>@item.Item_Number</td>
+                                        <td>@item.Item_Description</td>
+                                        <td class="text-center">@item.Quantity.ToString("F2")</td>
+                                        <td class="text-center">@item.Price.ToString("F2")</td>
+                                        <td class="text-center">@item.Total.ToString("F2")</td>
+                                    </tr>
+                                }
                             </tbody>
+                            <tr>
+                                <td colspan="4" style="text-align:right; padding-right:16px;">
+                                    <b>TOTAL AMOUNT:</b>
+                                </td>
+                                <td class="text-center">
+                                    HK$@Model.invoice.Grand_Total.ToString("F2")
+                                </td>
+                            </tr>
                         </table>
+
                     </div>
                 </div>
             </div>

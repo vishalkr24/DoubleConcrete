@@ -20,6 +20,9 @@ using System.Web.Security;
 using DCP.DTO.Contract;
 using DCP.DTO.Calendar;
 using DCP.DTO.Invoice;
+using Rotativa;
+using iTextSharp.text.pdf;
+using iTextSharp.text;
 
 namespace DCP.Controllers
 {
@@ -101,11 +104,31 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetAllInvoicePdf(GenerateDynamicFormData data)
+        {
+            var locationListData = await invoiceService.GetAllInvoicePdf(data);
+            var locationList = locationListData.Data;
+            double last_page = 0;
+            if (locationList != null && locationList.Count() > 0)
+            {
+                var singData = locationList.FirstOrDefault();
+                var total_records = Convert.ToInt32(singData.Where(x => x.Key == "total_records").FirstOrDefault().Value);
+                var size = Convert.ToInt32(singData.Where(x => x.Key == "size").FirstOrDefault().Value);
+                double paging = (double)total_records / size;
+                last_page = Math.Floor(paging) + 1;
+            }
+
+            return Json(new { data = locationList, last_page });
+        }
+
+        [HttpPost]
         public async Task<ActionResult> GenerateInvoiceNumber()
         {
             var result = await invoiceService.GenerateInvoiceNumber();
             return Json(result);
         }
+
+
 
         [HttpPost]
         public async Task<ActionResult> DeleteInvoiceRows(string Ids)
@@ -115,25 +138,172 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> CreateNewInvoicePDf(InvoicePDFViewModel model)
+        public async Task<ActionResult> CreateNewInvoicePDf(InvoicePDFFGModel model)
         {
+            model.invoice.Created_By_User_Id = User.Identity.Name;
+            model.items.ForEach(x =>
+            {
+                model.invoice.Grand_Total += x.Total;
+            });
+
+            if (model.invoice.Invoice_Number.Contains('/'))
+            {
+                model.invoice.Invoice_Number = model.invoice.Invoice_Number.Replace('/', '-');
+            }
+
+            model.invoice.Pdf_Path = (await GeneratePDF(model)).Data;
+
             model.invoice.Created_By_User_Id = User.Identity.Name;
 
             var result = await invoiceService.CreateNewInvoicePDf(model);
 
+            if (result.Status)
+            {
+                result.Data = model.invoice.Pdf_Path;
+            }
+
             return Json(result);
         }
 
-        public ActionResult InvoicePdf(InvoicePDFViewModel model)
+        public async Task<AddUpdateDelete> GeneratePDF(InvoicePDFFGModel model)
         {
-            return View(model);
+            string uid = Guid.NewGuid().ToString();
+
+            var InvoiceHeaderData = (await invoiceService.GetInvoiceHeaderDetails(model.invoice.Contract_Id)).Data as IDictionary<string, object>;
+
+            InvoicePDfHeaderDetailsModel header = new InvoicePDfHeaderDetailsModel()
+            {
+                Contact_Person_Fax = InvoiceHeaderData["Contact_Person_Fax"].ToString(),
+                Contact_Person_Name = InvoiceHeaderData["Customer_Contact_Person_Name"].ToString(),
+                Contact_Person_Phone = InvoiceHeaderData["Contact_Phone_Number"].ToString(),
+                Contract_Number = InvoiceHeaderData["Contract_Ref"].ToString(),
+                Customer_Name = InvoiceHeaderData["Customer_Name"].ToString(),
+                Customer_Number = InvoiceHeaderData["Customer_No"].ToString(),
+                Invoice_Number = model.invoice.Invoice_Number,
+                PDF_Date = DateTime.Now.ToString("dd-MM-yyyy"),
+                Sales_Person = InvoiceHeaderData["Sales_Person"].ToString(),
+                Site_Location = InvoiceHeaderData["Site_Address"].ToString(),
+                Site_Name = InvoiceHeaderData["Site_Name"].ToString(),
+                Grand_Total = model.invoice.Grand_Total
+            };
+
+            InvoicePDF pdfModel = new InvoicePDF()
+            {
+                invoice = header,
+                items = model.items
+            };
+
+            var InvoicePdf = new ViewAsPdf("InvoicePdf", pdfModel)
+            {
+                FileName = model.invoice.Invoice_Number + "_" + uid + ".pdf"
+            };
+
+            var InvoiceClientEndorseData = (await invoiceService.GetInvoiceClientEndorseDetails(model.invoice.Contract_Id)).Data as List<IDictionary<string, object>>;
+
+            byte[] viewData = InvoicePdf.BuildFile(ControllerContext);
+
+            //Add them to array
+            List<byte[]> viewDatas = new List<byte[]>();
+            viewDatas.Add(viewData);
+            if (InvoiceClientEndorseData != null)
+            {
+                for (int i = 0; i < InvoiceClientEndorseData.Count; i++)
+                {
+                    InvoiceClientEndorseModel clientModel = new InvoiceClientEndorseModel()
+                    {
+                        Client_Remarks = InvoiceClientEndorseData[i]["Client_remark"]?.ToString(),
+                        Client_Signature = InvoiceClientEndorseData[i]["Client_Signature"]?.ToString(),
+                        Number_Of_Part_Time = InvoiceClientEndorseData[i]["Number_of_part_time"]?.ToString(),
+                        Operation_Start_Time = (InvoiceClientEndorseData[i]["Operator_start_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData[i]["Operation_Start_Time"]?.ToString() : "",
+                        Operation_End_Time = (InvoiceClientEndorseData[i]["Operator_end_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData[i]["Operation_End_Time"]?.ToString() : "",
+                        Part_Time_Start = InvoiceClientEndorseData[i]["Part_time_start"]?.ToString(),
+                        Part_Time_End = InvoiceClientEndorseData[i]["Part_time_end"]?.ToString(),
+                        Pipe_Fixers = InvoiceClientEndorseData[i]["PipeFixerName"]?.ToString(),
+                        Pump_Number = InvoiceClientEndorseData[i]["Pump_Number"]?.ToString(),
+                        Pump_Type = InvoiceClientEndorseData[i]["Pump_Type"]?.ToString(),
+                        Operator_Name = InvoiceClientEndorseData[i]["English_Name"]?.ToString(),
+                    };
+
+                    var ClientEndorsePdf = new ViewAsPdf("ClientEndorsePdf", clientModel);
+
+                    try
+                    {
+                        byte[] viewData2 = ClientEndorsePdf.BuildFile(ControllerContext);
+                        viewDatas.Add(viewData2);
+                    }
+                    catch (Exception ex)
+                    {
+
+                    }
+
+                }
+            }
+            
+
+            //Combine them
+            byte[] combinedViewData = combineViewData(viewDatas);
+
+            string folderPath = Server.MapPath("~/Invoice/");
+
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(folderPath);
+            }
+
+            string fullPath = Server.MapPath("~/Invoice/" + InvoicePdf.FileName);
+
+            try
+            {
+                var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
+                fileStream.Write(combinedViewData, 0, combinedViewData.Length);
+                fileStream.Close();
+            }
+            catch (Exception ex)
+            {
+
+            }
+
+            return new AddUpdateDelete() { Status = true, Data = "~/Invoice/" + InvoicePdf.FileName };
+        }
+
+        private static byte[] combineViewData(List<byte[]> viewData)
+        {
+            byte[] combinedViewData = null;
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                using (Document document = new Document())
+                {
+                    using (PdfCopy copy = new PdfCopy(document, ms))
+                    {
+                        document.Open();
+
+                        foreach (byte[] arr in viewData)
+                        {
+                            using (MemoryStream viewStream = new MemoryStream(arr))
+                            {
+                                using (PdfReader reader = new PdfReader(viewStream))
+                                {
+                                    int n = reader.NumberOfPages;
+                                    for (int page = 0; page < n;)
+                                    {
+                                        copy.AddPage(copy.GetImportedPage(reader, ++page));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                combinedViewData = ms.ToArray();
+            }
+            return combinedViewData;
         }
 
         [HttpPost]
         public async Task<ActionResult> GetsingleInvoiceItem(string id)
         {
             var result = await invoiceService.GetSingleInvoiceItem(id);
-            
+
             return Json(result);
         }
 
