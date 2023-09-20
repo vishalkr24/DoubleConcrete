@@ -536,7 +536,7 @@ namespace DCP.Service.Repository
 				                                        case when ord.Rate_by_2 = 'Month' then pipe.Month_rate*f.Quantity else pipe.Day_rate*f.Quantity end  
 			                                        end
 		                                        end
-	                                        end	
+	                                        end
                                         end
                                         as 'Item_Price'
                                         , it.Item_Type_EN, f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f

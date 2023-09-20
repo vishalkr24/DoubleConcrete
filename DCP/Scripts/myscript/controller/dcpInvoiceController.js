@@ -3,10 +3,10 @@
     'use strict';
     FormGeneratorApp.controller('dcpInvoiceController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
-
+        $scope.isPdfTabulator = false;
         $scope.InvoiceData = [];
         $scope.InvoiceNo = "";
-        $scope.CustomerList = [];
+        
         $scope.UpdateCustomers = true;
 
         $scope.showModalForEditInvoice = function (id, type, quotation, ticket) {
@@ -72,7 +72,7 @@
                 Invoice_Item_Rate_By: $scope.InvoiceItem.Invoice_Item_Rate_By
             }
 
-            adminService.postAsync('Invoice/UpdateInvoiceItem', { model: finalData , Status: $("#modalStatusSelector option:selected").val() }).then(function (response) {
+            adminService.postAsync('Invoice/UpdateInvoiceItem', { model: finalData, Status: $("#modalStatusSelector2 option:selected").val() }).then(function (response) {
 
                 var result = response.data;
 
@@ -135,10 +135,13 @@
 
                 selectedIds = selectedIds.substring(1, selectedIds.length);
 
-                adminService.postAsync('Invoice/DeleteInvoiceRows', { Ids: selectedIds }).then(function (response) {
-                    notifierService.notifyMessage((response.data.Status) ? 'success' : 'error', (response.data.Status) ? 'Success' : 'Error', response.data.Message);
-                    $scope.InvoiceMaster();
-                })
+                if (confirm("Are you sure you want to delete " + selectedRows.length + " Items?")) {
+                    adminService.postAsync('Invoice/DeleteInvoiceRows', { Ids: selectedIds }).then(function (response) {
+                        notifierService.notifyMessage((response.data.Status) ? 'success' : 'error', (response.data.Status) ? 'Success' : 'Error', response.data.Message);
+                        $scope.InvoiceMaster();
+                    })
+                }
+                
             }
 
 
@@ -158,6 +161,24 @@
                 return;
             }
 
+            var contracts = [];
+
+            selectedRows.forEach(x => {
+                if (contracts.length == 0) {
+                    contracts.push(x.Contract_Id)
+                } else {
+                    if (contracts.filter(y => y == x.Contract_Id).length == 0) {
+                        contracts.push(x.Contract_Id)
+                    }
+                }
+                
+            });
+
+            if (contracts.length > 1) {
+                alert("Please select Items from one contract only.");
+                return;
+            }
+
             var invoiceNumber = $scope.InvoiceNo.trim();
             if (invoiceNumber == "-1" || invoiceNumber == "") {
                 alert("Please enter a invoice number!");
@@ -173,20 +194,31 @@
                         Invoice_Item_Id: x.InvoiceId,
                         Contract_Id: x.Contract_Id,
                         Original_Item_Id: x.Id,
-                        Quantity: x.Quantity
+                        Quantity: x.Quantity,
+                        Price: x.Item_Price,
+                        Total: parseFloat(x.Quantity) * parseFloat(x.Item_Price),
+                        Item_Number: x.Item_name,
+                        Item_Description: x.Item_description
                     })
                 })
 
                 var formdata = {
                     invoice: {
                         Invoice_Number: invoiceNumber,
-                        Customer_Id: customer
+                        Customer_Id: customer,
+                        Contract_Id: selectedRows[0].Contract_Id
                     },
                     items: ItemsList
                 }
 
                 adminService.postAsync('Invoice/CreateNewInvoicePDf', { model: formdata }).then(function (response) {
-                    $scope.InvoiceNo = response.data.Data;
+                    if (response.data.Status) {
+                        notifierService.notifyMessage("success", "Success", "PDF Saved Successfully!")
+                        $scope.GenerateInvoiceNumber();
+                        window.open(response.data.Data.replace('~', ''), "_blank");
+                        $scope.BindPdfTabulator();
+                    }
+                    
                 });
             }
 
@@ -203,26 +235,40 @@
                 $("#selectAllLabel").removeClass("btn-primary")
                 $("#selectAllLabel").addClass("btn-danger")
                 $scope.tabulator.selectRow();
-
+                $scope.tabulator.getSelectedData().forEach(x => {
+                    $("#Item_" + x.InvoiceId).prop("checked", true)
+                })
                 /*$("input[id^=Inv_Item]").prop("checked", true);*/
             } else {
                 $("#selectAllLabel").text("Select All")
                 $("#selectAllLabel").addClass("btn-primary")
                 $("#selectAllLabel").removeClass("btn-danger")
+                $scope.tabulator.getSelectedData().forEach(x => {
+                    $("#Item_" + x.InvoiceId).prop("checked", false)
+                })
                 $scope.tabulator.deselectRow();
+                
                 /*$("input[id^=Inv_Item]").prop("checked", false);*/
             }
 
         }
 
-
+        $scope.UpdateContractItem = function (Item) {
+            
+            if ($("#Item_" + Item).is(":checked")) {
+                $scope.tabulator.selectRow($scope.tabulator.getRows().filter(row => row.getData().InvoiceId == Item))
+            } else {
+                $scope.tabulator.deselectRow($scope.tabulator.getRows().filter(row => row.getData().InvoiceId == Item))
+            }
+        }
 
         $scope.InvoiceMaster = function (customer = null, fromDate = null, toDate = null, groupBy = ["Customer_Name", "Contract_Ref"]) {
+            $scope.CustomerList = [];
             var columns = [
                 {
                     title: "Action", field: "Action", formatter: function (cell, formatter) {
                         return `<button onclick="angular.element(this).scope().showModalForEditInvoice(${cell.getData().InvoiceId})" class="btn btn-primary" style="color:white;">Edit</button>
-                                <!--<input type="checkbox" class="custom-check" id="Inv_Item_${cell.getData().InvoiceId}"/>-->`
+                                <input type="checkbox" class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem(${cell.getData().InvoiceId})" id="Item_${cell.getData().InvoiceId}"/>`
                     }
                 },
                 { title: 'Customer Name', field: 'Customer_Name', headerFilter: "input" },
@@ -246,9 +292,7 @@
                 { title: 'Price', field: 'Item_Price', headerFilter: "input" },
                 { title: 'Discount', field: 'Discount', headerFilter: "input" },
                 {
-                    title: 'Net', field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
-                        return (parseFloat(cell.getData().Item_Price) * parseFloat(cell.getData().Quantity)) - parseFloat(cell.getData().Discount);
-                    }
+                    title: 'Net', field: 'Total', headerFilter: "input"
                 },
                 {
                     title: 'Status', field: 'Status', headerFilter: "input", formatter: function (cell, formatter) {
@@ -264,18 +308,17 @@
                         return cell.getValue();
                     },
                     groupBy: groupBy,
-                    //groupStartOpen: function (value, count, data, group) {
-                    //    //value - the value all members of this group share
-                    //    //count - the number of rows in this group
-                    //    //data - an array of all the row data objects in this group
-                    //    //group - the group component for the group
-                    //    return data[0].Customer_Id == getParameterByName("Customer_Id");
-                    //},
-                    rowClick: function (e, row) {
-                        //e - the click event object
-                        //row - row component
-
-                        row.toggleSelect(); //toggle row selected state on row click
+                    groupStartOpen: function (value, count, data, group) {
+                        //value - the value all members of this group share
+                        //count - the number of rows in this group
+                        //data - an array of all the row data objects in this group
+                        //group - the group component for the group
+                        
+                        if (group.getSubGroups().length > 0) {
+                            return group.getSubGroups()[0].getRows()[0].getData().Customer_Id == getParameterByName("Customer_Id");
+                        } else {
+                            return false;
+                        }
                     },
                     //groupHeader: function (value, count, data, group) {
                     //    //value - the value all members of this group share
@@ -386,6 +429,7 @@
                 };
                 $scope.tabulator = initTabulator('form-records', options);
                 setTimeout(function () {
+                    debugger;
                     var groups = $scope.tabulator.getGroups();
                     var subGroups = [];
                     var rows = [];
@@ -408,6 +452,7 @@
                         x[0].forEach(y => {
                             var data = y.getData();
                             if (!($scope.CustomerList.find(x => x.Id == data.Customer_Id))) {
+                                
                                 $scope.CustomerList.push({
                                     Id: data.Customer_Id,
                                     Name: data.Customer_Name
@@ -420,6 +465,7 @@
                     if ($scope.UpdateCustomers) {
                         $("#customer-selector").empty();
                         $("#customer-selector").append(`<option value="-1">Select Customer</option>`);
+                        console.log($scope.CustomerList);
                         $scope.CustomerList.forEach(x => {
                             $("#customer-selector").append(`<option value="${x.Id}">${x.Name}</option>`);
                         })
@@ -432,7 +478,142 @@
             $('.form-builder-loader').hide();
         };
 
-        $scope.InvoiceMaster();
+        $scope.PdfMaster = function () {
+            var columns = [
+                {
+                    title: "Action", field: "Action", formatter: function (cell, formatter) {
+                        return `<a target="_blank" href="${cell.getData().Pdf_Path.replace("~", "..")}" class="btn btn-primary" style="color:white;">PDF</a>`
+                    }
+                },
+                { title: 'Customer Name', field: 'Customer_Name' },
+                { title: 'Contract #', field: 'Contract_Ref' },
+                { title: 'Site Name', field: 'Site_Name' },
+                {
+                    title: 'Invoice #', field: 'Invoice_Number',
+                },
+                { title: 'Created By', field: 'English_Name' },
+                {
+                    title: 'Creation Date', field: 'created_at', formatter: function (cell, formatter) {
+                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                    }
+                },
+            ];
+
+            $timeout(function () {
+                var options = {
+                    placeholder: "No Data.",
+                    tooltips: function (cell) {
+                        return cell.getValue();
+                    },
+                    height: "530px",
+                    layout: "fitDataFill",
+                    responsiveLayout: false,
+                    initialSort: [
+                        { column: "created_at", dir: "desc" }
+                    ],
+                    persistenceID: "persisrecords",
+                    persistenceMode: true,
+                    persistentLayout: true,
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    },
+                    persistenceWriterFunc: function (id, type, data) {
+                        localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                    },
+                    persistenceReaderFunc: function (id, type) {
+                        //id - tables persistence id
+                        //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                        var data = localStorage.getItem(id + "-" + type);
+                        var dataParse = JSON.parse(data);
+                        if (!DataService.isEmpty(data) && type == "columns") {
+                            _.each(headers, function (item) {
+                                var exists = _.findWhere(dataParse, {
+                                    field: item.field
+                                });
+                                if (!DataService.isEmpty(exists)) {
+                                    exists.visible = item.visible;
+                                }
+                            })
+                        }
+                        else if (type == "page") {
+                            if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                                dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                        }
+                        return data ? dataParse : false;
+                    },
+                    columns: columns,
+                    footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    dataLoaded: function (data) {
+                        //data - all data loaded into the table                        
+                        var count = 0;
+                        if (data.length > 0)
+                            count = data[0].total_records;
+                        //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    },
+                    /// pagination: "local",              
+                    ajaxFiltering: true,
+                    ajaxSorting: true,
+                    ajaxLoader: true,
+                    ajaxURL: BASE_URL + "Invoice/GetAllInvoicePdf/",
+                    ajaxConfig: "POST", //ajax HTTP request type
+                    ajaxContentType: "json",
+                    ajaxParams: {}, //ajax parameters
+                    ajaxProgressiveLoad: "scroll",
+                    ajaxProgressiveLoadScrollMargin: 75,
+                    ajaxRequesting: function (url, params) {
+
+                        var called = true;
+                        if (params.sorters.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        }
+                        if (called)
+                            $('#form-records2').block({ message: '<h4>Getting Form Records...</h4>' });
+                        return called; //abort ajax request
+                    },
+                    ajaxResponse: function (url, params, response) {
+                        //url - the URL of the request
+                        //params - the parameters passed with the request
+                        //response - the JSON object returned in the body of the response.
+                        $('#form-records2').unblock();
+                        $.unblockUI();
+                        if (!DataService.isEmpty(response.data)) {
+
+                            return response;
+                        }
+                        else {
+
+                            return response;
+                        }
+
+                    },
+                    paginationSize: $scope.paginationSizeFormRecords,
+
+                };
+                $scope.tabulator2 = initTabulator('form-records2', options);
+                
+            }, 150);
+            $('.form-builder-loader2').hide();
+        };
+
+        $scope.BindPdfTabulator = function () {
+            
+            $("#Master-Label").text("Invoice Pdf")
+            $scope.isPdfTabulator = true;
+            $scope.PdfMaster();
+        }
+
+        $scope.BindTicketTabulator = function () {
+            
+            $("#Master-Label").text("Invoicing")
+            $scope.isPdfTabulator = false;
+            $scope.UpdateCustomers = true;
+            $scope.InvoiceMaster();
+        }
+
+        $scope.BindTicketTabulator();
+        $scope.PdfMaster();
 
     });
 
