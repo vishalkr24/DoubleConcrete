@@ -151,18 +151,27 @@ namespace DCP.Controllers
                 model.invoice.Invoice_Number = model.invoice.Invoice_Number.Replace('/', '-');
             }
 
-            model.invoice.Pdf_Path = (await GeneratePDF(model)).Data;
-
-            model.invoice.Created_By_User_Id = User.Identity.Name;
-
-            var result = await invoiceService.CreateNewInvoicePDf(model);
-
-            if (result.Status)
+            var pdfResult = await GeneratePDF(model);
+            if (pdfResult.Status)
             {
-                result.Data = model.invoice.Pdf_Path;
-            }
+                model.invoice.Pdf_Path = pdfResult.Data;
 
-            return Json(result);
+                model.invoice.Created_By_User_Id = User.Identity.Name;
+
+                var result = await invoiceService.CreateNewInvoicePDf(model);
+
+                if (result.Status)
+                {
+                    result.Data = model.invoice.Pdf_Path;
+                }
+
+                return Json(result);
+            }
+            else
+            {
+                return Json(new AddUpdateDelete() { Status = false, Message = "Failed to create the PDF."});
+            }
+            
         }
 
         public async Task<AddUpdateDelete> GeneratePDF(InvoicePDFFGModel model)
@@ -193,9 +202,12 @@ namespace DCP.Controllers
                 items = model.items
             };
 
+            string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
+
             var InvoicePdf = new ViewAsPdf("InvoicePdf", pdfModel)
             {
-                FileName = model.invoice.Invoice_Number + "_" + uid + ".pdf"
+                FileName = model.invoice.Invoice_Number + "_" + uid + ".pdf",
+                CustomSwitches = footer
             };
 
             var InvoiceClientEndorseData = (await invoiceService.GetInvoiceClientEndorseDetails(model.invoice.Contract_Id)).Data as List<IDictionary<string, object>>;
@@ -222,9 +234,15 @@ namespace DCP.Controllers
                         Pump_Number = InvoiceClientEndorseData[i]["Pump_Number"]?.ToString(),
                         Pump_Type = InvoiceClientEndorseData[i]["Pump_Type"]?.ToString(),
                         Operator_Name = InvoiceClientEndorseData[i]["English_Name"]?.ToString(),
+                        Ticket_No = InvoiceClientEndorseData[i]["Ticket_No"]?.ToString(),
+                        Endorse_Type = InvoiceClientEndorseData[i]["Endorse_Type"]?.ToString(),
+                        Endorsed_By = InvoiceClientEndorseData[i]["EndorsedBy"]?.ToString(),
                     };
 
-                    var ClientEndorsePdf = new ViewAsPdf("ClientEndorsePdf", clientModel);
+                    var ClientEndorsePdf = new ViewAsPdf("ClientEndorsePdf", clientModel)
+                    {
+                        CustomSwitches = footer
+                    };
 
                     try
                     {
@@ -238,30 +256,33 @@ namespace DCP.Controllers
 
                 }
             }
-            
-
-            //Combine them
-            byte[] combinedViewData = combineViewData(viewDatas);
-
-            string folderPath = Server.MapPath("~/Invoice/");
-
-            if (!Directory.Exists(folderPath))
-            {
-                Directory.CreateDirectory(folderPath);
-            }
-
-            string fullPath = Server.MapPath("~/Invoice/" + InvoicePdf.FileName);
 
             try
             {
+                byte[] combinedViewData = combineViewData(viewDatas);
+
+                string folderPath = Server.MapPath("~/Invoice/");
+
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                string fullPath = Server.MapPath("~/Invoice/" + InvoicePdf.FileName);
+
                 var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
                 fileStream.Write(combinedViewData, 0, combinedViewData.Length);
                 fileStream.Close();
+
             }
             catch (Exception ex)
             {
-
+                return new AddUpdateDelete() { Status = false };
             }
+            //Combine them
+            
+
+           
 
             return new AddUpdateDelete() { Status = true, Data = "~/Invoice/" + InvoicePdf.FileName };
         }

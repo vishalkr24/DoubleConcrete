@@ -56,6 +56,89 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
+
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetItemMaster(GenerateDynamicFormData data)
+        {
+            try
+            {
+
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "Id";
+                    dir = "asc";
+                }
+
+
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                    select it.Item_Type as 'ItemType', it.Item_Type_EN, f.* from Item_master_1955 f
+                                    join Item_type_master_1956 it on it.Id = f.Item_type {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+                }
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
+
         public async Task<AddUpdateDelete> GetUserByEmail(string email)
         {
             try
@@ -137,7 +220,7 @@ namespace DCP.Service.Repository
 
                 if (newContractId > 0)
                 {
-                    
+
                     GenerateDynamicFormData reqRecord = new GenerateDynamicFormData()
                     {
                         action = 32,
@@ -154,7 +237,7 @@ namespace DCP.Service.Repository
 
                     List<string> requestList = new List<string>();
                     List<string> formGroupKeyListTemp = new List<string>();
-                    
+
                     templatesItems.ForEach(template =>
                     {
                         var excludeColumns = AppSettings.exclude_columns;
@@ -189,7 +272,7 @@ namespace DCP.Service.Repository
                 {
                     return new AddUpdateDelete() { Status = false, Message = "Failed" };
                 }
-                
+
             }
             catch (Exception ex)
             {
@@ -230,7 +313,7 @@ namespace DCP.Service.Repository
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                 if (result > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success};
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                 }
                 else
                 {
@@ -489,7 +572,7 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> updateOperatorReport( int id)
+        public async Task<AddUpdateDelete> updateOperatorReport(int id)
         {
             try
             {
@@ -607,14 +690,15 @@ namespace DCP.Service.Repository
                     {
                         if (!excludeColumns.Any(x => x == key))
                         {
-                            if (key == "Item_Type" && template.Keys.Any(x=>x== key + "_Id"))
+                            if ((key == "Item_Type" || key == "Item_Type_English") && template.Keys.Any(x => x == key + "_Id"))
                             {
-                                temp[key] = template[key+"_Id"];
+                                temp[key] = template[key + "_Id"];
                             }
-                            else {
+                            else
+                            {
                                 temp[key] = template[key];
                             }
-                            
+
                         }
                     }
                     temp.Add("Contract_Id", data.ContractId);
@@ -697,11 +781,13 @@ namespace DCP.Service.Repository
                     if (template.ContainsKey("Item_type_Id"))
                     {
                         temp.Add("Item_Type", template["Item_type_Id"]);
+                        temp.Add("Item_Type_English", template["Item_type_Id"]);
                     }
-                    else {
+                    else
+                    {
                         temp.Add("Item_Type", template["Item_type"]);
                     }
-                    
+
                     temp.Add("Item_Day_Rate", template["Item_Day_Rate"]);
                     temp.Add("Item_Month_Rate", template["Item_Month_Rate"]);
                     temp.Add("Item_Unit_Rate", template["Item_Unit_Rate"]);
@@ -727,7 +813,7 @@ namespace DCP.Service.Repository
 
                 if (formResult.res == 1)
                 {
-                   
+
 
 
 
@@ -777,9 +863,10 @@ namespace DCP.Service.Repository
                     temp.Add("Order_Details_Id", data.Order_Details_Id);
                     temp.Add("Item_name", template["Item_number"]);
                     temp.Add("Item_category", template["Item_type"]);
+                    temp.Add("Item_Type_English", template["Item_type_English"]);
                     temp.Add("Day_rate", template["Item_Day_Rate"]);
                     temp.Add("Month_rate", template["Item_Month_Rate"]);
-                    temp.Add("Quantity","0");
+                    temp.Add("Quantity", "0");
                     temp.Add("UM", template["Item_Unit"]);
                     temp.Add("Discount", template["Discount"]);
 
@@ -804,14 +891,16 @@ namespace DCP.Service.Repository
                     string sqlString = $@"select *from Pipe_details_1942 where Order_Details_Id={data.Order_Details_Id}";
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlString);
-                    if (result.Count() > 0) {
+                    if (result.Count() > 0)
+                    {
 
 
-                        var OneToManyFormReferrenceList = result.Select(x => new OneToManyFormReferrenceDTO() {
-                            MasterformId= (int)FormSetting.OrderPipeDetailsForm,
-                            formGroupKey= data.formGroupKey,
-                            reference_formId= ((int)FormSetting.OrderPipeDetailsForm).ToString(),
-                            reference_form_recId= Convert.ToInt32(x["Id"])
+                        var OneToManyFormReferrenceList = result.Select(x => new OneToManyFormReferrenceDTO()
+                        {
+                            MasterformId = (int)FormSetting.OrderPipeDetailsForm,
+                            formGroupKey = data.formGroupKey,
+                            reference_formId = ((int)FormSetting.OrderPipeDetailsForm).ToString(),
+                            reference_form_recId = Convert.ToInt32(x["Id"])
                         }).ToList();
 
                         OneToManyFormReferrenceDTO oneToMany = new OneToManyFormReferrenceDTO()
@@ -826,7 +915,7 @@ namespace DCP.Service.Repository
                             MasterformId = (int)FormSetting.OrderDetailsForm,
                             OneToManyFormReferrenceList = OneToManyFormReferrenceList
                         };
-                        var result2= await formAPIRepository.ManageOneToManyReferrence(oneToMany);
+                        var result2 = await formAPIRepository.ManageOneToManyReferrence(oneToMany);
                     }
 
                     return new AddUpdateDelete() { Status = true, Message = formResult.Message };
@@ -875,7 +964,7 @@ namespace DCP.Service.Repository
 
 
 
-             sqlString = $@"select * from Operator_1943 where Ticket_Id={id}";
+            sqlString = $@"select * from Operator_1943 where Ticket_Id={id}";
 
             var operatorFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
@@ -981,13 +1070,13 @@ namespace DCP.Service.Repository
                                     where f.Id = {TicketId}";
 
             var header = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
-            
+
             return new { header }.ToDictionary();
         }
 
         public async Task<IDictionary<string, object>> GetContractMaterials(string ContractId, bool filterByContactPerson = false)
         {
-            
+
             string sqlString = $@"select pipe_det.Item_name, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM, sum(pipe_det.Quantity) as 'Quantity', sum(case when pipe_del.Type ='Delivery' then pipe_del.Quantity else 0 end) 'TotalDelivery'
                                     , sum(case when pipe_del.Type ='Return' then pipe_del.Quantity else 0 end) 'TotalReturn'
                                     , '0' as 'Balance'
@@ -1076,7 +1165,8 @@ namespace DCP.Service.Repository
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarTicketDetails(CalendarTicketRequestModal data)
         {
 
-            try {
+            try
+            {
                 string sqlString = $@"
                                       select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
@@ -1105,7 +1195,8 @@ namespace DCP.Service.Repository
                 var result = await sqlFunction.ExecuteSqlQuery(sqlString);
 
 
-                if (result.Count() > 0) {
+                if (result.Count() > 0)
+                {
 
                     result.ForEach(x =>
                     {
@@ -1116,7 +1207,8 @@ namespace DCP.Service.Repository
                             var part_time_users_list = part_time_users.Split(',');
                             x.Add("part_time_users_list", part_time_users_list);
                         }
-                        else {
+                        else
+                        {
                             x.Add("part_time_users_list", new List<object>());
                         }
 
@@ -1133,7 +1225,8 @@ namespace DCP.Service.Repository
                     });
                 }
                 return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
-            } catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
             }
@@ -1184,7 +1277,7 @@ namespace DCP.Service.Repository
 
                     List<IDictionary<string, object>> FinalUsers = new List<IDictionary<string, object>>();
 
-                    foreach(var x in users)
+                    foreach (var x in users)
                     {
                         bool addUser = true;
 
@@ -1199,7 +1292,7 @@ namespace DCP.Service.Repository
                         else
                         {
                             // will have single id
-                            if ( DispatchLog.FirstOrDefault( temp => temp["Type_Id"].ToString() == x["Id"].ToString() && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null )
+                            if (DispatchLog.FirstOrDefault(temp => temp["Type_Id"].ToString() == x["Id"].ToString() && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
                             {
                                 addUser = false;
                             }
@@ -1233,13 +1326,13 @@ namespace DCP.Service.Repository
 
                 if (result > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = result.ToString() + " Ticket" + ((result > 1)? "s": "") + " Deleted Successfully!" };
+                    return new AddUpdateDelete() { Status = true, Message = result.ToString() + " Ticket" + ((result > 1) ? "s" : "") + " Deleted Successfully!" };
                 }
                 else
                 {
                     return new AddUpdateDelete() { Status = false, Message = "No Records Deleted!" };
                 }
-                
+
 
             }
             catch (Exception ex)
@@ -1343,7 +1436,7 @@ namespace DCP.Service.Repository
                             var result3 = await sqlFunction.ExecuteSqlQuery(sqlString);
                         }
                     }
-                   
+
                     Form_DataTable dataTable = new Form_DataTable();
                     dataTable.action = (int)FormAction.Save;
                     dataTable.formId = (int)FormSetting.DispatchLogMasterForm;
@@ -1364,7 +1457,7 @@ namespace DCP.Service.Repository
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = ((data.Dispatch_Type == "workres")? "Worker": data.Dispatch_Type) + " already pending for dispatch" };
+                    return new AddUpdateDelete() { Status = false, Message = ((data.Dispatch_Type == "workres") ? "Worker" : data.Dispatch_Type) + " already pending for dispatch" };
                 }
 
             }
@@ -1430,7 +1523,8 @@ namespace DCP.Service.Repository
 
                                 temp.Sort();
 
-                                temp.ForEach(x => {
+                                temp.ForEach(x =>
+                                {
                                     dataIds += "," + x;
                                 });
 
@@ -1445,7 +1539,8 @@ namespace DCP.Service.Repository
                                 }
                             }
                         }
-                    }else if (Convert.ToInt32(data.Dispatch_Type) == 1)
+                    }
+                    else if (Convert.ToInt32(data.Dispatch_Type) == 1)
                     {
                         // remove existing operator
                         sqlString = $@"update Ticket_Order_Details_1941 set Operator_Name='' where Ticket_Id='{data.Ticket_Id}'";
@@ -1455,7 +1550,7 @@ namespace DCP.Service.Repository
                         // remove existing Trailer
                         sqlString = $@"update Ticket_Order_Details_1941 set Trailer_driver='' where Ticket_Id='{data.Ticket_Id}'";
                     }
-                    
+
                 }
                 else
                 {
@@ -1479,7 +1574,7 @@ namespace DCP.Service.Repository
 
 
                 }
-                
+
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
 
                 if (result > 0)
@@ -1593,9 +1688,9 @@ namespace DCP.Service.Repository
                 if (result.Count() > 0)
                 {
 
-                    var trailerDriverList = result.Where(x => x["TD_Id"] != null && !string.IsNullOrEmpty(x["TD_Id"].ToString())).Select(x => new StaffCalendarData { userId= x["TD_Id"].ToString(), EventId = Convert.ToInt32(x["Id"]) }).ToList();
+                    var trailerDriverList = result.Where(x => x["TD_Id"] != null && !string.IsNullOrEmpty(x["TD_Id"].ToString())).Select(x => new StaffCalendarData { userId = x["TD_Id"].ToString(), EventId = Convert.ToInt32(x["Id"]) }).ToList();
                     var operatorList = result.Where(x => x["OP_Id"] != null && !string.IsNullOrEmpty(x["OP_Id"].ToString())).Select(x => new StaffCalendarData { userId = x["OP_Id"].ToString(), EventId = Convert.ToInt32(x["Id"]) }).ToList();
-                    var partTimeList=new List<StaffCalendarData>();
+                    var partTimeList = new List<StaffCalendarData>();
 
                     result.ForEach(x =>
                     {
@@ -1614,7 +1709,7 @@ namespace DCP.Service.Repository
                             x.Add("part_time_users_list", new List<object>());
                         }
                     });
-                    var allUsers=new List<StaffCalendarData>();
+                    var allUsers = new List<StaffCalendarData>();
                     allUsers.AddRange(partTimeList);
                     allUsers.AddRange(trailerDriverList);
                     allUsers.AddRange(operatorList);
@@ -1624,12 +1719,13 @@ namespace DCP.Service.Repository
                     allUsers.ForEach(x =>
                     {
                         var eventdetails = result.Where(y => y["Id"].ToString() == x.EventId.ToString()).FirstOrDefault();
-                        var e = new { 
-                        title= eventdetails["title"],
-                        resourceId = x.userId,
-                        start= eventdetails["start"]+"T00:00:00",
-                        end= eventdetails["start"] + "T00:00:00",
-                        details= eventdetails
+                        var e = new
+                        {
+                            title = eventdetails["title"],
+                            resourceId = x.userId,
+                            start = eventdetails["start"] + "T00:00:00",
+                            end = eventdetails["start"] + "T00:00:00",
+                            details = eventdetails
                         }.ToDictionary();
 
                         events.Add(e);
@@ -1648,18 +1744,21 @@ namespace DCP.Service.Repository
         }
 
 
-        public async Task<AddUpdateDelete> updateDispatch(CalendarDispatch data) {
+        public async Task<AddUpdateDelete> updateDispatch(CalendarDispatch data)
+        {
 
 
             string sqlString = $@"select *from Ticket_Master_1926 where Ticket_No='{data.ticket}'";
 
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
 
-            if (result.Count() > 0) {
+            if (result.Count() > 0)
+            {
 
                 var ticketId = result.FirstOrDefault()["Id"];
 
-                if (data.type == "pump-machine") {
+                if (data.type == "pump-machine")
+                {
 
                     sqlString = $@"select * from Machine_master_1925 where Id = '{data.id}'";
 
@@ -1671,7 +1770,8 @@ namespace DCP.Service.Repository
                                    ";
 
                     var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
-                    if (updateResult > 0) {
+                    if (updateResult > 0)
+                    {
                         return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                     }
                     return new AddUpdateDelete() { Status = false, Message = "not found" };
@@ -1692,7 +1792,7 @@ namespace DCP.Service.Repository
                     }
                     return new AddUpdateDelete() { Status = false, Message = "not found" };
                 }
-                
+
                 if (data.type == "trailer")
                 {
 
@@ -1751,7 +1851,8 @@ namespace DCP.Service.Repository
 
                         string dataIds = "";
 
-                        Ids.ForEach(x => {
+                        Ids.ForEach(x =>
+                        {
                             dataIds += "," + x;
                         });
 
@@ -1768,7 +1869,7 @@ namespace DCP.Service.Repository
                     {
                         return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
                     }
-                    
+
                 }
 
 
@@ -1777,7 +1878,7 @@ namespace DCP.Service.Repository
             }
             return new AddUpdateDelete() { Status = false, Message = "Ticket not found" };
         }
-        
+
         public async Task<AddUpdateDelete> DispatchAll(CalendarDispatchAll model)
         {
             if (string.IsNullOrEmpty(model.ticket))
@@ -1823,7 +1924,7 @@ namespace DCP.Service.Repository
                 // dispatch single ticket case: it already has a single Ticket Id
             }
 
-            
+
             // get all data to be dispatched
             string dataRequestQuery = $@"select * from DispatchLogMaster_1977 f
                                       where f.Dispatch_Status = 'Pending' and f.Ticket_Id in ({model.ticket})";
@@ -1835,7 +1936,7 @@ namespace DCP.Service.Repository
                 var sqlString = $@"declare @value varchar
                                     ";
                 var counter = 0;
-                foreach(var x in DispatchData)
+                foreach (var x in DispatchData)
                 {
                     counter++;
                     CalendarDispatch data = new CalendarDispatch();
@@ -1908,7 +2009,7 @@ namespace DCP.Service.Repository
 
                     var updateResult2 = await sqlFunction.ExecuteSqlQuery(sqlString);
 
-                    
+
                     if (updateResult2[0]["name"].ToString().Contains(","))
                     {
                         List<int> Ids = new List<int>();
@@ -1924,7 +2025,8 @@ namespace DCP.Service.Repository
 
                         string dataIds = "";
 
-                        Ids.ForEach(x => {
+                        Ids.ForEach(x =>
+                        {
                             dataIds += "," + x;
                         });
 
@@ -1932,7 +2034,7 @@ namespace DCP.Service.Repository
 
                         var updateResult3 = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
                     }
-                    
+
 
                 }
 
@@ -1949,14 +2051,15 @@ namespace DCP.Service.Repository
             {
                 return new AddUpdateDelete() { Status = true, Message = "Nothing Pending to dispatch!" };
             }
-            
+
         }
 
 
         #endregion
 
 
-        public async Task<AddUpdateDelete> GetPumpCategoryFromContract(int id) {
+        public async Task<AddUpdateDelete> GetPumpCategoryFromContract(int id)
+        {
 
             try
             {
@@ -1968,8 +2071,9 @@ namespace DCP.Service.Repository
                 var data = await sqlFunction.ExecuteSqlQuery(sqlString);
                 return new AddUpdateDelete() { Status = true, Message = "Success", Data = data };
             }
-            catch (Exception ex) {
-                return new AddUpdateDelete() { Status = false, Message=ex.Message };
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
 
@@ -1990,14 +2094,16 @@ namespace DCP.Service.Repository
 
 
 
-        public async Task<IDictionary<string, object>> GetContractBySitePersonId(int id) {
+        public async Task<IDictionary<string, object>> GetContractBySitePersonId(int id)
+        {
 
             var sqlString = $@"declare @contract nvarchar(10)='';
                               select  @contract=Contract_Id from Site_Contact_Person_1971 where Id={id}
                               select *from Contract_1922 where Id=@contract";
 
             var data = await sqlFunction.ExecuteSqlQuery(sqlString);
-            if (data.Count() > 0) {
+            if (data.Count() > 0)
+            {
                 return data.FirstOrDefault();
             }
             return null;

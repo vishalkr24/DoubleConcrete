@@ -86,7 +86,10 @@ namespace DCP.Service.Repository
                 string sqlQuery = $@"select ord.Number_of_part_time, 
 									opr.Stone_quantity,
 									f.Client_remark,
+                                    ticket.Ticket_No,
                                     um.English_Name,
+                                    f.Endorse_Type,
+									(select English_Name from UsersMaster_1938 where User_Name = f.Created_User_Id) as 'EndorsedBy',
 									f.Client_Signature,
 									Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
 									,machine.Pump_Number, pt.Pump_Type, part.Part_time_start, part.Part_time_end, ticket.Operation_Start_Time,ticket.Operator_start_recorded, ticket.Operation_End_Time, ticket.Operator_end_recorded, f.* 

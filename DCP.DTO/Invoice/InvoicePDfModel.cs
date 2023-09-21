@@ -74,6 +74,9 @@ namespace DCP.DTO.Invoice
         public string Operation_Start_Time { get; set; }
         public string Operation_End_Time { get; set; }
         public string Operator_Name { get; set; }
+        public string Ticket_No { get; set; }
+        public string Endorsed_By { get; set; }
+        public string Endorse_Type { get; set; }
     }
 
 }

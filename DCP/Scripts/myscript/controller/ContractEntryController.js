@@ -559,8 +559,9 @@
             $scope.bindTabulator();
 
         };
-
+        
         $scope.bindTabulator = function (id) {
+            debugger;
             var columns = [
                 {
                     title: 'Item_number', field: 'Item_number'
@@ -569,7 +570,8 @@
                 { title: 'Pump machine?', field: 'Is_Pump_Machine' },
                 { title: 'Time_from', field: 'Time_from' },
                 { title: 'Time_to', field: 'Time_to' },
-                { title: 'Item_type', field: 'Item_type' }
+                { title: 'Item_type', field: 'Item_type' },
+                { title: 'Item_type_english', field: 'Item_Type_English' }
             ];
 
             //columns.unshift({
