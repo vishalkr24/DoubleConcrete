@@ -2612,6 +2612,20 @@
                     parent: 'home'
                 }
             })
+            .state('ItemsMaster', {
+                url: '/dcp/Items/ItemMaster',
+                onEnter: function ($window) { $window.document.title = "Item Master"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/ItemMaster/Item_Master.html?token=' + uuid,
+                        controller: 'ItemsMasterController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
 
 
 

@@ -3148,6 +3148,7 @@
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
     <Content Include="Templates\InvoiceMaster\NewInvoice.html" />
+    <Content Include="Templates\ItemMaster\Item_Master.html" />
     <Content Include="Templates\MapModals\LocationMaps.html" />
     <Content Include="Templates\Operator\ClaimFormReport.html" />
     <Content Include="Templates\RepairShop\dashboard.html" />

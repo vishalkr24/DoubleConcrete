@@ -186,7 +186,7 @@
             }
 
             if (confirm("You are about to create a Invoice with " + selectedRows.length + " Items. Are you sure to create invoice?")) {
-
+                $rootScope.$emit("ShowLoading");
                 var ItemsList = [];
 
                 selectedRows.forEach(x => {
@@ -213,10 +213,13 @@
 
                 adminService.postAsync('Invoice/CreateNewInvoicePDf', { model: formdata }).then(function (response) {
                     if (response.data.Status) {
+                        $rootScope.$emit("HideLoading");
                         notifierService.notifyMessage("success", "Success", "PDF Saved Successfully!")
                         $scope.GenerateInvoiceNumber();
                         window.open(response.data.Data.replace('~', ''), "_blank");
                         $scope.BindPdfTabulator();
+                    } else {
+                        notifierService.notifyMessage("error", "Failed", response.data.Message);
                     }
                     
                 });
@@ -473,7 +476,7 @@
                     }
 
 
-                }, 500);
+                }, 800);
             }, 150);
             $('.form-builder-loader').hide();
         };

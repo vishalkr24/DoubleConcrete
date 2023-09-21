@@ -603,6 +603,166 @@ FormGeneratorApp.controller('GasStationDashboardController', function ($scope, $
 
 });
 
+FormGeneratorApp.controller('ItemsMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $scope.ItemMaster = function () {
+        var columns = [
+            {
+                title: "Action", field: "Action", formatter: function (cell, formatter) {
+                    return `<a href="#/form/editEntry/208520/${cell.getData().formGroupKey}/${cell.getData().Id}"><img src="fg-assets/images/settings.png" width="20"></a>`
+                }
+            },
+            { title: 'Item number', field: 'Item_number' },
+            {
+                title: 'Item type', field: 'ItemType'
+            },
+            { title: 'Item type English', field: 'Item_Type_EN' },
+            { title: 'Is Pump Machine?', field: 'Is_Pump_Machine' },
+            {
+                title: 'Item Description', field: 'Item_description',
+            },
+            {
+                title: 'Item Day Rate', field: 'Item_Day_Rate',
+            },
+            {
+                title: 'Item Month Rate', field: 'Item_Month_Rate',
+            },
+            {
+                title: 'Item Unit Rate', field: 'Item_Unit_Rate',
+            },
+            {
+                title: 'Item Unit', field: 'Item_Unit',
+            },
+            {
+                title: 'Item Size', field: 'Item_Size',
+            },
+            {
+                title: 'Item Brand', field: 'Item_Brand',
+            },
+            {
+                title: 'Item Standard', field: 'Item_Standard',
+            },
+            {
+                title: 'Item Remarks', field: 'Item_Remarks',
+            },
+            {
+                title: 'Item Photo', field: 'Item_Photo',
+            },
+            {
+                title: 'Time From', field: 'Time_from',
+            },
+            {
+                title: 'Time To', field: 'Time_to',
+            },
+            
+            {
+                title: 'Created at', field: 'created_at', formatter: function (cell, formatter) {
+                    return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                }
+            },
+            {
+                title: 'Updated at', field: 'updated_at', formatter: function (cell, formatter) {
+                    return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                }
+            },
+        ];
+
+        $timeout(function () {
+            var options = {
+                placeholder: "No Data.",
+                tooltips: function (cell) {
+                    return cell.getValue();
+                },
+                height: "530px",
+                layout: "fitDataFill",
+                responsiveLayout: false,
+                persistenceID: "persisrecords",
+                persistenceMode: true,
+                persistentLayout: true,
+                persistence: {
+                    sort: false, //persist column sorting
+                    filter: false, //persist filter sorting
+                    columns: false, //persist columns
+                },
+                persistenceWriterFunc: function (id, type, data) {
+                    localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                },
+                persistenceReaderFunc: function (id, type) {
+                    //id - tables persistence id
+                    //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                    var data = localStorage.getItem(id + "-" + type);
+                    var dataParse = JSON.parse(data);
+                    if (!DataService.isEmpty(data) && type == "columns") {
+                        _.each(headers, function (item) {
+                            var exists = _.findWhere(dataParse, {
+                                field: item.field
+                            });
+                            if (!DataService.isEmpty(exists)) {
+                                exists.visible = item.visible;
+                            }
+                        })
+                    }
+                    else if (type == "page") {
+                        if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                            dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                    }
+                    return data ? dataParse : false;
+                },
+                columns: columns,
+                footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                dataLoaded: function (data) {
+                    //data - all data loaded into the table                        
+                    var count = 0;
+                    if (data.length > 0)
+                        count = data[0].total_records;
+                    //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                },
+                /// pagination: "local",              
+                ajaxFiltering: true,
+                ajaxSorting: true,
+                ajaxLoader: true,
+                ajaxURL: BASE_URL + "Admin/GetItemMaster/",
+                ajaxConfig: "POST", //ajax HTTP request type
+                ajaxContentType: "json",
+                ajaxParams: {}, //ajax parameters
+                ajaxProgressiveLoad: "scroll",
+                ajaxProgressiveLoadScrollMargin: 75,
+                ajaxRequesting: function (url, params) {
+
+                    var called = true;
+                    if (params.sorters.length == 0) {
+                        params.sorters.push({ field: "created_at", dir: "desc" });
+                    }
+                    if (called)
+                        $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                    return called; //abort ajax request
+                },
+                ajaxResponse: function (url, params, response) {
+                    //url - the URL of the request
+                    //params - the parameters passed with the request
+                    //response - the JSON object returned in the body of the response.
+                    $('#form-records').unblock();
+                    $.unblockUI();
+                    if (!DataService.isEmpty(response.data)) {
+
+                        return response;
+                    }
+                    else {
+
+                        return response;
+                    }
+
+                },
+                paginationSize: $scope.paginationSizeFormRecords,
+
+            };
+            $scope.tabulator = initTabulator('form-records', options);
+
+        }, 150);
+        $('.form-builder-loader').hide();
+    };
+    $scope.ItemMaster();
+});
+
 FormGeneratorApp.controller('ParttimeDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
     $("#OperatorDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
