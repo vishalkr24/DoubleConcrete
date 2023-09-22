@@ -863,7 +863,7 @@ namespace DCP.Service.Repository
                     temp.Add("Order_Details_Id", data.Order_Details_Id);
                     temp.Add("Item_name", template["Item_number"]);
                     temp.Add("Item_category", template["Item_type"]);
-                    temp.Add("Item_Type_English", template["Item_type_English"]);
+                    temp.Add("Item_Type_English", template["Item_Type_English"]);
                     temp.Add("Day_rate", template["Item_Day_Rate"]);
                     temp.Add("Month_rate", template["Item_Month_Rate"]);
                     temp.Add("Quantity", "0");

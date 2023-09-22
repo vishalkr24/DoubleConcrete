@@ -315,7 +315,7 @@ namespace DCP.Service.Repository
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
                                      select f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
-                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, pipe.Month_rate as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, f.Invoice_Item_Price as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
                                     join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
@@ -434,7 +434,7 @@ namespace DCP.Service.Repository
             try
             {
                 string strSql = $@"with formdata as (select f.Invoice_Item_Rate_By, f.Invoice_Item_Type, f.Quotation_Item_Id, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
-                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, pipe.Month_rate as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, f.Invoice_Item_Price as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
                                     join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
@@ -477,7 +477,7 @@ namespace DCP.Service.Repository
 
                 var result = (await sqlFunction.ExecuteSqlQuery(strSql)).FirstOrDefault();
 
-                string invoice_no = "INV-" + (Convert.ToInt32(result["MaxItem"]) + 1).ToString().PadLeft(5, '0');
+                string invoice_no = "INV-" + (Convert.ToInt32(result["MaxItem"]) + 1).ToString().PadLeft(8, '0');
 
                 return new AddUpdateDelete() { Status = true, Data = invoice_no };
 

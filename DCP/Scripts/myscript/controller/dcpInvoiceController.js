@@ -198,7 +198,8 @@
                         Price: x.Item_Price,
                         Total: parseFloat(x.Quantity) * parseFloat(x.Item_Price),
                         Item_Number: x.Item_name,
-                        Item_Description: x.Item_description
+                        Item_Description: x.Item_description,
+                        Ticket_Date: moment(x.TicketDate).format("DD/MM/YY")
                     })
                 })
 

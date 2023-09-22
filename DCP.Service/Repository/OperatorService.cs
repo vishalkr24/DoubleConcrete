@@ -506,7 +506,7 @@ namespace DCP.Service.Repository
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
                     sqlQuery = $@"select Stuff((select ',' + cast(Id as varchar) from Pipe_transection_log_1975 f
-                                    where Transection_type = 'Delivery' and f.Ticket_Id = {data.TicketId} for xml path('')) , 1, 1, '') as LogIds";
+                                    where Transection_type = 'Delivery' and Status = 'Signed' and f.Ticket_Id = {data.TicketId} for xml path('')) , 1, 1, '') as LogIds";
 
                     var LogData = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -517,33 +517,75 @@ namespace DCP.Service.Repository
                         List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
                         sqlQuery = $@"select 
-                                        case when (it.Item_Type_EN = 'Pump machine')
-                                        then 
-	                                        case when ord.Rate_by = 'Month' then pipe.Month_rate else pipe.Day_rate end
+									    case when (it.Item_Type_EN = 'Pump machine')
+									    then
+										    case when (ord.Operator_Name is not null)
+										    then
+											    case when ord.Rate_by = 'Month' 
+											    then 
+												    case when (select temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No) is null then 0 else (select temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No) end 
+											    else 
+												    -- pump machine and operator fee count
+												    (select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No)
+											    end
+										    else 
+											    0
+										    end
                                         else 
-	                                        case when (it.Item_Type_EN = 'Operator')
-	                                        then
-		                                        0 -- pump category price
-	                                        else 
-		                                        case when (it.Item_Type_EN = 'Pipe fixer')
-		                                        then
-			                                        0 -- price of pipe fixer * no. of pipe fixer	
-		                                        else 
-			                                        case when (it.Item_Type_EN = 'Trailer')
-			                                        then
-				                                        0 -- price of [Trailer] * Number of [Towing]
-			                                        else 
-				                                        case when ord.Rate_by_2 = 'Month' then pipe.Month_rate*f.Quantity else pipe.Day_rate*f.Quantity end  
-			                                        end
-		                                        end
-	                                        end
-                                        end
+										    case when (it.Item_Type_EN = 'Operator')
+										    then
+											    case when (ord.Operator_Name is not null)
+											    then
+												     -- pump category price
+												     (select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Operator' and temp_cq.Contract_Id = ticket.Contract_No)
+											    else 
+												    0
+											    end
+										    else
+											    case when (it.Item_Type_EN = 'Pipe fixer')
+											    then
+												    case when (ord.Part_time_pipe_fixer_name is not null)
+												    then
+													    -- price of pipe fixer * no. of pipe fixer
+													    ((select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pipe fixer' and temp_cq.Contract_Id = ticket.Contract_No) * ord.Number_of_part_time)
+												    else 
+													    0
+												    end
+											    else
+												    case when (it.Item_Type_EN = 'Trailer')
+												    then
+													    -- Price of [Trailer] * Number of [Towing]
+													    ((select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Trailer' and temp_cq.Contract_Id = ticket.Contract_No))
+												    else
+													    case when ord.Rate_by_2 = 'Month' 
+													    then 
+														    pipe.Month_rate
+													    else 
+														    case when (ord.Pipe_delivery_date <> 'Invalid date' and ord.Pipe_delivery_date is not null and ord.Pipe_return_date <> 'Invalid date' and ord.Pipe_return_date is not null)
+														    then 
+															    pipe.Day_rate * (select datediff(Day, ord.Pipe_delivery_date, ord.Pipe_return_date))
+														    else
+															    0
+														    end
+													    end
+												    end
+												
+											    end
+										    end
+                                         end
                                         as 'Item_Price'
-                                        , it.Item_Type_EN, f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
-                                        join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
+										,it.Id 'ItemDeliveredTypeId'
+                                        , it.Item_Type_EN,
+										ticket.Contract_No
+										,ord.Pipe_delivery_date
+										,ord.Pipe_return_date
+										,f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
+										join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_no
+                                        join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_no
+										join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
 										join Item_type_master_1956 it on it.Id = pipe.Item_category
-										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_no
-                                         where LogId in ({logIds})";
+										
+                                        where LogId in ({logIds})";
 
                         var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 

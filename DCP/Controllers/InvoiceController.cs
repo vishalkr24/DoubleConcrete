@@ -237,6 +237,7 @@ namespace DCP.Controllers
                         Ticket_No = InvoiceClientEndorseData[i]["Ticket_No"]?.ToString(),
                         Endorse_Type = InvoiceClientEndorseData[i]["Endorse_Type"]?.ToString(),
                         Endorsed_By = InvoiceClientEndorseData[i]["EndorsedBy"]?.ToString(),
+                        Stone_Quantity = InvoiceClientEndorseData[i]["Stone_quantity"]?.ToString()
                     };
 
                     var ClientEndorsePdf = new ViewAsPdf("ClientEndorsePdf", clientModel)
