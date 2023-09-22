@@ -52,6 +52,7 @@ namespace DCP.DTO.Invoice
         public float Quantity { get; set; }
         public float Price { get; set; }
         public float Total { get; set; }
+        public string Ticket_Date { get; set; }
     }
 
     public class InvoicePDF

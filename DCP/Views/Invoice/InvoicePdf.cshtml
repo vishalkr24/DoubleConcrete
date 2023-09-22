@@ -52,6 +52,31 @@
     <title>Invoice Pdf</title>
 </head>
 <body style="background:white!important;">
+    @{
+        bool showTicketDate = false;
+
+        var temp = Model.items.Where(x=> !string.IsNullOrEmpty(x.Ticket_Date) && x.Ticket_Date != "--" && x.Ticket_Date != "Invalid date").ToList();
+
+        for (int i = 0; i < temp.Count; i++)
+        {
+            if (i == temp.Count - 1)
+            {
+                break;
+            }
+            else
+            {
+                if (temp[i].Ticket_Date != temp[i + 1].Ticket_Date)
+                {
+                    showTicketDate = true;
+                }
+
+            }
+
+        }
+
+
+
+    }
     <style>
         body {
             font-family: 'Hiragino Kaku Gothic Pro', 'WenQuanYi Zen Hei', '微軟正黑體', '蘋果儷中黑', Helvetica, Arial, sans-serif;
@@ -176,16 +201,38 @@
                         <table width="100%">
                             <thead>
                                 <tr>
+
+
                                     <td width="15%" style="text-align:left">
                                         ITEM#
                                     </td>
-                                    <td width="25%" style="text-align:left">
-                                        Description
-                                    </td>
-                                    <td width="20%">
+                                    @if (showTicketDate)
+                                    {
+
+
+                                        <td width="25%" style="text-align:left">
+                                            DESCRIPTION
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td width="40%" style="text-align:left">
+                                            DESCRIPTION
+                                        </td>
+                                    }
+
+
+                                    @if (showTicketDate)
+                                    {
+                                        <td width="15%">
+                                            Ticket Date
+                                        </td>
+                                    }
+
+                                    <td width="10%">
                                         QTY
                                     </td>
-                                    <td width="20%">
+                                    <td width="15%">
                                         UNIT PRICE (HK$)
                                     </td>
                                     <td width="20%">
@@ -199,18 +246,33 @@
                                     <tr>
                                         <td>@item.Item_Number</td>
                                         <td>@item.Item_Description</td>
-                                        <td class="text-center">@item.Quantity.ToString("F2")</td>
-                                        <td class="text-center">@item.Price.ToString("F2")</td>
-                                        <td class="text-center">@item.Total.ToString("F2")</td>
+                                        @if (showTicketDate)
+                                        {
+                                            <td class="text-center">@((item.Ticket_Date != "Invalid date")? item.Ticket_Date: "--") </td>
+                                        }
+
+                                        <td class="text-center">@item.Quantity.ToString("N0")</td>
+                                        <td class="text-center">@item.Price.ToString("N2")</td>
+                                        <td class="text-center">@item.Total.ToString("N2")</td>
                                     </tr>
                                 }
                             </tbody>
                             <tr>
-                                <td colspan="4" style="text-align:right; padding-right:16px;">
-                                    <b>TOTAL AMOUNT:</b>
-                                </td>
+                                @if (showTicketDate)
+                                {
+                                    <td colspan="5" style="text-align:right; padding-right:16px;">
+                                        <b>TOTAL AMOUNT:</b>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td colspan="4" style="text-align:right; padding-right:16px;">
+                                        <b>TOTAL AMOUNT:</b>
+                                    </td>
+                                }
+
                                 <td class="text-center">
-                                    HK$@Model.invoice.Grand_Total.ToString("F2")
+                                    HK$@Model.invoice.Grand_Total.ToString("N2")
                                 </td>
                             </tr>
                         </table>
