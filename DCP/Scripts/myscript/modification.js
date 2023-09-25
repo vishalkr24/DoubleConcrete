@@ -1261,7 +1261,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
 function groupbyTabulator(formid, tabulatorId) {
     if (formid == "208491") {
         if (tabulatorId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
-            window["tabulators"][tabulatorId].setGroupBy("Work_Item_Group");
+            window["tabulators"][tabulatorId].setGroupBy("Template_Id");
         }
     }
 

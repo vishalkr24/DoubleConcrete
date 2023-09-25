@@ -305,7 +305,6 @@ namespace DCP.Service.Repository
                     {
                         DateFilter = $@"(cast(created_at as date) >= '{fromDate?.ToString("yyyy-MM-dd")}' and cast(created_at as date) <= '{toDate?.ToString("yyyy-MM-dd")}')";
                     }
-
                 }
                 if (!string.IsNullOrEmpty(customerFilter))
                 {

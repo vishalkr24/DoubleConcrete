@@ -1,0 +1,277 @@
+﻿@model DCP.DTO.Contract.ContractPdfModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <link rel="icon" href="~/Content/assets/images/logo-icon.png" type="image/png" />
+    <!--plugins-->
+    <link href="~/Content/assets/plugins/vectormap/jquery-jvectormap-2.0.2.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+    <!-- Bootstrap CSS -->
+    <link href="~/Content/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/bootstrap-extended.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/style.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/assets/Icon/font/bootstrap-icons.css">
+
+    <!-- loader-->
+    <link href="~/Content/assets/css/pace.min.css" rel="stylesheet" />
+
+    <!--Theme Styles-->
+    <link href="~/Content/assets/css/dark-theme.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/light-theme.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/semi-dark.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/header-colors.css" rel="stylesheet" />
+
+
+    <link href="fg-assets/css/waves.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/3.0.0/toaster.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+    <link href="fg-newAssets/css/style.css" rel="stylesheet" />
+    <link href="fg-assets/css/app.css" rel="stylesheet" />
+    <link href="fg-assets/tabulator/css/tabulator_site.min.css" rel="stylesheet" />
+    <link href="Content/myStyle.css" rel="stylesheet" />
+
+    <link href="~/Content/assets/owl/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/owl/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/jquery.nestable.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/nestable.cleanui.css" rel="stylesheet" />
+    <link href="~/fg-assets/bootstrap-select/bootstrap-select.css" rel="stylesheet" />
+    <link href="~/fg-assets/sweetalert2/sweetalert2.css" rel="stylesheet" />
+    <link href="~/fg-assets/jquery-ui-signature/css/jquery.signature.css" rel="stylesheet" />
+    <title>Contract Pdf</title>
+</head>
+<body style="background:white!important;">
+    @{
+
+    }
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'WenQuanYi Zen Hei', '微軟正黑體', '蘋果儷中黑', Helvetica, Arial, sans-serif;
+        }
+
+        td {
+            border: none !important;
+            font-size: 18px;
+            padding: 8px !important;
+            page-break-inside: avoid !important;
+            vertical-align: top !important;
+        }
+
+
+
+        tr {
+            border: 0px solid white !important;
+            page-break-inside: avoid !important;
+        }
+
+        table {
+            border: none !important;
+        }
+
+        .invoice-header {
+            margin-bottom: 1rem !important;
+            border-bottom: 1px dashed black !important;
+        }
+
+        .invoice-header-table td {
+            padding-top: 15px !important;
+        }
+
+
+        .items-header {
+            font-size: 20px !important;
+            text-align: center !important;
+            padding: 4px !important;
+            padding-bottom: 8px;
+            font-weight: bold;
+            border-bottom: 1px solid black !important;
+        }
+
+        .items-header:first-child {
+            font-size: 20px !important;
+            text-align: center !important;
+            padding: 4px !important;
+            padding-bottom: 8px;
+            font-weight: bold;
+            border-bottom: 2px solid black !important;
+        }
+
+        .invoice-header-table div{
+            min-height: 30px;
+        }
+    </style>
+    <div class="container" style="background:white;">
+        <div class="row">
+            <div class="col-12">
+                <div class="invoice-header">
+                    <div class="invoice-image" style="text-align:center; margin-top:24px; margin-bottom:24px;">
+                        <img src="~/Content/assets/images/logo-landscape.png" style="height: 90px; width:auto;" />
+                    </div>
+                </div>
+                
+                <div class="items-header" style="text-align: left !important">
+                    CONTRACT DETAILS
+                </div>
+                <table width="100%" class="invoice-header-table">
+                    <tr>
+                        <td width="50%">
+                            <b>Customer Company </b>
+                            <div>
+                                @Model.BasicInfo.Customer
+                            </div>
+                        </td>
+                        <td width="50%">
+                            <b>Contract # </b>
+                            <div>
+                                @Model.BasicInfo.Contract_Number
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div class="items-header" style="text-align: left !important">
+                    Contact Person
+                </div>
+                <table width="100%" class="invoice-header-table">
+                    <tr>
+                        <td width="33%">
+                            <b>Name </b>
+                            <div>
+                                @Model.BasicInfo.Customer
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>Phone </b>
+                            <div>
+                                @Model.BasicInfo.Contact_Person_Phone
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>Email </b>
+                            <div>
+                                @Model.BasicInfo.Contact_Person_Email
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td width="33%">
+                            <b>Fax </b>
+                            <div>
+                                @Model.BasicInfo.Contact_Person_Fax
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>Start Time </b>
+                            <div>
+                                @Model.BasicInfo.Start_Time
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>End Time </b>
+                            <div>
+                                @Model.BasicInfo.End_Time
+                            </div>
+                        </td>
+
+                    </tr>
+                </table>
+                <div class="items-header" style="text-align:left!important">
+                    Other Details
+                </div>
+                <table width="100%" class="invoice-header-table">
+                    <tr>
+                        <td width="33%">
+                            <b>Contract Start: </b>
+                            <div>
+                                @Model.BasicInfo.Contract_Start_Date
+                            </div>
+                            <br />
+                            <b>Contract End: </b>
+                            <div>
+                                @Model.BasicInfo.Contract_Start_Date
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>Operation Start: </b>
+                            <div>
+                                @Model.BasicInfo.Operation_Start_Time
+                            </div>
+                            <br />
+                            <b>Operation End: </b>
+                            <div>
+                                @Model.BasicInfo.Operation_End_Time
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>Trailer In: </b>
+                            <div>
+                                @Model.BasicInfo.Trailer_In_Time
+                            </div>
+                            <br />
+                            <b>Trailer Out: </b>
+                            <div>
+                                @Model.BasicInfo.Trailer_Out_Time
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <table width="100%" class="invoice-header-table">
+                    <tr>
+                        <td width="33%">
+                            <b>Payment Terms </b>
+                            <div>
+                                @Model.BasicInfo.Payment_Term
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>Sales Person </b>
+                            <div>
+                                @Model.BasicInfo.Sales_Person
+                            </div>
+                        </td>
+                        <td width="33%">
+                            <b>Sales Person Phone </b>
+                            <div>
+                                @Model.BasicInfo.Sales_Phone
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="33%">
+                            <b>Site Name </b>
+                            <div>
+                                @Model.BasicInfo.Site_Name
+                            </div>
+                        </td>
+                        <td colspan="2">
+                            <b>Site Location </b>
+                            <div>
+                                @Model.BasicInfo.Site_Location
+                            </div>
+                        </td>
+
+                    </tr>
+                </table>
+                <br />
+                <div class="items-header" style="text-align: left !important; padding-bottom: 16px;">
+                    Terms & Conditions
+                </div>
+                <div style="padding:8px;">
+                    @Html.Raw(Model.ContractTermsAndConditions)
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

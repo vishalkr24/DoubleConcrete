@@ -313,32 +313,22 @@
                     },
                     groupBy: groupBy,
                     groupStartOpen: function (value, count, data, group) {
-                        //value - the value all members of this group share
-                        //count - the number of rows in this group
-                        //data - an array of all the row data objects in this group
-                        //group - the group component for the group
-                        
                         if (group.getSubGroups().length > 0) {
                             return group.getSubGroups()[0].getRows()[0].getData().Customer_Id == getParameterByName("Customer_Id");
                         } else {
                             return false;
                         }
                     },
-                    //groupHeader: function (value, count, data, group) {
-                    //    //value - the value all members of this group share
-                    //    //count - the number of rows in this group
-                    //    //data - an array of all the row data objects in this group
-                    //    //group - the group component for the group
-
-                    //    if (!($scope.CustomerList.find(x => x.Id == data[0].Customer_Id))) {
-                    //        $scope.CustomerList.push({
-                    //            Id: data[0].Customer_Id,
-                    //            Name: data[0].Customer_Name
-                    //        })
-                    //    }
-
-                    //    return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
-                    //},
+                    groupHeader: [
+                        function (value, count, data, group) {
+                            debugger;
+                            var tempCount = "<span style='color:#3B5885; margin-left:10px;'>(" + group.getSubGroups().length + ((group.getSubGroups().length == 1) ? " Contract" : " Contracts") + ")</span>";
+                            return value + tempCount;
+                        },
+                        function (value, count, data, group) { //generate header contents for color groups
+                            return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
+                        },
+                    ] ,
                     height: "530px",
                     layout: "fitDataFill",
                     responsiveLayout: false,

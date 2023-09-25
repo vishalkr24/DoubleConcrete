@@ -478,8 +478,9 @@ namespace DCP.Service.Repository
         {
             try
             {
+                
                 OperatorEndorse data = dataRaw.endorse;
-
+                data.TicketId = 64;
                 string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
 
                 var Pass = (await sqlFunction.ExecuteSqlQuery(Quer)).FirstOrDefault();
@@ -555,7 +556,7 @@ namespace DCP.Service.Repository
 												    case when (it.Item_Type_EN = 'Trailer')
 												    then
 													    -- Price of [Trailer] * Number of [Towing]
-													    ((select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Trailer' and temp_cq.Contract_Id = ticket.Contract_No))
+													    ((select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Trailer' and temp_cq.Contract_Id = ticket.Contract_No) * cont.Towing)
 												    else
 													    case when ord.Rate_by_2 = 'Month' 
 													    then 
@@ -584,7 +585,7 @@ namespace DCP.Service.Repository
                                         join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_no
 										join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
 										join Item_type_master_1956 it on it.Id = pipe.Item_category
-										
+										join Contract_1922 cont on cont.Id = ticket.Contract_No
                                         where LogId in ({logIds})";
 
                         var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);

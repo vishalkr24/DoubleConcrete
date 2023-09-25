@@ -5436,7 +5436,7 @@
                 var groupOpen = false;
                 if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
                     groupOpen = true;
-                    var removeColumnName = ['Contract_Id', 'Description_2', 'Price', 'Item_Photo', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
+                    var removeColumnName = ['Contract_Id', 'Description_2', 'Price', 'Item_Photo', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks', "Template_Id"];
                     finalArray = finalArray.filter(x => !removeColumnName.find(y => x.field && x.field== y));
                 }
 
@@ -5502,7 +5502,7 @@
                 });
                 //
                 tempTabulatorList[tabularId].setColumns(finalArray);
-
+                                
                 $timeout(function () {
 
                     $rootScope.safeApply();
