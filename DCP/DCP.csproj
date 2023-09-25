@@ -2809,7 +2809,6 @@
     <Content Include="Content\assets\fonts\LineIcons.ttf" />
     <Content Include="Content\assets\fonts\LineIcons.woff" />
     <Content Include="Content\assets\fonts\LineIcons.woff2" />
-    <Content Include="Logs\2023-06-16-api.log" />
     <Content Include="App_Browsers\qt.browser" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
@@ -3262,13 +3261,17 @@
     <Content Include="Views\Template\Index.cshtml" />
     <Content Include="Views\Invoice\InvoicePdf.cshtml" />
     <Content Include="Views\Invoice\ClientEndorsePdf.cshtml" />
+    <Content Include="Views\Admin\ContractPdf.cshtml" />
+    <Content Include="Views\Admin\ContractBasicInfoPdf.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="ClaimReceipt\" />
     <Folder Include="Content\assets\images\icons\" />
+    <Folder Include="Contract\" />
     <Folder Include="fg-newAssets\icons\" />
     <Folder Include="Invoice\" />
+    <Folder Include="Logs\" />
     <Folder Include="uploadImages\" />
     <Folder Include="Views\Accessibility\" />
     <Folder Include="Views\Base\" />

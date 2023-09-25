@@ -7,29 +7,21 @@
         $scope.CopyCurrentContract = function () {
             $scope.ContractId = $stateParams.Id;
 
-            swal({
-                icon: "info",
-                title: "Warning!",
-                text: "You are about to copy this contract. Are you sure you want to copy the contract?"
-            }).then(function (confirm) {
+            if (confirm("You are about to copy this contract. Are you sure you want to copy the contract?")) {
+                adminService.postAsync('Admin/CopyContract/', { ContractId: $scope.ContractId }).then(function (response) {
+                    if (response.data.Status) {
+                        swal({
+                            icon: "success",
+                            title: "Success!",
+                            text: "Contract Copied Successfully!"
+                        }).then(function () {
+                            window.location.href = "/Home/Index#/form/records/208491";
+                        });
 
-                if (confirm) {
-                    adminService.postAsync('Admin/CopyContract/', { ContractId: $scope.ContractId }).then(function (response) {
-                        if (response.data.Status) {
-                            swal({
-                                icon: "success",
-                                title: "Success!",
-                                text: "Contract Copied Successfully!"
-                            }).then(function () {
-                                window.location.href = "/Home/Index#/form/records/208491";
-                            });
+                    }
 
-                        }
-
-                    });
-                }
-
-            })
+                });
+            }
 
         }
 
@@ -44,6 +36,15 @@
         }
         $scope.bindContractHeader();
 
+        $scope.PrintPdf = function () {
+            adminService.postAsync('Admin/ContractPdf/', { ContractId: $stateParams.Id }).then(function (response) {
+                debugger;
+                if (response.data.Status) {
+                    window.open(response.data.Data.replace("~", ".."), "_blank")
+                }
+
+            });
+        }
 
         $scope.bindMaterials = function () {
             $("#pills-home-1-5").empty();

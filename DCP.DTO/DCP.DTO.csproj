@@ -53,6 +53,7 @@
     <Compile Include="Calendar\CalendarTicketRequestModal.cs" />
     <Compile Include="Common\AddUpdateDelete.cs" />
     <Compile Include="Common\AppMessage.cs" />
+    <Compile Include="Contract\ContractPdfModel.cs" />
     <Compile Include="Contract\ContractItemTemplModel.cs" />
     <Compile Include="Invoice\InvoiceMaster.cs" />
     <Compile Include="Invoice\InvoicePDfModel.cs" />

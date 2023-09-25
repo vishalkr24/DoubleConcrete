@@ -22,6 +22,8 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetItemMaster(GenerateDynamicFormData data);
         Task<AddUpdateDelete> CopyContract(string ContractId);
         Task<AddUpdateDelete> GetSingleContract(string ContractId);
+        Task<AddUpdateDelete> UpdateContractPdfPath(string ContractId, string path);
+        Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId);
         Task<AddUpdateDelete> UpdateContractStatus(string ContractId, string Status);
         Task<AddUpdateDelete> GetAccessibilityData(string role);
         Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id);
