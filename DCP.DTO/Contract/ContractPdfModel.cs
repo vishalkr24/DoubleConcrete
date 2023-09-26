@@ -49,5 +49,6 @@ namespace DCP.DTO.Contract
         public string Discount { get; set; }
         public string Item_Day_Rate { get; set; }
         public string Item_Month_Rate { get; set; }
+        public string Template { get; set; }
     }
 }

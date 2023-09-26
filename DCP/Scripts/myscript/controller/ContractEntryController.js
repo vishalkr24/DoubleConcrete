@@ -37,12 +37,13 @@
         $scope.bindContractHeader();
 
         $scope.PrintPdf = function () {
+            $rootScope.$emit("ShowLoading");
             adminService.postAsync('Admin/ContractPdf/', { ContractId: $stateParams.Id }).then(function (response) {
                 debugger;
                 if (response.data.Status) {
                     window.open(response.data.Data.replace("~", ".."), "_blank")
                 }
-
+                $rootScope.$emit("HideLoading");
             });
         }
 
@@ -1632,7 +1633,14 @@
             }, 500);
         };
 
+        $scope.PrintEndorseForm = function () {
+            adminService.postAsync('Operator/PrintEndorseForm', { Id: $stateParams.Id }).then(function (response) {
+                if (response.data.Status == true) {
+                    window.open(response.data.Data, "_blank");
+                }
 
+            });
+        }
 
         $scope.ClientEndorse = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
             var params = windowParams();
@@ -1676,6 +1684,10 @@
             var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#CE_Client_remarks").val(), Password: $("#CE_Password").val(), Signature: Signature };
             var finalData = {
                 StoneQuantity: $("#CE_Stone_quantity").val(),
+                OperationStart: $("#CE_Operation_Start").val(),
+                OperationEnd: $("#CE_Operation_End").val(),
+                PartTimeStart: $("#CE_PartTime_Start").val(),
+                PartTimeEnd: $("#CE_PartTime_End").val(),
                 endorse: data
             };
 

@@ -121,18 +121,18 @@
                 </div>
                 
                 <div class="items-header" style="text-align: left !important">
-                    CONTRACT DETAILS
+                    @Resource.CONTRACT_DETAILS
                 </div>
                 <table width="100%" class="invoice-header-table">
                     <tr>
                         <td width="50%">
-                            <b>Customer Company </b>
+                            <b>@Resource.Company_name </b>
                             <div>
                                 @Model.BasicInfo.Customer
                             </div>
                         </td>
                         <td width="50%">
-                            <b>Contract # </b>
+                            <b>@Resource.Contract # </b>
                             <div>
                                 @Model.BasicInfo.Contract_Number
                             </div>
@@ -140,24 +140,24 @@
                     </tr>
                 </table>
                 <div class="items-header" style="text-align: left !important">
-                    Contact Person
+                    @Resource.Contact_Person
                 </div>
                 <table width="100%" class="invoice-header-table">
                     <tr>
                         <td width="33%">
-                            <b>Name </b>
+                            <b>@Resource.Name </b>
                             <div>
                                 @Model.BasicInfo.Customer
                             </div>
                         </td>
                         <td width="33%">
-                            <b>Phone </b>
+                            <b>@Resource.Phone_Number </b>
                             <div>
                                 @Model.BasicInfo.Contact_Person_Phone
                             </div>
                         </td>
                         <td width="33%">
-                            <b>Email </b>
+                            <b>@Resource.Email_Address </b>
                             <div>
                                 @Model.BasicInfo.Contact_Person_Email
                             </div>
@@ -166,19 +166,19 @@
                     </tr>
                     <tr>
                         <td width="33%">
-                            <b>Fax </b>
+                            <b>@Resource.Fax </b>
                             <div>
                                 @Model.BasicInfo.Contact_Person_Fax
                             </div>
                         </td>
                         <td width="33%">
-                            <b>Start Time </b>
+                            <b>@Resource.Start_Time </b>
                             <div>
                                 @Model.BasicInfo.Start_Time
                             </div>
                         </td>
                         <td width="33%">
-                            <b>End Time </b>
+                            <b>@Resource.End_Time </b>
                             <div>
                                 @Model.BasicInfo.End_Time
                             </div>
@@ -187,39 +187,39 @@
                     </tr>
                 </table>
                 <div class="items-header" style="text-align:left!important">
-                    Other Details
+                    @Resource.Other_Details
                 </div>
                 <table width="100%" class="invoice-header-table">
                     <tr>
                         <td width="33%">
-                            <b>Contract Start: </b>
+                            <b>@Resource.Contract @Resource.Start_Time: </b>
                             <div>
                                 @Model.BasicInfo.Contract_Start_Date
                             </div>
                             <br />
-                            <b>Contract End: </b>
+                            <b>@Resource.Contract @Resource.End_Time: </b>
                             <div>
                                 @Model.BasicInfo.Contract_Start_Date
                             </div>
                         </td>
                         <td width="33%">
-                            <b>Operation Start: </b>
+                            <b>@Resource.Operation_Start: </b>
                             <div>
                                 @Model.BasicInfo.Operation_Start_Time
                             </div>
                             <br />
-                            <b>Operation End: </b>
+                            <b>@Resource.Operation_End: </b>
                             <div>
                                 @Model.BasicInfo.Operation_End_Time
                             </div>
                         </td>
                         <td width="33%">
-                            <b>Trailer In: </b>
+                            <b>@Resource.Trailer_In: </b>
                             <div>
                                 @Model.BasicInfo.Trailer_In_Time
                             </div>
                             <br />
-                            <b>Trailer Out: </b>
+                            <b>@Resource.Trailer_Out: </b>
                             <div>
                                 @Model.BasicInfo.Trailer_Out_Time
                             </div>
@@ -229,19 +229,19 @@
                 <table width="100%" class="invoice-header-table">
                     <tr>
                         <td width="33%">
-                            <b>Payment Terms </b>
+                            <b>@Resource.Payment_Terms</b>
                             <div>
                                 @Model.BasicInfo.Payment_Term
                             </div>
                         </td>
                         <td width="33%">
-                            <b>Sales Person </b>
+                            <b>@Resource.Sales_Person </b>
                             <div>
                                 @Model.BasicInfo.Sales_Person
                             </div>
                         </td>
                         <td width="33%">
-                            <b>Sales Person Phone </b>
+                            <b>@Resource.Sales_Person @Resource.Phone_Number </b>
                             <div>
                                 @Model.BasicInfo.Sales_Phone
                             </div>
@@ -249,13 +249,13 @@
                     </tr>
                     <tr>
                         <td width="33%">
-                            <b>Site Name </b>
+                            <b>@Resource.Site_Name </b>
                             <div>
                                 @Model.BasicInfo.Site_Name
                             </div>
                         </td>
                         <td colspan="2">
-                            <b>Site Location </b>
+                            <b>@Resource.Site_Location </b>
                             <div>
                                 @Model.BasicInfo.Site_Location
                             </div>
@@ -263,13 +263,6 @@
 
                     </tr>
                 </table>
-                <br />
-                <div class="items-header" style="text-align: left !important; padding-bottom: 16px;">
-                    Terms & Conditions
-                </div>
-                <div style="padding:8px;">
-                    @Html.Raw(Model.ContractTermsAndConditions)
-                </div>
             </div>
         </div>
     </div>

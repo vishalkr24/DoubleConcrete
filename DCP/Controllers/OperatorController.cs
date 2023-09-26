@@ -138,6 +138,14 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> PrintEndorseForm(string Id)
+        {
+            //var result = await OperatorService.SaveClienEndorse();
+            return Json("");
+        }
+        
+
+        [HttpPost]
         public async Task<ActionResult> SaveOperatorData(OperatorData Data)
         {
             UserIdentity userIdentity = new UserIdentity();

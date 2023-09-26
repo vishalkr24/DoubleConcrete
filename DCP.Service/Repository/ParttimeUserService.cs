@@ -248,7 +248,7 @@ namespace DCP.Service.Repository
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id} and Endorse_Type = 'Part-time'";
+            sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id}";
 
             var clientEndorseDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
@@ -257,7 +257,7 @@ namespace DCP.Service.Repository
                             , opr.Stone_quantity
                             from Ticket_Master_1926 f
                             join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
-                            left join (select * from Client_Endorse_1965 where (Endorse_Type = 'Part-time' or Endorse_Type is null) ) ce on ce.Ticket_Id = f.Id
+                            left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Id
                             left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                             left join Pump_type_1927 pt on pt.Id = machine.Pump_Type
                             left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
