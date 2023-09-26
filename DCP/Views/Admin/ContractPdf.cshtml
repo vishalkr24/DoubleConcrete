@@ -53,7 +53,7 @@
 </head>
 <body style="background:white!important;">
     @{
-       
+
     }
     <style>
         body {
@@ -82,9 +82,9 @@
             border-bottom: 1px dashed black !important;
         }
 
-            .invoice-header-table td {
-                padding-top: 15px !important;
-            }
+        .invoice-header-table td {
+            padding-top: 15px !important;
+        }
 
 
         .items-header {
@@ -123,7 +123,7 @@
                 </div>
                 <div class="invoice-items">
                     <div class="items-header">
-                        CONTRACT QUOTATION ITEMS
+                        @Resource.CONTRACT_QUOTATION
                     </div>
                     <div class="item-table">
                         <table width="100%">
@@ -131,30 +131,53 @@
                                 <tr style="border-top:2px solid black!important;">
 
                                     <td width="20%" style="text-align:left">
-                                        ITEM GROUP
+                                        @Resource.ITEM_GROUP
                                     </td>
 
                                     <td width="35%" style="text-align:left">
-                                        DESCRIPTION
+                                        @Resource.DESCRIPTION
                                     </td>
 
                                     <td width="10%">
-                                        DISCOUNT
+                                        @Resource.DISCOUNT
                                     </td>
 
                                     <td width="15%">
-                                        DAY RATE
+                                        @Resource.DAY_RATE
                                     </td>
 
                                     <td width="15%">
-                                        MONTH RATE
+                                        @Resource.MONTH_RATE
                                     </td>
 
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach (var item in Model.Items)
+                                @for (int i = 0; i < Model.Items.Count; i++)
                                 {
+                                    var item = Model.Items[i];
+                                    if (i == 0)
+                                    {
+                                        <tr>
+                                            <td colspan="5" style="padding-left: 8px; border-bottom: 2px solid dimgrey !important; background: #F4EDE4;">
+                                                <b>@item.Template <span style="color: #3B5885; padding-left:8px;">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
+                                            </td>
+
+                                        </tr>
+                                    }
+                                    else
+                                    {
+                                        if (item.Template != Model.Items[i - 1].Template)
+                                        {
+                                            <tr>
+                                                <td colspan="5" style="padding-left: 8px; border-bottom: 2px solid dimgrey !important; border-top: 1px solid dimgrey !important; background: #F4EDE4;">
+                                                    <b>@item.Template <span style="color: #3B5885; padding-left: 8px; ">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
+                                                </td>
+
+                                            </tr>
+                                        }
+
+                                    }
                                     <tr>
                                         <td>
                                             @item.Work_item_Group
@@ -173,6 +196,7 @@
                                         <td class="text-center">@item.Item_Month_Rate</td>
                                     </tr>
                                 }
+
                             </tbody>
 
                         </table>

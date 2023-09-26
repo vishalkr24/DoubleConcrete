@@ -407,7 +407,8 @@ namespace DCP.Service.Repository
                             Work_item_Group = template["Work_Item_Group"]?.ToString(),
                             Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
                             Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
-                            Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2")
+                            Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
+                            Template = template["Template_Id"]?.ToString()
                         });
                     });
                     contractPdfModel.Items = AllItems;
@@ -807,7 +808,7 @@ namespace DCP.Service.Repository
                     {
                         if (!excludeColumns.Any(x => x == key))
                         {
-                            if ((key == "Item_Type" || key == "Item_Type_English") && template.Keys.Any(x => x == key + "_Id"))
+                            if ((key == "Item_Type") && template.Keys.Any(x => x == key + "_Id"))
                             {
                                 temp[key] = template[key + "_Id"];
                             }
@@ -835,6 +836,10 @@ namespace DCP.Service.Repository
                 request.formfieldDataListTempList = requestList.ToArray();
                 request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
                 var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                string sqlQuery = $@"update Contract_Quotation_1931 set Item_Type_English = Item_type where Contract_Id={data.ContractId}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
                 if (formResult.res == 1)
                 {

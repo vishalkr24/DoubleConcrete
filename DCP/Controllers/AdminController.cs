@@ -452,6 +452,17 @@ namespace DCP.Controllers
                     }
                 }
 
+                if (!string.IsNullOrEmpty(PdfData.ContractTermsAndConditions))
+                {
+                    var TermsPdf = new ViewAsPdf("ContractTermsConditionPdf", PdfData)
+                    {
+                        FileName = PdfData.BasicInfo.Contract_Number + "_" + uid + ".pdf",
+                        CustomSwitches = footer
+                    };
+                    byte[] viewData2 = TermsPdf.BuildFile(ControllerContext);
+                    viewDatas.Add(viewData2);
+                }
+
                 byte[] combinedViewData = combineViewData(viewDatas);
 
                 string folderPath = Server.MapPath("~/Contract/");

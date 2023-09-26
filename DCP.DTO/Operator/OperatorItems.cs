@@ -24,6 +24,10 @@ namespace DCP.DTO.Operator
     public class OperatorEndorseViewModel
     {
         public string StoneQuantity { get; set; }
+        public string OperationStart { get; set; }
+        public string OperationEnd { get; set; }
+        public string PartTimeStart { get; set; }
+        public string PartTimeEnd { get; set; }
         public OperatorEndorse endorse { get; set; }
     }
 

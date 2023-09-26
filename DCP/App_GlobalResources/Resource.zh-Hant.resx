@@ -126,14 +126,44 @@
   <data name="Client Master" xml:space="preserve">
     <value>客戶列表</value>
   </data>
+  <data name="Company name" xml:space="preserve">
+    <value>公司名稱</value>
+  </data>
+  <data name="Contact Person" xml:space="preserve">
+    <value>聯絡人</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>合同</value>
+  </data>
+  <data name="CONTRACT DETAILS" xml:space="preserve">
+    <value>合約詳情</value>
+  </data>
   <data name="Contract Master" xml:space="preserve">
     <value>合同列表</value>
+  </data>
+  <data name="CONTRACT QUOTATION" xml:space="preserve">
+    <value>合約報價</value>
+  </data>
+  <data name="DAY RATE" xml:space="preserve">
+    <value>日費率</value>
+  </data>
+  <data name="DESCRIPTION" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="DISCOUNT" xml:space="preserve">
+    <value>折扣</value>
   </data>
   <data name="Email Address" xml:space="preserve">
     <value>電郵地址</value>
   </data>
+  <data name="End Time" xml:space="preserve">
+    <value>開始時間</value>
+  </data>
   <data name="Enter Password" xml:space="preserve">
     <value>輸入密碼</value>
+  </data>
+  <data name="Fax" xml:space="preserve">
+    <value>傳真</value>
   </data>
   <data name="Forgot Password" xml:space="preserve">
     <value>忘記密碼</value>
@@ -143,6 +173,9 @@
   </data>
   <data name="Invoice Master" xml:space="preserve">
     <value>發票大師</value>
+  </data>
+  <data name="ITEM GROUP" xml:space="preserve">
+    <value>工作項組</value>
   </data>
   <data name="Item Master" xml:space="preserve">
     <value>產品列表</value>
@@ -162,11 +195,32 @@
   <data name="Machine Master" xml:space="preserve">
     <value>泵機列表</value>
   </data>
+  <data name="MONTH RATE" xml:space="preserve">
+    <value>月費率</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Operation End" xml:space="preserve">
+    <value>機手結束時間</value>
+  </data>
+  <data name="Operation Start" xml:space="preserve">
+    <value>機手開始時間</value>
+  </data>
   <data name="Operator Dashboard" xml:space="preserve">
     <value>機手儀表板</value>
   </data>
+  <data name="Other Details" xml:space="preserve">
+    <value>其他詳情</value>
+  </data>
+  <data name="Payment Terms" xml:space="preserve">
+    <value>付款條件</value>
+  </data>
   <data name="Permissions Master" xml:space="preserve">
     <value>權限管理</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>电话号码</value>
   </data>
   <data name="Please enter a valid email address" xml:space="preserve">
     <value>請輸入有效的電郵地址</value>
@@ -183,8 +237,20 @@
   <data name="Repair Transaction" xml:space="preserve">
     <value>維修記錄</value>
   </data>
+  <data name="Sales Person" xml:space="preserve">
+    <value>銷售員</value>
+  </data>
   <data name="Sign In" xml:space="preserve">
     <value>登入</value>
+  </data>
+  <data name="Site Location" xml:space="preserve">
+    <value>地盤位置</value>
+  </data>
+  <data name="Site Name" xml:space="preserve">
+    <value>地盤名稱</value>
+  </data>
+  <data name="Start Time" xml:space="preserve">
+    <value>開始時間</value>
   </data>
   <data name="Template Master" xml:space="preserve">
     <value>報價單模板</value>
@@ -192,11 +258,20 @@
   <data name="Terms and Condition Template" xml:space="preserve">
     <value>條款模板</value>
   </data>
+  <data name="TERMS AND CONDITIONS" xml:space="preserve">
+    <value>條款及條件</value>
+  </data>
   <data name="Ticket Master" xml:space="preserve">
     <value>工作單列表</value>
   </data>
+  <data name="Trailer In" xml:space="preserve">
+    <value>拖車入口</value>
+  </data>
   <data name="Trailer Master" xml:space="preserve">
     <value>拖車</value>
+  </data>
+  <data name="Trailer Out" xml:space="preserve">
+    <value>預告片出去</value>
   </data>
   <data name="User ID" xml:space="preserve">
     <value>用戶 ID</value>
