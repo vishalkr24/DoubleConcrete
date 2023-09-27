@@ -506,7 +506,7 @@ namespace DCP.Service.Repository
                     var result4 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
 
-                    string sqlString = $@"select Id from Ticket_part_time_1944 where Ticket_Id={data.TicketId} and Created_User_Id={user.UserName}";
+                    string sqlString = $@"select Id from Ticket_part_time_1944 where Ticket_Id={data.TicketId} and Created_User_Id={user.GetUserId()}";
 
                     var pt = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
                     if (pt != null && pt["Id"].ToString() != "")
@@ -522,7 +522,7 @@ namespace DCP.Service.Repository
                         string time = DateTime.Now.ToString("hh:mm tt");
 
                         sqlQuery = $@"insert into Ticket_part_time_1944 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,Created_User_Id,Updated_User_Id,Ticket_Id,Part_time_start, Part_time_end) 
-                                        values('01722624aa60','208509','30314',0,0,0,0,0,GETDATE(),GETDATE(),{user.UserName},{user.UserName},{data.TicketId},'{dataRaw.PartTimeStart}','{dataRaw.PartTimeEnd}')";
+                                        values('01722624aa60','208509','30314',0,0,0,0,0,GETDATE(),GETDATE(),{user.GetUserId()},{user.GetUserId()},{data.TicketId},'{dataRaw.PartTimeStart}','{dataRaw.PartTimeEnd}')";
                         var result6 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
                     }
@@ -536,16 +536,21 @@ namespace DCP.Service.Repository
 
                     List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
-                    sqlQuery = $@"select 
+                    sqlQuery = $@"declare @ItemTypes varchar(max)
+                                        set @ItemTypes = (select stuff((select ',' + cast(Id as varchar) from Item_type_master_1956 where Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe fixer') and Item_Type like '' + (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) )) + '%' for xml path('')), 1, 1, ''))
+
+                                        ; with formdata as (
+                                        select
+                                        it.Item_Type_EN,
 										case when (it.Item_Type_EN = 'Trailer')
 										then
 											case when ord.Rate_by = 'Month' 
 											then 
 												-- Price of [Trailer] * Number of [Towing]
-												((select top 1 temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Trailer' and temp_cq.Contract_Id = ticket.Contract_No) * ticket.Towing)
+												(quote.Item_Month_Rate * ticket.Towing)
 											else 
 												-- Price of [Trailer] * Number of [Towing]
-												((select top 1 temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Trailer' and temp_cq.Contract_Id = ticket.Contract_No) * ticket.Towing)
+												(quote.Item_Day_Rate * ticket.Towing)
 											end
 										else
 											case when (it.Item_Type_EN = 'Pipe fixer')
@@ -555,10 +560,10 @@ namespace DCP.Service.Repository
 													case when ord.Rate_by = 'Month' 
 													then 
 														-- price of pipe fixer * no. of pipe fixer
-														((select top 1 temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pipe fixer' and temp_cq.Contract_Id = ticket.Contract_No))
+														quote.Item_Month_Rate
 													else 
 														-- price of pipe fixer * no. of pipe fixer
-														((select top 1 temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pipe fixer' and temp_cq.Contract_Id = ticket.Contract_No))
+														quote.Item_Day_Rate
 													end
 												else 
 													0
@@ -572,7 +577,7 @@ namespace DCP.Service.Repository
 														case when (it.Item_Type_EN = 'Pump machine')
 														then
 															-- machine price
-															case when (select top 1 temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No) is null then 0 else (select top 1 temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No) end 
+															quote.Item_Month_Rate
 														else 
 															-- operator price
 															0
@@ -584,14 +589,14 @@ namespace DCP.Service.Repository
 														case when (it.Item_Type_EN = 'Pump machine')
 														then
 															-- machine price
-															(select top 1 temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No)
+															quote.Item_Day_Rate
 														else 
 															-- operator price
 															case when (it.Item_Type_EN = 'Operator')
 															then
 																case when (ord.Operator_Name is not null)
 																then
-																	(select top 1 temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Operator' and temp_cq.Contract_Id = ticket.Contract_No)
+																	quote.Item_Day_Rate
 																else 
 																	0
 																end
@@ -609,10 +614,10 @@ namespace DCP.Service.Repository
 															case when ord.Rate_by = 'Month' 
 															then 
 																-- Pump Category Price
-																(select top 1 temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Operator' and temp_cq.Contract_Id = ticket.Contract_No) 
+																quote.Item_Month_Rate 
 															else 
 																-- Pump Category Price
-																(select top 1 temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Operator' and temp_cq.Contract_Id = ticket.Contract_No)
+																quote.Item_Day_Rate
 															end
 														else 
 															0
@@ -625,17 +630,22 @@ namespace DCP.Service.Repository
 										end
                                         as 'Item_Price'
 										,it.Id 'ItemDeliveredTypeId'
-                                        ,it.Item_Type_EN
 										,ticket.Contract_No
 										,ord.Pipe_delivery_date
 										,ord.Pipe_return_date
-										,pipe.Id as OrderItem_Id,  ticket.Id as Ticket_no, 1 as Quantity 
+										, quote.Item_Day_Rate
+										, quote.Item_Month_Rate
+										, quote.Item_number
+										, quote.Is_Pump_Machine
+										,quote.Id as OrderItem_Id,  ticket.Id as Ticket_no, 1 as Quantity 
 										from Ticket_Master_1926 ticket
-                                        join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
-										join Pipe_details_1942 pipe on pipe.Order_Details_Id = ord.Id
-										join (select * from Item_type_master_1956 where Item_Type_EN in ('Operator','Pump machine','Trailer','Pipe Fixer')) it on it.Id = pipe.Item_category
+										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
 										join Contract_1922 cont on cont.Id = ticket.Contract_No
-                                        where Ticket_Id = {data.TicketId}";
+										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
+										join Item_type_master_1956 it on it.Id = quote.Item_type
+										where ticket.Id = {data.TicketId} and quote.Item_type in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(@ItemTypes, ','))
+										)
+										select * from formdata where (Item_Type_EN <> 'Pump machine' or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES'))";
 
                     var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 

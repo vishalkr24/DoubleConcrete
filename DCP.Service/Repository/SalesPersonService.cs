@@ -35,8 +35,14 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.formGroupKey, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,Ticket.Site_Name from Ticket_Master_1926 Ticket
-                                    inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id";
+                string sqlQuery = $@"with formdata as (select Ticket.formGroupKey, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,Ticket.Site_Name 
+									,ord.Pipe_return_date as ReturnDate
+									from Ticket_Master_1926 Ticket
+                                    join Ticket_Order_Details_1941 ord on ord.Ticket_Id = Ticket.Id
+									inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
+									where (ord.Pipe_return_date is not null and ord.Pipe_return_date <> '' and ord.Pipe_return_date <> 'Invalid date')
+									)
+									select case when (datediff(day, getdate(), ReturnDate) >= 0) then 'Y' else 'N' end as 'ShowWarning', * from formdata ";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)

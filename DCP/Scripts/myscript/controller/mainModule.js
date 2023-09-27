@@ -1026,7 +1026,7 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
     $scope.SalesPersonMasterList = function () {
         var columns = [
             {
-                title: "Action", field: "Action", formatter: function (cell, formatter) {
+                title: "", field: "Action", formatter: function (cell, formatter) {
                     return `<a href="#/ticket/edit/208495/${cell.getData().formGroupKey}/${cell.getData().Id}" class="btn btn-primary" style="padding-top: 2px;"><i class="bi bi-info-circle" style="color:white;"></i></button>`
                 }
             },
@@ -1036,6 +1036,7 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
                 }
             },
             { title: 'Site name', field: 'Site_Name' },
+            { title: 'Ticket #', field: 'Ticket_No' },
             { title: 'Pump category', field: 'Pump_Type' },
             { title: 'Pump number', field: 'Pump_Number' },
             {
@@ -1148,7 +1149,9 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
 
     adminService.postAsync('SalesPersion/GetSalesPersionDashboardInfo/', {}).then(function (res) {
         $scope.dashboardInfo = res.data;
+        debugger;
         $scope.dashboardNotificationCount = res.data.count;
+        $scope.dashboardSalesNotificationCount = res.data.filter(x=>x.ShowWarning == "Y").length;
         console.log($scope.dashboardInfo);
         console.log($scope.dashboardNotificationCount);
         $rootScope.$emit("HideLoading");

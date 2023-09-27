@@ -773,10 +773,21 @@ namespace DCP.Service.Repository
                 string sqlString = $@"select *from Quotation_Item_templates_1932 where Id={data.TemplateId}";
 
                 var templates = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
                 if (templates == null)
                 {
                     return new AddUpdateDelete() { Status = false, Message = "Template not found" };
                 }
+
+                sqlString = $@"select * from Contract_Quotation_1931 where Template_Id = {data.TemplateId}";
+
+                var contItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+                if (contItems.Count > 0)
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Selected template is already added in the contract." };
+                }
+
                 //sqlString = $@"select *from Contract_Template_items_1933 where Quotation_Temp_Id={data.TemplateId}";
                 //var templatesItems = await sqlFunction.ExecuteSqlQuery(sqlString);
                 //if (templatesItems.Count() == 0)

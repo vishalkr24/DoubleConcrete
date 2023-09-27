@@ -313,13 +313,24 @@ namespace DCP.Service.Repository
                 
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId', it.Item_Type, ticket.created_at as 'TicketDate', ticket.Ticket_No, 
-                                    pipe.Id, pipe.Item_name, null as Item_description, pipe.Item_category, f.Invoice_Item_Price as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, pipe.UM, pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
+                                    select f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId',
+                                    case when (it.Item_Type is null) then (select itm.Item_Type from Contract_Quotation_1931 temp join Item_type_master_1956 itm on itm.Id = temp.Item_type where temp.Id = f.Item) else it.Item_Type end as 'Item_Type', ticket.created_at as 'TicketDate', ticket.Ticket_No, 
+                                    pipe.Id,
+									case when (pipe.Item_name is null) then (select temp.Item_number from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_name end as 'Item_name',
+									(select temp.Item_description from Contract_Quotation_1931 temp where temp.Id = f.Item) as Item_description,
+									case when (pipe.Item_category is null) then (select temp.Item_type from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_category end as 'Item_category',
+									f.Invoice_Item_Price as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, 
+									case when (pipe.UM is null) then (select temp.Item_Unit from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.UM end as 'UM',
+									
+									case when (pipe.Discount is null) then (select temp.Discount from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Discount end as 'Discount',
+									 
+									pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
-                                    join Pipe_details_1942 pipe on pipe.Id = f.Item
+                                    
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket
 									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
-                                    join Item_type_master_1956 it on it.Id = pipe.Item_category
+									left join Pipe_details_1942 pipe on pipe.Id = f.Item
+                                    left join Item_type_master_1956 it on it.Id = pipe.Item_category
                                     join Contract_1922 cont on cont.Id = Ticket.Contract_No
                                     join Client_Master_1924 client on client.Id = cont.Customer_Company
 									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
