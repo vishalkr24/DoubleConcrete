@@ -817,6 +817,7 @@
 
 
                 // for order details
+                debugger;
                 $scope.orderPermit = $rootScope.permissions.filter(x => x.Form_Id == "208506");
                 if ($scope.orderPermit != undefined) {
                     if (!DataService.isEmpty(result.orderDetails)) {

@@ -802,7 +802,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $('#Part_time_pipe_fixer_name').selectpicker({});
             });
 
-
             var ticketId = getParameterByName('value');
             ReferenceDropDown.PumpCategoryFromContract(ticketId).then(function (response) {
                 var result = response.Data;
@@ -1296,6 +1295,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
         var Pump_number = tempEditData['Pump_number'];
         var Operator_Name = tempEditData['Operator_Name'];
         var Part_time_pipe_fixer_name = tempEditData['Part_time_pipe_fixer_name'];
+        debugger;
         var Ticket_Id = tempEditData['Ticket_Id_Id'];
         var Pump_category_contract = tempEditData['Pump_category_contract'];
 
