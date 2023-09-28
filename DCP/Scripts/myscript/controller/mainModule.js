@@ -949,6 +949,9 @@ FormGeneratorApp.controller('DeliveryDriverDasboardController', function ($scope
     $("#OperatorDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
     adminService.postAsync('DeliveryDriver/GetOperatorDashboardInfo/', {}).then(function (res) {
+        res.data.forEach(x => {
+            x.Ticket_Date = moment(x.Ticket_Date).format("YYYY-MM-DD")
+        })
         $scope.dashboardInfo = res.data;
         
         $scope.dashboardNotificationCount = res.data.count;
@@ -1148,8 +1151,10 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
     $scope.SalesPersonMasterList();
 
     adminService.postAsync('SalesPersion/GetSalesPersionDashboardInfo/', {}).then(function (res) {
-        $scope.dashboardInfo = res.data;
-        debugger;
+        
+        
+        $scope.dashboardInfo = res.data.filter(x => x.ShowWarning == "Y");
+        
         $scope.dashboardNotificationCount = res.data.count;
         $scope.dashboardSalesNotificationCount = res.data.filter(x=>x.ShowWarning == "Y").length;
         console.log($scope.dashboardInfo);
@@ -1182,6 +1187,18 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
 
     }
 
+});
+
+FormGeneratorApp.controller('CommonTicketHeaderController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+    debugger;
+    if ($stateParams.Id != undefined) {
+        adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+            $scope.CommonMasterTicketDetails = response.data.Data[0];
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+    }
 });
 
 

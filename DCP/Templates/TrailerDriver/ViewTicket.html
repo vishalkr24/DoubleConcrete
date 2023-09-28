@@ -250,51 +250,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-header py-2 bg-light">
-                        <div class="row">
-                            <div class="col-lg-6 xs-half">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5">
-                                                <strong class="text-inverse">{{translation.Start_Date}}</strong>
-                                                <br>{{TicketDetails.Start_Date}}
-                                            </address>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5">
-                                                <strong class="text-inverse">{{translation.Contract}} #</strong>
-                                                <br>{{TicketDetails.Contract_Ref}}
-                                            </address>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 xs-half">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="">
-                                            <div class=""><b>{{translation.Site_name}}</b></div>
-                                            <div class="invoice-detail">
-                                                {{TicketDetails.Site_Name}}<br>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="">
-
-                                            <div class=""><b>{{translation.Status}}</b></div>
-                                            <div class="invoice-detail">
-                                                {{TicketDetails.Status}}<br>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div ng-include src="'Templates/Common/TicketHeader.html?v=5'"></div>
                     <div class="card-body">
                         <div class="table-responsive">
                             <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">

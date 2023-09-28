@@ -3137,6 +3137,7 @@
     <Content Include="Templates\calendar\machineview.html" />
     <Content Include="Templates\calendar\siteview.html" />
     <Content Include="Templates\calendar\staffview.html" />
+    <Content Include="Templates\Common\TicketHeader.html" />
     <Content Include="Templates\contract\contract_entry.html" />
     <Content Include="Templates\contract\itemsList.html" />
     <Content Include="Templates\contract\itemtemplates_entry.html" />

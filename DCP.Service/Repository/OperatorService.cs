@@ -536,9 +536,10 @@ namespace DCP.Service.Repository
 
                     List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
-                    sqlQuery = $@"declare @ItemTypes varchar(max)
-                                        set @ItemTypes = (select stuff((select ',' + cast(Id as varchar) from Item_type_master_1956 where Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe fixer') and Item_Type like '' + (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) )) + '%' for xml path('')), 1, 1, ''))
-
+                    sqlQuery = $@"
+										declare @ItemTypes varchar(max)
+                                        set @ItemTypes = (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) ))
+										
                                         ; with formdata as (
                                         select
                                         it.Item_Type_EN,
@@ -643,7 +644,7 @@ namespace DCP.Service.Repository
 										join Contract_1922 cont on cont.Id = ticket.Contract_No
 										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
 										join Item_type_master_1956 it on it.Id = quote.Item_type
-										where ticket.Id = {data.TicketId} and quote.Item_type in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(@ItemTypes, ','))
+										where ticket.Id = {data.TicketId} and quote.Item_number like '%' + @ItemTypes + '%' and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer')
 										)
 										select * from formdata where (Item_Type_EN <> 'Pump machine' or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES'))";
 
