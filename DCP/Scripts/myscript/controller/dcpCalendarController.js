@@ -123,7 +123,7 @@
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
-                                    accept: ".draggable-" + x, // Specify the draggable elements that are allowed to be dropped here
+                                    accept: ".draggable", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
                                         $rootScope.$emit("ShowLoading");

@@ -460,9 +460,11 @@
                         $("#customer-selector").empty();
                         $("#customer-selector").append(`<option value="-1">Select Customer</option>`);
                         console.log($scope.CustomerList);
+                        var drpdOptions = "";
                         $scope.CustomerList.forEach(x => {
-                            $("#customer-selector").append(`<option value="${x.Id}">${x.Name}</option>`);
+                            drpdOptions += `<option value="${x.Id}">${x.Name}</option>`
                         })
+                        $("#customer-selector").append(drpdOptions);
                         $scope.UpdateCustomers = false;
                     }
 
