@@ -31,28 +31,28 @@
     <div class="row">
         <div class="col-md-12">
             <div class="heading" style="float:unset">
-                <h1>New Invoice Items</h1>
+                <h1>{{translation.New_Invoice_Items}}</h1>
             </div>
             <div class="w-100 pt-2">
                 <div class="row">
                     <div class="col-md-auto">
-                        <label>Select Customer</label>
+                        <label>{{translation.Select}} {{translation.Customer_Name}}</label>
                         <select class="form-control" id="ddlCustomerSelector" onchange="angular.element(this).scope().BindContractMaster()">
-                            <option selected value="-1">Select Customer</option>
+                            <option selected value="-1">{{translation.Select}} {{translation.Customer_Name}}</option>
                             <option ng-repeat="item in CustomerList" value="{{item.Id}}">{{item.Customer_Name}} [{{item.Customer_No}}]</option>
                         </select>
                     </div>
                     <div class="col-md-auto">
-                        <label>Select Contract</label>
+                        <label>{{translation.Select}} {{translation.Contract}}</label>
                         <select class="form-control" id="ddlContractSelector" onchange="angular.element(this).scope().BindContractItemsMaster()">
-                            <option selected value="-1">Select Contract</option>
+                            <option selected value="-1">{{translation.Select}} {{translation.Contract}} </option>
                             <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}}</option>
                         </select>
                     </div>
                     
                     <div class="col-md-auto" style="margin-left:auto;">
                         <label class="item-counter">{{SelectedItemList.length}} Items selected</label><br />
-                        <button class="btn btn-primary" ng-click="CreateInvoice()">Submit</button>  <a href="/Home/Index#/dcp/invoice" class="btn btn-danger">Cancel</a>
+                        <button class="btn btn-primary" ng-click="CreateInvoice()">{{translation.Submit}}</button>  <a href="/Home/Index#/dcp/invoice" class="btn btn-danger">{{translation.Cancel}}</a>
                     </div>
                 </div>
             </div>

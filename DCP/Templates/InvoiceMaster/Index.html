@@ -191,26 +191,26 @@
                     <div class="row mb-3">
                         <div class="col-xl-4 mb-2 mb-lg-0">
                             <div class="heading" style="float:unset">
-                                <h1 id="Master-Label">Invoicing</h1>
+                                <h1 id="Master-Label">{{translation.Invoice_Master}}</h1>
                             </div>
                         </div>
 
                         <div class="col-xl-8 text-lg-end text-md-start">
 
-                            <a data-action="entry" ng-if="!isPdfTabulator" ng-click="BindPdfTabulator()" class="btn btn-primary mb-2 mb-lg-0">
+                            <!--<a data-action="entry" ng-if="!isPdfTabulator" ng-click="BindPdfTabulator()" class="btn btn-primary mb-2 mb-lg-0">
                                 <span class="action-name">View All PDF</span>
-                            </a>
+                            </a>-->
 
-                            <a data-action="entry" ng-if="isPdfTabulator" ng-click="BindTicketTabulator()" class="btn btn-primary mb-2 mb-lg-0">
+                            <!--<a data-action="entry" ng-if="isPdfTabulator" ng-click="BindTicketTabulator()" class="btn btn-primary mb-2 mb-lg-0">
                                 <span class="action-name">New PDF</span>
-                            </a>
+                            </a>-->
 
-                            <a data-action="entry" ng-if="!isPdfTabulator" class="btn btn-default mb-2 mb-lg-0">
+                            <a data-action="entry" class="btn btn-default mb-2 mb-lg-0">
                                 <span class="action-name">Excel</span>
                             </a>
 
-                            <a data-action="entry" ng-if="!isPdfTabulator" ui-sref="dcpnewinvoice()" class="btn btn-primary mb-2 mb-lg-0">
-                                <span class="action-name">Add New</span>
+                            <a data-action="entry" ui-sref="dcpnewinvoice()" class="btn btn-primary mb-2 mb-lg-0">
+                                <span class="action-name">{{translation.Add}} {{translation.New}}</span>
                             </a>
 
                         </div>
@@ -221,13 +221,13 @@
 
             <hr class="w-100" />
 
-            <div id="ticket-tabulator-area" ng-show="!isPdfTabulator">
+            <div id="ticket-tabulator-area">
                 <div class="w-100 pt-2">
                     <div class="row">
                         <div class="col-md-auto">
                             <div class="" style="padding-left:0px!important;">
                                 <label for="filter-field">
-                                    Customer Name
+                                    {{translation.Customer_Name}}
                                 </label>
                                 <select class="form-control" id="customer-selector" onchange="angular.element(this).scope().BindCustomerContracts()">
                                 </select>
@@ -235,27 +235,27 @@
                             </div>
                         </div>
                         <div class="col-md-auto">
-                            <label>From date</label>
+                            <label>From {{translation.Date}}</label>
                             <input class="form-control" type="date" id="from-date" onchange="angular.element(this).scope().BindCustomerContracts()" />
                         </div>
                         <div class="col-md-auto">
-                            <label>To Date</label>
+                            <label>To {{translation.Date}}</label>
                             <input class="form-control" type="date" id="to-date" onchange="angular.element(this).scope().BindCustomerContracts()" />
                         </div>
                         <div class="col-md-auto">
-                            <label>Invoice No.</label>
+                            <label>{{translation.Invoice}} #.</label>
                             <input class="form-control" type="text" ng-model="InvoiceNo" />
                         </div>
                         <div class="col-md-auto">
                             <br />
                             <div style="padding-top: 8px;">
-                                <input type="checkbox" name="combine-checkbox" id="combine-checkbox" onclick="angular.element(this).scope().BindCustomerContracts()" /> <label for="combine-checkbox" style="position:relative; top:-2px;">combine by pump number</label>
+                                <input type="checkbox" name="combine-checkbox" id="combine-checkbox" onclick="angular.element(this).scope().BindCustomerContracts()" /> <label for="combine-checkbox" style="position:relative; top:-2px;">{{translation.combine_by_pump_number}}</label>
                             </div>
 
                         </div>
                         <div class="col-md-auto">
                             <br />
-                            <button class="btn btn-primary" ng-click="GeneratePDF()">Generate PDF</button> <button class="btn btn-danger" style="margin-right: 16px;" ng-click="DeleteManualRows()"><i class="fa fa-trash" style=" font-size: 18px;" aria-hidden="true"></i></button>
+                            <button class="btn btn-primary" ng-click="GeneratePDF()">{{translation.Generate_Pdf}}</button> <button class="btn btn-danger" style="margin-right: 16px;" ng-click="DeleteManualRows()"><i class="fa fa-trash" style=" font-size: 18px;" aria-hidden="true"></i></button>
                         </div>
 
 
@@ -281,7 +281,7 @@
                         </ul>
                     </div>
                     <div class="pt-4">
-                        <input type="checkbox" id="selectAllInput" onclick="angular.element(this).scope().manageSelectAll()" style="display:none;" /> <label class="btn btn-primary" for="selectAllInput" id="selectAllLabel">Select All</label>
+                        <input type="checkbox" id="selectAllInput" onclick="angular.element(this).scope().manageSelectAll()" style="display:none;" /> <label class="btn btn-primary" for="selectAllInput" id="selectAllLabel">{{translation.Select_All}}</label>
                     </div>
                     <div class="form-builder-loader text-center">
                         <div class="loader">
@@ -295,21 +295,7 @@
 
                 </div>
             </div>
-            <div id="pdf-tabulator-area" ng-show="isPdfTabulator">
-                
-                <div class="tabulator-section">
-                    <div class="form-builder-loader2 text-center">
-                        <div class="loader">
-                            <i class="fa fa-spinner fa-pulse fa-fw"> </i>
-                            <div>
-                                {{translation.Loading_Form_Tabulator}}...
-                            </div>
-                        </div>
-                    </div>
-                    <div id="form-records2" style="width:100%;"></div>
-
-                </div>
-            </div>
+            
         </div>
     </div>
 </div>

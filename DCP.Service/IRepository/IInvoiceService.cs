@@ -14,7 +14,7 @@ namespace DCP.Service.IRepository
     public interface IInvoiceService
     {
         Task<AddUpdateDelete> GetAllCustomers();
-        Task<AddUpdateDelete> GetInvoiceHeaderDetails(string ContractId);
+        Task<AddUpdateDelete> GetInvoiceHeaderDetails(InvoicePDFFGModel model);
         Task<AddUpdateDelete> GetInvoiceClientEndorseDetails(string ContractId);
         Task<AddUpdateDelete> GetAllContractsByClient(string ClientId);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllPipeDetailItems(GenerateDynamicFormData data, string ContractId);

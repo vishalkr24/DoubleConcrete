@@ -346,7 +346,7 @@
                                                     <div class="col-sm-12">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Pump machine and number</strong>
+                                                                <strong class="text-inverse">{{translation.Pump_machine_and_number}}</strong>
                                                                 <br>{{clientEndorseFormDetails.Pump_Number}} ({{clientEndorseFormDetails.Pump_Type}})
                                                             </address>
                                                         </div>
@@ -355,7 +355,7 @@
                                                     <div class="col-sm-12">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Operator name</strong>
+                                                                <strong class="text-inverse">{{translation.Operator_name}}</strong>
                                                                 <br>{{clientEndorseFormDetails.English_Name}}
                                                             </address>
                                                         </div>
@@ -369,11 +369,11 @@
                                                         <table width="100%">
                                                             <tr>
                                                                 <td style="padding-right: 12px;">
-                                                                    <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Operation_Start">Operation Start</label>
+                                                                    <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Operation_Start">{{translation.Operation_Start}}</label>
                                                                     <input name="CE_Operation_Start" id="CE_Operation_Start" value="{{clientEndorseFormDetails.Operation_Start_Time}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
                                                                 </td>
                                                                 <td style="padding-right: 12px;">
-                                                                    <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="CE_Operation_End">Operation End</label>
+                                                                    <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="CE_Operation_End">{{translation.Operation_End}}</label>
                                                                     <input name="CE_Operation_End" id="CE_Operation_End" value="{{clientEndorseFormDetails.Operation_End_Time}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
                                                                 </td>
                                                             </tr>
@@ -386,7 +386,7 @@
                                                 <div class="row mb-4">
                                                     <div class="col-sm-12">
                                                         <address class="m-t-5 m-b-5 ng-binding">
-                                                            <strong class="text-inverse">Pipe fixer number</strong>
+                                                            <strong class="text-inverse">{{translation.Pipe_fixer_number}}</strong>
                                                             <br>{{clientEndorseFormDetails.Number_of_part_time}}
                                                         </address>
                                                     </div>
@@ -394,7 +394,7 @@
                                                 <div class="row mb-4">
                                                     <div class="col-sm-12">
                                                         <address class="m-t-5 m-b-5 ng-binding">
-                                                            <strong class="text-inverse">Pipe fixer name</strong>
+                                                            <strong class="text-inverse">{{translation.Pipe_fixer_name}}</strong>
                                                             <br>{{clientEndorseFormDetails.PipeFixerName}}
                                                         </address>
                                                     </div>
@@ -404,11 +404,11 @@
                                                         <table width="100%">
                                                             <tr>
                                                                 <td style="padding-right: 12px;">
-                                                                    <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_PartTime_Start">Part time Start</label>
+                                                                    <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_PartTime_Start">{{translation.Part_Time_Start}}</label>
                                                                     <input name="CE_PartTime_Start" id="CE_PartTime_Start" value="{{clientEndorseFormDetails.Part_time_start}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
                                                                 </td>
                                                                 <td style="padding-right: 12px;">
-                                                                    <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="CE_PartTime_End">Part time End</label>
+                                                                    <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="CE_PartTime_End">{{translation.Part_Time_Emd}}</label>
                                                                     <input name="CE_PartTime_End" id="CE_PartTime_End" value="{{clientEndorseFormDetails.Part_time_end}}" type="time" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
                                                                 </td>
                                                             </tr>
@@ -421,28 +421,28 @@
 
                                                 <div class="row mb-4">
                                                     <div class="col-sm-12">
-                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Stone_quantity">Stone quantity</label>
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Stone_quantity">{{translation.Stone_quantity}}</label>
                                                         <input name="CE_Stone_quantity" id="CE_Stone_quantity" value="{{clientEndorseFormDetails.Stone_quantity}}" type="text" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
                                                     </div>
                                                 </div>
 
                                                 <div class="row mb-4 for-new">
                                                     <div class="col-sm-12">
-                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Password">Password</label>
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Password">{{translation.Password}}</label>
                                                         <input name="CE_Password" id="CE_Password" value="" type="text" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
                                                     </div>
                                                 </div>
 
                                                 <div class="row mb-4">
                                                     <div class="col-sm-12">
-                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_remarks">Client Remarks</label>
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_remarks">{{translation.Client_remark}}</label>
                                                         <input name="CE_Client_remarks" id="CE_Client_remarks" placeholder="" style="resize:vertical;" class="inputClass form-control" maxlength="255" minlength="1" value="{{clientEndorseFormDetails.Client_remark}}" />
                                                     </div>
                                                 </div>
 
                                                 <div class="row for-new" style="display:none;">
                                                     <div class="col-sm-12">
-                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">Client Signature</label>
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">{{translation.Client_Signature}}</label>
                                                         <br />
                                                         <canvas id="signature" width="450" height="150" style="border: 1px solid #ddd;"></canvas>
                                                         <br>
@@ -452,7 +452,7 @@
 
                                                 <div class="row for-update" style="display:none;">
                                                     <div class="col-sm-12">
-                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">Client Signature</label>
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">{{translation.Client_Signature}}</label>
                                                         <br />
                                                         <img src="{{clientEndorseFormDetails.Client_Signature}}" style="width: 100%; max-width:400px; height:auto;" />
 
@@ -474,7 +474,7 @@
 
                                                 <div class="row for-update" style="display:none;">
                                                     <div class="col-sm-12">
-                                                        <button class="btn btn-success" ng-click="PrintEndorseForm()">Print <i class="bi bi-printer"></i></button>
+                                                        <button class="btn btn-success" ng-click="PrintEndorseForm()">{{translation.Print}} <i class="bi bi-printer"></i></button>
                                                     </div>
                                                 </div>
 
@@ -592,7 +592,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Part time pipe fixer name</strong>
+                                                                <strong class="text-inverse">{{translation.Part_time_pipe_fixer_name}}</strong>
                                                                 <br><div class="col-sm-12">
                                                                     <div class="input-group">
 
@@ -606,7 +606,7 @@
                                                     <div class="col-sm-6">
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
-                                                                <strong class="text-inverse">Number of part time</strong>
+                                                                <strong class="text-inverse">{{translation.Number_of_part_time}}</strong>
                                                                 <br><div class="col-sm-12">
                                                                     <div class="input-group date Operaton_start">
                                                                         <h5>{{TicketDetails.Number_of_part_time}}</h5>

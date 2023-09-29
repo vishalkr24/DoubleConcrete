@@ -536,8 +536,7 @@ namespace DCP.Service.Repository
 
                     List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
-                    sqlQuery = $@"
-										declare @ItemTypes varchar(max)
+                    sqlQuery = $@"declare @ItemTypes varchar(max)
                                         set @ItemTypes = (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) ))
 										
                                         ; with formdata as (
@@ -548,10 +547,10 @@ namespace DCP.Service.Repository
 											case when ord.Rate_by = 'Month' 
 											then 
 												-- Price of [Trailer] * Number of [Towing]
-												(quote.Item_Month_Rate * ticket.Towing)
+												(quote.Item_Month_Rate)
 											else 
 												-- Price of [Trailer] * Number of [Towing]
-												(quote.Item_Day_Rate * ticket.Towing)
+												(quote.Item_Day_Rate)
 											end
 										else
 											case when (it.Item_Type_EN = 'Pipe fixer')
@@ -638,7 +637,7 @@ namespace DCP.Service.Repository
 										, quote.Item_Month_Rate
 										, quote.Item_number
 										, quote.Is_Pump_Machine
-										,quote.Id as OrderItem_Id,  ticket.Id as Ticket_no, 1 as Quantity 
+										,quote.Id as OrderItem_Id,  ticket.Id as Ticket_no, case when (it.Item_type_EN = 'Trailer') then ticket.Towing else 1 end as Quantity 
 										from Ticket_Master_1926 ticket
 										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
 										join Contract_1922 cont on cont.Id = ticket.Contract_No

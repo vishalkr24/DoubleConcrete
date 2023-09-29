@@ -9,6 +9,7 @@
   "Default_Grouping": "默认分组",
   "Advanced_search": "高级搜索",
   "Generate_Invoice": "生成发票",
+  "Invoice_Master": "發票大師",
   "Print_Invoice": "打印发票",
   "Print_Recipt": "打印收据",
   "Execute": "执行",
@@ -16,6 +17,7 @@
   "Generate_Embed_Url": "生成嵌入网址",
   "Summary": "概括",
   "Upload_Download": "上传下载",
+  "Invoice_Pdf": "发票 Pdf",
   "Import_Dataset": "导入数据集",
   "Import_Form": "进口表格",
   "JSON": "JSON",
@@ -107,6 +109,7 @@
   "Reset": "重置",
   "Create_a_form": "创建表单",
   "Personal_Form": "個人表格",
+
   "You_are_not_allowed_to_do_this_operation_Form_Based_Roles": "您不能执行此操作。基于表单的角色",
   " My": " 我的",
   "Folders": "文件夹",
@@ -319,6 +322,7 @@
   "and_put_in_the_General_Folder": "并放入",
   "Save_As": "另存为",
   "Config_Name": "配置名称",
+
   "Line_per_page": "每页行数",
   "Heading_Height": "航向高度",
   "New": "新的",
@@ -386,8 +390,12 @@
   "Connect_my_form_with_excel_macro_formula": "将我的表格与 excel 宏公式连接起来",
 
 
-
-
+  "Item_Master": "產品列表",
+  "Item": "產品",
+  "Permissions_Master": "權限管理",
+  "Customer_Name": "顧客姓名",
+  "Invoice": "发票",
+  "From_Date": "從日期",
   "Home": "首頁",
   "Admin_Users": "管理員用戶",
   "Article_Master": "文章列表",
@@ -415,6 +423,7 @@
   "WORK_ITEM_GROUP": "工作項組",
   "ITEM_NUMBER": "項目編號",
   "ITEM_DESCRIPTION": "商品描述",
+  "Item_Description": "產品描述",
   "PRICE": "價格",
   "DISCOUNT": "折扣",
   "Contact_Person": "聯絡人",
@@ -441,11 +450,13 @@
   "Item_Name": "商品名稱",
   "Order_Quantity": "訂單數量",
   "Order Delivered": "已送貨數量",
+  "Order_Delivered": "已送貨數量",
   "Quantity_remaining": "剩餘數量",
   "Quantity_this_round": "本輪數量",
   "U_M": "單位",
   "Return_date": "收貨日期",
   "Total_amount": "總數",
+  "Total": "總",
   "Total_return": "總收貨數",
   "Total_remaining": "剩餘總計",
   "Return_this_round": "本輪收貨數",
@@ -461,6 +472,7 @@
   "Claim_Status": "報銷狀態",
   "Client_Endorse": "客戶認可",
   "Start_Time": "開始時間",
+  "Sales_Person": "銷售人員",
   "End_Time": "結束時間",
   "Operation_Start": "機手開始時間",
   "Operation_Time": "機手時間",
@@ -505,7 +517,6 @@
   "Go_way_amount": "去程金額",
   "Back_way_amount": "回程金額",
   "Delivery_Date": "交貨日期",
-  "Order_Delivered": "訂單已交付",
   "Quantity_Remaining": "剩餘數量",
   "Gas_Refill": "入油",
   "Gas_Request": "入油請求",
@@ -522,9 +533,45 @@
   "Driver_phone": "機手電話",
   "Trailer_End_Point": "拖車終點",
   "Trailer_Park_Address": "拖車泊車地址",
-  "Ticket_Master": "工作單列表"
+  "Ticket_Master": "工作單列表",
 
 
+
+
+
+
+  "combine_by_pump_number": "按泵機號碼組合",
+  "Generate_Pdf": "產生 PDF",
+  "New_Invoice_Items": "新發票項目",
+  "Items_selected": "已選擇的項目",
+  "Current_Permissions": "目前權限",
+  "Permissions": "權限",
+  "Role_Name": "角色名稱",
+  "Pump_machine": "泵機",
+  "Worker": "員工",
+  "Client_remark": "客戶評價",
+  "Remark": "評價",
+  "Client_Signature": "客戶簽名",
+  "Client_endorse_return_log_details": "客戶認可退貨日誌詳細信息",
+  "View_Details": "看詳情",
+  "Pump_machine_and_number": "泵機號碼",
+  "Pipe_fixer_number": "駁喉工號碼",
+  "Pipe_fixer_name": "駁喉工名稱",
+  "Claim_Transaction": "索賠記錄",
+  "Gas_Refill_Transaction": "入油記錄",
+  "Repair_Record": "維修記錄",
+  "Reported_By": "報告人",
+  "Report_Date": "報告日期",
+  "Report_Status": "報告狀態",
+  "Report_from_Operator": "機手報告",
+  "Details": "細節",
+  "Broken": "壞機",
+  "Stuck_Pipe": "塞喉",
+  "Broken_Pipe": "爆喉",
+  "Audio": "音訊檔案",
+  "Repair_Transaction": "維修記錄",
+  "Item_Type": "產品類型",
+  "Quantity": "數量"
 }
 
 
