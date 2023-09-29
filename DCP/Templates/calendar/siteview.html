@@ -20,15 +20,15 @@
         <table class="table table-bordered" id="tableTicketDetails">
             <thead class="bg-light">
                 <tr>
-                    <th>Action</th>
-                    <th>Ticket no</th>
-                    <th>Site name</th>
-                    <th>Site location</th>
-                    <th>Pump category</th>
-                    <th>Pump machine</th>
-                    <th>Operator</th>
-                    <th>Worker</th>
-                    <th>Trailer</th>
+                    <th>{{Action}}</th>
+                    <th>{{translation.Ticket}} #</th>
+                    <th>{{translation.Site_name}}</th>
+                    <th>{{translation.Site_Location}}</th>
+                    <th>{{translation.Pump_category}}</th>
+                    <th>{{translation.Pump_machine}}</th>
+                    <th>{{translation.Operator}}</th>
+                    <th>{{translation.Worker}}</th>
+                    <th>{{translation.Trailer}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -37,8 +37,8 @@
                 </tr>
                 <tr ng-repeat="item in TicketDetailsList">
                     
-                    <td ng-if="item.rowDispatch"><button class="btn btn-primary" ng-click="DispatchAll(item.Id)">Dispatch</button></td>
-                    <td ng-if="!item.rowDispatch"><button class="btn btn-primary" disabled>Dispatch</button></td>
+                    <td ng-if="item.rowDispatch"><button class="btn btn-primary" ng-click="DispatchAll(item.Id)">{{translation.Dispatch}}</button></td>
+                    <td ng-if="!item.rowDispatch"><button class="btn btn-primary" disabled>{{translation.Dispatch}}</button></td>
                     <td> {{item.Ticket_No}}</td>
                     <td> {{item.Site_Name}}</td>
                     <td>{{item.Site_Address}}</td>

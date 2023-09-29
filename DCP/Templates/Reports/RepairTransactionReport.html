@@ -49,19 +49,19 @@
 
                 <div class="row">
                     <div class="col-md-3">
-                        <label class="operator-label">Pump Category</label>
+                        <label class="operator-label">{{translation.Pump_category}}</label>
                         <div class="operator-detail">
                             <span id="lblOperatorName">{{RepairRecord.Pump_Type}}</span>
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <label class="operator-label">Pump Number</label>
+                        <label class="operator-label">{{translation.Pump_number}}</label>
                         <div class="operator-detail">
                             <span id="lblOperatorName">{{RepairRecord.Pump_Number}}</span>
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <label class="operator-label">Reported By</label>
+                        <label class="operator-label">{{translation.Reported_By}}</label>
                         <div class="operator-detail">
                             <span id="lblOperatorName">{{RepairRecord.English_Name}}</span>
                         </div>
@@ -69,13 +69,13 @@
                 </div>
                 <div class="row">
                     <div class="col-md-3">
-                        <label class="operator-label">Report Date</label>
+                        <label class="operator-label">{{translation.Report_Date}}</label>
                         <div class="operator-detail">
                             <span id="lblOperatorName">{{RepairRecord.created_at}}</span>
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <label class="operator-label">Report Status</label>
+                        <label class="operator-label">{{translation.Report_Status}}</label>
                         <div class="operator-detail">
                             <span id="lblOperatorName">{{RepairRecord.Status}}</span>
                         </div>
@@ -84,25 +84,25 @@
                 <br />
                 <div class="row">
                     <div class="col-md-12 pb-2">
-                        <b>Report from Operator</b>
+                        <b>{{translation.Report_from_Operator}}</b>
                     </div>
                     <div class="col-md-12">
-                        <label class="operator-label">Details</label>
+                        <label class="operator-label">{{translation.Details}}</label>
                         <div class="operator-detail">
                             <div>
                                 <span id="lblOperatorName">
-                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Broken" disabled /> Broken</span>
-                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Stuck_pipe" disabled /> Stuck pipe</span>
-                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Broken_pipe" disabled /> Broken pipe</span>
+                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Broken" disabled /> {{translation.Broken}}</span>
+                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Stuck_pipe" disabled /> {{translation.Stuck_Pipe}}</span>
+                                    <span class="checkbox-tab"><input type="checkbox" id="checkbox_Broken_pipe" disabled /> {{translation.Broken_Pipe}}</span>
                                 </span>
                             </div>
-                            <a class="btn btn-primary" ng-if="RepairRecord.Operator_Report_Audio_File != null" href="{{RepairRecord.Operator_Report_Audio_File}}" style="color:white; margin-top: 12px;" target="_blank" download>Audio</a>
+                            <a class="btn btn-primary" ng-if="RepairRecord.Operator_Report_Audio_File != null" href="{{RepairRecord.Operator_Report_Audio_File}}" style="color:white; margin-top: 12px;" target="_blank" download>{{translation.Audio}}</a>
                         </div>
                         
                     </div>
                     
                     <div class="col-md-3">
-                        <label class="operator-label">Remarks</label>
+                        <label class="operator-label">{{translation.Remarks}}</label>
                         <div class="operator-detail">
                             <span id="lblOperatorName">{{RepairRecord.Operator_Report_Remarks}}</span>
                         </div>
@@ -242,14 +242,14 @@
     <div class="row align-items-end">
         <div class="col-sm mb-2 mb-sm-0">
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Repair Transaction</h5></div>
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">{{translation.Repair_Transaction}}</h5></div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
                             <li class="breadcrumb-item">
                                 <a href="#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page"> <a href="javascript:void(0)"> Repair Transaction</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"> <a href="javascript:void(0)"> {{translation.Repair_Transaction}}</a></li>
                         </ol>
                     </nav>
                 </div>

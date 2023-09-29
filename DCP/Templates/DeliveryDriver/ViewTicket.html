@@ -326,7 +326,7 @@
                                                         <table>
                                                             <tr>
                                                                 <td>
-                                                                    <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Delivery_Status=='Pending' && DeliveryClientEndorse.length > 0" ng-click="ClientEndorseAllDelivery()">Complete</button>
+                                                                    <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Delivery_Status=='Pending' && DeliveryClientEndorse.length > 0" ng-click="ClientEndorseAllDelivery()">{{translation.Complete}}</button>
                                                                 </td>
                                                                 <td>
                                                                     <div class="input-group date Pipe_delivery_date" style="width :%">
@@ -433,13 +433,13 @@
                                                                             <span class="d-block">#</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Date</span>
+                                                                            <span class="d-block">{{translation.Date}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Status</span>
+                                                                            <span class="d-block">{{translation.Status}}</span>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="d-block">Action</span>
+                                                                            <span class="d-block">{{translation.Action}}</span>
                                                                         </th>
 
 
@@ -459,8 +459,8 @@
                                                                         </td>
 
                                                                         <td>
-                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseDeliveryLogDetails(item.Id)">View details</button>
-                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseDelivery(item.Id)">Client endorse</button>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseDeliveryLogDetails(item.Id)">{{translation.View_Details}}</button>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseDelivery(item.Id)">{{translation.Client_Endorse}}</button>
                                                                         </td>
 
                                                                     </tr>
@@ -486,7 +486,7 @@
                                                         <table>
                                                             <tr>
                                                                 <td>
-                                                                    <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Return_Status=='Pending' && ReturnClientEndorse.length > 0" ng-click="ClientEndorseAllReturn()">Complete</button>
+                                                                    <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Return_Status=='Pending' && ReturnClientEndorse.length > 0" ng-click="ClientEndorseAllReturn()">{{translation.Complete}}</button>
                                                                 </td>
                                                                 <td>
                                                                     <div class="input-group date Pipe_Return_date" style="width :%">
@@ -586,13 +586,13 @@
                                                                                     <span class="d-block">#</span>
                                                                                 </th>
                                                                                 <th>
-                                                                                    <span class="d-block">Date</span>
+                                                                                    <span class="d-block">{{translation.Date}}</span>
                                                                                 </th>
                                                                                 <th>
-                                                                                    <span class="d-block">Status</span>
+                                                                                    <span class="d-block">{{translation.Status}}</span>
                                                                                 </th>
                                                                                 <th>
-                                                                                    <span class="d-block">Action</span>
+                                                                                    <span class="d-block">{{translation.Action}}</span>
                                                                                 </th>
 
 
@@ -613,7 +613,7 @@
 
                                                                                 <td>
                                                                                     <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseReturnLogDetails(item.Id)">View details</button>
-                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseReturn(item.Id)">Client endorse</button>
+                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseReturn(item.Id)">{{translation.Client_Endorse}}</button>
                                                                                 </td>
 
                                                                             </tr>

@@ -79,11 +79,38 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Client Endorse.
+        /// </summary>
+        public static string Client_Endorse {
+            get {
+                return ResourceManager.GetString("Client Endorse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Client Master.
         /// </summary>
         public static string Client_Master {
             get {
                 return ResourceManager.GetString("Client Master", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Client remark.
+        /// </summary>
+        public static string Client_remark {
+            get {
+                return ResourceManager.GetString("Client remark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Client Signature.
+        /// </summary>
+        public static string Client_Signature {
+            get {
+                return ResourceManager.GetString("Client Signature", resourceCulture);
             }
         }
         
@@ -138,6 +165,24 @@ namespace DCP.App_GlobalResources {
         public static string CONTRACT_QUOTATION {
             get {
                 return ResourceManager.GetString("CONTRACT QUOTATION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Credit Memo.
+        /// </summary>
+        public static string Credit_Memo {
+            get {
+                return ResourceManager.GetString("Credit Memo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Date.
+        /// </summary>
+        public static string Date {
+            get {
+                return ResourceManager.GetString("Date", resourceCulture);
             }
         }
         
@@ -223,11 +268,38 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invoice.
+        /// </summary>
+        public static string Invoice {
+            get {
+                return ResourceManager.GetString("Invoice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invoice master.
         /// </summary>
         public static string Invoice_Master {
             get {
                 return ResourceManager.GetString("Invoice Master", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invoice pdf.
+        /// </summary>
+        public static string Invoice_Pdf {
+            get {
+                return ResourceManager.GetString("Invoice Pdf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item.
+        /// </summary>
+        public static string Item {
+            get {
+                return ResourceManager.GetString("Item", resourceCulture);
             }
         }
         
@@ -313,6 +385,15 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Number of part time.
+        /// </summary>
+        public static string Number_of_part_time {
+            get {
+                return ResourceManager.GetString("Number of part time", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Operation End.
         /// </summary>
         public static string Operation_End {
@@ -340,11 +421,38 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Operator name.
+        /// </summary>
+        public static string Operator_name {
+            get {
+                return ResourceManager.GetString("Operator name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Other Details.
         /// </summary>
         public static string Other_Details {
             get {
                 return ResourceManager.GetString("Other Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Part time end.
+        /// </summary>
+        public static string Part_time_end {
+            get {
+                return ResourceManager.GetString("Part time end", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Part time start.
+        /// </summary>
+        public static string Part_time_start {
+            get {
+                return ResourceManager.GetString("Part time start", resourceCulture);
             }
         }
         
@@ -376,6 +484,15 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pipe fixer name.
+        /// </summary>
+        public static string Pipe_fixer_name {
+            get {
+                return ResourceManager.GetString("Pipe fixer name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Please enter a valid email address.
         /// </summary>
         public static string Please_enter_a_valid_email_address {
@@ -385,11 +502,29 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Price.
+        /// </summary>
+        public static string Price {
+            get {
+                return ResourceManager.GetString("Price", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Profile.
         /// </summary>
         public static string Profile {
             get {
                 return ResourceManager.GetString("Profile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pump machine and number.
+        /// </summary>
+        public static string Pump_machine_and_number {
+            get {
+                return ResourceManager.GetString("Pump machine and number", resourceCulture);
             }
         }
         
@@ -466,6 +601,15 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Stone quantity.
+        /// </summary>
+        public static string Stone_quantity {
+            get {
+                return ResourceManager.GetString("Stone quantity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Template Master.
         /// </summary>
         public static string Template_Master {
@@ -493,11 +637,29 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ticket.
+        /// </summary>
+        public static string Ticket {
+            get {
+                return ResourceManager.GetString("Ticket", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ticket Master.
         /// </summary>
         public static string Ticket_Master {
             get {
                 return ResourceManager.GetString("Ticket Master", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total Amount.
+        /// </summary>
+        public static string Total_Amount {
+            get {
+                return ResourceManager.GetString("Total Amount", resourceCulture);
             }
         }
         

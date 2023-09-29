@@ -2556,6 +2556,20 @@
                     parent: 'home'
                 }
             })
+            .state('dcpinvoicepdf', {
+                url: '/dcp/invoice/pdf',
+                onEnter: function ($window) { $window.document.title = "Invoice Pdf"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/InvoiceMaster/InvoicePdfMaster.html?token=' + uuid,
+                        controller: 'dcpInvoicePdfController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
             .state('dcpnewinvoice', {
                 url: '/dcp/invoice/new',
                 onEnter: function ($window) { $window.document.title = "New Invoice"; },

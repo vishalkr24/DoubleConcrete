@@ -814,17 +814,23 @@
                     </a>
 
                 </li>
-
                 <li class="" id="InvoiceMaster">
-                    <a href="/Home/Index#/dcp/invoice">
+                    <a href="javascript:;" class="has-arrow" aria-expanded="false">
                         <div class="parent-icon">
-                            <i class="bi bi-receipt"></i>
+                            <i class="fadeIn animated bx bx-spreadsheet"></i>
                         </div>
-
                         <div class="menu-title">@Resource.Invoice_Master</div>
                     </a>
-
+                    <ul class="mm-collapse" style="height: 2px;">
+                        <li>
+                            <a href="/Home/Index#/dcp/invoice"><i class="bi bi-receipt"></i>@Resource.Invoice_Master</a>
+                        </li>
+                        <li>
+                            <a href="/Home/Index#/dcp/invoice/pdf"><i class="bi bi-receipt"></i>@Resource.Invoice_Pdf</a>
+                        </li>
+                    </ul>
                 </li>
+                
 
                 <li id="TicketMaster">
                     <a href="/Home/Index#/form/records/208495">
@@ -846,31 +852,31 @@
                 </li>
 
                 @*<li id="PTWorkHistory">
-                    <a href="/Home/Index#/form/records/208534">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">Part time @Resource.Work_History</div>
-                    </a>
-                </li>
+            <a href="/Home/Index#/form/records/208534">
+                <div class="parent-icon">
+                    <i class="bi bi-file-earmark-break-fill"></i>
+                </div>
+                <div class="menu-title">Part time @Resource.Work_History</div>
+            </a>
+        </li>
 
-                <li id="DDWorkHistory">
-                    <a href="/Home/Index#/form/records/208536">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">Delivery @Resource.Work_History</div>
-                    </a>
-                </li>
+        <li id="DDWorkHistory">
+            <a href="/Home/Index#/form/records/208536">
+                <div class="parent-icon">
+                    <i class="bi bi-file-earmark-break-fill"></i>
+                </div>
+                <div class="menu-title">Delivery @Resource.Work_History</div>
+            </a>
+        </li>
 
-                <li id="SPWorkHistory">
-                    <a href="/Home/Index#/form/records/208533">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">Sales @Resource.Work_History</div>
-                    </a>
-                </li>*@
+        <li id="SPWorkHistory">
+            <a href="/Home/Index#/form/records/208533">
+                <div class="parent-icon">
+                    <i class="bi bi-file-earmark-break-fill"></i>
+                </div>
+                <div class="menu-title">Sales @Resource.Work_History</div>
+            </a>
+        </li>*@
 
 
                 <li id="Calendar">
@@ -1242,6 +1248,8 @@
 
                     if (window.location.href.includes("dcp/invoice")) {
                         $("#InvoiceMaster").addClass("mm-active");
+                        $("#InvoiceMaster .mm-collapse").addClass("mm-show");
+                        $("#InvoiceMaster .mm-collapse").attr("style", "");
                     }
                 } else {
                     if (window.location.href.includes("208543")) {

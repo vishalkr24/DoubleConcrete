@@ -202,7 +202,7 @@
                                 </ol>
                             </nav>
                         </div>
-                        <div class="pe-3"> <h5 class="page-header-title ms-2">Client Endorse return log details</h5></div>
+                        <div class="pe-3"> <h5 class="page-header-title ms-2">{{translation.Client_endorse_return_log_details}}</h5></div>
 
                     </div>
                 </div>
@@ -227,7 +227,7 @@
                                 <div class="">
 
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Start Date</strong>
+                                        <strong class="text-inverse">{{translation.Start_Date}}</strong>
                                         <br>{{TicketDetails.Start_Date}}
                                     </address>
                                 </div>
@@ -238,7 +238,7 @@
                                 <div class="">
 
                                     <address class="m-t-5 m-b-5">
-                                        <strong class="text-inverse">Contract #</strong>
+                                        <strong class="text-inverse">{{translation.Contract}} #</strong>
                                         <br>{{TicketDetails.Contract_Ref}}
                                     </address>
                                 </div>
@@ -246,7 +246,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Site name</b></div>
+                                    <div class=""><b>{{translation.Site_name}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Site_Name}}<br>
                                     </div>
@@ -255,7 +255,7 @@
                             <div class="col-sm-2">
                                 <div class="">
 
-                                    <div class=""><b>Status</b></div>
+                                    <div class=""><b>{{translation.Status}}</b></div>
                                     <div class="invoice-detail">
                                         {{TicketDetails.Status}}<br>
                                     </div>
@@ -272,7 +272,7 @@
 
                             </div>
                             <div class="col-sm-4">
-                                <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">Delivery date</label>
+                                <label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">{{translation.Delivery_date}}</label>
                                 <div class="input-group date Pipe_delivery_date" style="width :%">
                                     
                                     <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" value="{{ClientEndorseDetails.Transection_date}}" type="text" disabled placeholder="" value="" fdprocessedid="f4f0eb">
@@ -284,30 +284,30 @@
                             <div class="row" style="padding-top:20px;">
                                 <div class="col-md-12">
                                     <div class="heading">
-                                        <h3>Pipe Details</h3>
+                                        <h3>{{translation.Pipe_Details}}</h3>
                                     </div>
                                     <div class="sale-detail">
                                         <table class="table table-bordered" id="Delivery">
                                             <thead>
                                                 <tr>
                                                     <th>
-                                                        <span class="d-block">SKU #</span>
+                                                        <span class="d-block">{{translation.SKU}} #</span>
                                                     </th>
                                                     <th>
-                                                        <span class="d-block">Item name</span>
+                                                        <span class="d-block">{{translation.Item_Name}}</span>
                                                     </th>
                                                     <th>
-                                                        <span class="d-block">Total amount</span>
+                                                        <span class="d-block">{{translation.Total_amount}}</span>
                                                     </th>
                                                     <th>
-                                                        <span class="d-block">Total return</span>
+                                                        <span class="d-block">{{translation.Total_return}}</span>
                                                     </th>
                                                     <th>
-                                                        <span class="d-block">Return this round</span>
+                                                        <span class="d-block">{{translation.Return_this_round}}</span>
                                                     </th>
 
                                                     <th>
-                                                        <span class="d-block">UOM</span>
+                                                        <span class="d-block">{{translation.U_M}}</span>
                                                     </th>
                                                 </tr>
                                             </thead>
