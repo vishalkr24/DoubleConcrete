@@ -315,21 +315,21 @@
                                 <div class="form-group borderSet col-sm-12 border-Client_endorse_remark">
                                     <div class="col-sm-12">
                                         <div class="col-sm-12">
-                                            <label style="display: block;text-align: left!important" class="pull-left" for="Password">Password</label>
+                                            <label style="display: block;text-align: left!important" class="pull-left" for="Password">{{translation.Password}}</label>
                                             <input name="Password" id="Password" type="password" placeholder="" style="width:100%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="1vlgih">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group borderSet col-sm-12 border-Client_endorse_remark">
                                     <div class="col-sm-12">
-                                        <label style="display: block;text-align: left!important" class="pull-left" for="Client_endorse_remark">remark</label>
+                                        <label style="display: block;text-align: left!important" class="pull-left" for="Client_endorse_remark">{{translation.Remark}}</label>
                                         <input name="Client_endorse_remark" id="Client_endorse_remark" type="Text" placeholder="" style="width :100%" class="inputClass form-control" value="" maxlength="255" minlength="1" fdprocessedid="1vlgih">
                                     </div>
                                 </div>
                                 <div class="form-group borderSet col-sm-12 border-signature_1691673831898">
                                     <div class="form-group borderSet col-sm-12 border-signature_16916">
                                         <div class="col-sm-12">
-                                            <label name="idsignature_16916" style="display: block;text-align: left !important; display: block;" class="pull-left" for="signature_1691673831898">Signature</label><br />
+                                            <label name="idsignature_16916" style="display: block;text-align: left !important; display: block;" class="pull-left" for="signature_1691673831898">{{translation.Client_Signature}}</label><br />
                                             <div class="wrapper">
                                                 <canvas id="signature-pad" class="signature-pad" height=200></canvas>
                                             </div>
@@ -337,7 +337,7 @@
 
 
 
-                                            <button id="clear" class="btn btn-danger text-white" style="display:block;">Clear</button>
+                                            <button id="clear" class="btn btn-danger text-white" style="display:block;">{{translation.Clear}}</button>
                                         </div>
                                         <script>
                                             var showGuideline = 'Yes';
@@ -372,9 +372,9 @@
                                         <div class="row align-items-center g-3">
 
                                             <div class="col-12 col-lg-6 text-md-end">
-                                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> Print </button>
+                                                <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> {{translation.Print}} </button>
                                                 <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC; padding: 7px;" class="btn btn-success"> QR </button>
-                                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" onclick="angular.element(this).scope().SaveOperatorClientEndorse()">Submit</button>
+                                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" onclick="angular.element(this).scope().SaveOperatorClientEndorse()">{{translation.Submit}}</button>
                                                 
 
                                             </div>

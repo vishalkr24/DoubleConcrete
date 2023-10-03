@@ -125,25 +125,24 @@
 
                     <div class="invoice-items">
                         <div class="items-header">
-                            CLIENT ENDORSE | @Model.Endorse_Type
+                            @Resource.Client_Endorse | @Model.Endorse_Type
                         </div>
-                        
                     </div>
 
                     <table width="100%" class="invoice-header-table">
                         <tr>
-                            <td width="50%">
-                                <b>Pump machine and number: </b>
+                            <td>
+                                <b>@Resource.Pump_machine_and_number: </b>
                                 <div>
                                     @Model.Pump_Type (@Model.Pump_Number)
                                 </div>
-
-
-
                             </td>
+                            
+                        </tr>
+                        <tr>
                             <td>
 
-                                <b>Operator name: </b>
+                                <b>@Resource.Operator_name: </b>
                                 <div>
                                     @Model.Operator_Name
                                 </div>
@@ -153,17 +152,19 @@
                         <tr>
                             <td>
                                 <br />
-                                <b>Operation start: </b>
+                                <b>@Resource.Operation_Start: </b>
                                 <div>
                                     @Model.Operation_Start_Time
                                 </div>
 
 
                             </td>
+                        </tr>
+                        <tr>
                             <td>
 
                                 <br />
-                                <b>Operation end: </b>
+                                <b>@Resource.Operation_End: </b>
                                 <div>
                                     @Model.Operation_End_Time
                                 </div>
@@ -172,14 +173,16 @@
                         <tr>
                             <td>
                                 <br />
-                                <b>Number of Pipe Fixer: </b>
+                                <b>@Resource.Number_of_part_time: </b>
                                 <div>
                                     @Model.Number_Of_Part_Time
                                 </div>
                             </td>
+                        </tr>
+                        <tr>
                             <td>
                                 <br />
-                                <b>Pipe fixer name: </b>
+                                <b>@Resource.Pipe_fixer_name: </b>
                                 <div>
                                     @Model.Pipe_Fixers
                                 </div>
@@ -188,14 +191,16 @@
                         <tr>
                             <td>
                                 <br />
-                                <b>Part time start: </b>
+                                <b>@Resource.Part_time_start: </b>
                                 <div>
                                     @Model.Part_Time_Start
                                 </div>
                             </td>
+                        </tr>
+                        <tr>
                             <td>
                                 <br />
-                                <b>Part time end: </b>
+                                <b>@Resource.Part_time_end: </b>
                                 <div>
                                     @Model.Part_Time_End
                                 </div>
@@ -204,24 +209,25 @@
                         <tr>
                             <td>
                                 <br />
-                                <b>Stone quantity (M3): </b>
+                                <b>@Resource.Stone_quantity (M3): </b>
                                 <div>
                                     @Model.Stone_Quantity
                                 </div>
                             </td>
+                        </tr>
+                        <tr>
                             <td>
                                 <br />
-                                <b>Ticket #:</b>
+                                <b>@Resource.Ticket #:</b>
                                 <div>
                                     @Model.Ticket_No
                                 </div>
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2">
-
+                            <td>
                                 <br />
-                                <b>Client remarks: </b>
+                                <b>@Resource.Client_remark: </b>
                                 <div>
                                     @Model.Client_Remarks
                                 </div>
@@ -229,12 +235,11 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2">
-
+                            <td>
                                 @if (!string.IsNullOrEmpty(Model.Client_Signature))
                                 {
                                     <br />
-                                    <b>Client Signature: </b>
+                                    <b>@Resource.Client_Signature: </b>
                                     <div>
 
                                         <img src="@Model.Client_Signature" style="width:200px; height:auto" />

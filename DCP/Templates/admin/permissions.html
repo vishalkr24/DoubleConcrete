@@ -3,14 +3,14 @@
     <div class="row align-items-end">
         <div class="col-sm mb-2 mb-sm-0">
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">Permissions Master</h5></div>
+                <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">{{translation.Permissions_Master}}</h5></div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
                             <li class="breadcrumb-item">
                                 <a href="/Home/Index#/home"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page"> <a href="/Home/Index#/admin/permissions"> Permissions Master</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"> <a href="/Home/Index#/admin/permissions"> {{translation.Permissions_Master}}</a></li>
                         </ol>
                     </nav>
                 </div>
@@ -102,7 +102,7 @@
 
                                     <div class="form-group" style="margin-top: 24px;">
                                         <label class="label">
-                                            Role Name
+                                            {{translation.Role_Name}}
                                         </label>
                                         <select class="form-control" id="ddRoleSelector" onchange="bindPermissions()">
                                         </select>
@@ -112,7 +112,7 @@
                                 <div class="col-md-4" ng-if="hasUpdatePermit">
                                     <div class="form-group" style="margin-top: 24px;">
                                         <label class="label">
-                                            Permissions
+                                            {{translation.Permissions}}
                                         </label>
                                         <div id="nestable_list_1" style="max-height: 500px; overflow-y:scroll; overflow-x:hidden;"></div>
 
@@ -121,7 +121,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group" style="margin-top: 24px;">
                                         <label class="label">
-                                            Current Permissions
+                                            {{translation.Current_Permissions}}
                                         </label>
                                         <div style="max-height: 500px; overflow-y:scroll; overflow-x:hidden;" id="DisplayPermissions">
 
@@ -132,7 +132,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <button class="btn btn-success" id="SubmitButton" style="margin:20px;" ng-click="submitPermissionData()">
-                                        Submit
+                                        {{translation.Submit}}
                                     </button>
                                 </div>
                             </div>

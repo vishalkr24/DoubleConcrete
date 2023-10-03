@@ -246,7 +246,15 @@ namespace DCP.Service.Repository
                         {
                             if (!excludeColumns.Any(x => x == key))
                             {
-                                temp[key] = template[key];
+                                if ((key == "Template_Id") && template.Keys.Any(x => x == key + "_Id"))
+                                {
+                                    temp[key] = template[key + "_Id"];
+                                }
+                                else
+                                {
+                                    temp[key] = template[key];
+                                }
+                                
                             }
                         }
                         temp.Remove("Contract_Id");
@@ -297,6 +305,116 @@ namespace DCP.Service.Repository
                 {
                     return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
                 }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> UpdateContractPdfPath(string ContractId, string path)
+        {
+            try
+            {
+                string sqlQuery = $@"update Contract_1922 set Pdf_Path = '{path}' where Id = {ContractId}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId)
+        {
+            try
+            {
+                ContractPdfModel contractPdfModel = new ContractPdfModel();
+
+                GenerateDynamicFormData reqRecord = new GenerateDynamicFormData()
+                {
+                    action = 32,
+                    formId = (int)FormSetting.ContractForm
+                };
+
+                var ContractResult = (await formAPIRepository.GetFormRecordList(reqRecord)).Data;
+
+                if (ContractResult.data == null || ContractResult.data.Count() == 0)
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Template items not found" };
+                }
+
+                var BasicInfo = ContractResult.data.FirstOrDefault(x => x["Id"].ToString() == ContractId);
+
+                contractPdfModel.ContractTermsAndConditions = BasicInfo["Terms_Condition"]?.ToString();
+
+                // map data to basic info
+                ContractBasicInfo basicInfo = new ContractBasicInfo()
+                {
+                    Contact_Person_Email = BasicInfo["Contact_Person_Email"]?.ToString(),
+                    Contact_Person_Fax = BasicInfo["Contact_Person_Fax"]?.ToString(),
+                    Contact_Person_Name = BasicInfo["Customer_Contact_Person_Name"]?.ToString(),
+                    Contact_Person_Phone = BasicInfo["Contact_Phone_Number"]?.ToString(),
+                    Contract_End_Date = BasicInfo["Contract_End_Date"]?.ToString(),
+                    Contract_Number = BasicInfo["Contract_Ref"]?.ToString(),
+                    Contract_Start_Date = BasicInfo["Contract_Start_Date"]?.ToString(),
+                    End_Time = BasicInfo["End_Time"]?.ToString(),
+                    Id = BasicInfo["Id"]?.ToString(),
+                    Operation_End_Time = BasicInfo["Operation_End_Time"]?.ToString(),
+                    Operation_Start_Time = BasicInfo["Operation_Start_Time"]?.ToString(),
+                    Payment_Term = BasicInfo["Payment_Term"]?.ToString(),
+                    Sales_Person = BasicInfo["Sales_Person"]?.ToString(),
+                    Sales_Phone = BasicInfo["Sales_Phone_Number"]?.ToString(),
+                    Site_Location = BasicInfo["Site_Address"]?.ToString(),
+                    Site_Name = BasicInfo["Site_Name"]?.ToString(),
+                    Start_Time = BasicInfo["Start_Time"]?.ToString(),
+                    Trailer_In_Time = BasicInfo["Trailer_In_Time"]?.ToString(),
+                    Trailer_Out_Time = BasicInfo["Trailer_Out_Time"]?.ToString(),
+                    Customer = BasicInfo["Customer_Company"]?.ToString()
+                };
+
+                contractPdfModel.BasicInfo = basicInfo;
+
+
+                GenerateDynamicFormData reqRecord2 = new GenerateDynamicFormData()
+                {
+                    action = 32,
+                    formId = (int)FormSetting.ContractQuotationForm,
+                    filter = new FilterDTO() { field = "Contract_Id", type = "=", value = ContractId.ToString() }
+                };
+                var ItemsResult = (await formAPIRepository.GetFormRecordList(reqRecord2)).Data;
+                if (!(ItemsResult.data == null || ItemsResult.data.Count() == 0))
+                {
+                    var Items = ItemsResult.data;
+
+                    List<ContractQuotationItems> AllItems = new List<ContractQuotationItems>();
+                    
+                    Items.ForEach(template =>
+                    {
+                        AllItems.Add(new ContractQuotationItems()
+                        {
+                            Item_Number = template["Item_Number"]?.ToString(),
+                            Item_Description = template["Item_Description"]?.ToString(),
+                            Work_item_Group = template["Work_Item_Group"]?.ToString(),
+                            Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
+                            Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
+                            Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
+                            Template = template["Template_Id"]?.ToString()
+                        });
+                    });
+                    contractPdfModel.Items = AllItems;
+                }
+
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = contractPdfModel };
             }
             catch (Exception ex)
             {
@@ -655,10 +773,21 @@ namespace DCP.Service.Repository
                 string sqlString = $@"select *from Quotation_Item_templates_1932 where Id={data.TemplateId}";
 
                 var templates = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
                 if (templates == null)
                 {
                     return new AddUpdateDelete() { Status = false, Message = "Template not found" };
                 }
+
+                sqlString = $@"select * from Contract_Quotation_1931 where Contract_Id = {data.ContractId} and Template_Id = {data.TemplateId}";
+
+                var contItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+                if (contItems.Count > 0)
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Selected template is already added in the contract." };
+                }
+
                 //sqlString = $@"select *from Contract_Template_items_1933 where Quotation_Temp_Id={data.TemplateId}";
                 //var templatesItems = await sqlFunction.ExecuteSqlQuery(sqlString);
                 //if (templatesItems.Count() == 0)
@@ -690,7 +819,7 @@ namespace DCP.Service.Repository
                     {
                         if (!excludeColumns.Any(x => x == key))
                         {
-                            if ((key == "Item_Type" || key == "Item_Type_English") && template.Keys.Any(x => x == key + "_Id"))
+                            if ((key == "Item_Type") && template.Keys.Any(x => x == key + "_Id"))
                             {
                                 temp[key] = template[key + "_Id"];
                             }
@@ -702,6 +831,7 @@ namespace DCP.Service.Repository
                         }
                     }
                     temp.Add("Contract_Id", data.ContractId);
+                    temp.Add("Template_Id", data.TemplateId.ToString());
 
                     requestList.Add(CustomMethods.ConvertDicToNameValuePair(temp));
                     formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
@@ -717,6 +847,10 @@ namespace DCP.Service.Repository
                 request.formfieldDataListTempList = requestList.ToArray();
                 request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
                 var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                string sqlQuery = $@"update Contract_Quotation_1931 set Item_Type_English = Item_type where Contract_Id={data.ContractId}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
                 if (formResult.res == 1)
                 {

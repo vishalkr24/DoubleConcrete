@@ -107,8 +107,7 @@ namespace DCP.Service.Repository
                     string updateFile = (!string.IsNullOrEmpty(template.Amount_recipt)) ? ", Amount_recipt = '" + template.Amount_recipt + "'" : "";
                     if (!(string.IsNullOrEmpty(template.Id) || template.Id == "null"))
                     {
-                        sqlQuery += $@"update Claim_form_1952 set Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Id = {template.Id}
-                                        ";
+                        sqlQuery += $@"update Claim_form_1952 set Claim_status = 'Pending', Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Claim_status in ('Pending','Rejected') and Id = {template.Id}";
                     }
                 };
 
@@ -243,7 +242,7 @@ namespace DCP.Service.Repository
 
             var repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
-            sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id} and Endorse_Type = 'Operator'";
+            sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id}";
 
             var clientEndorseDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
@@ -252,7 +251,7 @@ namespace DCP.Service.Repository
                             , opr.Stone_quantity
                             from Ticket_Master_1926 f
                             join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
-                            left join (select * from Client_Endorse_1965 where (Endorse_Type = 'Operator' or Endorse_Type is null) ) ce on ce.Ticket_Id = f.Id
+                            left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Id
                             left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                             left join Pump_type_1927 pt on pt.Id = machine.Pump_Type
                             left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
@@ -265,7 +264,73 @@ namespace DCP.Service.Repository
             return new { clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
+        public async Task<AddUpdateDelete> GetSingleClientEndorseDetails(string Id, bool IsDeliveryReturn)
+        {
+            try
+            {
+                string sqlQuery = "";
 
+                if (!IsDeliveryReturn)
+                {
+                    sqlQuery = $@"select ord.Number_of_part_time, 
+									opr.Stone_quantity,
+									f.Client_remark,
+                                    ticket.Ticket_No,
+                                    um.English_Name,
+                                    f.Endorse_Type,
+									(select English_Name from UsersMaster_1938 where User_Name = f.Created_User_Id) as 'EndorsedBy',
+									f.Client_Signature,
+									Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
+									,machine.Pump_Number, pt.Pump_Type, part.Part_time_start, part.Part_time_end, ticket.Operation_Start_Time,ticket.Operator_start_recorded, ticket.Operation_End_Time, ticket.Operator_end_recorded, f.* 
+									from Client_Endorse_1965 f
+									join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
+									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
+									join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Ticket_Id
+                                    left join UsersMaster_1938 um on um.Id = ord.Operator_Name
+									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+									left join Pump_type_1927 pt on pt.Id = ord.Pump_category
+									left join Ticket_part_time_1944 part on part.Ticket_Id = f.Ticket_Id
+									where f.Id = {Id}";
+                }
+                else
+                {
+                    sqlQuery = $@"select ord.Number_of_part_time, 
+									opr.Stone_quantity,
+									f.Client_endorse_remark as Client_remark,
+                                    ticket.Ticket_No,
+                                    um.English_Name,
+                                    f.Transection_type as Endorse_Type,
+									null as 'EndorsedBy',
+									f.signature_1691673831898 as Client_Signature,
+									Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
+									,machine.Pump_Number, pt.Pump_Type, part.Part_time_start, part.Part_time_end, ticket.Operation_Start_Time,ticket.Operator_start_recorded, ticket.Operation_End_Time, ticket.Operator_end_recorded, f.* 
+									from Pipe_transection_log_1975 f
+									join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
+									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
+									left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Ticket_Id
+                                    left join UsersMaster_1938 um on um.Id = ord.Operator_Name
+									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+									left join Pump_type_1927 pt on pt.Id = ord.Pump_category
+									left join Ticket_part_time_1944 part on part.Ticket_Id = f.Ticket_Id
+									where f.Id = {Id}";
+                }
+                
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
 
 
         public async Task<AddUpdateDelete> GetOperatorNotification(int userId)
@@ -381,6 +446,8 @@ namespace DCP.Service.Repository
             }
         }
 
+        
+
 
 
         public async Task<AddUpdateDelete> OperationStrat(int Id)
@@ -471,13 +538,100 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorWorkHistory(GenerateDynamicFormData data)
 
+        {
+            try
+            {
+
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "created_at";
+                    dir = "desc";
+                }
+
+
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                UserIdentity user = new UserIdentity();
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                      select cont.Site_Name, cont.Contract_Ref, f.created_at, ticket.Status, ticket.Id,
+                                     case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = 0) then 'No claim filed' else 
+                                     case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = (select Count(*) from Claim_form_1952 where Claim_status = 'Approved' and Ticket_Id = ticket.Id)) then 'Approved' else
+                                     case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = (select Count(*) from Claim_form_1952 where Claim_status = 'Rejected' and Ticket_Id = ticket.Id)) then 'Rejected' else
+                                     'Pending' end end end as 'Claim_Status'
+                                    from Client_Endorse_1965 f
+                                    join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
+                                    join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                    where f.Created_User_Id = '{user.UserName}'
+                                    {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
 
 
         public async Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorseViewModel dataRaw)
         {
             try
             {
+
                 OperatorEndorse data = dataRaw.endorse;
 
                 string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
@@ -488,7 +642,7 @@ namespace DCP.Service.Repository
 
                 UserIdentity user = new UserIdentity();
                 var role = user.GetRole();
-                
+
                 if (password == data.Password)
                 {
                     string sqlQuery = $@"update Ticket_Operator_Report_1947 set Stone_quantity = '{dataRaw.StoneQuantity}' where Ticket_Id = {data.TicketId}";
@@ -500,124 +654,183 @@ namespace DCP.Service.Repository
                         return new AddUpdateDelete() { Status = false, Message = "Unable to save the Stone Quantity, Operator report not found." };
                     }
 
+                    sqlQuery = $@"update Ticket_Master_1926 set Status = 'Completed', Operator_start_recorded = 'Y', Operation_Start_Time = '{dataRaw.OperationStart}', Operator_end_recorded = 'Y', Operation_End_Time = '{dataRaw.OperationEnd}' where Id = {data.TicketId}";
+
+                    var result4 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+
+                    string sqlString = $@"select Id from Ticket_part_time_1944 where Ticket_Id={data.TicketId} and Created_User_Id={user.GetUserId()}";
+
+                    var pt = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+                    if (pt != null && pt["Id"].ToString() != "")
+                    {
+                        int Id = int.Parse(pt["Id"].ToString());
+                        sqlQuery = $@"update  Ticket_part_time_1944 set Part_time_start='{dataRaw.PartTimeStart}', Part_time_end='{dataRaw.PartTimeEnd}' where Id={Id}";
+                        var result5 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                        
+                    }
+
+                    else
+                    {
+                        string time = DateTime.Now.ToString("hh:mm tt");
+
+                        sqlQuery = $@"insert into Ticket_part_time_1944 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,Created_User_Id,Updated_User_Id,Ticket_Id,Part_time_start, Part_time_end) 
+                                        values('01722624aa60','208509','30314',0,0,0,0,0,GETDATE(),GETDATE(),{user.GetUserId()},{user.GetUserId()},{data.TicketId},'{dataRaw.PartTimeStart}','{dataRaw.PartTimeEnd}')";
+                        var result6 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                    }
+
                     sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_password,Client_Signature,Ticket_Id,Endorse_Type,Created_User_Id) 
                                         values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Password}','{data.Signature}',{data.TicketId}, '{role}', '{user.UserName}')";
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
-                    sqlQuery = $@"select Stuff((select ',' + cast(Id as varchar) from Pipe_transection_log_1975 f
-                                    where Transection_type = 'Delivery' and Status = 'Signed' and f.Ticket_Id = {data.TicketId} for xml path('')) , 1, 1, '') as LogIds";
-
-                    var LogData = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-
                     // Add Items to Invoice Master
-                    if (!string.IsNullOrEmpty(LogData[0]["LogIds"]?.ToString()))
-                    {
-                        string logIds = LogData[0]["LogIds"]?.ToString();
-                        List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
-                        sqlQuery = $@"select 
-									    case when (it.Item_Type_EN = 'Pump machine')
-									    then
-										    case when (ord.Operator_Name is not null)
-										    then
-											    case when ord.Rate_by = 'Month' 
-											    then 
-												    case when (select temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No) is null then 0 else (select temp_cq.Item_Month_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No) end 
-											    else 
-												    -- pump machine and operator fee count
-												    (select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pump machine' and temp_cq.Contract_Id = ticket.Contract_No)
-											    end
-										    else 
-											    0
-										    end
-                                        else 
-										    case when (it.Item_Type_EN = 'Operator')
-										    then
-											    case when (ord.Operator_Name is not null)
-											    then
-												     -- pump category price
-												     (select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Operator' and temp_cq.Contract_Id = ticket.Contract_No)
-											    else 
-												    0
-											    end
-										    else
-											    case when (it.Item_Type_EN = 'Pipe fixer')
-											    then
-												    case when (ord.Part_time_pipe_fixer_name is not null)
-												    then
-													    -- price of pipe fixer * no. of pipe fixer
-													    ((select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Pipe fixer' and temp_cq.Contract_Id = ticket.Contract_No) * ord.Number_of_part_time)
-												    else 
-													    0
-												    end
-											    else
-												    case when (it.Item_Type_EN = 'Trailer')
-												    then
-													    -- Price of [Trailer] * Number of [Towing]
-													    ((select temp_cq.Item_Day_Rate from Contract_Quotation_1931 temp_cq where temp_cq.Item_type = it.Id and it.Item_Type_EN = 'Trailer' and temp_cq.Contract_Id = ticket.Contract_No))
-												    else
-													    case when ord.Rate_by_2 = 'Month' 
-													    then 
-														    pipe.Month_rate
-													    else 
-														    case when (ord.Pipe_delivery_date <> 'Invalid date' and ord.Pipe_delivery_date is not null and ord.Pipe_return_date <> 'Invalid date' and ord.Pipe_return_date is not null)
-														    then 
-															    pipe.Day_rate * (select datediff(Day, ord.Pipe_delivery_date, ord.Pipe_return_date))
-														    else
-															    0
-														    end
-													    end
-												    end
+                    List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
+
+                    sqlQuery = $@"declare @ItemTypes varchar(max)
+                                        set @ItemTypes = (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) ))
+										
+                                        ; with formdata as (
+                                        select
+                                        it.Item_Type_EN,
+										case when (it.Item_Type_EN = 'Trailer')
+										then
+											case when ord.Rate_by = 'Month' 
+											then 
+												-- Price of [Trailer] * Number of [Towing]
+												(quote.Item_Month_Rate)
+											else 
+												-- Price of [Trailer] * Number of [Towing]
+												(quote.Item_Day_Rate)
+											end
+										else
+											case when (it.Item_Type_EN = 'Pipe fixer')
+											then
+												case when (ord.Part_time_pipe_fixer_name is not null)
+												then
+													case when ord.Rate_by = 'Month' 
+													then 
+														-- price of pipe fixer * no. of pipe fixer
+														quote.Item_Month_Rate
+													else 
+														-- price of pipe fixer * no. of pipe fixer
+														quote.Item_Day_Rate
+													end
+												else 
+													0
+												end
+											else
+												case when (ord.Pump_number is not null)
+												then
+													case when ord.Rate_by = 'Month' 
+													then 
+														-- month rate of machine no need to calculate operator fee
+														case when (it.Item_Type_EN = 'Pump machine')
+														then
+															-- machine price
+															quote.Item_Month_Rate
+														else 
+															-- operator price
+															0
+														end
+													else 
+														-- day rate of machine
+														-- need to count the operator fee
+														-- pump machine and operator fee count
+														case when (it.Item_Type_EN = 'Pump machine')
+														then
+															-- machine price
+															quote.Item_Day_Rate
+														else 
+															-- operator price
+															case when (it.Item_Type_EN = 'Operator')
+															then
+																case when (ord.Operator_Name is not null)
+																then
+																	quote.Item_Day_Rate
+																else 
+																	0
+																end
+															else
+																0
+															end
+														end
 												
-											    end
-										    end
-                                         end
+													end
+												else 
+													case when (it.Item_Type_EN = 'Operator')
+													then
+														case when (ord.Operator_Name is not null)
+														then
+															case when ord.Rate_by = 'Month' 
+															then 
+																-- Pump Category Price
+																quote.Item_Month_Rate 
+															else 
+																-- Pump Category Price
+																quote.Item_Day_Rate
+															end
+														else 
+															0
+														end
+													else
+														0
+													end
+												end
+											end
+										end
                                         as 'Item_Price'
 										,it.Id 'ItemDeliveredTypeId'
-                                        , it.Item_Type_EN,
-										ticket.Contract_No
+										,ticket.Contract_No
 										,ord.Pipe_delivery_date
 										,ord.Pipe_return_date
-										,f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
-										join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_no
-                                        join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_no
-										join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
-										join Item_type_master_1956 it on it.Id = pipe.Item_category
-										
-                                        where LogId in ({logIds})";
+										, quote.Item_Day_Rate
+										, quote.Item_Month_Rate
+										, quote.Item_number
+										, quote.Is_Pump_Machine
+										,quote.Id as OrderItem_Id,  ticket.Id as Ticket_no, case when (it.Item_type_EN = 'Trailer') then ticket.Towing else 1 end as Quantity 
+										from Ticket_Master_1926 ticket
+										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
+										join Contract_1922 cont on cont.Id = ticket.Contract_No
+										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
+										join Item_type_master_1956 it on it.Id = quote.Item_type
+										where ticket.Id = {data.TicketId} and quote.Item_number like '%' + @ItemTypes + '%' and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer')
+										)
+										select * from formdata where (Item_Type_EN <> 'Pump machine' or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES'))";
 
-                        var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                    var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
-                        for (int i = 0; i < result2.Count; i++)
+                    for (int i = 0; i < result2.Count; i++)
+                    {
+                        invoiceList.Add(new InvoiceMaster()
                         {
-                            invoiceList.Add(new InvoiceMaster()
-                            {
-                                Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
-                                Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
-                                Invoice_Item_Type = "Ticket",
-                                Item = result2[i]["OrderItem_Id"]?.ToString(),
-                                Status = "System",
-                                Ticket = result2[i]["Ticket_no"]?.ToString()
-                            });
-                        }
-
-                        List<string> requestList = new List<string>();
-                        List<string> formGroupKeyListTemp = new List<string>();
-
-                        invoiceList.ForEach(template =>
-                        {
-                            requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
-                            formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                            Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
+                            Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
+                            Invoice_Item_Type = "Ticket",
+                            Item = result2[i]["OrderItem_Id"]?.ToString(),
+                            Status = "System",
+                            Ticket = result2[i]["Ticket_no"]?.ToString()
                         });
-
-                        Form_DataTable request = new Form_DataTable();
-                        request.action = (int)FormAction.Save;
-                        request.formId = (int)FormSetting.InvoiceMaster;
-                        request.formfieldDataListTempList = requestList.ToArray();
-                        request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
-                        var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
                     }
+
+                    List<string> requestList = new List<string>();
+                    List<string> formGroupKeyListTemp = new List<string>();
+
+                    invoiceList.ForEach(template =>
+                    {
+                        requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                        formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                    });
+
+                    Form_DataTable request = new Form_DataTable();
+                    request.action = (int)FormAction.Save;
+                    request.formId = (int)FormSetting.InvoiceMaster;
+                    request.formfieldDataListTempList = requestList.ToArray();
+                    request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                    var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
 
                     return new AddUpdateDelete() { Status = true, Message = "Submitted Successfully!" };
                 }

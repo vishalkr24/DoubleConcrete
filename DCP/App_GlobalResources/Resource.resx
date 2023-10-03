@@ -123,17 +123,65 @@
   <data name="Claim Transaction" xml:space="preserve">
     <value>Claim Transaction</value>
   </data>
+  <data name="Client Endorse" xml:space="preserve">
+    <value>Client Endorse</value>
+  </data>
   <data name="Client Master" xml:space="preserve">
     <value>Client Master</value>
+  </data>
+  <data name="Client remark" xml:space="preserve">
+    <value>Client remark</value>
+  </data>
+  <data name="Client Signature" xml:space="preserve">
+    <value>Client Signature</value>
+  </data>
+  <data name="Company name" xml:space="preserve">
+    <value>Company name</value>
+  </data>
+  <data name="Contact Person" xml:space="preserve">
+    <value>Contact Person</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Contract</value>
+  </data>
+  <data name="CONTRACT DETAILS" xml:space="preserve">
+    <value>CONTRACT DETAILS</value>
   </data>
   <data name="Contract Master" xml:space="preserve">
     <value>Contract Master</value>
   </data>
+  <data name="CONTRACT QUOTATION" xml:space="preserve">
+    <value>CONTRACT QUOTATION</value>
+  </data>
+  <data name="Credit Memo" xml:space="preserve">
+    <value>Credit Memo</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="DAY RATE" xml:space="preserve">
+    <value>DAY RATE</value>
+  </data>
+  <data name="DESCRIPTION" xml:space="preserve">
+    <value>DESCRIPTION</value>
+  </data>
+  <data name="DISCOUNT" xml:space="preserve">
+    <value>DISCOUNT</value>
+  </data>
   <data name="Email Address" xml:space="preserve">
     <value>Email Address</value>
   </data>
+  <data name="End Time" xml:space="preserve">
+    <value>End Time</value>
+  </data>
   <data name="Enter Password" xml:space="preserve">
     <value>Enter Password</value>
+  </data>
+  <data name="Fax" xml:space="preserve">
+    <value>Fax</value>
   </data>
   <data name="Forgot Password" xml:space="preserve">
     <value>Forgot Password</value>
@@ -141,8 +189,20 @@
   <data name="Gas Refill Transaction" xml:space="preserve">
     <value>Gas Refill Transaction</value>
   </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Invoice</value>
+  </data>
   <data name="Invoice Master" xml:space="preserve">
     <value>Invoice master</value>
+  </data>
+  <data name="Invoice Pdf" xml:space="preserve">
+    <value>Invoice pdf</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="ITEM GROUP" xml:space="preserve">
+    <value>ITEM GROUP</value>
   </data>
   <data name="Item Master" xml:space="preserve">
     <value>Item Master</value>
@@ -162,17 +222,62 @@
   <data name="Machine Master" xml:space="preserve">
     <value>Machine Master</value>
   </data>
+  <data name="MONTH RATE" xml:space="preserve">
+    <value>MONTH RATE</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Number of part time" xml:space="preserve">
+    <value>Number of part time</value>
+  </data>
+  <data name="Operation End" xml:space="preserve">
+    <value>Operation End</value>
+  </data>
+  <data name="Operation Start" xml:space="preserve">
+    <value>Operation Start</value>
+  </data>
   <data name="Operator Dashboard" xml:space="preserve">
     <value>Operator Dashboard</value>
+  </data>
+  <data name="Operator name" xml:space="preserve">
+    <value>Operator name</value>
+  </data>
+  <data name="Other Details" xml:space="preserve">
+    <value>Other Details</value>
+  </data>
+  <data name="Part time" xml:space="preserve">
+    <value>Part time</value>
+  </data>
+  <data name="Part time end" xml:space="preserve">
+    <value>Part time end</value>
+  </data>
+  <data name="Part time start" xml:space="preserve">
+    <value>Part time start</value>
+  </data>
+  <data name="Payment Terms" xml:space="preserve">
+    <value>Payment Terms</value>
   </data>
   <data name="Permissions Master" xml:space="preserve">
     <value>Permissions Master</value>
   </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="Pipe fixer name" xml:space="preserve">
+    <value>Pipe fixer name</value>
+  </data>
   <data name="Please enter a valid email address" xml:space="preserve">
     <value>Please enter a valid email address</value>
   </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
   <data name="Profile" xml:space="preserve">
     <value>Profile</value>
+  </data>
+  <data name="Pump machine and number" xml:space="preserve">
+    <value>Pump machine and number</value>
   </data>
   <data name="Pump Type Master" xml:space="preserve">
     <value>Pump Type Master</value>
@@ -183,8 +288,23 @@
   <data name="Repair Transaction" xml:space="preserve">
     <value>Repair Transaction</value>
   </data>
+  <data name="Sales Person" xml:space="preserve">
+    <value>Sales Person</value>
+  </data>
   <data name="Sign In" xml:space="preserve">
     <value>Sign In</value>
+  </data>
+  <data name="Site Location" xml:space="preserve">
+    <value>Site Location</value>
+  </data>
+  <data name="Site Name" xml:space="preserve">
+    <value>Site name</value>
+  </data>
+  <data name="Start Time" xml:space="preserve">
+    <value>Start Time</value>
+  </data>
+  <data name="Stone quantity" xml:space="preserve">
+    <value>Stone quantity</value>
   </data>
   <data name="Template Master" xml:space="preserve">
     <value>Template Master</value>
@@ -192,11 +312,26 @@
   <data name="Terms and Condition Template" xml:space="preserve">
     <value>Terms and Condition Template</value>
   </data>
+  <data name="TERMS AND CONDITIONS" xml:space="preserve">
+    <value>TERMS &amp; CONDITIONS</value>
+  </data>
+  <data name="Ticket" xml:space="preserve">
+    <value>Ticket</value>
+  </data>
   <data name="Ticket Master" xml:space="preserve">
     <value>Ticket Master</value>
   </data>
+  <data name="Total Amount" xml:space="preserve">
+    <value>Total Amount</value>
+  </data>
+  <data name="Trailer In" xml:space="preserve">
+    <value>Trailer In</value>
+  </data>
   <data name="Trailer Master" xml:space="preserve">
     <value>Trailer Master</value>
+  </data>
+  <data name="Trailer Out" xml:space="preserve">
+    <value>Trailer Out</value>
   </data>
   <data name="User ID" xml:space="preserve">
     <value>User ID</value>

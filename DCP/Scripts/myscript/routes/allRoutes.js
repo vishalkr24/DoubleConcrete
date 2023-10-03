@@ -2020,27 +2020,6 @@
                 }
             })
 
-
-            
-
-
-
-            .state('OperatorWorkHistory', {
-                url: '/form/OperatorWorkHistory/:formId?check',
-                onEnter: function ($window) { $window.document.title = "Records"; },
-                cache: false,
-                views: {
-                    'content': {
-                        templateUrl: 'Templates/Operator/WorkHistory.html?token=' + uuid,
-                        controller: 'FormRecordsController'
-                    }
-                },
-                ncyBreadcrumb: {
-                    label: 'Records',
-                    parent: 'forms'
-
-                }
-            })
             .state('UserProfile', {
                 onEnter: function ($window) { $window.document.title = "Edit Form entry"; },
                 url: '/form/UpdateProfile/:formId/:formGroupKey/:Id?popup&check&cname&value',
@@ -2139,24 +2118,7 @@
                     parent: 'home'
                 }
             })
-            .state('PartTimeWorkHistory', {
-                url: '/form/OperatorWorkHistory/:formId?check',
-                onEnter: function ($window) { $window.document.title = "Records"; },
-                cache: false,
-                views: {
-                    'content': {
-                        templateUrl: 'Templates/PartTimeuser/WorkHistory.html?token=' + uuid,
-                        controller: 'FormRecordsController'
-                    }
-                },
-                ncyBreadcrumb: {
-                    label: 'Records',
-                    parent: 'forms'
-
-                }
-            })
             
-
 
             ////DeliveryDriver
 
@@ -2549,6 +2511,48 @@
                     'content': {
                         templateUrl: 'Templates/InvoiceMaster/index.html?token=' + uuid,
                         controller: 'dcpInvoiceController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('dcpinvoicepdf', {
+                url: '/dcp/invoice/pdf',
+                onEnter: function ($window) { $window.document.title = "Invoice Pdf"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/InvoiceMaster/InvoicePdfMaster.html?token=' + uuid,
+                        controller: 'dcpInvoicePdfController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('OperatorWorkHistory', {
+                url: '/Operator/WorkHistory',
+                onEnter: function ($window) { $window.document.title = "Work History"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/WorkHistory.html?token=' + uuid,
+                        controller: 'OperatorWorkHistoryController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
+            .state('PartTimeWorkHistory', {
+                url: '/PartTimeuser/WorkHistory',
+                onEnter: function ($window) { $window.document.title = "Work History"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/WorkHistory.html?token=' + uuid,
+                        controller: 'PartTimeWorkHistoryController'
                     }
                 },
                 ncyBreadcrumb: {

@@ -2814,7 +2814,6 @@
     <Content Include="Content\assets\fonts\LineIcons.ttf" />
     <Content Include="Content\assets\fonts\LineIcons.woff" />
     <Content Include="Content\assets\fonts\LineIcons.woff2" />
-    <Content Include="Logs\2023-06-16-api.log" />
     <Content Include="App_Browsers\qt.browser" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
@@ -3143,6 +3142,7 @@
     <Content Include="Templates\calendar\machineview.html" />
     <Content Include="Templates\calendar\siteview.html" />
     <Content Include="Templates\calendar\staffview.html" />
+    <Content Include="Templates\Common\TicketHeader.html" />
     <Content Include="Templates\contract\contract_entry.html" />
     <Content Include="Templates\contract\itemsList.html" />
     <Content Include="Templates\contract\itemtemplates_entry.html" />
@@ -3152,6 +3152,7 @@
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryLogDetailsTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
+    <Content Include="Templates\InvoiceMaster\InvoicePdfMaster.html" />
     <Content Include="Templates\InvoiceMaster\NewInvoice.html" />
     <Content Include="Templates\ItemMaster\Item_Master.html" />
     <Content Include="Templates\MapModals\LocationMaps.html" />
@@ -3267,14 +3268,23 @@
     <Content Include="Views\Template\Index.cshtml" />
     <Content Include="Views\Invoice\InvoicePdf.cshtml" />
     <Content Include="Views\Invoice\ClientEndorsePdf.cshtml" />
+
     <Content Include="Views\Invoice\ClientEndorsePdf_Inv.cshtml" />
+
+    <Content Include="Views\Admin\ContractPdf.cshtml" />
+    <Content Include="Views\Admin\ContractBasicInfoPdf.cshtml" />
+    <Content Include="Views\Admin\ContractTermsConditionPdf.cshtml" />
+
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="ClaimReceipt\" />
+    <Folder Include="ClientEndorse\" />
     <Folder Include="Content\assets\images\icons\" />
+    <Folder Include="Contract\" />
     <Folder Include="fg-newAssets\icons\" />
     <Folder Include="Invoice\" />
+    <Folder Include="Logs\" />
     <Folder Include="uploadImages\" />
     <Folder Include="Views\Accessibility\" />
     <Folder Include="Views\Base\" />

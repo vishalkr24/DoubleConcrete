@@ -19,6 +19,9 @@ using System.Web.Mvc;
 using System.Web.Security;
 using DCP.DTO.Contract;
 using DCP.DTO.Calendar;
+using Rotativa;
+using iTextSharp.text.pdf;
+using iTextSharp.text;
 
 namespace DCP.Controllers
 {
@@ -307,11 +310,11 @@ namespace DCP.Controllers
 
             }
 
-            
+
             if (!string.IsNullOrEmpty(startDate))
             {
                 var result = await adminService.FilterResourcesForCalendar(users, Convert.ToDateTime(startDate));
-                
+
                 return Json(new AddUpdateDelete() { Status = true, Data = result.Data });
             }
 
@@ -390,6 +393,134 @@ namespace DCP.Controllers
         public async Task<ActionResult> UpdateTicketStatus(int TicketId, string Status)
         {
             return Json(await adminService.UpdateTicketStatus(TicketId, Status));
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> ContractPdf(string ContractId)
+        {
+            //var result = (await adminService.GetSingleContract(ContractId)).Data as IDictionary<string, object>;
+            return Json(new AddUpdateDelete() { Status = true, Data = (await GeneratePDF(ContractId)).Data });
+            //if (result.Count > 0)
+            //{
+            //    if (!string.IsNullOrEmpty(result["Pdf_Path"]?.ToString()))
+            //    {
+            //        return Json(new AddUpdateDelete() { Status = true, Data = result["Pdf_Path"]?.ToString() });
+            //    }
+            //    else
+            //    {
+            //        return Json(new AddUpdateDelete() { Status = true, Data = (await GeneratePDF(ContractId)).Data });
+            //    }
+            //}
+            //else
+            //{
+            //    return Json(new AddUpdateDelete() { Status = false, Message = "Contract Not Found!" });
+            //}
+        }
+
+        public async Task<AddUpdateDelete> GeneratePDF(string ContractId)
+        {
+            try
+            {
+                string uid = Guid.NewGuid().ToString();
+                List<byte[]> viewDatas = new List<byte[]>();
+
+                var PdfData = (await adminService.GetSingleContractDetailsForPdf(ContractId)).Data as ContractPdfModel;
+
+                string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
+
+                var BasicInfoPdf = new ViewAsPdf("ContractBasicInfoPdf", PdfData)
+                {
+                    FileName = PdfData.BasicInfo.Contract_Number + "_" + uid + ".pdf",
+                    CustomSwitches = footer
+                };
+
+                byte[] viewData = BasicInfoPdf.BuildFile(ControllerContext);
+
+                viewDatas.Add(viewData);
+
+                if (PdfData.Items != null)
+                {
+                    if (PdfData.Items.Count > 0)
+                    {
+                        var QuotationPdf = new ViewAsPdf("ContractPdf", PdfData)
+                        {
+                            FileName = PdfData.BasicInfo.Contract_Number + "_" + uid + ".pdf",
+                            CustomSwitches = footer
+                        };
+                        byte[] viewData2 = QuotationPdf.BuildFile(ControllerContext);
+                        viewDatas.Add(viewData2);
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(PdfData.ContractTermsAndConditions))
+                {
+                    var TermsPdf = new ViewAsPdf("ContractTermsConditionPdf", PdfData)
+                    {
+                        FileName = PdfData.BasicInfo.Contract_Number + "_" + uid + ".pdf",
+                        CustomSwitches = footer
+                    };
+                    byte[] viewData2 = TermsPdf.BuildFile(ControllerContext);
+                    viewDatas.Add(viewData2);
+                }
+
+                byte[] combinedViewData = combineViewData(viewDatas);
+
+                string folderPath = Server.MapPath("~/Contract/");
+
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                string fullPath = Server.MapPath("~/Contract/" + BasicInfoPdf.FileName);
+
+                var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
+                fileStream.Write(combinedViewData, 0, combinedViewData.Length);
+                fileStream.Close();
+
+                var fileUpdateResult = await adminService.UpdateContractPdfPath(ContractId, "~/Contract/" + BasicInfoPdf.FileName);
+                
+                return new AddUpdateDelete() { Status = true, Data = "~/Contract/" + BasicInfoPdf.FileName };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+
+           
+        }
+
+        private static byte[] combineViewData(List<byte[]> viewData)
+        {
+            byte[] combinedViewData = null;
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                using (Document document = new Document())
+                {
+                    using (PdfCopy copy = new PdfCopy(document, ms))
+                    {
+                        document.Open();
+
+                        foreach (byte[] arr in viewData)
+                        {
+                            using (MemoryStream viewStream = new MemoryStream(arr))
+                            {
+                                using (PdfReader reader = new PdfReader(viewStream))
+                                {
+                                    int n = reader.NumberOfPages;
+                                    for (int page = 0; page < n;)
+                                    {
+                                        copy.AddPage(copy.GetImportedPage(reader, ++page));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                combinedViewData = ms.ToArray();
+            }
+            return combinedViewData;
         }
     }
 }

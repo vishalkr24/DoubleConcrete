@@ -249,226 +249,330 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-header py-2 bg-light">
-                        <div class="row">
-                            <div class="col-lg-6 xs-half">
-                                <div class="row">
+                    <div ng-include src="'Templates/Common/TicketHeader.html?v=5'"></div>
+                    <div class="card-body">
+                        <div class="all-inn-tab">
+                            <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
+                                <!--<ul class="nav nav-tabs" role="tablist" ng-show="pageLength>1">
+                                    <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
+                                </ul>-->
+                                <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">{{translation.Delivery}}</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">{{translation.Return}}</button>
+                                    </li>
 
-                                    <div class="col-sm-6">
-                                        <div class="">
+                                </ul>
 
-                                            <address class="m-t-5 m-b-5">
-                                                <strong class="text-inverse">{{translation.Start_Date}}</strong>
-                                                <br>{{TicketDetails.Start_Date}}
-                                            </address>
+
+                                <div class="tab-content" id="pills-tabContent">
+
+                                    <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
+
+                                        <!--<iframe id="frame-pills-basic-info-tab" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{basicInfoUrl}}"></iframe>-->
+
+
+                                        <form name="myForm" class="content tab-content-details" id="customFormNew" autocomplete="off">
+
+                                            <!--{{myForm.$valid}}-->
+
+                                            <div ng-bind-html="htmlContentData | to_trustedControl"></div>
+                                            <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
+
+                                        </form>
+                                        <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
+                                    </div>
+                                    <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="OperatorTicketViewController">
+
+
+                                        <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
+
+                                            <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
                                         </div>
 
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="">
-
-                                            <address class="m-t-5 m-b-5">
-                                                <strong class="text-inverse">{{translation.Contract}} #</strong>
-                                                <br>{{TicketDetails.Contract_Ref}}
-                                            </address>
-                                        </div>
-                                    </div>
-                                    
-                                 </div>
-                             </div> 
-                            <div class="col-lg-6 xs-half">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="">
-
-                                            <div class=""><b>{{translation.Site_name}}</b></div>
-                                            <div class="invoice-detail">
-                                                {{TicketDetails.Site_Name}}<br>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="">
-
-                                            <div class=""><b>{{translation.Status}}</b></div>
-                                            <div class="invoice-detail">
-                                                {{TicketDetails.Status}}<br>
-                                            </div>
-                                        </div>
-                                    </div>
-                                 </div>
-                             </div>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <div class="all-inn-tab">
-                                    <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
-                                        <!--<ul class="nav nav-tabs" role="tablist" ng-show="pageLength>1">
-                    <li role="presentation" ng-class="{ 'active': $index == 0}" ng-repeat="(key, value) in formFields track by $index"><a data-target="#page-{{$index}}" aria-controls="page-1" role="tab" data-toggle="tab" aria-expanded="true">{{key}}<i class="fa"></i></a></li>
-                </ul>-->
-                                        <ul class="nav nav-pills m-3" id="pills-tab" role="tablist">
-                                            <li class="nav-item" role="presentation">
-                                                <a class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Basic_info}}</a>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" type="button" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Order_details}}</button>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-delivery-tab" data-bs-toggle="pill" data-bs-target="#pills-delivery" type="button" role="tab" aria-controls="pills-delivery" aria-selected="false">{{translation.Delivery}}</button>
-                                            </li>
-                                            <li class="nav-item" role="presentation">
-                                                <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-return-tab" data-bs-toggle="pill" data-bs-target="#pills-return" type="button" role="tab" aria-controls="pills-return" aria-selected="false">{{translation.Return}}</button>
-                                            </li>
-
-                                        </ul>
-
-
-                                        <div class="tab-content" id="pills-tabContent">
-
-                                            <div class="tab-pane fade show active" id="pills-basic-info" role="tabpanel" aria-labelledby="pills-basic-info-tab">
-
-                                                <!--<iframe id="frame-pills-basic-info-tab" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{basicInfoUrl}}"></iframe>-->
-
-
-                                                <form name="myForm" class="content tab-content-details" id="customFormNew" autocomplete="off">
-
-                                                    <!--{{myForm.$valid}}-->
-
-                                                    <div ng-bind-html="htmlContentData | to_trustedControl"></div>
-                                                    <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
-
-                                                </form>
-                                                <input type="hidden" name="formGroupKey" value="3" id="formGroupKey">
-                                            </div>
-                                            <div class="tab-group-1" id="tab-ticket-ctrl-scope" ng-controller="OperatorTicketViewController">
-
-
-                                                <div class="tab-pane hide fade" id="pills-order-details" role="tabpanel" aria-labelledby="pills-order-details-tab">
-
-                                                    <iframe id="frame-pills-order-details" ng-if="CustomEdit" onload="resizeIFrameToFitContent(this)" style="width:100%" src="{{OrderUrl}}"></iframe>
-                                                </div>
-
-                                                <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
-                                                    <div class="content">
-                                                        <div class="row">
-                                                            <div class="col-lg-12">
-                                                                <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html?v=5'"></div>
-                                                            </div>
-                                                        </div>
+                                        <div class="tab-pane fade hide" id="pills-remarks" role="tabpanel" aria-labelledby="pills-remarks-tab">
+                                            <div class="content">
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <div ng-include src="'Templates/contract/Ticket_remarks_and_photo.html?v=5'"></div>
                                                     </div>
-                                                    <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
                                                 </div>
+                                            </div>
+                                            <!--<iframe id="frame-pills-remarks" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208510"></iframe>-->
+                                        </div>
 
-                                                <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
-                                                    <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
+                                        <div class="tab-pane hide fade" id="pills-photos" role="tabpanel" aria-labelledby="pills-photos-tab">
+                                            <iframe id="frame-pills-photos" style="width:100%;min-height:500px" onload="resizeIFrameToFitContent(this)" src="/Template/Index/#/form/records/208511"></iframe>
+                                        </div>
+
+                                        <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <div class="col-sm-9">
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <!--<label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">{{translation.Delivery_date}}</label>-->
+                                                        <table>
+                                                            <tr>
+                                                                <td>
+                                                                    <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Delivery_Status=='Pending' && DeliveryClientEndorse.length > 0" ng-click="ClientEndorseAllDelivery()">{{translation.Complete}}</button>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="input-group date Pipe_delivery_date" style="width :%">
+                                                                        <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" type="text" placeholder="" value="">
+                                                                        <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
                                                 </div>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="heading">
+                                                            <h3>{{translation.Pipe_Details}}</h3>
+                                                        </div>
+                                                        <div class="sale-detail">
+                                                            <table class="table table-bordered" id="Delivery">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.SKU}} #</span>
+                                                                        </th>
+                                                                        <th>
 
-                                                <div class="tab-pane hide fade" id="pills-delivery" role="tabpanel" aria-labelledby="pills-delivery-tab">
-                                                    <div class="container">
-                                                        <div class="row">
-                                                            <div class="col-sm-9">
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <!--<label style="display: block; text-align: left !important; font-weight: bold; padding: 0px 1px 10px;" class="pull-left" for="Pipe_delivery_date">{{translation.Delivery_date}}</label>-->
-                                                                <table>
+                                                                            <span class="d-block">{{translation.Item_Name}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Quantity_this_round}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Order_Quantity}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Order_Delivered}}</span>
+
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Quantity_remaining}}</span>
+                                                                        </th>
+
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.U_M}}</span>
+                                                                        </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody ng-repeat="item in DeliverItem">
                                                                     <tr>
                                                                         <td>
-                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Delivery_Status=='Pending' && DeliveryClientEndorse.length > 0" ng-click="ClientEndorseAllDelivery()">Complete</button>
+                                                                            <span>{{$index+1 }}</span>
                                                                         </td>
                                                                         <td>
-                                                                            <div class="input-group date Pipe_delivery_date" style="width :%">
-                                                                                <input name="Pipe_delivery_date" class="form-control inputClass form-control" id="Pipe_delivery_date" type="text" placeholder="" value="">
-                                                                                <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
-                                                                            </div>
+                                                                            <span>{{item.Item_name}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="hidden" value="{{item.Id}}" />
+                                                                            <input type="text" id="EQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.OrderQuantity}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.Totaldelivery}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.Remaining}}</span>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            <span>{{item.UM}}</span>
                                                                         </td>
                                                                     </tr>
-                                                                </table>
-                                                            </div>
+
+                                                                </tbody>
+                                                            </table>
                                                         </div>
-                                                        <div class="row">
-                                                            <div class="col-md-12">
-                                                                <div class="heading">
-                                                                    <h3>{{translation.Pipe_Details}}</h3>
-                                                                </div>
-                                                                <div class="sale-detail">
-                                                                    <table class="table table-bordered" id="Delivery">
-                                                                        <thead>
-                                                                            <tr>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.SKU}} #</span>
-                                                                                </th>
-                                                                                <th>
 
-                                                                                    <span class="d-block">{{translation.Item_Name}}</span>
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Quantity_this_round}}</span>
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Order_Quantity}}</span>
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Order_Delivered}}</span>
+                                                    </div>
+                                                    <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
 
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Quantity_remaining}}</span>
-                                                                                </th>
-
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.U_M}}</span>
-                                                                                </th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody ng-repeat="item in DeliverItem">
-                                                                            <tr>
-                                                                                <td>
-                                                                                    <span>{{$index+1 }}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{item.Item_name}}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <input type="hidden" value="{{item.Id}}" />
-                                                                                    <input type="text" id="EQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantity(myValue,item.Remaining,$index+1)" ng-model="myValue" />
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{item.OrderQuantity}}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{item.Totaldelivery}}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{item.Remaining}}</span>
-                                                                                </td>
-
-                                                                                <td>
-                                                                                    <span>{{item.UM}}</span>
-                                                                                </td>
-                                                                            </tr>
-
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-
-                                                            </div>
-                                                            <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
-
-                                                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
-                                                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">{{translation.Save}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveDelivery()">{{translation.Save}}</button>
 
 
 
 
-                                                            </div>
+                                                    </div>
 
+                                                </div>
+                                            </div>
+
+                                            <div class="container" ng-if="DeliveryClientEndorse.length > 0">
+
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="heading">
+                                                            <h3>Client Endorse</h3>
+                                                        </div>
+                                                        <div class="sale-detail">
+                                                            <table class="table table-bordered" id="Delivery">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>
+                                                                            <span class="d-block">#</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Date}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Status}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Action}}</span>
+                                                                        </th>
+
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody ng-repeat="item in DeliveryClientEndorse">
+                                                                    <tr>
+                                                                        <td>
+                                                                            <span>{{$index+1 }}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{item.Transection_date}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="badge rounded-pill bg-orange" ng-if="item.Status =='Unsigned'">{{item.Status}}</span>
+                                                                            <span class="badge rounded-pill bg-success" ng-if="item.Status =='Signed'">{{item.Status}}</span>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseDeliveryLogDetails(item.Id)">{{translation.View_Details}}</button>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status == 'Signed'" ng-click="PrintDREndorseForm(item.Id)">{{translation.Print}}</button>
+                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseDelivery(item.Id)">{{translation.Client_Endorse}}</button>
+                                                                        </td>
+
+                                                                    </tr>
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <div class="col-sm-9">
+                                                    </div>
+                                                    <div class="col-sm-3">
+
+                                                        <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="Pipe_Return_date">{{item.Return_date}}</label>
+                                                        <table>
+                                                            <tr>
+                                                                <td>
+                                                                    <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Return_Status=='Pending' && ReturnClientEndorse.length > 0" ng-click="ClientEndorseAllReturn()">{{translation.Complete}}</button>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="input-group date Pipe_Return_date" style="width :%">
+
+                                                                        <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date" type="text" placeholder="" value="">
+                                                                        <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="heading">
+                                                            <h3>{{translation.Pipe_Details}}</h3>
+                                                        </div>
+                                                        <div class="sale-detail">
+                                                            <table class="table table-bordered" id="Return">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.SKU}} #</span>
+                                                                        </th>
+                                                                        <th>
+
+                                                                            <span class="d-block">{{translation.Item_Name}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Return_this_round}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Total_amount}}</span>
+
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Total_return}}</span>
+                                                                        </th>
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.Total_remaining}}</span>
+                                                                        </th>
+
+                                                                        <th>
+                                                                            <span class="d-block">{{translation.U_M}}</span>
+                                                                        </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody ng-repeat="itemR in ReturnItem">
+                                                                    <tr>
+                                                                        <td>
+                                                                            <span>{{$index+1 }}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{itemR.Item_name}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="hidden" value="{{itemR.Id}}" />
+                                                                            <input type="text" id="RQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.Remaining,$index+1)" ng-model="ReturningValue" />
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{itemR.TotalDelivered}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{itemR.TotalReturned}}</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span>{{itemR.Remaining}}</span>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            <span>{{itemR.UM}}</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
                                                         </div>
                                                     </div>
 
-                                                    <div class="container" ng-if="DeliveryClientEndorse.length > 0">
+                                                    <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>
+
+                                                    </div>
+                                                    <div class="container" ng-if="ReturnClientEndorse.length > 0">
 
                                                         <div class="row">
                                                             <div class="col-md-12">
@@ -483,19 +587,19 @@
                                                                                     <span class="d-block">#</span>
                                                                                 </th>
                                                                                 <th>
-                                                                                    <span class="d-block">Date</span>
+                                                                                    <span class="d-block">{{translation.Date}}</span>
                                                                                 </th>
                                                                                 <th>
-                                                                                    <span class="d-block">Status</span>
+                                                                                    <span class="d-block">{{translation.Status}}</span>
                                                                                 </th>
                                                                                 <th>
-                                                                                    <span class="d-block">Action</span>
+                                                                                    <span class="d-block">{{translation.Action}}</span>
                                                                                 </th>
 
 
                                                                             </tr>
                                                                         </thead>
-                                                                        <tbody ng-repeat="item in DeliveryClientEndorse">
+                                                                        <tbody ng-repeat="item in ReturnClientEndorse">
                                                                             <tr>
                                                                                 <td>
                                                                                     <span>{{$index+1 }}</span>
@@ -509,8 +613,10 @@
                                                                                 </td>
 
                                                                                 <td>
-                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseDeliveryLogDetails(item.Id)">View details</button>
-                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseDelivery(item.Id)">Client endorse</button>
+                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseReturnLogDetails(item.Id)">{{translation.View_Details}}</button>
+                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status == 'Signed'" ng-click="PrintDREndorseForm(item.Id)">{{translation.Print}}</button>
+                                                                                    
+                                                                                    <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseReturn(item.Id)">{{translation.Client_Endorse}}</button>
                                                                                 </td>
 
                                                                             </tr>
@@ -524,162 +630,7 @@
 
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="tab-pane hide fade" id="pills-return" role="tabpanel" aria-labelledby="pills-return-tab">
-                                                    <div class="container">
-                                                        <div class="row">
-                                                            <div class="col-sm-9">
-                                                            </div>
-                                                            <div class="col-sm-3">
 
-                                                                <label style="display: block; text-align: left !important; font-weight: bold;" class="pull-left" for="Pipe_Return_date">{{item.Return_date}}</label>
-                                                                <table>
-                                                                    <tr>
-                                                                        <td>
-                                                                            <button class="btn btn-primary" style=" height: 42px; padding: 0px 16px;" ng-if="TicketDetails.Return_Status=='Pending' && ReturnClientEndorse.length > 0" ng-click="ClientEndorseAllReturn()">Complete</button>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="input-group date Pipe_Return_date" style="width :%">
-
-                                                                                <input name="Pipe_Return_date" class="form-control inputClass form-control" id="Pipe_Return_date" type="text" placeholder="" value="">
-                                                                                <span class="input-group-append"><span class="fa fa-calendar input-group-text"></span></span>
-                                                                            </div>
-                                                                        </td>
-                                                                    </tr>
-                                                                </table>
-                                                                
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-12">
-                                                                <div class="heading">
-                                                                    <h3>{{translation.Pipe_Details}}</h3>
-                                                                </div>
-                                                                <div class="sale-detail">
-                                                                    <table class="table table-bordered" id="Return">
-                                                                        <thead>
-                                                                            <tr>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.SKU}} #</span>
-                                                                                </th>
-                                                                                <th>
-
-                                                                                    <span class="d-block">{{translation.Item_Name}}</span>
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Return_this_round}}</span>
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Total_amount}}</span>
-
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Total_return}}</span>
-                                                                                </th>
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.Total_remaining}}</span>
-                                                                                </th>
-
-                                                                                <th>
-                                                                                    <span class="d-block">{{translation.U_M}}</span>
-                                                                                </th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody ng-repeat="itemR in ReturnItem">
-                                                                            <tr>
-                                                                                <td>
-                                                                                    <span>{{$index+1 }}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{itemR.Item_name}}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <input type="hidden" value="{{itemR.Id}}" />
-                                                                                    <input type="text" id="RQ{{$index+1 }}" onkeypress="validate(event)" ng-change="ChaeckQuantityReturn(ReturningValue,itemR.Remaining,$index+1)" ng-model="ReturningValue" />
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{itemR.TotalDelivered}}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{itemR.TotalReturned}}</span>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <span>{{itemR.Remaining}}</span>
-                                                                                </td>
-
-                                                                                <td>
-                                                                                    <span>{{itemR.UM}}</span>
-                                                                                </td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-md-12 text-md-end" style="padding-bottom: 10px;">
-                                                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic">{{translation.Cancel}}</button>
-                                                                <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>
-
-                                                            </div>
-                                                            <div class="container" ng-if="ReturnClientEndorse.length > 0">
-
-                                                                <div class="row">
-                                                                    <div class="col-md-12">
-                                                                        <div class="heading">
-                                                                            <h3>Client Endorse</h3>
-                                                                        </div>
-                                                                        <div class="sale-detail">
-                                                                            <table class="table table-bordered" id="Delivery">
-                                                                                <thead>
-                                                                                    <tr>
-                                                                                        <th>
-                                                                                            <span class="d-block">#</span>
-                                                                                        </th>
-                                                                                        <th>
-                                                                                            <span class="d-block">Date</span>
-                                                                                        </th>
-                                                                                        <th>
-                                                                                            <span class="d-block">Status</span>
-                                                                                        </th>
-                                                                                        <th>
-                                                                                            <span class="d-block">Action</span>
-                                                                                        </th>
-
-
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody ng-repeat="item in ReturnClientEndorse">
-                                                                                    <tr>
-                                                                                        <td>
-                                                                                            <span>{{$index+1 }}</span>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <span>{{item.Transection_date}}</span>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <span class="badge rounded-pill bg-orange" ng-if="item.Status =='Unsigned'">{{item.Status}}</span>
-                                                                                            <span class="badge rounded-pill bg-success" ng-if="item.Status =='Signed'">{{item.Status}}</span>
-                                                                                        </td>
-
-                                                                                        <td>
-                                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseReturnLogDetails(item.Id)">View details</button>
-                                                                                            <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status =='Unsigned'" ng-click="ClientEndorseReturn(item.Id)">Client endorse</button>
-                                                                                        </td>
-
-                                                                                    </tr>
-
-                                                                                </tbody>
-                                                                            </table>
-                                                                        </div>
-
-                                                                    </div>
-
-
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -687,6 +638,8 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

@@ -178,7 +178,7 @@ namespace DCP.Controllers
         {
             string uid = Guid.NewGuid().ToString();
 
-            var InvoiceHeaderData = (await invoiceService.GetInvoiceHeaderDetails(model.invoice.Contract_Id)).Data as IDictionary<string, object>;
+            var InvoiceHeaderData = (await invoiceService.GetInvoiceHeaderDetails(model)).Data as IDictionary<string, object>;
 
             InvoicePDfHeaderDetailsModel header = new InvoicePDfHeaderDetailsModel()
             {
@@ -193,7 +193,9 @@ namespace DCP.Controllers
                 Sales_Person = InvoiceHeaderData["Sales_Person"].ToString(),
                 Site_Location = InvoiceHeaderData["Site_Address"].ToString(),
                 Site_Name = InvoiceHeaderData["Site_Name"].ToString(),
-                Grand_Total = model.invoice.Grand_Total
+                Grand_Total = model.invoice.Grand_Total,
+                Payment_Terms = InvoiceHeaderData["Payment_Term"]?.ToString(),
+                Order_Number = InvoiceHeaderData["Purchase_Order"]?.ToString()
             };
 
             InvoicePDF pdfModel = new InvoicePDF()

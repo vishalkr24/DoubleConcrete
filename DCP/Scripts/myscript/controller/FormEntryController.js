@@ -1,7 +1,7 @@
 ﻿(function () {
     'use strict';
     FormGeneratorApp.controller('FormEntryController', function ($scope, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
-  
+
         function showFooter(type) {
             if (!DataService.isEmpty(type.column_calculation))
                 return type.column_calculation;
@@ -117,7 +117,7 @@
             return result;
         };
 
-        var isAnonymous = function (searchVal) {           
+        var isAnonymous = function (searchVal) {
             var signUpString = "signUp";
             // var signUp = window.location.href + '?quickReg=signUp'
             if (searchVal.check == "anonymous") {
@@ -363,14 +363,14 @@
 
         $window.pickDefaultValues = function (eventData, id) {
             var $this = $(id)
-            var form_id = $this.attr("data-referral-form-id"),field_name = $this.attr("data-referral-form-field-name"),input_value = $this.val();
+            var form_id = $this.attr("data-referral-form-id"), field_name = $this.attr("data-referral-form-field-name"), input_value = $this.val();
             var param = {};
             param.action = 12;
             param.formId = form_id;
             param.Id = input_value;
             param.fieldName = field_name;
             param.fieldDataText = input_value;
-            
+
             if (input_value != '') {
                 $('div.fieldefault').html('');
                 $.ajax({
@@ -605,7 +605,7 @@
                     $("#customForm :input").each(function () {
                         var objCtrl = {};
 
-                        if ($(this).attr('type') == 'text' || $(this).is("textarea") || $(this).attr('type') == 'email' || $(this).attr('type') == 'password') {                            
+                        if ($(this).attr('type') == 'text' || $(this).is("textarea") || $(this).attr('type') == 'email' || $(this).attr('type') == 'password') {
                             objCtrl["Name"] = $(this).attr('name');
                             if ($(this).parent().hasClass('date')) {
                                 objCtrl["DataType"] = "Date";
@@ -1102,7 +1102,7 @@
         $scope.manageOneToManyReferrenceFunction = function (submitData, dataParam) {
             var param = {};
             debugger;
-            
+
             param.isOneToManyType = false;
             param.isOneToManyFormType = $scope.isOneToManyFormType;
             param.action = 1;
@@ -1948,7 +1948,7 @@
 
 
                                         $scope.htmlContentData = $scope.importFormSettings.formContentHTMLTemp;
-                                        
+
                                         //console.log($scope.htmlContentData,"g");
                                         var temp = [];
                                         temp.push({});
@@ -3021,9 +3021,9 @@
                         //console.log(path + dataExists.fieldDataText);
                         //console.log('item.type');
                         var xx = 1;
-                        
+
                         if (xx == 0) {
-                        
+
                             item.controlHtml += "<div class='col-sm-12 attachments'><div class='" + classHide + "' > <img class='img-responsive' id='uploadPreview_" + item.name + "' src='" + (!DataService.isEmpty(dataExists) ? path + dataExists.fieldDataText : '') + "' alt='Image Icon'> <span class='img-wrapclose img-close single-file'>×</span></div></div >"
 
                         }
@@ -4431,7 +4431,7 @@
             //    '<div class="clearfix"></div><div class="col-sm-12"><input type="hidden" name="linked_record_key" value="linked_record_key"> <input type="hidden" name="reference_form" value="' + fieldData.reference_form + '"> <input type="hidden" name="oneToMany-' + fieldData.reference_form + '" value="' + param.formId + '">  <input type="hidden" name="one_to_many_form" value="' + $scope.currentFormId + '">' +
             //    '<div class="table-responsive"><div id=' + tabularId + '></div></div> </div></div>';
         }
-        
+
         $scope.bindOneToManyControl = function (paramTemp, tabularId, name) {
             var param = {};
             param = paramTemp;
@@ -4454,7 +4454,7 @@
             if (!DataService.isEmpty($scope.rowId))
                 param.Id = $scope.rowId;
             mainService.getReferralFormFieldsAndData("getReferralFormFieldsAndData", param)
-                .then(function (response) {                  
+                .then(function (response) {
                     $scope.allReferrenceData = response.data;
                     $scope.formDataTabulatorTempWithoutGroupBy = $scope.allReferrenceData.formDataListNew;
 
@@ -4504,7 +4504,7 @@
             } else {
                 $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true);
             }
-            
+
         };
 
         function bindTColumnHeaderTabulator(formDetails, isExpend, isEdit) {
@@ -4516,7 +4516,7 @@
             });
             angular.forEach(formDetails, function (item, pageKey) {
                 var type = item.columnType;
-                 
+
                 if (item.List_column1 == "Yes") {
                     if (type == "radio-group" || type == "textarea" || type == "text-with-input" || type == "number" || type == "text" || type == "file" || type == "date"
                         || type == "autocomplete" || type == "checkbox-group" || type == "select") {
@@ -4811,7 +4811,7 @@
                         }
                     },
                 });
-                
+
                 mainService.getReferralFormFieldsAndData("getReferralFormFieldsAndData", param)
                     .then(function (response) {
                         //console.log(response);
@@ -5346,6 +5346,14 @@
                 var type = item.columnType;
                 item.name = item.field;
                 item.label = item.title;
+                debugger;
+                var langId = "1";
+                if (localStorage.getItem("globalLang") != null) {
+                    langId = localStorage.getItem("globalLang");
+                }
+                if (!DataService.isEmpty(item.label))
+                    item.label = getStringFromMultiligualText(item.label, langId);
+
                 if (item.List_column1 == "Yes") {
                     if (type == "radio-group" || type == "textarea" || type == "text-with-input" || type == "number" || type == "text" || type == "file" || type == "date"
                         || type == "autocomplete" || type == "checkbox-group" || type == "select") {
@@ -5395,7 +5403,8 @@
                         }
                     }
 
-                }                });
+                }
+            });
             finalArray.unshift({
                 title: "formId", field: "formId", visible: false
             });
@@ -5430,14 +5439,14 @@
             });
 
             finalArray = OnetoManyTabulatorHeader($scope.currentFormId, finalArray, tabularId);
-             
+
             // $timeout(function () {
             if ($("#" + tabularId).length) {
                 var groupOpen = false;
                 if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
                     groupOpen = true;
                     var removeColumnName = ['Contract_Id', 'Description_2', 'Price', 'Item_Photo', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
-                    finalArray = finalArray.filter(x => !removeColumnName.find(y => x.field && x.field== y));
+                    finalArray = finalArray.filter(x => !removeColumnName.find(y => x.field && x.field == y));
                 }
 
                 tempTabulatorList[tabularId] = new initTabulator(tabularId, {
@@ -5496,6 +5505,11 @@
                         //});
                         //window["AutoIdList"] = AutoIdList;
                     },
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    }
                     ////ajaxFiltering: true,
                     ////ajaxProgressiveLoad: "scroll",
                     //paginationSize: 50
@@ -6461,7 +6475,7 @@
 
 
                 if ($scope.listOfReferrenceFields.length > 0) {
-                    
+
                     param.formReferrenceFieldsList = JSON.stringify($scope.listOfReferrenceFields);
                     param.MasterFormId = $scope.listOfReferrenceFields[0].MasterFormID;
                     param.MasterFormRow = $scope.listOfReferrenceFields[0].MasterFormRow;
@@ -6473,7 +6487,7 @@
 
 
 
-                
+
 
 
                 newList = newListModify($scope.currentFormId, newList, $scope.isEdit);
@@ -6627,7 +6641,7 @@
                                             var param = {};
                                             param.formId = 0;
                                             param.action = 4;
-                                            
+
                                             //param.tabularId = dataParam.tabularId;
                                             //param.fieldName = dataParam.fieldName;
                                             //param.formGroupKey = dataParam.formGroupKey;
@@ -6684,7 +6698,7 @@
                                 }
                             });
                             debugger;
-                            
+
 
                             param.formfieldDataListTemp = JSON.stringify(tempForm);
                         }
@@ -6752,7 +6766,7 @@
                     //return false;
                     if ($scope.saveTabulatorViewNew == false)
                         $scope.saveTabulatorView = false;
-                    
+
                     GeneratedFormData(param);
                 }
             }, 180);
@@ -6802,7 +6816,7 @@
                 dataParam.created_at = moment(dataParam.created_at).format('YYYY-MM-DD HH:mm:ss');
                 dataParam.updated_at = moment(dataParam.updated_at).format('YYYY-MM-DD HH:mm:ss');
             }
-            
+
             var generatedFormDataLink = GetGeneratedFormDataUrl($scope.currentFormId, $scope.isEdit);
 
             dataParam = formGenerateDataAfterCall($scope.currentFormId, dataParam);
@@ -6817,7 +6831,7 @@
                             //return false;
                             if (exists.res == 1) {
                                 if ($scope.saveTabulatorView == true) {
-                                    
+
                                     $scope.manageOneToManyReferrenceFunction(exists, dataParam);
                                 }
                                 /* 
@@ -7309,7 +7323,7 @@
 
             if (!DataService.isEmpty(form_id)) {
                 $timeout(function () {
-                    
+
                     var param = {};
                     param.action = 2;
                     param.formId = form_id;
@@ -7556,7 +7570,7 @@
         }
 
         $scope.ApplyMultilingualText = function () {
-             
+
             var langId = '1';
             if (localStorage.getItem("globalLangForm") != null && localStorage.getItem("globalLangForm") != 'null') {
                 langId = localStorage.getItem("globalLangForm");

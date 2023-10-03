@@ -73,7 +73,7 @@
 
                                                         </tr>
                                                         <tr>
-                                                            <td class="mdb">Ticket No</td>
+                                                            <td class="mdb">{{translation.Ticket}} #</td>
                                                             <td>{{m.Ticket_No}}</td>
                                                         </tr>
 
@@ -87,17 +87,17 @@
                                                         </tr>
 
                                                         <tr>
-                                                            <td class="mdb">Delivery date</td>
+                                                            <td class="mdb">{{translation.Delivery_Date}}</td>
                                                             <td>{{m.Pipe_delivery_date}}</td>
                                                         </tr>
 
                                                         <tr>
-                                                            <td class="mdb">Return date</td>
+                                                            <td class="mdb">{{translation.Return_date}}</td>
                                                             <td>{{m.Pipe_return_date}}</td>
                                                         </tr>
 
                                                         <tr ng-if="m.DeliveryStatus!=null">
-                                                            <td class="mdb" style=" font-weight: bold; font-size: 16px; ">Delivery status</td>
+                                                            <td class="mdb" style=" font-weight: bold; font-size: 16px; ">{{translation.Delivery}} {{translation.Status}}</td>
 
                                                         </tr>
 
@@ -130,7 +130,7 @@
                                     <div class="maintanance" ng-repeat="m in dashboardInfo" ng-if="m.Header=='Return'">
 
                                         <div class="da-de">
-                                            <p>{{m.Start_Date}}</p>
+                                            <p>{{m.Pipe_return_date}}</p>
                                             <div class="det-tab">
                                                 <table>
                                                     <tbody>
@@ -147,7 +147,7 @@
 
                                                         </tr>
                                                         <tr>
-                                                            <td class="mdb">Ticket No</td>
+                                                            <td class="mdb">{{translation.Ticket}} No</td>
                                                             <td>{{m.Ticket_No}}</td>
                                                         </tr>
 
@@ -161,17 +161,17 @@
                                                         </tr>
 
                                                         <tr>
-                                                            <td class="mdb">Delivery date</td>
+                                                            <td class="mdb">{{translation.Delivery_Date}}</td>
                                                             <td>{{m.Pipe_delivery_date}}</td>
                                                         </tr>
 
                                                         <tr>
-                                                            <td class="mdb">Return date</td>
-                                                            <td>{{m.Pipe_return_date}}</td>
+                                                            <td class="mdb">{{translation.Ticket}} {{translation.Date}}</td>
+                                                            <td>{{m.Ticket_Date}}</td>
                                                         </tr>
 
                                                         <tr ng-if="m.DeliveryStatus!=null">
-                                                            <td class="mdb" style=" font-weight: bold; font-size: 16px; ">Return status</td>
+                                                            <td class="mdb" style=" font-weight: bold; font-size: 16px; ">{{translation.Return}} {{translation.Status}}</td>
 
                                                         </tr>
 
