@@ -107,8 +107,7 @@ namespace DCP.Service.Repository
                     string updateFile = (!string.IsNullOrEmpty(template.Amount_recipt)) ? ", Amount_recipt = '" + template.Amount_recipt + "'" : "";
                     if (!(string.IsNullOrEmpty(template.Id) || template.Id == "null"))
                     {
-                        sqlQuery += $@"update Claim_form_1952 set Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Id = {template.Id}
-                                        ";
+                        sqlQuery += $@"update Claim_form_1952 set Claim_status = 'Pending', Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Claim_status in ('Pending','Rejected') and Id = {template.Id}";
                     }
                 };
 
@@ -265,7 +264,73 @@ namespace DCP.Service.Repository
             return new { clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
+        public async Task<AddUpdateDelete> GetSingleClientEndorseDetails(string Id, bool IsDeliveryReturn)
+        {
+            try
+            {
+                string sqlQuery = "";
 
+                if (!IsDeliveryReturn)
+                {
+                    sqlQuery = $@"select ord.Number_of_part_time, 
+									opr.Stone_quantity,
+									f.Client_remark,
+                                    ticket.Ticket_No,
+                                    um.English_Name,
+                                    f.Endorse_Type,
+									(select English_Name from UsersMaster_1938 where User_Name = f.Created_User_Id) as 'EndorsedBy',
+									f.Client_Signature,
+									Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
+									,machine.Pump_Number, pt.Pump_Type, part.Part_time_start, part.Part_time_end, ticket.Operation_Start_Time,ticket.Operator_start_recorded, ticket.Operation_End_Time, ticket.Operator_end_recorded, f.* 
+									from Client_Endorse_1965 f
+									join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
+									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
+									join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Ticket_Id
+                                    left join UsersMaster_1938 um on um.Id = ord.Operator_Name
+									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+									left join Pump_type_1927 pt on pt.Id = ord.Pump_category
+									left join Ticket_part_time_1944 part on part.Ticket_Id = f.Ticket_Id
+									where f.Id = {Id}";
+                }
+                else
+                {
+                    sqlQuery = $@"select ord.Number_of_part_time, 
+									opr.Stone_quantity,
+									f.Client_endorse_remark as Client_remark,
+                                    ticket.Ticket_No,
+                                    um.English_Name,
+                                    f.Transection_type as Endorse_Type,
+									null as 'EndorsedBy',
+									f.signature_1691673831898 as Client_Signature,
+									Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
+									,machine.Pump_Number, pt.Pump_Type, part.Part_time_start, part.Part_time_end, ticket.Operation_Start_Time,ticket.Operator_start_recorded, ticket.Operation_End_Time, ticket.Operator_end_recorded, f.* 
+									from Pipe_transection_log_1975 f
+									join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
+									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
+									left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Ticket_Id
+                                    left join UsersMaster_1938 um on um.Id = ord.Operator_Name
+									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+									left join Pump_type_1927 pt on pt.Id = ord.Pump_category
+									left join Ticket_part_time_1944 part on part.Ticket_Id = f.Ticket_Id
+									where f.Id = {Id}";
+                }
+                
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
 
 
         public async Task<AddUpdateDelete> GetOperatorNotification(int userId)
@@ -381,6 +446,8 @@ namespace DCP.Service.Repository
             }
         }
 
+        
+
 
 
         public async Task<AddUpdateDelete> OperationStrat(int Id)
@@ -471,7 +538,93 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorWorkHistory(GenerateDynamicFormData data)
 
+        {
+            try
+            {
+
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "created_at";
+                    dir = "desc";
+                }
+
+
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                UserIdentity user = new UserIdentity();
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                      select cont.Site_Name, cont.Contract_Ref, f.created_at, ticket.Status, ticket.Id,
+                                     case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = 0) then 'No claim filed' else 
+                                     case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = (select Count(*) from Claim_form_1952 where Claim_status = 'Approved' and Ticket_Id = ticket.Id)) then 'Approved' else
+                                     case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = (select Count(*) from Claim_form_1952 where Claim_status = 'Rejected' and Ticket_Id = ticket.Id)) then 'Rejected' else
+                                     'Pending' end end end as 'Claim_Status'
+                                    from Client_Endorse_1965 f
+                                    join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
+                                    join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                    where f.Created_User_Id = '{user.UserName}'
+                                    {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
 
 
         public async Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorseViewModel dataRaw)
@@ -501,7 +654,7 @@ namespace DCP.Service.Repository
                         return new AddUpdateDelete() { Status = false, Message = "Unable to save the Stone Quantity, Operator report not found." };
                     }
 
-                    sqlQuery = $@"update Ticket_Master_1926 set Operator_start_recorded = 'Y', Operation_Start_Time = '{dataRaw.OperationStart}', Operator_end_recorded = 'Y', Operation_End_Time = '{dataRaw.OperationEnd}' where Id = {data.TicketId}";
+                    sqlQuery = $@"update Ticket_Master_1926 set Status = 'Completed', Operator_start_recorded = 'Y', Operation_Start_Time = '{dataRaw.OperationStart}', Operator_end_recorded = 'Y', Operation_End_Time = '{dataRaw.OperationEnd}' where Id = {data.TicketId}";
 
                     var result4 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 

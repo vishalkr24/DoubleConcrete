@@ -14,6 +14,7 @@ namespace DCP.Service.IRepository
     {
         Task<AddUpdateDelete> SaveOperatorData(OperatorData data, int userId);
         Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id);
+        Task<AddUpdateDelete> GetSingleClientEndorseDetails(string Id, bool IsDeliveryReturn = false);
         Task<AddUpdateDelete> GetOperatorNotification(int userId);
         Task<AddUpdateDelete> GetTicketDetails(int Id);
         Task<AddUpdateDelete> ClaimTicket(int Id);
@@ -24,7 +25,9 @@ namespace DCP.Service.IRepository
 
         Task<AddUpdateDelete> GetClaimFormData(string TicketId);
 
-         Task<AddUpdateDelete> OperationStrat(int Id);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorWorkHistory(GenerateDynamicFormData data);
+
+        Task<AddUpdateDelete> OperationStrat(int Id);
         Task<AddUpdateDelete> OperationFnish(int Id);
 
         Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorseViewModel data);

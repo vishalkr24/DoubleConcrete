@@ -1,9 +1,12 @@
 ﻿using DCP.DTO.Common;
 using DCP.DTO.Contract;
 using DCP.DTO.DeliveryDriver;
+using DCP.DTO.Invoice;
 using DCP.DTO.Operator;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
+using FormGeneratorDTOs.DTOs;
+using Rotativa;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -79,7 +82,7 @@ namespace DCP.Controllers
             return Json(result.Data);
         }
 
-        
+
 
 
 
@@ -116,9 +119,6 @@ namespace DCP.Controllers
             return Json(result);
         }
 
-            
-
-
         [HttpPost]
         public async Task<ActionResult> GetEndorseFormDetails(int id)
         {
@@ -127,23 +127,103 @@ namespace DCP.Controllers
             return Json(result);
         }
 
-
-
         [HttpPost]
         public async Task<ActionResult> SaveClienEndorse(OperatorEndorseViewModel data)
         {
-            
+
             var result = await OperatorService.SaveClienEndorse(data);
             return Json(result);
         }
 
         [HttpPost]
-        public async Task<ActionResult> PrintEndorseForm(string Id)
+        public async Task<ActionResult> PrintEndorseForm(string Id, bool IsDeliveryReturn = false)
         {
-            //var result = await OperatorService.SaveClienEndorse();
-            return Json("");
+            string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
+
+            var InvoiceClientEndorseData = (await OperatorService.GetSingleClientEndorseDetails(Id, IsDeliveryReturn)).Data as IDictionary<string, object>;
+
+            if (InvoiceClientEndorseData != null)
+            {
+                try
+                {
+                    InvoiceClientEndorseModel clientModel = new InvoiceClientEndorseModel()
+                    {
+                        Client_Remarks = InvoiceClientEndorseData["Client_remark"]?.ToString(),
+                        Client_Signature = InvoiceClientEndorseData["Client_Signature"]?.ToString(),
+                        Number_Of_Part_Time = InvoiceClientEndorseData["Number_of_part_time"]?.ToString(),
+                        Operation_Start_Time = (InvoiceClientEndorseData["Operator_start_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData["Operation_Start_Time"]?.ToString() : "",
+                        Operation_End_Time = (InvoiceClientEndorseData["Operator_end_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData["Operation_End_Time"]?.ToString() : "",
+                        Part_Time_Start = InvoiceClientEndorseData["Part_time_start"]?.ToString(),
+                        Part_Time_End = InvoiceClientEndorseData["Part_time_end"]?.ToString(),
+                        Pipe_Fixers = InvoiceClientEndorseData["PipeFixerName"]?.ToString(),
+                        Pump_Number = InvoiceClientEndorseData["Pump_Number"]?.ToString(),
+                        Pump_Type = InvoiceClientEndorseData["Pump_Type"]?.ToString(),
+                        Operator_Name = InvoiceClientEndorseData["English_Name"]?.ToString(),
+                        Ticket_No = InvoiceClientEndorseData["Ticket_No"]?.ToString(),
+                        Endorse_Type = InvoiceClientEndorseData["Endorse_Type"]?.ToString(),
+                        Endorsed_By = InvoiceClientEndorseData["EndorsedBy"]?.ToString(),
+                        Stone_Quantity = InvoiceClientEndorseData["Stone_quantity"]?.ToString(),
+                        Id = InvoiceClientEndorseData["Id"]?.ToString()
+                    };
+
+                    var ClientEndorsePdf = new ViewAsPdf("../Invoice/ClientEndorsePdf", clientModel)
+                    {
+                        CustomSwitches = footer,
+                        FileName = "ClientEndorse-" + clientModel.Id + ".pdf"
+                    };
+
+
+                    byte[] viewData = ClientEndorsePdf.BuildFile(ControllerContext);
+                    string folderPath = "";
+
+                    if (!IsDeliveryReturn)
+                    {
+                        folderPath = Server.MapPath("~/ClientEndorse/OP/" + clientModel.Id + "/");
+                    }
+                    else
+                    {
+                        folderPath = Server.MapPath("~/ClientEndorse/DR/" + clientModel.Id + "/");
+                    }
+                    
+
+                    if (!Directory.Exists(folderPath))
+                    {
+                        Directory.CreateDirectory(folderPath);
+                    }
+                    else
+                    {
+                        Directory.Delete(folderPath, true);
+                        Directory.CreateDirectory(folderPath);
+                    }
+
+                    string fullPath = "";
+
+                    if (!IsDeliveryReturn)
+                    {
+                        fullPath = Server.MapPath("~/ClientEndorse/OP/" + clientModel.Id + "/" + ClientEndorsePdf.FileName);
+                    }
+                    else
+                    {
+                        fullPath = Server.MapPath("~/ClientEndorse/DR/" + clientModel.Id + "/" + ClientEndorsePdf.FileName);
+                    }
+                    
+
+                    var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
+                    fileStream.Write(viewData, 0, viewData.Length);
+                    fileStream.Close();
+
+                    return Json(new AddUpdateDelete() { Status = true, Data = (!IsDeliveryReturn) ? "/ClientEndorse/OP/" + clientModel.Id + "/" + ClientEndorsePdf.FileName : "/ClientEndorse/DR/" + clientModel.Id + "/" + ClientEndorsePdf.FileName }, JsonRequestBehavior.AllowGet);
+                }
+                catch (Exception ex)
+                {
+                    return Json(new AddUpdateDelete() { Status = false }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            else
+            {
+                return Json(new AddUpdateDelete() { Status = false }, JsonRequestBehavior.AllowGet);
+            }
         }
-        
 
         [HttpPost]
         public async Task<ActionResult> SaveOperatorData(OperatorData Data)
@@ -160,6 +240,24 @@ namespace DCP.Controllers
         {
             var result = await OperatorService.GetClaimFormData(TicketId);
             return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetOperatorWorkHistory(GenerateDynamicFormData data)
+        {
+            var locationListData = await OperatorService.GetOperatorWorkHistory(data);
+            var locationList = locationListData.Data;
+            double last_page = 0;
+            if (locationList != null && locationList.Count() > 0)
+            {
+                var singData = locationList.FirstOrDefault();
+                var total_records = Convert.ToInt32(singData.Where(x => x.Key == "total_records").FirstOrDefault().Value);
+                var size = Convert.ToInt32(singData.Where(x => x.Key == "size").FirstOrDefault().Value);
+                double paging = (double)total_records / size;
+                last_page = Math.Floor(paging) + 1;
+            }
+
+            return Json(new { data = locationList, last_page });
         }
 
         [HttpPost]
@@ -189,7 +287,6 @@ namespace DCP.Controllers
 
                     file.SaveAs(folderPath + "/Amount_recipt_" + (i + 1) + file.FileName);
                 }
-                
 
                 OperatorClaimForm form = new OperatorClaimForm()
                 {
@@ -199,7 +296,7 @@ namespace DCP.Controllers
                     End_point = HttpContext.Request.Form["End_point_" + i]?.ToString(),
                     Start_point = HttpContext.Request.Form["Start_point_" + i]?.ToString(),
                     Amount_recipt = filePath,
-                    Claim_status = "",
+                    Claim_status = "Pending",
                     Created_User_Id = User.Identity.Name,
                     Updated_User_Id = User.Identity.Name,
                 };
@@ -207,8 +304,8 @@ namespace DCP.Controllers
                 model.Add(form);
             }
 
-            
-            
+
+
             var result = await OperatorService.SaveClaimForm(model);
             return Json(result);
         }

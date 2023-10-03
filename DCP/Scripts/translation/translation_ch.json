@@ -1,4 +1,5 @@
 {
+  "Work_History": "工作記錄",
   "Data": "数据",
   "Edit": "编辑",
   "settings": "设置",
@@ -9,7 +10,7 @@
   "Default_Grouping": "默认分组",
   "Advanced_search": "高级搜索",
   "Generate_Invoice": "生成发票",
-  "Invoice_Master": "發票大師",
+  "Invoice_Master": "發票列表",
   "Print_Invoice": "打印发票",
   "Print_Recipt": "打印收据",
   "Execute": "执行",
@@ -17,7 +18,7 @@
   "Generate_Embed_Url": "生成嵌入网址",
   "Summary": "概括",
   "Upload_Download": "上传下载",
-  "Invoice_Pdf": "发票 Pdf",
+  "Invoice_Pdf": "發票PDF",
   "Import_Dataset": "导入数据集",
   "Import_Form": "进口表格",
   "JSON": "JSON",

@@ -156,6 +156,9 @@
   <data name="Credit Memo" xml:space="preserve">
     <value>貸項憑證</value>
   </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>仪表板</value>
+  </data>
   <data name="Date" xml:space="preserve">
     <value>日期</value>
   </data>
@@ -190,10 +193,10 @@
     <value>发票</value>
   </data>
   <data name="Invoice Master" xml:space="preserve">
-    <value>發票大師</value>
+    <value>發票列表</value>
   </data>
   <data name="Invoice Pdf" xml:space="preserve">
-    <value>发票 pdf</value>
+    <value>發票PDF</value>
   </data>
   <data name="Item" xml:space="preserve">
     <value>商品</value>
@@ -242,6 +245,9 @@
   </data>
   <data name="Other Details" xml:space="preserve">
     <value>其他詳情</value>
+  </data>
+  <data name="Part time" xml:space="preserve">
+    <value>駁喉工</value>
   </data>
   <data name="Part time end" xml:space="preserve">
     <value>結束時間</value>

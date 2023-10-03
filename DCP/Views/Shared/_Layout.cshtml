@@ -727,7 +727,7 @@
                                 <i class="bi bi-pie-chart"></i>
                             </div>
 
-                            <div class="menu-title">Delivery Dashboard</div>
+                            <div class="menu-title">Delivery @Resource.Dashboard</div>
                         </a>
 
                     </li>
@@ -741,7 +741,7 @@
                                 <i class="bi bi-pie-chart"></i>
                             </div>
 
-                            <div class="menu-title">Gas Dashboard</div>
+                            <div class="menu-title">Gas @Resource.Dashboard</div>
                         </a>
 
                     </li>
@@ -755,7 +755,7 @@
                                 <i class="bi bi-pie-chart"></i>
                             </div>
 
-                            <div class="menu-title">Maintenance Dashboard</div>
+                            <div class="menu-title">Maintenance @Resource.Dashboard</div>
                         </a>
 
                     </li>
@@ -769,7 +769,7 @@
                                 <i class="bi bi-pie-chart"></i>
                             </div>
 
-                            <div class="menu-title">Part time Dashboard</div>
+                            <div class="menu-title">Part time @Resource.Dashboard</div>
                         </a>
 
                     </li>
@@ -782,7 +782,7 @@
                                 <i class="bi bi-pie-chart"></i>
                             </div>
 
-                            <div class="menu-title">Trailer Dashboard</div>
+                            <div class="menu-title">Trailer @Resource.Dashboard</div>
                         </a>
 
                     </li>
@@ -795,7 +795,7 @@
                                 <i class="bi bi-pie-chart"></i>
                             </div>
 
-                            <div class="menu-title">Sales Dashboard</div>
+                            <div class="menu-title">Sales @Resource.Dashboard</div>
                         </a>
 
                     </li>
@@ -830,7 +830,7 @@
                         </li>
                     </ul>
                 </li>
-                
+
 
                 <li id="TicketMaster">
                     <a href="/Home/Index#/form/records/208495">
@@ -843,40 +843,40 @@
                 </li>
 
                 <li id="OPWorkHistory">
-                    <a href="/Home/Index#/form/records/208524">
+                    <a ui-sref="OperatorWorkHistory()">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
                         </div>
-                        <div class="menu-title">Operator @Resource.Work_History</div>
+                        <div class="menu-title">@Resource.Work_History</div>
                     </a>
                 </li>
 
-                @*<li id="PTWorkHistory">
-            <a href="/Home/Index#/form/records/208534">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Part time @Resource.Work_History</div>
-            </a>
-        </li>
+                <li id="PTWorkHistory">
+                    <a ui-sref="PartTimeWorkHistory()">
+                        <div class="parent-icon">
+                            <i class="bi bi-file-earmark-break-fill"></i>
+                        </div>
+                        <div class="menu-title">@Resource.Part_time @Resource.Work_History</div>
+                    </a>
+                </li>
+                @*
+                    <li id="DDWorkHistory">
+                        <a href="/Home/Index#/form/records/208536">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Delivery @Resource.Work_History</div>
+                        </a>
+                    </li>
 
-        <li id="DDWorkHistory">
-            <a href="/Home/Index#/form/records/208536">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Delivery @Resource.Work_History</div>
-            </a>
-        </li>
-
-        <li id="SPWorkHistory">
-            <a href="/Home/Index#/form/records/208533">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Sales @Resource.Work_History</div>
-            </a>
-        </li>*@
+                    <li id="SPWorkHistory">
+                        <a href="/Home/Index#/form/records/208533">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Sales @Resource.Work_History</div>
+                        </a>
+                    </li>*@
 
 
                 <li id="Calendar">
@@ -1508,7 +1508,7 @@
             if (window.location.href.includes("/DeliveryDriverDasboard")) {
                 $("#DeliveryDriverDasboard").addClass("mm-active");
             }
-            
+
             if (window.location.href.includes("/SalesPersonDasboard")) {
                 $("#SalesPersonDasboard").addClass("mm-active");
             }
