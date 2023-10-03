@@ -779,7 +779,7 @@ namespace DCP.Service.Repository
                     return new AddUpdateDelete() { Status = false, Message = "Template not found" };
                 }
 
-                sqlString = $@"select * from Contract_Quotation_1931 where Template_Id = {data.TemplateId}";
+                sqlString = $@"select * from Contract_Quotation_1931 where Contract_Id = {data.ContractId} and Template_Id = {data.TemplateId}";
 
                 var contItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 

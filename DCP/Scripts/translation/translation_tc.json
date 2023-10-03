@@ -1,4 +1,5 @@
 {
+  "Work_History": "工作記錄",
   "Data": "數據",
   "Edit": "編輯",
   "settings": "設置",
@@ -566,11 +567,8 @@
   "Trailer_Park_Address": "拖車泊車地址",
   "Ticket_Master": "工作單列表",
 
-
-
-
-  "Invoice_Master": "發票大師",
-  "Invoice_Pdf": "发票 Pdf",
+  "Invoice_Master": "發票列表",
+  "Invoice_Pdf": "發票PDF",
   "combine_by_pump_number": "按泵機號碼組合",
   "Generate_Pdf": "產生 PDF",
   "New_Invoice_Items": "新發票項目",

@@ -178,6 +178,15 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dashboard.
+        /// </summary>
+        public static string Dashboard {
+            get {
+                return ResourceManager.GetString("Dashboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Date.
         /// </summary>
         public static string Date {
@@ -435,6 +444,15 @@ namespace DCP.App_GlobalResources {
         public static string Other_Details {
             get {
                 return ResourceManager.GetString("Other Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Part time.
+        /// </summary>
+        public static string Part_time {
+            get {
+                return ResourceManager.GetString("Part time", resourceCulture);
             }
         }
         

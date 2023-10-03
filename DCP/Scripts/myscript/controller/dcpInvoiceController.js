@@ -363,7 +363,7 @@
             var value = $("#selectAllInput").is(":checked");
             debugger;
             if (value) {
-                $("#selectAllLabel").text(translation.Deselect_All)
+                $("#selectAllLabel").text($scope.translation.Deselect_All)
                 $("#selectAllLabel").removeClass("btn-primary")
                 $("#selectAllLabel").addClass("btn-danger")
                 $scope.tabulator.selectRow();
@@ -372,7 +372,7 @@
                 })
                 /*$("input[id^=Inv_Item]").prop("checked", true);*/
             } else {
-                $("#selectAllLabel").text(translation.Select_All)
+                $("#selectAllLabel").text($scope.translation.Select_All)
                 $("#selectAllLabel").addClass("btn-primary")
                 $("#selectAllLabel").removeClass("btn-danger")
                 $scope.tabulator.getSelectedData().forEach(x => {
@@ -403,31 +403,31 @@
                                 <input type="checkbox" class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem(${cell.getData().InvoiceId})" id="Item_${cell.getData().InvoiceId}"/>`
                     }
                 },
-                { title: $scope.translation.Customer_Name, field: 'Customer_Name', headerFilter: "input" },
-                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref', headerFilter: "input" },
-                { title: $scope.translation.Site_name, field: 'Site_Name', headerFilter: "input" },
+                { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
+                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
+                { title: $scope.translation.Site_name, field: 'Site_Name' },
                 {
-                    title: $scope.translation.Ticket + ' ' + $scope.translation.Date, field: 'TicketDate', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Ticket + ' ' + $scope.translation.Date, field: 'TicketDate', formatter: function (cell, formatter) {
                         return (cell.getData().TicketDate != null) ? moment(cell.getData().TicketDate).format("YYYY-MM-DD") : "--";
                     }
                 },
                 {
-                    title: $scope.translation.Ticket + ' #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Ticket + ' #', field: 'Ticket_No', formatter: function (cell, formatter) {
                         return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
                     }
                 },
-                { title: $scope.translation.Item_Type, field: 'Item_Type', headerFilter: "input" },
-                { title: $scope.translation.Quantity, field: 'Quantity', headerFilter: "input" },
-                { title: $scope.translation.Item + ' #', field: 'Item_name', headerFilter: "input" },
-                { title: $scope.translation.Pump_machine + ' #', field: 'Pump_Number', headerFilter: "input" },
-                { title: $scope.translation.Item_Description, field: 'Item_description', headerFilter: "input" },
-                { title: $scope.translation.PRICE, field: 'Item_Price', headerFilter: "input" },
-                { title: $scope.translation.DISCOUNT, field: 'Discount', headerFilter: "input" },
+                { title: $scope.translation.Item_Type, field: 'Item_Type' },
+                { title: $scope.translation.Quantity, field: 'Quantity' },
+                { title: $scope.translation.Item + ' #', field: 'Item_name' },
+                { title: $scope.translation.Pump_machine + ' #', field: 'Pump_Number' },
+                { title: $scope.translation.Item_Description, field: 'Item_description' },
+                { title: $scope.translation.PRICE, field: 'Item_Price' },
+                { title: $scope.translation.DISCOUNT, field: 'Discount' },
                 {
-                    title: $scope.translation.Total, field: 'Total', headerFilter: "input"
+                    title: $scope.translation.Total, field: 'Total'
                 },
                 {
-                    title: $scope.translation.Status, field: 'Status', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
                         return `<label style="color: ${(cell.getData().Status == "Cancelled") ? "#ff7373" : "black"};">${cell.getData().Status}</label>`
                     }
                 }

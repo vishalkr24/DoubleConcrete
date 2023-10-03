@@ -3270,6 +3270,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="ClaimReceipt\" />
+    <Folder Include="ClientEndorse\" />
     <Folder Include="Content\assets\images\icons\" />
     <Folder Include="Contract\" />
     <Folder Include="fg-newAssets\icons\" />

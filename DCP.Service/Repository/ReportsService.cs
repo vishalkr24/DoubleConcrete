@@ -124,7 +124,7 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select um.Staff_Id, um.English_Name, um.Last_Name, contract.Contract_Ref, ticket.Ticket_No, contract.Site_Name, f.Start_point, f.End_point, f.Amount, f.Amount_recipt, f.Claim_status, f.created_at from Claim_form_1952 f
+                                    select um.Staff_Id, um.English_Name, um.Last_Name, contract.Contract_Ref, ticket.Ticket_No, contract.Site_Name, f.Start_point, f.End_point, f.Amount, f.Amount_recipt, f.Claim_status, f.created_at from Claim_form_1952 f
                                     join UsersMaster_1938 um on um.User_Name =  f.Created_User_Id
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id 
                                     join Contract_1922 contract on contract.Id = ticket.Contract_No {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}

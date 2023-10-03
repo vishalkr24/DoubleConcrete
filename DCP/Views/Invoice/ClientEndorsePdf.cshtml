@@ -126,20 +126,19 @@
                         <div class="items-header">
                             @Resource.Client_Endorse | @Model.Endorse_Type
                         </div>
-                        
                     </div>
 
                     <table width="100%" class="invoice-header-table">
                         <tr>
-                            <td width="50%">
+                            <td>
                                 <b>@Resource.Pump_machine_and_number: </b>
                                 <div>
                                     @Model.Pump_Type (@Model.Pump_Number)
                                 </div>
-
-
-
                             </td>
+                            
+                        </tr>
+                        <tr>
                             <td>
 
                                 <b>@Resource.Operator_name: </b>
@@ -159,6 +158,8 @@
 
 
                             </td>
+                        </tr>
+                        <tr>
                             <td>
 
                                 <br />
@@ -176,6 +177,8 @@
                                     @Model.Number_Of_Part_Time
                                 </div>
                             </td>
+                        </tr>
+                        <tr>
                             <td>
                                 <br />
                                 <b>@Resource.Pipe_fixer_name: </b>
@@ -192,6 +195,8 @@
                                     @Model.Part_Time_Start
                                 </div>
                             </td>
+                        </tr>
+                        <tr>
                             <td>
                                 <br />
                                 <b>@Resource.Part_time_end: </b>
@@ -208,6 +213,8 @@
                                     @Model.Stone_Quantity
                                 </div>
                             </td>
+                        </tr>
+                        <tr>
                             <td>
                                 <br />
                                 <b>@Resource.Ticket #:</b>
@@ -217,8 +224,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2">
-
+                            <td>
                                 <br />
                                 <b>@Resource.Client_remark: </b>
                                 <div>
@@ -228,8 +234,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2">
-
+                            <td>
                                 @if (!string.IsNullOrEmpty(Model.Client_Signature))
                                 {
                                     <br />

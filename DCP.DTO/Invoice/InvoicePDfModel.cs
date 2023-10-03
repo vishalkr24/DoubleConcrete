@@ -63,6 +63,7 @@ namespace DCP.DTO.Invoice
 
     public class InvoiceClientEndorseModel
     {
+        public string Id { get; set; }
         public string Stone_Quantity { get; set; }
         public string Number_Of_Part_Time { get; set; }
         public string Client_Remarks { get; set; }

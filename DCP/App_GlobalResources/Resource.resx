@@ -156,6 +156,9 @@
   <data name="Credit Memo" xml:space="preserve">
     <value>Credit Memo</value>
   </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
   <data name="Date" xml:space="preserve">
     <value>Date</value>
   </data>
@@ -242,6 +245,9 @@
   </data>
   <data name="Other Details" xml:space="preserve">
     <value>Other Details</value>
+  </data>
+  <data name="Part time" xml:space="preserve">
+    <value>Part time</value>
   </data>
   <data name="Part time end" xml:space="preserve">
     <value>Part time end</value>
