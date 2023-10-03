@@ -190,7 +190,7 @@
         }
 
         $scope.UpdateInvoiceItem = function () {
-            debugger;
+            //debugger;
             var finalData = {
                 Id: $scope.InvoiceItem.InvoiceId,
                 Invoice_Item_Quantity: $("#txtItemQuantity").val(),
@@ -235,7 +235,7 @@
         }
 
         $scope.DeleteManualRows = function () {
-            debugger;
+            //debugger;
             var selectedRows = $scope.tabulator.getSelectedData();
 
             if (selectedRows.length == 0) {
@@ -361,7 +361,7 @@
         $scope.manageSelectAll = function () {
 
             var value = $("#selectAllInput").is(":checked");
-            debugger;
+            //debugger;
             if (value) {
                 $("#selectAllLabel").text($scope.translation.Deselect_All)
                 $("#selectAllLabel").removeClass("btn-primary")
@@ -554,7 +554,7 @@
                 };
                 $scope.tabulator = initTabulator('form-records', options);
                 setTimeout(function () {
-                    debugger;
+                    //debugger;
                     var groups = $scope.tabulator.getGroups();
                     var subGroups = [];
                     var rows = [];
@@ -652,7 +652,7 @@
         }
 
         $scope.UpdateContractItem = function (Action, Item) {
-            debugger;
+            //debugger;
             if (Action == 'Add') {
                 $scope.tabulatorNew.selectRow($scope.tabulatorNew.getRows().filter(row => row.getData().Id == Item))
                 $(".item-counter").text(($scope.tabulatorNew.getSelectedData().length) + " Items selected")
@@ -672,7 +672,7 @@
 
         $scope.CreateInvoice = function () {
 
-            debugger;
+            //debugger;
             var selectedData = $scope.tabulatorNew.getSelectedData();
 
             if (selectedData.length <= 0) {

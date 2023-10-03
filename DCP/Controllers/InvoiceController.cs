@@ -290,6 +290,49 @@ namespace DCP.Controllers
             return new AddUpdateDelete() { Status = true, Data = "~/Invoice/" + InvoicePdf.FileName };
         }
 
+        [HttpGet]
+        public async Task<ActionResult> ClientEndorse(string id) {
+            var InvoiceClientEndorseData = ((await invoiceService.GetInvoiceClientEndorseDetails(id)).Data as List<IDictionary<string, object>>).Take(1).ToList();
+
+
+            string footer = "--page-width 80mm --page-height 150mm --dpi 200";
+            //Add them to array
+            ViewAsPdf viewDatas = new ViewAsPdf();
+            if (InvoiceClientEndorseData != null)
+            {
+                for (int i = 0; i < InvoiceClientEndorseData.Count; i++)
+                {
+                    InvoiceClientEndorseModel clientModel = new InvoiceClientEndorseModel()
+                    {
+                        Client_Remarks = InvoiceClientEndorseData[i]["Client_remark"]?.ToString(),
+                        Client_Signature = InvoiceClientEndorseData[i]["Client_Signature"]?.ToString(),
+                        Number_Of_Part_Time = InvoiceClientEndorseData[i]["Number_of_part_time"]?.ToString(),
+                        Operation_Start_Time = (InvoiceClientEndorseData[i]["Operator_start_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData[i]["Operation_Start_Time"]?.ToString() : "",
+                        Operation_End_Time = (InvoiceClientEndorseData[i]["Operator_end_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData[i]["Operation_End_Time"]?.ToString() : "",
+                        Part_Time_Start = InvoiceClientEndorseData[i]["Part_time_start"]?.ToString(),
+                        Part_Time_End = InvoiceClientEndorseData[i]["Part_time_end"]?.ToString(),
+                        Pipe_Fixers = InvoiceClientEndorseData[i]["PipeFixerName"]?.ToString(),
+                        Pump_Number = InvoiceClientEndorseData[i]["Pump_Number"]?.ToString(),
+                        Pump_Type = InvoiceClientEndorseData[i]["Pump_Type"]?.ToString(),
+                        Operator_Name = InvoiceClientEndorseData[i]["English_Name"]?.ToString(),
+                        Ticket_No = InvoiceClientEndorseData[i]["Ticket_No"]?.ToString(),
+                        Endorse_Type = InvoiceClientEndorseData[i]["Endorse_Type"]?.ToString(),
+                        Endorsed_By = InvoiceClientEndorseData[i]["EndorsedBy"]?.ToString(),
+                        Stone_Quantity = InvoiceClientEndorseData[i]["Stone_quantity"]?.ToString()
+                    };
+                    var htmlResponse = PartialView("~/Views/Invoice/ClientEndorsePdf_Inv.cshtml", clientModel).RenderToString();
+
+                    var ClientEndorsePdf = new ViewAsPdf("ClientEndorsePdf_Inv", clientModel)
+                    {
+                        CustomSwitches = footer,
+                        //PageMargins= new Rotativa.Options.Margins(7, 7, 7, 7)
+                    };
+                    viewDatas = ClientEndorsePdf;
+                }
+            }
+            return viewDatas;
+        }
+
         private static byte[] combineViewData(List<byte[]> viewData)
         {
             byte[] combinedViewData = null;
