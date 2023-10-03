@@ -209,7 +209,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
     if (formid == 208512) {
-        debugger;
+        //debugger;
         var value = $("#Status").val();
         if (value == "" || value == null) {
             $("#Status").val("In request");
@@ -295,7 +295,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         $('[data-bs-toggle="pill"]').click(function (e) {
             //e.preventDefault();
-            //debugger;
+            ////debugger;
             //var loadurl = BASE_URL+"Template/Index/"+ $(this).attr('href')
             var targ = $(this).attr('data-bs-target')
             //$.get(loadurl, function (data) {
@@ -550,7 +550,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             s.text = code;
             document.body.appendChild(s);
         }
-        debugger;
+        //debugger;
         $('div[id^=mceu_]').show();
 
         $('#button_Select_Contact_Person').attr("type", "button");
@@ -963,7 +963,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
     if (formid == 208513) {
-        debugger;
+        //debugger;
         //var a = window.location.href.split('/')
         //var value = a[a.length - 1];
 
@@ -1217,7 +1217,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
     //if (ticketOtherformlist.find(x => x == formid)) {
     //    window.location.reload();
     //}
-    debugger;
+    //debugger;
     if (formid == 208506) {
         if (!isEdit) {
             ticketId = $("#Ticket_Id").val();
@@ -1243,7 +1243,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
                 $state.go("orderDetailsEdit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else if (formid == 208508 || formid == 208512 || formid == 208517 || formid == 208530 || formid == 208518 || formid == 208513 || formid == 208519) {
-                debugger;
+                //debugger;
                 $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else {
@@ -1407,7 +1407,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
     if (formid == 208495) {
 
-        debugger;
+        //debugger;
         var id = tempEditData['Customer_Company_Id'];
         var contract_no = tempEditData['Contract_No_Id'];
         /* angular.element(document.getElementById('Contract_No')).scope().BindContracts(id);*/

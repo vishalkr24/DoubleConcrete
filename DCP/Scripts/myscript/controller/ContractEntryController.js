@@ -561,7 +561,7 @@
         };
         
         $scope.bindTabulator = function (id) {
-            debugger;
+            //debugger;
             var columns = [
                 {
                     title: 'Item_number', field: 'Item_number'
@@ -899,7 +899,7 @@
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
-                                debugger;
+                                //debugger;
                                 if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
@@ -966,7 +966,7 @@
 
                     if (!DataService.isEmpty(result.partTimeMasterDetails)) {
                         if ($scope.partTimePermit.find(x => x.Permissions.includes("Read"))) {
-                            debugger;
+                            //debugger;
                             $scope.currentPartTimeDetails.OperatorName = result.partTimeMasterDetails[0].OperatorName
                             $scope.currentPartTimeDetails.OperatorPhone = result.partTimeMasterDetails[0].OperatorPhone
                             $scope.currentPartTimeDetails.PartTimeFixerName = result.partTimeMasterDetails[0].PartTimeFixerName
@@ -1117,7 +1117,7 @@
                 }
 
                 setTimeout(function () {
-                    debugger;
+                    //debugger;
                     var iframes = document.querySelectorAll("iframe");
                     for (var i = 0; i < iframes.length; i++) {
                         resizeIFrameToFitContent(iframes[i]);
@@ -1293,7 +1293,7 @@
                 }
 
 
-                debugger;
+                //debugger;
                 if (result.operatorDetails != null) {
                     $scope.operatorPrimaryDetails = result.operatorDetails;
                 }
@@ -1305,13 +1305,13 @@
                     if (!DataService.isEmpty(result.operatorFormDetails)) {
 
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
-                            debugger
+                            //debugger
                             var operatorDetails = result.operatorFormDetails;
                             $scope.operatorDetails = result.operatorFormDetails;
                             $scope.OperatorName = result.operatorFormDetails.Operator_name;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
-                            debugger;
+                            //debugger;
                             $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
                         }
 
@@ -1319,7 +1319,7 @@
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
-                            debugger;
+                            //debugger;
                             $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
 
@@ -1367,7 +1367,7 @@
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
-                                debugger;
+                                //debugger;
                                 if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
@@ -1477,7 +1477,7 @@
 
                 // for trailer Details
 
-                debugger;
+                //debugger;
                 $scope.trailerPermit = $rootScope.permissions.filter(x => x.Form_Id == "208513");
                 if ($scope.trailerPermit != undefined) {
                     if (!DataService.isEmpty(result.trailerMasterDetails)) {
@@ -1887,7 +1887,7 @@
             $scope.ClaimList = [];
 
             adminService.postAsync('Operator/GetClaimFormData/', { TicketId: a[a.length - 1] }).then(function (response) {
-                debugger;
+                //debugger;
                 if (response.data.Status) {
                     for (var i = 0; i < response.data.Data.length; i++) {
                         $scope.ClaimList.push(response.data.Data[i])
@@ -2015,7 +2015,7 @@
                             $scope.OperatorName = result.operatorFormDetails.Operator_name;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
-                            debugger;
+                            //debugger;
                             $scope.operatorUrl = `/Template/Index/#/form/editEntry/${operatorDetails.formID}/${operatorDetails.formGroupKey}/${operatorDetails.Id}?popup=1`;
                         }
 
@@ -2023,7 +2023,7 @@
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Add"))) {
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
-                            debugger;
+                            //debugger;
                             $scope.operatorUrl = "/Template/Index/#/form/saveEntry/208508?cname=Ticket_Id&value=" + $stateParams.Id;
                         }
 
@@ -2071,7 +2071,7 @@
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
-                                debugger;
+                                //debugger;
                                 if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
@@ -2700,7 +2700,7 @@
             $scope.OperatorName = "";
 
             var result = response.data;
-            debugger;
+            //debugger;
             // for gas refill form
             $scope.gasRefillPermit = $rootScope.permissions.filter(x => x.Form_Id == "208518");
             if ($scope.gasRefillPermit != undefined) {
@@ -2893,7 +2893,7 @@
         adminService.postAsync('PartTimeUser/GetTicketOtherFormDetails/' + $stateParams.Id, {}).then(function (response) {
 
             var result = response.data;
-            debugger;
+            //debugger;
             // for part time Master Details
             $scope.operatorDetails_parttime = result.operatorDetails;
             
@@ -3555,7 +3555,7 @@
 
     FormGeneratorApp.controller('PipeReturnClientEndorseLogController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $rootScope.$emit("ShowLoading");
-        debugger;
+        //debugger;
         adminService.postAsync('DeliveryDriver/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
             $scope.TicketDetails = response.data.Data[0];
         }, function (err) {

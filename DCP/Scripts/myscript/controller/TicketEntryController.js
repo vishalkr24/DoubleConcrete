@@ -1,7 +1,7 @@
 ﻿(function () {
     'use strict';
     FormGeneratorApp.controller('TicketEntryController', function ($scope, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
-        debugger;
+        //debugger;
         function showFooter(type) {
             if (!DataService.isEmpty(type.column_calculation))
                 return type.column_calculation;
@@ -839,7 +839,7 @@
         };
 
         function loadFormHtml() {
-            debugger;
+            //debugger;
             var formGroupKey = $stateParams.formGroupKey;
             var formId = $stateParams.formId;
             $scope.rowId = $stateParams.Id;
@@ -2444,7 +2444,7 @@
             }
         }
         $scope.bindFields = function () {
-            debugger;
+            //debugger;
             angular.forEach($scope.formFields, function (pageData, pageKey) {
                 angular.forEach(pageData, function (item, key) {
                     item.controlHtml = "";

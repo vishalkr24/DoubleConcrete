@@ -1,0 +1,226 @@
+﻿@model DCP.DTO.Invoice.InvoiceClientEndorseModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <title>Invoice Pdf</title>
+</head>
+<body style="background:white!important;">
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'WenQuanYi Zen Hei', '微軟正黑體', '蘋果儷中黑', Helvetica, Arial, sans-serif;
+        }
+        /*body {
+            width: 80mm;
+            height: 150mm;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            font-size: 12px;*/ /* Adjust the font size as needed */
+            /*line-height: 1.2;*/ /* Adjust the line height as needed */
+        /*}*/
+
+        td {
+            border: none !important;
+            font-size: 12px;
+        }
+
+        tr {
+            border: 0px solid white !important;
+        }
+
+        table {
+            border: none !important;
+        }
+
+        .invoice-header {
+            margin-bottom: 1rem !important;
+        }
+
+        .invoice-header-table {
+            border-top: 1px solid black !important;
+        }
+
+            .invoice-header-table td {
+                padding-top: 10px !important;
+                display:block;
+                width:100%;
+            }
+
+
+        .items-header {
+            font-size: 14px !important;
+            text-align: center !important;
+            padding: 4px !important;
+            border-top: 2px solid black !important;
+            font-weight: bold;
+        }
+
+        .item-table thead td {
+            vertical-align: top !important;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 1px solid black !important;
+           /* padding-top: 10px;
+            padding-bottom: 10px;*/
+            font-size: 12px;
+        }
+
+        .item-table tbody td {
+            font-size: 12px;
+           /* padding: 4px 6px;*/
+        }
+
+        .item-table tbody tr:last-child {
+            border-bottom: 1px solid black !important;
+        }
+
+        .invoice-header-table b{
+            padding-bottom: 8px!important;
+        }
+        /*@@page {
+            size: 80mm 150mm;
+            margin: 0;
+        }*/
+    </style>
+    <div class="container" style="background:white;">
+        <div class="row">
+            <div class="col-12">
+                <div class="invoice-header">
+                    <div class="invoice-image" style="text-align: center; margin-top: 20px; margin-bottom: 10px;">
+                        <img src="~/Content/assets/images/logo-landscape.png" style="width:250px;" />
+                    </div>
+
+                    <div class="invoice-items">
+                        <div class="items-header">
+                            CLIENT ENDORSE | @Model.Endorse_Type
+                        </div>
+                    </div>
+
+                    <table width="100%" class="invoice-header-table">
+                        <tr>
+                            <td>
+                                <b>Pump machine and number: </b>
+                                <div>
+                                    @Model.Pump_Type (@Model.Pump_Number)
+                                </div>
+                            </td>
+                            <td>
+
+                                <b>Operator name: </b>
+                                <div>
+                                    @(Model.Operator_Name??" ")
+                                </div>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                
+                                <b>Operation start: </b>
+                                <div>
+                                    @(Model.Operation_Start_Time??" ")
+                                </div>
+
+
+                            </td>
+                            <td>
+
+                                
+                                <b>Operation end: </b>
+                                <div>
+                                    @(Model.Operation_End_Time??" ")
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                
+                                <b>Number of Pipe Fixer: </b>
+                                <div>
+                                    @(Model.Number_Of_Part_Time??" ")
+                                </div>
+                            </td>
+                            <td>
+                                
+                                <b>Pipe fixer name: </b>
+                                <div>
+                                    @(Model.Pipe_Fixers??" ")
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                
+                                <b>Part time start: </b>
+                                <div>
+                                    @(Model.Part_Time_Start??" ")
+                                </div>
+                            </td>
+                            <td>
+                                
+                                <b>Part time end: </b>
+                                <div>
+                                    @(Model.Part_Time_End??" ")
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                
+                                <b>Stone quantity (M3): </b>
+                                <div>
+                                    @(Model.Stone_Quantity??" ")
+                                </div>
+                            </td>
+                            <td>
+                                
+                                <b>Ticket #:</b>
+                                <div>
+                                    @(Model.Ticket_No??" ")
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+
+                                
+                                <b>Client remarks: </b>
+                                <div>
+                                    @(Model.Client_Remarks??" ")
+                                </div>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+
+                                @if (!string.IsNullOrEmpty(Model.Client_Signature))
+                                {
+                                    
+                                    <b>Client Signature: </b>
+                                    <div>
+
+                                        <img src="@Model.Client_Signature" style="width:120px; height:auto" />
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style="text-align: center;border-top:1px solid;font-size:10px">
+                    <p>Double Concrete Pump Company Limited</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
