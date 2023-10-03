@@ -4459,8 +4459,11 @@
                     $scope.formDataTabulatorTempWithoutGroupBy = $scope.allReferrenceData.formDataListNew;
 
                     if ($scope.allReferrenceData?.formDataListNew?.length > 0) {
-                        $scope.allReferrenceData.formDataListNew.forEach(x => x.tabularId = param.tabularId);
+                        $scope.allReferrenceData.formDataListNew.forEach(x => { x.tabularId = param.tabularId; x.formId = param.formId;});
                     }
+
+
+
                     window["tabulators" + param.tabularId] = $scope.allReferrenceData.formDataListNew;
 
                     var finalArray = [];
@@ -4879,7 +4882,6 @@
 
         $scope.entryPage = function (formId, isEdit, formGroupKey, fieldName, isTab, isLocally, tabularId, extraParam) {
             var reference_form = "2196";
-            debugger;
             var params = windowParams();
             var newWindow = {};
             var baseUrl = mainService.getBaseUrl();
@@ -5346,7 +5348,6 @@
                 var type = item.columnType;
                 item.name = item.field;
                 item.label = item.title;
-                debugger;
                 var langId = "1";
                 if (localStorage.getItem("globalLang") != null) {
                     langId = localStorage.getItem("globalLang");
@@ -5870,6 +5871,7 @@
 
 
         $scope.updateRowWiseOneToMany = function (param, type) {
+            debugger;
             if (type == 5 || type == 7) {
                 param.action = type;
                 if (!DataService.isEmpty(param.formGroupKey))

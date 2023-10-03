@@ -557,6 +557,7 @@ function initTabulator(elementID, options) {
     return new Tabulator("#" + elementID, config);
 }
 
+
 //excel data showing
 function xlsxChange(file,url){
     var data={};   
