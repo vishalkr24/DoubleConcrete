@@ -138,7 +138,9 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> PrintEndorseForm(string Id, bool IsDeliveryReturn = false)
         {
-            string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
+            //string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
+
+            string footer = "--page-width 80mm --page-height 150mm --dpi 300";
 
             var InvoiceClientEndorseData = (await OperatorService.GetSingleClientEndorseDetails(Id, IsDeliveryReturn)).Data as IDictionary<string, object>;
 
@@ -169,7 +171,8 @@ namespace DCP.Controllers
                     var ClientEndorsePdf = new ViewAsPdf("../Invoice/ClientEndorsePdf", clientModel)
                     {
                         CustomSwitches = footer,
-                        FileName = "ClientEndorse-" + clientModel.Id + ".pdf"
+                        FileName = "ClientEndorse-" + clientModel.Id + ".pdf",
+                        PageMargins = new Rotativa.Options.Margins(5, 5, 0, 5)
                     };
 
 
