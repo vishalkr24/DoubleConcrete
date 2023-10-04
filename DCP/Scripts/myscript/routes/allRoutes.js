@@ -2171,7 +2171,38 @@
 
                 }
             })
+            .state('OperatorTicketMaster', {
+                url: '/Operator/TicketMaster',
+                onEnter: function ($window) { $window.document.title = "Ticket Master"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Operator/TicketMaster.html?token=' + uuid,
+                        controller: 'OperatorTicketMasterController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
 
+                }
+            })
+            .state('PartTimeTicketMaster', {
+                url: '/PartTime/TicketMaster',
+                onEnter: function ($window) { $window.document.title = "Ticket Master"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/PartTimeuser/TicketMaster.html?token=' + uuid,
+                        controller: 'PartTimeTicketMasterController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
+                }
+            })
             .state('DeliveryDriverReturnClientEndorse', {
                 url: '/DeliveryDriverReturnClientEndorse/:formId?popup&Id&check&cname&value&LogId',
                 onEnter: function ($window) { $window.document.title = "Client Endorse"; },

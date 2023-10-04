@@ -264,6 +264,24 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetOperatorTicketMaster(GenerateDynamicFormData data)
+        {
+            var locationListData = await OperatorService.GetOperatorTicketMaster(data);
+            var locationList = locationListData.Data;
+            double last_page = 0;
+            if (locationList != null && locationList.Count() > 0)
+            {
+                var singData = locationList.FirstOrDefault();
+                var total_records = Convert.ToInt32(singData.Where(x => x.Key == "total_records").FirstOrDefault().Value);
+                var size = Convert.ToInt32(singData.Where(x => x.Key == "size").FirstOrDefault().Value);
+                double paging = (double)total_records / size;
+                last_page = Math.Floor(paging) + 1;
+            }
+
+            return Json(new { data = locationList, last_page });
+        }
+
+        [HttpPost]
         public async Task<ActionResult> SaveClaimFormData()
         {
             var counter = Convert.ToInt32(HttpContext.Request.Form["DataCount"]);

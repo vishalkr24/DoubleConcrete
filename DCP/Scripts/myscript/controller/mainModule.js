@@ -459,7 +459,7 @@ FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $ht
 });
 
 FormGeneratorApp.controller('GasStationDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-    $("#OperatorDashboard").addClass("mm-active");
+    $("#GaisStationDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
 
     $scope.FillGasForm = function (Id, Pump_category, Pump_number_Id) {
@@ -764,7 +764,7 @@ FormGeneratorApp.controller('ItemsMasterController', function ($scope, $http, $t
 });
 
 FormGeneratorApp.controller('ParttimeDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-    $("#OperatorDashboard").addClass("mm-active");
+    $("#PartTimeDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
     adminService.postAsync('PartTimeUser/GetDashboardInfo/', {}).then(function (res) {
         $scope.dashboardInfo = res.data;
@@ -790,7 +790,7 @@ FormGeneratorApp.controller('ParttimeDashboardController', function ($scope, $ht
 
 
 FormGeneratorApp.controller('RepairDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-    $("#OperatorDashboard").addClass("mm-active");
+    $("#RepairShopDasboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
 
     $scope.GetRepairShopDashboardData = function () {
@@ -946,7 +946,7 @@ FormGeneratorApp.controller('RepairDashboardController', function ($scope, $http
 
 
 FormGeneratorApp.controller('DeliveryDriverDasboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-    $("#OperatorDashboard").addClass("mm-active");
+    $("#DeliveryDriverDasboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
     adminService.postAsync('DeliveryDriver/GetOperatorDashboardInfo/', {}).then(function (res) {
         res.data.forEach(x => {
@@ -972,7 +972,7 @@ FormGeneratorApp.controller('DeliveryDriverDasboardController', function ($scope
 });
 
 FormGeneratorApp.controller('TrailerDriverDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-    $("#OperatorDashboard").addClass("mm-active");
+    $("#TraileryDriverDasboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
     adminService.postAsync('TrailerDriver/GetDashboardInfo/', {}).then(function (res) {
         $scope.dashboardInfo = res.data;

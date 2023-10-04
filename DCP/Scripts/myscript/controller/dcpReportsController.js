@@ -5,8 +5,33 @@
 
         $scope.CustomerList = [];
 
+        $scope.UpdateClaimStatus = function (action, Id) {
+            if (!confirm("Are you sure to " + ((action == 1)? "approve": "reject") + " this claim?")) {
+                return;
+            }
+            adminService.postAsync('Reports/UpdateClaimStatus', { Claim_Id: Id, Status: ((action == 1) ? "Approved" : "Rejected") }).then(function (response) {
+                if (response.data.Status == true) {
+                    $scope.ClaimTransaction();
+                    let msg = "Claim " + ((action == 1) ? "approved" : "rejected") + " successfully!";
+                    notifierService.notifyMessage('success', 'Success', msg);
+                } else {
+                    notifierService.notifyMessage('error', 'Error', "Claim not updated");
+                }
+
+            });
+        }
+
         $scope.ClaimTransaction = function () {
             var columns = [
+                {
+                    title: 'Action', field: '', formatter: function (cell, formatter) {
+                        if (cell.getData().Claim_status == "Pending") {
+                            return `<button type="button" class="btn btn-primary" onclick="angular.element(this).scope().UpdateClaimStatus(1, ${cell.getData().Id})">Approve</button> <button type="button" class="btn btn-danger" onclick="angular.element(this).scope().UpdateClaimStatus(2, ${cell.getData().Id})">Reject</button>`;
+                        } else {
+                            return "";
+                        }
+                    }
+                },
                 { title: 'Staff Name', field: 'English_Name', headerFilter: "input" },
                 { title: 'Staff ID', field: 'Staff_Id', headerFilter: "input" },
                 { title: 'Contract #', field: 'Contract_Ref', headerFilter: "input" },
@@ -26,7 +51,7 @@
                 { title: 'Amount', field: 'Amount', headerFilter: "input" },
                 {
                     title: 'Receipt', field: 'Amount_recipt', formatter: function (cell, formatter) {
-                        return (cell.getData().Amount_recipt != null)? `<a class="btn btn-primary" style="color:white;" href="${cell.getData().Amount_recipt.replace("~", "..")}" download>Download</a>`: 'No receipt'
+                        return (cell.getData().Amount_recipt != null && cell.getData().Amount_recipt != "") ? `<a class="btn btn-primary" style="color:white;" href="${cell.getData().Amount_recipt.replace("~", "..")}" download>Download</a>` : 'No receipt'
                     }
                 },
                 {
@@ -120,7 +145,7 @@
                         $.unblockUI();
                         if (!DataService.isEmpty(response.data)) {
 
-                            
+
 
                             return response;
                         }
@@ -133,7 +158,7 @@
 
                 };
                 var tabulator = initTabulator('form-records', options);
-                
+
             }, 150);
             $('.form-builder-loader').hide();
         };
@@ -161,9 +186,9 @@
                         return (cell.getData().Gais_refill_date != null) ? moment(cell.getData().Gais_refill_date).format("YYYY-MM-DD") : "--";
                     }
                 },
-                
+
                 { title: 'Oil Qty', field: 'Oil_Quantity', headerFilter: "input" },
-                
+
                 { title: 'Oil Car #', field: 'Oil_car_number', headerFilter: "input" },
                 { title: 'Meter Reading', field: 'Meter_reading', headerFilter: "input" },
                 {
@@ -287,7 +312,7 @@
         }
 
         $scope.ViewRepairRecord = function (RepairId) {
-            
+
             adminService.postAsync('Reports/GetSingleReportDetails', { id: RepairId }).then(function (response) {
 
                 var result = response.data;
@@ -303,7 +328,7 @@
                     for (var i = 0; i < details.length; i++) {
                         $("#checkbox_" + details[i].replace(" ", "_")).prop("checked", true);
                     }
-                    
+
                     $("#RepairRecordModal").modal("show");
                 } else {
                     alert(result.Message);

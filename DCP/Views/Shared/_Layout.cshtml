@@ -846,6 +846,26 @@
 
                 </li>
 
+                <li id="OperatorTicketMaster">
+                    <a ui-sref="OperatorTicketMaster()">
+                        <div class="parent-icon">
+                            <i class="bi bi-file-earmark-break-fill"></i>
+                        </div>
+                        <div class="menu-title">OP @Resource.Ticket_Master</div>
+                    </a>
+
+                </li>
+
+                <li id="PartTimeTicketMaster">
+                    <a ui-sref="PartTimeTicketMaster()">
+                        <div class="parent-icon">
+                            <i class="bi bi-file-earmark-break-fill"></i>
+                        </div>
+                        <div class="menu-title">PT @Resource.Ticket_Master</div>
+                    </a>
+
+                </li>
+
                 <li id="OPWorkHistory">
                     <a ui-sref="OperatorWorkHistory()">
                         <div class="parent-icon">
@@ -864,23 +884,23 @@
                     </a>
                 </li>
                 @*
-                    <li id="DDWorkHistory">
-                        <a href="/Home/Index#/form/records/208536">
-                            <div class="parent-icon">
-                                <i class="bi bi-file-earmark-break-fill"></i>
-                            </div>
-                            <div class="menu-title">Delivery @Resource.Work_History</div>
-                        </a>
-                    </li>
+        <li id="DDWorkHistory">
+            <a href="/Home/Index#/form/records/208536">
+                <div class="parent-icon">
+                    <i class="bi bi-file-earmark-break-fill"></i>
+                </div>
+                <div class="menu-title">Delivery @Resource.Work_History</div>
+            </a>
+        </li>
 
-                    <li id="SPWorkHistory">
-                        <a href="/Home/Index#/form/records/208533">
-                            <div class="parent-icon">
-                                <i class="bi bi-file-earmark-break-fill"></i>
-                            </div>
-                            <div class="menu-title">Sales @Resource.Work_History</div>
-                        </a>
-                    </li>*@
+        <li id="SPWorkHistory">
+            <a href="/Home/Index#/form/records/208533">
+                <div class="parent-icon">
+                    <i class="bi bi-file-earmark-break-fill"></i>
+                </div>
+                <div class="menu-title">Sales @Resource.Work_History</div>
+            </a>
+        </li>*@
 
 
                 <li id="Calendar">
@@ -1511,6 +1531,9 @@
 
             if (window.location.href.includes("/DeliveryDriverDasboard")) {
                 $("#DeliveryDriverDasboard").addClass("mm-active");
+            }
+            if (window.location.href.includes("/PartTimeDasboard")) {
+                $("#PartTimeDasboard").addClass("mm-active");
             }
 
             if (window.location.href.includes("/SalesPersonDasboard")) {

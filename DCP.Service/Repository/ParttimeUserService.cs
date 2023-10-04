@@ -44,10 +44,13 @@ namespace DCP.Service.Repository
                 //                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Part_time_pipe_fixer_name like '%{userId},%' or  Tio.Part_time_pipe_fixer_name like '%,{userId}%'";
                 string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
                                     join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
-                                    join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where 
+                                    join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id
+									left join Client_Endorse_1965 ce on ce.Ticket_Id = Ticket.Id
+									where 
 									EXISTS (SELECT 1
                                     FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',') AS part_time
-                                    WHERE CAST(part_time.Item AS INTEGER) IN ({userId})) and Ticket.Status <> 'Completed'";
+                                    WHERE CAST(part_time.Item AS INTEGER) IN ({userId})) 
+									and (Ticket.Status <> 'Completed' or (Ticket.Status = 'Completed' and (datediff(day,ce.created_at, getDate()) <= 2 and datediff(day,ce.created_at, getDate()) >= 0 )))";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -91,7 +94,91 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetPartTimeTicketMaster(GenerateDynamicFormData data)
+        {
+            try
+            {
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "created_at";
+                    dir = "desc";
+                }
 
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                    {
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                        }
+                    }
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                UserIdentity user = new UserIdentity();
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                      select cont.Contract_Ref, client.Customer_Name, ticket.* from Ticket_Master_1926 ticket
+                                        join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                        join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                        join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
+                                        where 
+                                        EXISTS (SELECT 1
+                                        FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',') AS part_time
+                                        WHERE CAST(part_time.Item AS INTEGER) IN ({user.GetUserId()})) 
+                                    {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
 
         public async Task<AddUpdateDelete> GetTicketDetails(int Id)
         {

@@ -27,6 +27,8 @@ namespace DCP.Service.IRepository
 
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorWorkHistory(GenerateDynamicFormData data);
 
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorTicketMaster(GenerateDynamicFormData data);
+
         Task<AddUpdateDelete> OperationStrat(int Id);
         Task<AddUpdateDelete> OperationFnish(int Id);
 
