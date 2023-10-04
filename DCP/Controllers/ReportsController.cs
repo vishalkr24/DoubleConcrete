@@ -56,6 +56,12 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> UpdateClaimStatus(string Claim_Id, string Status)
+        {
+            var result = await reportsService.UpdateClaimStatus(Claim_Id, Status);
+            return Json(result);
+        }
 
         [HttpPost]
         public async Task<ActionResult> GetClaimTransactionReport(GenerateDynamicFormData data)

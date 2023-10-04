@@ -14,6 +14,7 @@ namespace DCP.Service.IRepository
     public interface IReportsService
     {
         Task<AddUpdateDelete> GetSingleReportDetails(string id);
+        Task<AddUpdateDelete> UpdateClaimStatus(string Claim_Id, string Status);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetClaimTransactionReport(GenerateDynamicFormData data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetGasRefillTransactionReport(GenerateDynamicFormData data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetRepairTransactionReport(GenerateDynamicFormData data);

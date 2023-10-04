@@ -3157,6 +3157,8 @@
     <Content Include="Templates\ItemMaster\Item_Master.html" />
     <Content Include="Templates\MapModals\LocationMaps.html" />
     <Content Include="Templates\Operator\ClaimFormReport.html" />
+    <Content Include="Templates\Operator\TicketMaster.html" />
+    <Content Include="Templates\PartTimeuser\TicketMaster.html" />
     <Content Include="Templates\RepairShop\dashboard.html" />
     <Content Include="Templates\RepairShop\UpdateProfile.html" />
     <Content Include="Templates\RepairShop\ViewTicket.html" />
@@ -3268,13 +3270,10 @@
     <Content Include="Views\Template\Index.cshtml" />
     <Content Include="Views\Invoice\InvoicePdf.cshtml" />
     <Content Include="Views\Invoice\ClientEndorsePdf.cshtml" />
-
     <Content Include="Views\Invoice\ClientEndorsePdf_Inv.cshtml" />
-
     <Content Include="Views\Admin\ContractPdf.cshtml" />
     <Content Include="Views\Admin\ContractBasicInfoPdf.cshtml" />
     <Content Include="Views\Admin\ContractTermsConditionPdf.cshtml" />
-
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

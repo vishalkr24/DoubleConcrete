@@ -1635,14 +1635,13 @@
         };
 
         $scope.PrintEndorseForm = function () {
+            debugger;
             $rootScope.$emit("ShowLoading");
             adminService.postAsync('Operator/PrintEndorseForm', { Id: $scope.clientEndorseDetails.Id }).then(function (response) {
                 if (response.data.Status == true) {
                     window.open(response.data.Data, "_blank");
-                    $rootScope.$emit("HideLoading");
                 } else {
                     alert("unable to create Pdf!");
-                    $rootScope.$emit("HideLoading");
                 }
 
             });
@@ -1900,7 +1899,8 @@
                 Amount: "",
                 Amount_recipt: "",
                 Ticket_Id: a[a.length - 1],
-                isRemovable: true
+                isRemovable: true,
+                Claim_Status: "Draft"
             };
 
             $scope.ClaimList = [];
@@ -1945,6 +1945,298 @@
 
     });
 
+    
+    FormGeneratorApp.controller('OperatorTicketMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        debugger;
+        $scope.hasCreateAccess = checkAccess($stateParams.formId, "Add");
+        $scope.hasDeleteAccess = checkAccess($stateParams.formId, "Delete");
+
+        $scope.TicketMaster = function () {
+            var columns = [
+                {
+                    title: $scope.translation.Edit, field: "", formatter: function (cell, formatter) {
+                        return `<a href="#/ticket/View/208495/${cell.getData().formGroupKey}/${cell.getData().Id}" class="btn btn-primary" style="color:white; padding-top:2px;"><i class="bi bi-info-circle"></i></a>`
+                    }
+                },
+                { title: $scope.translation.Ticket + ' #', field: 'Ticket_No' },
+                {
+                    title: $scope.translation.Status, field: 'Status',
+                },
+                
+                { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
+                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
+                {
+                    title: "Work Date", field: 'Work_date', formatter: function (cell, formatter) {
+                        return moment(cell.getData().Work_date).format("YYYY-MM-DD");
+                    }
+                },
+                { title: $scope.translation.Site_name, field: 'Site_Name' },
+                { title: "Site Location", field: 'Site_Address' },
+                { title: "PO#", field: 'Purchase_Order_Number' },
+                { title: "Site Contact Person", field: 'Site_Contact_Person' },
+                { title: "Site Contact Phone", field: 'Site_Contact_Phone' },
+                { title: "Site Contact Email", field: 'Site_Contact_Email' },
+                { title: "Site Contact Fax", field: 'Site_Contact_Fax' },
+                { title: "Substitute Mortar", field: 'Cement_Mortar_Alternate' },
+
+                { title: "Towing", field: 'Towing' },
+                { title: "Whole Day", field: 'Whole_Day' },
+                { title: "Include Oil", field: 'Include_Oil' },
+                { title: "Start time", field: 'Start_Time' },
+                { title: "End Time", field: 'End_Time' },
+                {
+                    title: $scope.translation.Created_At, field: 'created_at', formatter: function (cell, formatter) {
+                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                    }
+                },
+            ];
+
+            $timeout(function () {
+                var options = {
+                    placeholder: "No Data.",
+                    tooltips: function (cell) {
+                        return cell.getValue();
+                    },
+                    height: "530px",
+                    layout: "fitDataFill",
+                    responsiveLayout: false,
+                    initialSort: [
+                        { column: "created_at", dir: "desc" }
+                    ],
+                    persistenceID: "persisrecords",
+                    persistenceMode: true,
+                    persistentLayout: true,
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    },
+                    persistenceWriterFunc: function (id, type, data) {
+                        localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                    },
+                    persistenceReaderFunc: function (id, type) {
+                        //id - tables persistence id
+                        //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                        var data = localStorage.getItem(id + "-" + type);
+                        var dataParse = JSON.parse(data);
+                        if (!DataService.isEmpty(data) && type == "columns") {
+                            _.each(headers, function (item) {
+                                var exists = _.findWhere(dataParse, {
+                                    field: item.field
+                                });
+                                if (!DataService.isEmpty(exists)) {
+                                    exists.visible = item.visible;
+                                }
+                            })
+                        }
+                        else if (type == "page") {
+                            if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                                dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                        }
+                        return data ? dataParse : false;
+                    },
+                    columns: columns,
+                    footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    dataLoaded: function (data) {
+                        //data - all data loaded into the table                        
+                        var count = 0;
+                        if (data.length > 0)
+                            count = data[0].total_records;
+                        //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    },
+                    /// pagination: "local",              
+                    ajaxFiltering: true,
+                    ajaxSorting: true,
+                    ajaxLoader: true,
+                    ajaxURL: BASE_URL + "Operator/GetOperatorTicketMaster/",
+                    ajaxConfig: "POST", //ajax HTTP request type
+                    ajaxContentType: "json",
+                    ajaxParams: {}, //ajax parameters
+                    ajaxProgressiveLoad: "scroll",
+                    ajaxProgressiveLoadScrollMargin: 75,
+                    ajaxRequesting: function (url, params) {
+
+                        var called = true;
+                        if (params.sorters.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        }
+                        if (called)
+                            $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                        return called; //abort ajax request
+                    },
+                    ajaxResponse: function (url, params, response) {
+                        //url - the URL of the request
+                        //params - the parameters passed with the request
+                        //response - the JSON object returned in the body of the response.
+                        $('#form-records').unblock();
+                        $.unblockUI();
+                        if (!DataService.isEmpty(response.data)) {
+
+                            return response;
+                        }
+                        else {
+
+                            return response;
+                        }
+
+                    },
+                    paginationSize: $scope.paginationSizeFormRecords,
+
+                };
+                $scope.tabulator2 = initTabulator('form-records', options);
+
+            }, 150);
+            $('.form-builder-loader').hide();
+        };
+
+        $scope.TicketMaster();
+    });
+
+    FormGeneratorApp.controller('PartTimeTicketMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        debugger;
+        $scope.hasCreateAccess = checkAccess($stateParams.formId, "Add");
+        $scope.hasDeleteAccess = checkAccess($stateParams.formId, "Delete");
+
+        $scope.TicketMaster = function () {
+            var columns = [
+                {
+                    title: $scope.translation.Edit, field: "", formatter: function (cell, formatter) {
+                        return `<a href="#/ticket/View/208495/${cell.getData().formGroupKey}/${cell.getData().Id}" class="btn btn-primary" style="color:white; padding-top:2px;"><i class="bi bi-info-circle"></i></a>`
+                    }
+                },
+                { title: $scope.translation.Ticket + ' #', field: 'Ticket_No' },
+                {
+                    title: $scope.translation.Status, field: 'Status',
+                },
+
+                { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
+                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
+                {
+                    title: "Work Date", field: 'Work_date', formatter: function (cell, formatter) {
+                        return moment(cell.getData().Work_date).format("YYYY-MM-DD");
+                    }
+                },
+                { title: $scope.translation.Site_name, field: 'Site_Name' },
+                { title: "Site Location", field: 'Site_Address' },
+                { title: "PO#", field: 'Purchase_Order_Number' },
+                { title: "Site Contact Person", field: 'Site_Contact_Person' },
+                { title: "Site Contact Phone", field: 'Site_Contact_Phone' },
+                { title: "Site Contact Email", field: 'Site_Contact_Email' },
+                { title: "Site Contact Fax", field: 'Site_Contact_Fax' },
+                { title: "Substitute Mortar", field: 'Cement_Mortar_Alternate' },
+
+                { title: "Towing", field: 'Towing' },
+                { title: "Whole Day", field: 'Whole_Day' },
+                { title: "Include Oil", field: 'Include_Oil' },
+                { title: "Start time", field: 'Start_Time' },
+                { title: "End Time", field: 'End_Time' },
+                {
+                    title: $scope.translation.Created_At, field: 'created_at', formatter: function (cell, formatter) {
+                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                    }
+                },
+            ];
+
+            $timeout(function () {
+                var options = {
+                    placeholder: "No Data.",
+                    tooltips: function (cell) {
+                        return cell.getValue();
+                    },
+                    height: "530px",
+                    layout: "fitDataFill",
+                    responsiveLayout: false,
+                    initialSort: [
+                        { column: "created_at", dir: "desc" }
+                    ],
+                    persistenceID: "persisrecords",
+                    persistenceMode: true,
+                    persistentLayout: true,
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    },
+                    persistenceWriterFunc: function (id, type, data) {
+                        localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                    },
+                    persistenceReaderFunc: function (id, type) {
+                        //id - tables persistence id
+                        //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                        var data = localStorage.getItem(id + "-" + type);
+                        var dataParse = JSON.parse(data);
+                        if (!DataService.isEmpty(data) && type == "columns") {
+                            _.each(headers, function (item) {
+                                var exists = _.findWhere(dataParse, {
+                                    field: item.field
+                                });
+                                if (!DataService.isEmpty(exists)) {
+                                    exists.visible = item.visible;
+                                }
+                            })
+                        }
+                        else if (type == "page") {
+                            if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                                dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                        }
+                        return data ? dataParse : false;
+                    },
+                    columns: columns,
+                    footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    dataLoaded: function (data) {
+                        //data - all data loaded into the table                        
+                        var count = 0;
+                        if (data.length > 0)
+                            count = data[0].total_records;
+                        //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    },
+                    /// pagination: "local",              
+                    ajaxFiltering: true,
+                    ajaxSorting: true,
+                    ajaxLoader: true,
+                    ajaxURL: BASE_URL + "PartTimeUser/GetPartTimeTicketMaster/",
+                    ajaxConfig: "POST", //ajax HTTP request type
+                    ajaxContentType: "json",
+                    ajaxParams: {}, //ajax parameters
+                    ajaxProgressiveLoad: "scroll",
+                    ajaxProgressiveLoadScrollMargin: 75,
+                    ajaxRequesting: function (url, params) {
+
+                        var called = true;
+                        if (params.sorters.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        }
+                        if (called)
+                            $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                        return called; //abort ajax request
+                    },
+                    ajaxResponse: function (url, params, response) {
+                        //url - the URL of the request
+                        //params - the parameters passed with the request
+                        //response - the JSON object returned in the body of the response.
+                        $('#form-records').unblock();
+                        $.unblockUI();
+                        if (!DataService.isEmpty(response.data)) {
+
+                            return response;
+                        }
+                        else {
+
+                            return response;
+                        }
+
+                    },
+                    paginationSize: $scope.paginationSizeFormRecords,
+
+                };
+                $scope.tabulator2 = initTabulator('form-records', options);
+
+            }, 150);
+            $('.form-builder-loader').hide();
+        };
+
+        $scope.TicketMaster();
+    });
 
     FormGeneratorApp.controller('RepairShopTicketViewController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
@@ -2940,11 +3232,11 @@
     FormGeneratorApp.controller('OperatorWorkHistoryController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $scope.WorkHistoryMaster = function () {
             var columns = [
-                //{
-                //    title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
-                //        return `<a target="_blank" href="${cell.getData().Pdf_Path.replace("~", "..")}" class="btn btn-primary" style="color:white;">PDF</a>`
-                //    }
-                //},
+                {
+                    title: $scope.translation.Action, field: "", formatter: function (cell, formatter) {
+                        return `<a href="#/ticket/View/208495/${cell.getData().formGroupKey}/${cell.getData().Ticket_Id}" class="btn btn-primary" style="color:white; padding-top:2px;"><i class="bi bi-info-circle"></i></a>`
+                    }
+                },
                 {
                     title: $scope.translation.Date, field: 'created_at', formatter: function (cell, formatter) {
                         return moment(cell.getData().created_at).format("YYYY-MM-DD");
@@ -3064,11 +3356,11 @@
     FormGeneratorApp.controller('PartTimeWorkHistoryController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $scope.WorkHistoryMaster = function () {
             var columns = [
-                //{
-                //    title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
-                //        return `<a target="_blank" href="${cell.getData().Pdf_Path.replace("~", "..")}" class="btn btn-primary" style="color:white;">PDF</a>`
-                //    }
-                //},
+                {
+                    title: $scope.translation.Action, field: "", formatter: function (cell, formatter) {
+                        return `<a href="#/ticket/View/208495/${cell.getData().formGroupKey}/${cell.getData().Ticket_Id}" class="btn btn-primary" style="color:white; padding-top:2px;"><i class="bi bi-info-circle"></i></a>`
+                    }
+                },
                 {
                     title: $scope.translation.Date, field: 'created_at', formatter: function (cell, formatter) {
                         return moment(cell.getData().created_at).format("YYYY-MM-DD");

@@ -342,9 +342,14 @@ namespace DCP.Service.Repository
 
 
 
-                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name from Ticket_Master_1926 Ticket
+                string sqlQuery = $@"select Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,Ticket.Ticket_No,Ticket.Site_Contact_person,cont.Site_Name, Ticket.Status 
+									,datediff(day,ce.created_at, getDate()), ce.Endorse_Type
+									from Ticket_Master_1926 Ticket
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
-                                    left join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id where Tio.Operator_Name={userId} and Ticket.Status <> 'Completed'";
+                                    join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id 
+									left join Client_Endorse_1965 ce on ce.Ticket_Id = Ticket.Id
+									where Tio.Operator_Name= {userId} 
+									and (Ticket.Status <> 'Completed' or (Ticket.Status = 'Completed' and (datediff(day,ce.created_at, getDate()) <= 2 and datediff(day,ce.created_at, getDate()) >= 0 )))";
 
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -523,7 +528,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select top 4 Id, Start_point, End_point, Amount, Amount_recipt, Ticket_Id from Claim_form_1952 where Ticket_Id = '{TicketId}' order by Id";
+                string sqlQuery = $@"select top 4 Id, Claim_Status, Start_point, End_point, Amount, Amount_recipt, Ticket_Id from Claim_form_1952 where Ticket_Id = '{TicketId}' order by Id";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -543,7 +548,6 @@ namespace DCP.Service.Repository
         {
             try
             {
-
                 string column = "", dir = "";
                 if (data.sorters != null && data.sorters.Count() > 0)
                 {
@@ -556,19 +560,20 @@ namespace DCP.Service.Repository
                     dir = "desc";
                 }
 
-
-
                 List<string> applyFilter = new List<string>();
 
                 if (data.filter != null)
                 {
-                    if (!string.IsNullOrEmpty(data.filter.value))
+                    if (!string.IsNullOrEmpty(data.filter.value)) { 
                         if (data.filter.type == "like")
                         {
                             applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
                         }
                         else
+                        { 
                             applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                        }
+                    }
                 }
 
 
@@ -588,9 +593,8 @@ namespace DCP.Service.Repository
                                 applyFilter.Add(filter);
                             }
                         }
-
                     }
-                }
+                } 
 
                 string applyFilterQuery = string.Join(" and ", applyFilter);
                 applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
@@ -606,6 +610,7 @@ namespace DCP.Service.Repository
                                      case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = (select Count(*) from Claim_form_1952 where Claim_status = 'Approved' and Ticket_Id = ticket.Id)) then 'Approved' else
                                      case when ((select Count(*) from Claim_form_1952 where Ticket_Id = ticket.Id) = (select Count(*) from Claim_form_1952 where Claim_status = 'Rejected' and Ticket_Id = ticket.Id)) then 'Rejected' else
                                      'Pending' end end end as 'Claim_Status'
+                                    , ticket.Id as 'Ticket_Id', ticket.formGroupKey
                                     from Client_Endorse_1965 f
                                     join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
                                     join Contract_1922 cont on cont.Id = ticket.Contract_No
@@ -626,6 +631,89 @@ namespace DCP.Service.Repository
 
         }
 
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorTicketMaster(GenerateDynamicFormData data)
+
+        {
+            try
+            {
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "created_at";
+                    dir = "desc";
+                }
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                    {
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                        }
+                    }
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                UserIdentity user = new UserIdentity();
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                      select cont.Contract_Ref, client.Customer_Name, ticket.* from Ticket_Master_1926 ticket
+                                    join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
+                                    where ord.Operator_Name = '{user.GetUserId()}'
+                                    {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
 
         public async Task<AddUpdateDelete> SaveClienEndorse(OperatorEndorseViewModel dataRaw)
         {
