@@ -785,20 +785,13 @@ namespace DCP.Service.Repository
                                         it.Item_Type_EN,
 										case when (it.Item_Type_EN = 'Trailer')
 										then
-											case when ord.Rate_by = 'Month' 
-											then 
-												-- Price of [Trailer] * Number of [Towing]
-												(quote.Item_Month_Rate)
-											else 
-												-- Price of [Trailer] * Number of [Towing]
-												(quote.Item_Day_Rate)
-											end
+											quote.Item_Day_Rate
 										else
 											case when (it.Item_Type_EN = 'Pipe fixer')
 											then
 												case when (ord.Part_time_pipe_fixer_name is not null)
 												then
-													case when ord.Rate_by = 'Month' 
+													case when ord.PartTime_Rate_by = 'Month' 
 													then 
 														-- price of pipe fixer * no. of pipe fixer
 														quote.Item_Month_Rate
@@ -810,62 +803,91 @@ namespace DCP.Service.Repository
 													0
 												end
 											else
-												case when (ord.Pump_number is not null)
+												case when (ord.Need_Pump_Machine = 'Yes')
 												then
-													case when ord.Rate_by = 'Month' 
-													then 
-														-- month rate of machine no need to calculate operator fee
-														case when (it.Item_Type_EN = 'Pump machine')
-														then
-															-- machine price
-															quote.Item_Month_Rate
-														else 
-															-- operator price
-															0
-														end
-													else 
-														-- day rate of machine
-														-- need to count the operator fee
-														-- pump machine and operator fee count
-														case when (it.Item_Type_EN = 'Pump machine')
-														then
-															-- machine price
-															quote.Item_Day_Rate
-														else 
-															-- operator price
-															case when (it.Item_Type_EN = 'Operator')
+													case when (ord.Pump_number is not null)
+													then
+														case when ord.Rate_by = 'Month' 
+														then 
+															-- month rate of machine no need to calculate operator fee
+															case when (it.Item_Type_EN = 'Pump machine')
 															then
-																case when (ord.Operator_Name is not null)
-																then
-																	quote.Item_Day_Rate
-																else 
-																	0
-																end
-															else
+																-- machine price
+																quote.Item_Month_Rate
+															else 
+																-- operator price
 																0
 															end
-														end
-												
-													end
-												else 
-													case when (it.Item_Type_EN = 'Operator')
-													then
-														case when (ord.Operator_Name is not null)
-														then
-															case when ord.Rate_by = 'Month' 
-															then 
-																-- Pump Category Price
-																quote.Item_Month_Rate 
-															else 
-																-- Pump Category Price
-																quote.Item_Day_Rate
-															end
 														else 
+															-- day rate of machine
+															-- need to count the operator fee
+															-- pump machine and operator fee count
+															case when (it.Item_Type_EN = 'Pump machine')
+															then
+																-- machine price
+																quote.Item_Day_Rate
+															else 
+																-- operator price
+																case when (it.Item_Type_EN = 'Operator')
+																then
+																	case when (ord.Operator_Name is not null)
+																	then
+																		case when ord.Operator_Rate_by = 'Month' 
+																		then 
+																			-- Pump Category Price
+																			quote.Item_Month_Rate 
+																		else 
+																			-- Pump Category Price
+																			quote.Item_Day_Rate
+																		end
+																	else 
+																		0
+																	end
+																else
+																	0
+																end
+															end
+												
+														end
+													else 
+														case when (it.Item_Type_EN = 'Operator')
+														then
+															case when (ord.Operator_Name is not null)
+															then
+																case when ord.Operator_Rate_by = 'Month' 
+																then 
+																	-- Pump Category Price
+																	quote.Item_Month_Rate 
+																else 
+																	-- Pump Category Price
+																	quote.Item_Day_Rate
+																end
+															else 
+																0
+															end
+														else
 															0
 														end
-													else
-														0
 													end
+												else
+													case when (it.Item_Type_EN = 'Operator')
+														then
+															case when (ord.Operator_Name is not null)
+															then
+																case when ord.Operator_Rate_by = 'Month' 
+																then 
+																	-- Pump Category Price
+																	quote.Item_Month_Rate 
+																else 
+																	-- Pump Category Price
+																	quote.Item_Day_Rate
+																end
+															else 
+																0
+															end
+														else
+															0
+														end
 												end
 											end
 										end
@@ -878,6 +900,7 @@ namespace DCP.Service.Repository
 										, quote.Item_Month_Rate
 										, quote.Item_number
 										, quote.Is_Pump_Machine
+										, case when (Is_Pump_Machine = 'Yes') then ord.Need_Pump_Machine else null end as 'Need_Pump_Machine'
 										,quote.Id as OrderItem_Id,  ticket.Id as Ticket_no, case when (it.Item_type_EN = 'Trailer') then ticket.Towing else 1 end as Quantity 
 										from Ticket_Master_1926 ticket
 										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
@@ -886,7 +909,7 @@ namespace DCP.Service.Repository
 										join Item_type_master_1956 it on it.Id = quote.Item_type
 										where ticket.Id = {data.TicketId} and quote.Item_number like '%' + @ItemTypes + '%' and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer')
 										)
-										select * from formdata where (Item_Type_EN <> 'Pump machine' or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES'))";
+										select * from formdata where (Item_Type_EN <> 'Pump machine' or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES' and Need_Pump_Machine = 'Yes'))";
 
                     var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 

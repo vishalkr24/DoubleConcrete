@@ -597,5 +597,11 @@
   "Item_Type": "Item Type",
   "Quantity": "Quantity",
   "Item": "Item",
-  "Item_Description": "Item Description"
+  "Item_Description": "Item Description",
+  "Work_Date": "Work Date",
+  "Substitute_Mortar": "Substitute Mortar",
+  "Towing": "Towing",
+  "Whole_Day": "Whole Day",
+  "Include_Oil": "Include Oil"
+  
 }

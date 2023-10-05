@@ -89,7 +89,6 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> AddOrderPipeDetails(AddPipeDetailsModel data)
         {
-
             var result = await adminService.AddOrderPipeDetails(data);
             return Json(result);
         }

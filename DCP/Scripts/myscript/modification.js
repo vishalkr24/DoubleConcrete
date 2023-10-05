@@ -1,4 +1,17 @@
 ﻿
+$(document).on("change", "input[type=number]", function (e) {
+
+    
+    if (parseInt(this.value) < 0) {
+        this.value = 0;
+        console.log(this.value);
+        
+    } else {
+        
+    }
+})
+
+
 $(document).on("click", "#button_site_location_primary", function () {
     var a = window.location.href.split('/');
     var ticketId = a[a.length - 1];
@@ -94,6 +107,9 @@ function removeColumns(formid, columns) {
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
+    
+   
+    
 
     return columns;
 }
@@ -107,6 +123,9 @@ function customRemoveEditColumn(formid, columns) {
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
+    
+    
+
     return columns;
 
 }
@@ -224,6 +243,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
 
     if (formid == 208506) {
+
+
+
         $("#select_1691489461354").change(function () {
             var id = $(this).val();
             var data = {
@@ -333,7 +355,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
                 if (Array.isArray(result) && result.length > 0) {
                     for (var i = 0; i < result.length; i++) {
-                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref} (${result[i].Site_Name})</option>`);
                     }
 
                     //$("#Contract_No").val($stateParams.Id);
@@ -473,24 +495,24 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         addRecordEle.attr("data-bs-target", "#tbltemplateModal");
 
         if ($("#IsEditChecker").val() == 'true') {
-            $("option[value=Draft]").prop("disabled", true);
-            $("#ContractStatusSelector").append(`<option>Wait for Sign</option>`);
-            $("#ContractStatusSelector").append(`<option>Signed</option>`);
-            $("#ContractStatusSelector").append(`<option>In Progress</option>`);
-            $("#ContractStatusSelector").append(`<option>Cancelled</option>`);
+            //$("option[value=Draft]").prop("disabled", true);
+            $("#ContractStatusSelector").append(`<option>Submitted</option>`);
+            $("#ContractStatusSelector").append(`<option>Approved</option>`);
             $("#ContractStatusSelector").append(`<option>Completed</option>`);
+            $("#ContractStatusSelector").append(`<option>Cancelled</option>`);
+            
 
             setTimeout(function () {
                 if (document.getElementById("Contract_Status").value == "Draft") {
-                    document.getElementById("Contract_Status").value = "Wait for Sign";
+                    //document.getElementById("Contract_Status").value = "Wait for Sign";
                 } else {
                     $("#ContractStatusSelector").val(document.getElementById("Contract_Status").value);
                 }
-            }, 1000);
+            }, 800);
 
             $("#button_save").prop("disabled", true)
         } else {
-            $("#Contract_Status").val("Draft");
+            //$("#Contract_Status").val("Draft");
             $("#button_submit").prop("disabled", true)
         }
 
@@ -623,6 +645,26 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         //    $("#Trailer_Id").prop("disabled", false);
         //    $("#Trailer_Id").removeClass("disabled");
         //}
+        setTimeout(function () {
+            if ($("input[name=Need_Pump_Machine]:checked").val() == "No") {
+                $(".border-Pump_category").hide()
+                $(".border-Pump_number").hide()
+            } else {
+                $(".border-Pump_category").show()
+                $(".border-Pump_number").show()
+            }
+        }, 1000);
+        
+
+        $(document).on("change", "input[name=Need_Pump_Machine]", function () {
+            if ($("input[name=Need_Pump_Machine]:checked").val() == "No") {
+                $(".border-Pump_category").hide()
+                $(".border-Pump_number").hide()
+            } else {
+                $(".border-Pump_category").show()
+                $(".border-Pump_number").show()
+            }
+        })
 
         $($('ul#pills-tab1 li')[0]).find("a").html(getStringFromMultiligualText("Ticket order details|基本資料", langId));
         console.log(scope);
@@ -1424,9 +1466,9 @@ function EditDataModify(formid, tempEditData, isEdit) {
             if (Array.isArray(result) && result.length > 0) {
                 for (var i = 0; i < result.length; i++) {
                     if (result[i].Id == contract_no) {
-                        $("#Contract_No").append(`<option selected value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                        $("#Contract_No").append(`<option selected value="${result[i].Id}">${result[i].Contract_Ref} (${result[i].Site_Name})</option>`);
                     } else {
-                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref}</option>`);
+                        $("#Contract_No").append(`<option value="${result[i].Id}">${result[i].Contract_Ref} (${result[i].Site_Name})</option>`);
                     }
                 }
 
@@ -1597,7 +1639,6 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
             }
 
         });
-
     }
 
 
