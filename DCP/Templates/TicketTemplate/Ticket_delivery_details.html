@@ -2,11 +2,11 @@
 
     <div class="col-lg-12 mt-4" style="margin-left:8px;">
 
-        <div style="width:100%; padding:8px;">
+        <div>
             <h4>{{translation.Delivery}}</h4>
         </div>
         <br />
-        <div class="row" style="padding-left: 8px;">
+        <!--<div class="row" style="padding-left: 8px;">
             <div class="col-md-3">
                 <label class="operator-label">{{translation.Delivery_Date}}</label>
                 <div class="operator-detail">
@@ -19,68 +19,128 @@
                     <span id="lblOperatorName">{{DeliveryStatus}}</span>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
+        </div>-->
+        <div class="">
 
-                <div class="sale-detail">
-                    <table class="table table-bordered" id="Delivery">
-                        <thead>
-                            <tr style="background: #e0f6fe; color: #202055 ">
-                                <th>
-                                    <span class="d-block">{{translation.SKU}} #</span>
-                                </th>
-                                <th>
-                                    <span class="d-block">{{translation.Item_Name}}</span>
-                                </th>
-                                <th>
-                                    <span class="d-block">{{translation.Order_Quantity}}</span>
-                                </th>
-                                <th>
-                                    <span class="d-block">{{translation.Order_Delivered}}</span>
-                                </th>
-                                <th>
-                                    <span class="d-block">{{translation.Quantity_Remaining}}</span>
-                                </th>
-                                <!--<th>
-                                    <span class="d-block">Quantity this round</span>
-                                </th>-->
-                                <th>
-                                    <span class="d-block">{{translation.U_M}}</span>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody ng-repeat="item in DeliverItem">
-                            <tr>
-                                <td>
-                                    <span>{{$index+1 }}</span>
-                                </td>
-                                <td>
-                                    <span>{{item.Item_name}}</span>
-                                </td>
-                                <td>
-                                    <span>{{item.OrderQuantity}}</span>
-                                </td>
-                                <td>
-                                    <span>{{item.Totaldelivery}}</span>
-                                </td>
-                                <td>
-                                    <span>{{item.Remaining}}</span>
-                                </td>
-                                <!--<td>
-                                    1
-                                </td>-->
-                                <td>
-                                    <span>{{item.UM}}</span>
-                                </td>
-                            </tr>
+            <div class="row">
+                <div class="col-md-12">
 
-                        </tbody>
-                    </table>
+                    <div class="sale-detail">
+                        <table class="table table-bordered" id="Delivery">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span class="d-block">{{translation.SKU}} #</span>
+                                    </th>
+                                    <th>
+
+                                        <span class="d-block">{{translation.Item_Name}}</span>
+                                    </th>
+                                    
+                                    <th>
+                                        <span class="d-block">{{translation.Order_Quantity}}</span>
+                                    </th>
+                                    <th>
+                                        <span class="d-block">{{translation.Order_Delivered}}</span>
+
+                                    </th>
+                                    <th>
+                                        <span class="d-block">{{translation.Quantity_remaining}}</span>
+                                    </th>
+
+                                    <th>
+                                        <span class="d-block">{{translation.U_M}}</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody ng-repeat="item in DeliverItem">
+                                <tr>
+                                    <td>
+                                        <span>{{$index+1 }}</span>
+                                    </td>
+                                    <td>
+                                        <span>{{item.Item_name}}</span>
+                                    </td>
+                                    
+                                    <td>
+                                        <span>{{item.OrderQuantity}}</span>
+                                    </td>
+                                    <td>
+                                        <span>{{item.Totaldelivery}}</span>
+                                    </td>
+                                    <td>
+                                        <span>{{item.Remaining}}</span>
+                                    </td>
+
+                                    <td>
+                                        <span>{{item.UM}}</span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
                 </div>
 
             </div>
+        </div>
 
+        <div class="mt-4" ng-if="DeliveryClientEndorse.length > 0">
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="">
+                        <h4>{{translation.Client_Endorse}}</h4>
+                    </div>
+                    <div class="sale-detail">
+                        <table class="table table-bordered" id="Delivery">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span class="d-block">#</span>
+                                    </th>
+                                    <th>
+                                        <span class="d-block">{{translation.Date}}</span>
+                                    </th>
+                                    <th>
+                                        <span class="d-block">{{translation.Status}}</span>
+                                    </th>
+                                    <th>
+                                        <span class="d-block">{{translation.Action}}</span>
+                                    </th>
+
+
+                                </tr>
+                            </thead>
+                            <tbody ng-repeat="item in DeliveryClientEndorse" ng-if="item.Status =='Signed'">
+                                <tr>
+                                    <td>
+                                        <span>{{$index+1 }}</span>
+                                    </td>
+                                    <td>
+                                        <span>{{item.Transection_date}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge rounded-pill bg-orange" ng-if="item.Status =='Unsigned'">{{item.Status}}</span>
+                                        <span class="badge rounded-pill bg-success" ng-if="item.Status =='Signed'">{{item.Status}}</span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPBasic" ng-click="OpenClientEndorseDeliveryLogDetails(item.Id)">{{translation.View_Details}}</button>
+                                        <button type="button" id="button_save" name="button_save" value="Submit" class="btn btn-DCPinfo" ng-if="item.Status == 'Signed'" ng-click="PrintDREndorseForm(item.Id)">{{translation.Print}}</button>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+
+            </div>
         </div>
     </div>
 </div>

@@ -978,7 +978,6 @@ namespace DCP.Service.Repository
                 List<IDictionary<string, object>> jsonList = new List<IDictionary<string, object>>();
                 try
                 {
-
                     jsonList = JsonConvert.DeserializeObject<List<IDictionary<string, object>>>(data.RequestData);
                 }
                 catch (Exception ex)
@@ -995,6 +994,7 @@ namespace DCP.Service.Repository
                     IDictionary<string, object> temp = new Dictionary<string, object>();
 
                     temp.Add("Order_Details_Id", data.Order_Details_Id);
+                    temp.Add("Pipe_Rate_By", data.Order_Details_Id);
                     temp.Add("Item_name", template["Item_number"]);
                     temp.Add("Item_category", template["Item_type"]);
                     temp.Add("Item_Type_English", template["Item_Type_English"]);
@@ -1187,8 +1187,26 @@ namespace DCP.Service.Repository
 
             var repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
+            sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id}";
 
-            return new { ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
+            var clientEndorseDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+            sqlString = $@"select ce.Client_remark, ce.Client_Signature, f.Operator_end_recorded, f.Operator_start_recorded, machine.Pump_Number, pt.Pump_Type, user_m.English_Name, f.Operation_End_Time, f.Operation_Start_Time, ord.Number_of_part_time, Format(cast(parttime.Part_time_start as datetime),'HH:mm','en-us') Part_time_start, Format(cast(parttime.Part_time_end as datetime),'HH:mm','en-us') Part_time_end,
+                            Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
+                            , opr.Stone_quantity
+                            from Ticket_Master_1926 f
+                            join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
+                            left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Id
+                            left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                            left join Pump_type_1927 pt on pt.Id = machine.Pump_Type
+                            left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
+                            left join Ticket_part_time_1944 parttime on parttime.Ticket_Id = f.Id
+                            left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Id
+                            where f.Id = {id}";
+
+            var clientEndorseFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+            return new { clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
         public async Task<IDictionary<string, object>> getHeaderData(int TicketId)

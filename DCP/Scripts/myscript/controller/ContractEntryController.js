@@ -703,6 +703,114 @@
             });
         }
 
+        adminService.postAsync('DeliveryDriver/GetdeliveryItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
+            debugger;
+            $scope.DeliverItem = response.data.Data;
+            console.log(response.data.Data, "DeliverItem");
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+        adminService.postAsync('DeliveryDriver/GetReturnItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
+            $scope.ReturnItem = response.data.Data;
+
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+        adminService.postAsync('DeliveryDriver/GetClientEndorseDelivery/' + $stateParams.Id, {}).then(function (response) {
+            $scope.DeliveryClientEndorse = response.data.Data;
+
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+        $scope.PrintEndorseForm = function () {
+            debugger;
+            $rootScope.$emit("ShowLoading");
+            adminService.postAsync('Operator/PrintEndorseForm', { Id: $scope.clientEndorseDetails.Id }).then(function (response) {
+                if (response.data.Status == true) {
+                    window.open(response.data.Data, "_blank");
+                    $rootScope.$emit("HideLoading");
+                } else {
+                    alert("unable to create Pdf!");
+                    $rootScope.$emit("HideLoading");
+                }
+
+            });
+        }
+
+        $scope.PrintDREndorseForm = function (id) {
+            $rootScope.$emit("ShowLoading");
+            adminService.postAsync('Operator/PrintEndorseForm', { Id: id, IsDeliveryReturn: true }).then(function (response) {
+                if (response.data.Status == true) {
+                    window.open(response.data.Data, "_blank");
+                    $rootScope.$emit("HideLoading");
+                } else {
+                    alert("Client endorse details not found!");
+                    $rootScope.$emit("HideLoading");
+                }
+
+            });
+        }
+
+        $scope.OpenClientEndorseDeliveryLogDetails = function (Id) {
+            $scope.OpenClientEndorseDeliveryLogDetailsform(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id + "&LogId=" + Id);
+
+        }
+
+
+        $scope.OpenClientEndorseDeliveryLogDetailsform = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+
+            var params = windowParams();
+            var newWindow = {};
+            var baseUrl = mainService.getEditBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/DeliveryClientEndorseLogDetails/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+
+                    $rootScope.$emit("HideLoading");
+                }
+
+            }, 500);
+        };
+
+        adminService.postAsync('DeliveryDriver/GetClientEndorseReturn/' + $stateParams.Id, {}).then(function (response) {
+            $scope.ReturnClientEndorse = response.data.Data;
+
+        }, function (err) {
+            notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            $rootScope.$emit("HideLoading");
+        });
+
+        $scope.OpenClientEndorseReturnLogDetails = function (Id) {
+            $scope.OpenClientEndorseReturnLogformDetails(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id + "&LogId=" + Id);
+        }
+
+        $scope.OpenClientEndorseReturnLogformDetails = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+
+            var params = windowParams();
+            var newWindow = {};
+            var baseUrl = mainService.getEditBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/ReturnClientEndorseLogDetails/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+
+                    $rootScope.$emit("HideLoading");
+                }
+
+            }, 500);
+        };
+
         $scope.DispatchTicket = function () {
 
             if ($scope.TicketDetails.Status == "Published" || $scope.TicketDetails.Status == "Wait for sign" || $scope.TicketDetails.Status == "Completed" || $scope.TicketDetails.Status == "Cancelled") {
@@ -787,6 +895,19 @@
                 $scope.OperatorName = "";
 
                 var result = response.data;
+
+                $scope.clientEndorseDetails = result.clientEndorseDetails;
+                $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
+
+                if (result.clientEndorseDetails == null) {
+                    $("#operator-client-endorse-button").show();
+                    $(".for-new").show();
+                    $(".for-update").hide();
+                } else {
+                    $("#operator-client-endorse-button").hide();
+                    $(".for-new").hide();
+                    $(".for-update").show();
+                }
 
                 console.log($stateParams);
 
@@ -1640,8 +1761,10 @@
             adminService.postAsync('Operator/PrintEndorseForm', { Id: $scope.clientEndorseDetails.Id }).then(function (response) {
                 if (response.data.Status == true) {
                     window.open(response.data.Data, "_blank");
+                    $rootScope.$emit("HideLoading");
                 } else {
                     alert("unable to create Pdf!");
+                    $rootScope.$emit("HideLoading");
                 }
 
             });
@@ -1947,9 +2070,26 @@
 
     
     FormGeneratorApp.controller('OperatorTicketMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        $scope.gosaveForm = function (formId) {
+
+            if (formId == "208491") {
+                $state.go("contractentry", { formId: formId })
+            }
+            else if (formId == "208501") {
+                $state.go("itemtemplatesentry", { formId: formId })
+            }
+            else if (formId == "208495") {
+                $state.go("ticketadd", { formId: formId })
+            }
+            else {
+                $state.go("saveFormEntryData", { formId: formId })
+            }
+        }
+
         debugger;
-        $scope.hasCreateAccess = checkAccess($stateParams.formId, "Add");
-        $scope.hasDeleteAccess = checkAccess($stateParams.formId, "Delete");
+        $scope.currentFormId = "208495"
+        $scope.hasCreateAccess = checkAccess($scope.currentFormId, "Add");
+        $scope.hasDeleteAccess = checkAccess($scope.currentFormId, "Delete");
 
         $scope.TicketMaster = function () {
             var columns = [
@@ -1966,24 +2106,24 @@
                 { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
                 { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
                 {
-                    title: "Work Date", field: 'Work_date', formatter: function (cell, formatter) {
+                    title: $scope.translation.Work_Date, field: 'Work_date', formatter: function (cell, formatter) {
                         return moment(cell.getData().Work_date).format("YYYY-MM-DD");
                     }
                 },
                 { title: $scope.translation.Site_name, field: 'Site_Name' },
-                { title: "Site Location", field: 'Site_Address' },
+                { title: $scope.translation.Site_Location, field: 'Site_Address' },
                 { title: "PO#", field: 'Purchase_Order_Number' },
-                { title: "Site Contact Person", field: 'Site_Contact_Person' },
-                { title: "Site Contact Phone", field: 'Site_Contact_Phone' },
-                { title: "Site Contact Email", field: 'Site_Contact_Email' },
-                { title: "Site Contact Fax", field: 'Site_Contact_Fax' },
-                { title: "Substitute Mortar", field: 'Cement_Mortar_Alternate' },
+                { title: $scope.translation.Site_Contact_Person, field: 'Site_Contact_Person' },
+                { title: $scope.translation.Site_Contact_Phone, field: 'Site_Contact_Phone' },
+                { title: $scope.translation.Site_Contact_Email, field: 'Site_Contact_Email' },
+                { title: $scope.translation.Site_Contact_Fax, field: 'Site_Contact_Fax' },
+                { title: $scope.translation.Substitute_Mortar, field: 'Cement_Mortar_Alternate' },
 
-                { title: "Towing", field: 'Towing' },
-                { title: "Whole Day", field: 'Whole_Day' },
-                { title: "Include Oil", field: 'Include_Oil' },
-                { title: "Start time", field: 'Start_Time' },
-                { title: "End Time", field: 'End_Time' },
+                { title: $scope.translation.Towing, field: 'Towing' },
+                { title: $scope.translation.Whole_Day, field: 'Whole_Day' },
+                { title: $scope.translation.Include_Oil, field: 'Include_Oil' },
+                { title: $scope.translation.Start_Time, field: 'Start_Time' },
+                { title: $scope.translation.End_Time, field: 'End_Time' },
                 {
                     title: $scope.translation.Created_At, field: 'created_at', formatter: function (cell, formatter) {
                         return moment(cell.getData().created_at).format("YYYY-MM-DD");
@@ -2093,9 +2233,25 @@
     });
 
     FormGeneratorApp.controller('PartTimeTicketMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        $scope.gosaveForm = function (formId) {
+
+            if (formId == "208491") {
+                $state.go("contractentry", { formId: formId })
+            }
+            else if (formId == "208501") {
+                $state.go("itemtemplatesentry", { formId: formId })
+            }
+            else if (formId == "208495") {
+                $state.go("ticketadd", { formId: formId })
+            }
+            else {
+                $state.go("saveFormEntryData", { formId: formId })
+            }
+        }
         debugger;
-        $scope.hasCreateAccess = checkAccess($stateParams.formId, "Add");
-        $scope.hasDeleteAccess = checkAccess($stateParams.formId, "Delete");
+        $scope.currentFormId = "208495"
+        $scope.hasCreateAccess = checkAccess($scope.currentFormId, "Add");
+        $scope.hasDeleteAccess = checkAccess($scope.currentFormId, "Delete");
 
         $scope.TicketMaster = function () {
             var columns = [

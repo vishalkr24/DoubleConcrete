@@ -4258,6 +4258,12 @@
 
             }
 
+            if ($scope.currentFormId == 208491) {
+                debugger;
+                var excludeColumAllTable = ['Customer_Contact_Person_Name', 'Contact_Phone_Number', 'Contact_Person_Email', 'Contact_Person_Fax', 'Start_Time', 'End_Time', 'Operation_Start_Time', 'Operation_End_Time', 'Trailer_In_Time', 'Trailer_Out_Time', 'Payment_Term', 'Sales_Phone_Number', 'Site_Address', 'Latitude', 'Longitude', 'Password_Option', 'Text_password', 'Pdf_Path', 'Cement_Mortar_Alternate', 'Towing', 'Whole_Day', 'Include_Oil', 'Discount', 'Remarks'];
+                headers = headers.filter(x => !excludeColumAllTable.find(y => x.field == y))
+            }
+
             headers = removeColumns($scope.currentFormId, headers);
             headers = addNewColumns($scope.currentFormId, headers);
 

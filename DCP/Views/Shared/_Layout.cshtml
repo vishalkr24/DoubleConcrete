@@ -835,36 +835,54 @@
                     </ul>
                 </li>
 
+                @if (currentRole.Contains("Admin"))
+                {
+                    <li id="TicketMaster">
+                        <a href="/Home/Index#/form/records/208495">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Ticket_Master</div>
+                        </a>
 
-                <li id="TicketMaster">
-                    <a href="/Home/Index#/form/records/208495">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">@Resource.Ticket_Master</div>
-                    </a>
+                    </li>
+                }
+                else if (currentRole.Contains("Operator"))
+                {
+                    <li id="OperatorTicketMaster">
+                        <a ui-sref="OperatorTicketMaster()">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Ticket_Master</div>
+                        </a>
 
-                </li>
+                    </li>
+                }
+                else if (currentRole.Contains("Part-time"))
+                {
+                    <li id="PartTimeTicketMaster">
+                        <a ui-sref="PartTimeTicketMaster()">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Ticket_Master</div>
+                        </a>
 
-                <li id="OperatorTicketMaster">
-                    <a ui-sref="OperatorTicketMaster()">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">OP @Resource.Ticket_Master</div>
-                    </a>
+                    </li>
+                }
+                else
+                {
+                    <li id="TicketMaster">
+                        <a href="/Home/Index#/form/records/208495">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Ticket_Master</div>
+                        </a>
 
-                </li>
-
-                <li id="PartTimeTicketMaster">
-                    <a ui-sref="PartTimeTicketMaster()">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">PT @Resource.Ticket_Master</div>
-                    </a>
-
-                </li>
+                    </li>
+                }
 
                 <li id="OPWorkHistory">
                     <a ui-sref="OperatorWorkHistory()">
@@ -884,23 +902,23 @@
                     </a>
                 </li>
                 @*
-        <li id="DDWorkHistory">
-            <a href="/Home/Index#/form/records/208536">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Delivery @Resource.Work_History</div>
-            </a>
-        </li>
+                    <li id="DDWorkHistory">
+                        <a href="/Home/Index#/form/records/208536">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Delivery @Resource.Work_History</div>
+                        </a>
+                    </li>
 
-        <li id="SPWorkHistory">
-            <a href="/Home/Index#/form/records/208533">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Sales @Resource.Work_History</div>
-            </a>
-        </li>*@
+                    <li id="SPWorkHistory">
+                        <a href="/Home/Index#/form/records/208533">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Sales @Resource.Work_History</div>
+                        </a>
+                    </li>*@
 
 
                 <li id="Calendar">
@@ -1285,6 +1303,34 @@
 
 
                 // Ticket Master access
+
+                if (access.Data.find(x => x.Form_Id == "208495")) {
+                    if (access.Data.find(x => x.Form_Id == "208495").Role_Id.includes("4")) {
+
+                        if (window.location.href.includes("208495")) {
+                            $("#OperatorTicketMaster").addClass("mm-active");
+                        }
+                    } else if (access.Data.find(x => x.Form_Id == "208495").Role_Id.includes("5")) {
+
+                        if (window.location.href.includes("208495")) {
+                            $("#PartTimeTicketMaster").addClass("mm-active");
+                        }
+                    } else {
+
+                        if (window.location.href.includes("208495")) {
+                            $("#TicketMaster").addClass("mm-active");
+                        }
+                    }
+
+                } else {
+                    if (window.location.href.includes("208495")) {
+                        window.location.href = "/Home/Index#/home";
+                    }
+                    $("#TicketMaster").hide();
+                    $("#PartTimeTicketMaster").hide();
+                    $("#OperatorTicketMaster").hide();
+                }
+
                 if (access.Data.find(x => x.Form_Id == "208495")) {
                     $("#TicketMaster").show();
 

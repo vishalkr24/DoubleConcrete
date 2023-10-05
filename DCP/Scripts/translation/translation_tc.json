@@ -600,5 +600,10 @@
   "Audio": "音訊檔案",
   "Repair_Transaction": "維修記錄",
   "Item_Type": "產品類型",
-  "Quantity": "數量"
+  "Quantity": "數量",
+  "Work_Date": "工作日期",
+  "Substitute_Mortar": "代用沙漿",
+  "Towing": "拖車",
+  "Whole_Day": "中午直落",
+  "Include_Oil": "包油"
 }
