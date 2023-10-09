@@ -1364,6 +1364,9 @@ end as 'Duplicate_Id'
                                     ,STUFF((SELECT ',' + R.English_Name FROM UsersMaster_1938 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
 									FROM dbo.SplitString(machine_master.Prefer_Operator, ',')) FOR XML PATH('') ) ,1,1,'') as 'Pump_Prefered_Operator'
 									,operator.Speciality
+									,t_order.Need_Operator
+									,t_order.Need_Pump_Machine
+									,t_order.Need_Trailer
                                     from Ticket_Master_1926 ticket
                                     join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
                                     left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
