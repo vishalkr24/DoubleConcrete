@@ -287,6 +287,21 @@ namespace DCP.Controllers
             var partTimeUsersList = await authService.GetAllUser(FormRole.Part_time);
             var trailerDriverList = await authService.GetAllUser(FormRole.Trailer_driver);
 
+            operatorList.Data.ForEach(x =>
+            {
+                x["Role_Id"] = "4";
+            });
+
+            partTimeUsersList.Data.ForEach(x =>
+            {
+                x["Role_Id"] = "5";
+            });
+
+            trailerDriverList.Data.ForEach(x =>
+            {
+                x["Role_Id"] = "7";
+            });
+
             List<IDictionary<string, object>> users = new List<IDictionary<string, object>>();
             if (operatorList.Status)
             {
@@ -395,10 +410,10 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> ContractPdf(string ContractId)
+        public async Task<ActionResult> ContractPdf(string ContractId, string QuotationItems = null)
         {
             //var result = (await adminService.GetSingleContract(ContractId)).Data as IDictionary<string, object>;
-            return Json(new AddUpdateDelete() { Status = true, Data = (await GeneratePDF(ContractId)).Data });
+            return Json(new AddUpdateDelete() { Status = true, Data = (await GeneratePDF(ContractId, QuotationItems)).Data });
             //if (result.Count > 0)
             //{
             //    if (!string.IsNullOrEmpty(result["Pdf_Path"]?.ToString()))
@@ -416,14 +431,14 @@ namespace DCP.Controllers
             //}
         }
 
-        public async Task<AddUpdateDelete> GeneratePDF(string ContractId)
+        public async Task<AddUpdateDelete> GeneratePDF(string ContractId, string QuotationItems = null)
         {
             try
             {
                 string uid = Guid.NewGuid().ToString();
                 List<byte[]> viewDatas = new List<byte[]>();
 
-                var PdfData = (await adminService.GetSingleContractDetailsForPdf(ContractId)).Data as ContractPdfModel;
+                var PdfData = (await adminService.GetSingleContractDetailsForPdf(ContractId, QuotationItems)).Data as ContractPdfModel;
 
                 string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
 

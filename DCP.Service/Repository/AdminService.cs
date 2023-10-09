@@ -334,7 +334,7 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId)
+        public async Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId, string QuotationItems = null)
         {
             try
             {
@@ -397,21 +397,36 @@ namespace DCP.Service.Repository
                     var Items = ItemsResult.data;
 
                     List<ContractQuotationItems> AllItems = new List<ContractQuotationItems>();
-                    
-                    Items.ForEach(template =>
+
+                    if (!string.IsNullOrEmpty(QuotationItems))
                     {
-                        AllItems.Add(new ContractQuotationItems()
+                        if (QuotationItems.Contains(","))
                         {
-                            Item_Number = template["Item_Number"]?.ToString(),
-                            Item_Description = template["Item_Description"]?.ToString(),
-                            Work_item_Group = template["Work_Item_Group"]?.ToString(),
-                            Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
-                            Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
-                            Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
-                            Template = template["Template_Id"]?.ToString()
+                            var splitQuotationIds = QuotationItems.Split(',');
+                            Items = Items.Where(x => splitQuotationIds.FirstOrDefault(y => y == x["Id"].ToString()) != null).ToList();
+                        }
+                        else
+                        {
+                            Items = Items.Where(x => x["Id"].ToString() == QuotationItems).ToList();
+                        }
+
+                        Items.ForEach(template =>
+                        {
+                            AllItems.Add(new ContractQuotationItems()
+                            {
+                                Item_Number = template["Item_Number"]?.ToString(),
+                                Item_Description = template["Item_Description"]?.ToString(),
+                                Work_item_Group = template["Work_Item_Group"]?.ToString(),
+                                Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
+                                Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
+                                Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
+                                Template = template["Template_Id"]?.ToString()
+                            });
                         });
-                    });
-                    contractPdfModel.Items = AllItems;
+                        contractPdfModel.Items = AllItems;
+                    }
+
+                    
                 }
 
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = contractPdfModel };
@@ -1296,11 +1311,7 @@ namespace DCP.Service.Repository
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
             return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
         }
-
-
-
-
-
+        
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketPipeDetailsList(int id)
         {
 
@@ -1320,7 +1331,25 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlString = $@"
-                                      select ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+                                      select 
+case when (t_order.Operator_Name = t_order.Trailer_driver)
+then 
+	t_order.Operator_Name
+else
+	case when (t_order.Trailer_driver in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(t_order.Part_time_pipe_fixer_name, ',')))
+	then
+		t_order.Trailer_driver
+	else
+		case when (t_order.Operator_Name in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(t_order.Part_time_pipe_fixer_name, ',')))
+		then
+			t_order.Operator_Name
+		else
+			0
+		end
+	end
+end as 'Duplicate_Id'
+
+, ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
                                     trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
                                     LEFT(p_type.Pump_Type, 3) as 'Pump_Type',machine_master.Pump_Number,
@@ -1436,7 +1465,8 @@ namespace DCP.Service.Repository
                         if (x["Role_Type"].ToString() == FormRole.Part_time.ToString())
                         {
                             // can have multiple id
-                            if (DispatchLog.FirstOrDefault(temp => temp["Type_Id"].ToString().Contains(x["Id"].ToString()) && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
+                            //if (DispatchLog.FirstOrDefault(temp => temp["Type_Id"].ToString().Contains(x["Id"].ToString()) && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
+                            if (DispatchLog.FirstOrDefault(temp => temp["Dispatch_Status"].ToString() == "Pending" && temp["Type_Id"].ToString().Contains(x["Id"].ToString()) && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
                             {
                                 addUser = false;
                             }
@@ -1444,7 +1474,8 @@ namespace DCP.Service.Repository
                         else
                         {
                             // will have single id
-                            if (DispatchLog.FirstOrDefault(temp => temp["Type_Id"].ToString() == x["Id"].ToString() && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
+                            //if (DispatchLog.FirstOrDefault(temp => temp["Type_Id"].ToString() == x["Id"].ToString() && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
+                            if (DispatchLog.FirstOrDefault(temp => temp["Dispatch_Status"].ToString() == "Pending" && temp["Type_Id"].ToString() == x["Id"].ToString() && temp["Remove_After_Drag"].ToString() == "Yes" && temp["Dispatch_Type"].ToString() != "pump-machine") != null)
                             {
                                 addUser = false;
                             }

@@ -182,6 +182,7 @@
         height: 58px;
         padding: 7px;
     }
+
     @media screen and (max-width:768px) {
         .tab-content .tab-pane.active {
             display: block !important;
@@ -222,10 +223,15 @@
         padding: 20px;
         font-size: 16px;
     }
-    #formGeneratorTabulatorTabulator_Contract_Quotation .tabulator-col.tabulator-sortable {
+
+
+    #formGeneratorTabulatorTabulator_Contract_Quotation .tabulator-col {
         height: 50px !important;
     }
 
+        #formGeneratorTabulatorTabulator_Contract_Quotation .tabulator-col.tabulator-sortable {
+            height: 50px !important;
+        }
 </style>
 
 
@@ -257,6 +263,7 @@
         <!-- End Col -->
         <!-- End Col -->
     </div>
+
     <!-- End Row -->
 </div>
 
@@ -325,8 +332,9 @@
                                 <button type="submit" id="button_submit" name="button_submit" value="Submit" class="btn btn-success float-end me-2"> {{translation.Submit}} </button>
                                 <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #0075BC" class="btn btn-success float-end me-2"> {{translation.Save}} </button>
                                 <button type="button" id="button_copy_contract" ng-if="isEdit" name="button_save" value="Submit" style="background: #0075BC; padding: 8px 12px; padding-bottom: 12px;" class="btn btn-primary float-end me-2" title="{{translation.Copy_Contract}}"><i class="fa fa-copy" aria-hidden="true"></i></button>
-                            
-                                <button type="button" id="button_print" ng-if="isEdit" ng-click="PrintPdf()" name="button_print" style="background: #0075BC; padding: 8px 12px;" class="btn btn-primary float-end me-2" title="{{translation.Print}}"><i class="bi bi-printer"></i></button></div>
+
+                                <button type="button" id="button_print" ng-if="isEdit" ng-click="PrintPdf()" name="button_print" style="background: #0075BC; padding: 8px 12px;" class="btn btn-primary float-end me-2" title="{{translation.Print}}"><i class="bi bi-printer"></i></button>
+                            </div>
 
                         </div>
                         <hr />
@@ -335,7 +343,7 @@
                             <ng-include src="'Templates/contract/Quotation_templdate_list.html?v=6'"></ng-include>
                         </div>
                     </div>
-                   
+
 
                 </form>
             </div>

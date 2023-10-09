@@ -1,7 +1,7 @@
 ﻿(function () {
     'use strict';
     FormGeneratorApp.controller('FormEntryController', function ($scope, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
-
+        $scope.AlertArray = [];
         function showFooter(type) {
             if (!DataService.isEmpty(type.column_calculation))
                 return type.column_calculation;
@@ -552,6 +552,8 @@
         };
 
         function customEntryElementsValidation() {
+            $scope.AlertArray = [];
+
             // imageless captcha varification
             var $submit = $('#customFormNew').find('button.btn[type="submit"]');
             // $submit.attr('disabled', 'disabled'); $submit.addClass('disabled');
@@ -698,6 +700,27 @@
                             invalid: '',
                             validating: 'fa fa-sync fa-pulse'
                         }
+                    }).on('status.field.fv', function (e, data) {
+                        var $element = data.element[0];
+
+                        if (data.status == "INVALID") {
+                            //$($element).removeClass('is-valid');
+                            //$($element).addClass('is-invalid');
+                            //$($element.form).find("label[for=" + $element.id + "]")
+                            //    .addClass("error-label");
+                            $scope.AlertArray.push($element);
+                        } else {
+                            if ($($element).siblings('small[data-fv-result="INVALID"]').length > 0) {
+                                return;
+                            }
+
+                            //$($element).removeClass('is-invalid');
+                            //$($element.form).find("label[for=" + $element.id + "]")
+                            //    .removeClass("error-label");
+                            //$($element).addClass('is-valid');
+                        }
+
+
                     })
                         .on('success.form.fv', function (e, data) {
                             e.preventDefault();
@@ -741,6 +764,23 @@
                                 localStorage.removeItem("submitType")
                             }
                         });
+
+                    debugger;
+                    console.log($scope.AlertArray)
+                    setTimeout(function () {
+                        var alertmsg = "";
+                        var alertcounter = 1;
+
+                        $scope.AlertArray.forEach(x => {
+                            var $temp = x;
+                            var templabel = $($temp.form).find("label[for=" + $temp.id + "]").text();
+                            alertmsg += "\n" + alertcounter + ".) " + templabel.substring(0, templabel.length - 1);
+                            alertcounter++;
+                        })
+                        
+                        alert("Following fields are required: " + alertmsg);
+
+                    }, 100);
 
                     validationCount = 1;
                 }
@@ -4459,7 +4499,7 @@
                     $scope.formDataTabulatorTempWithoutGroupBy = $scope.allReferrenceData.formDataListNew;
 
                     if ($scope.allReferrenceData?.formDataListNew?.length > 0) {
-                        $scope.allReferrenceData.formDataListNew.forEach(x => { x.tabularId = param.tabularId; x.formId = param.formId;});
+                        $scope.allReferrenceData.formDataListNew.forEach(x => { x.tabularId = param.tabularId; x.formId = param.formId; });
                     }
 
 
@@ -5454,12 +5494,13 @@
                     placeholder: "No Data.",
                     height: "500px",
                     layout: "fitColumns",
-                    selectable: true,
+                    selectable: (tabularId != "formGeneratorTabulatorTabulator_Contract_Quotation") ? true : false,
                     movableRows: true,
                     responsiveLayout: false,
                     columns: finalArray,
                     groupStartOpen: groupOpen,
                     cellEdited: function (cell) {
+                        debugger;
                         //This callback is called any time a cell is edited
                         var input = []; var json = {}; var columnName = cell.getColumn().getField();
                         json[columnName] = (columnName === "status" ? formStatus.indexOf(cell.getValue()) : cell.getValue());
@@ -5891,12 +5932,14 @@
             $rootScope.$emit("ShowLoading");
             newParam.created_by = $scope.userDetail.Id;
             newParam.update_by = $scope.userDetail.Id;
-
+            if (param.formId == "208500") {
+                newParam.MasterFormId = "208491";
+            }
             mainService.manageTabOneToMany("ManageTabOneToMany", newParam)
                 .then(function (response) {
                     if (response.data != null && angular.isDefined(response.data)) {
 
-                        var tempData = response.data[0];
+                        var tempData = response.data;
                         if (newParam.action == 7) {
 
                             notifierService.notifyMessage('success', 'FormEntry Updated', tempData.Message);
@@ -6491,6 +6534,15 @@
 
 
 
+                debugger;
+                if ($scope.currentFormId == "208512" && $scope.isEdit) {
+                    if (newList.find(x => x.name == "Operator_Report_Gas_Refill").value == "No" && newList.find(x => x.name == "Operator_Report_Urine_Refill").value == "No" && newList.find(x => x.name == "Operator_Report_Waste_Oil").value == "No" && newList.find(x => x.name == "Operator_Report_Lubricant").value == "No") {
+                        if (!confirm($scope.translation.You_replied_all_resources_request_as_No_Are_you_sure + "?")) {
+                            $rootScope.$emit("HideLoading");
+                            return false
+                        };
+                    }
+                }
 
                 newList = newListModify($scope.currentFormId, newList, $scope.isEdit);
 
@@ -6813,6 +6865,7 @@
 
         function GeneratedFormData(dataParam) {
             debugger;
+
             $rootScope.$emit("ShowLoading");
             if (dataParam.created_at || dataParam.updated_at) {
                 dataParam.created_at = moment(dataParam.created_at).format('YYYY-MM-DD HH:mm:ss');

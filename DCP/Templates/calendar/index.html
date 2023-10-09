@@ -15,11 +15,11 @@
     }
 
 
-        table#tableTicketDetails label.badge, div#lablelist label.badge {
-            color: #000 !important;
-            font-size: 16px !important;
-            margin-top: 0.5rem;
-        }
+    table#tableTicketDetails label.badge, div#lablelist label.badge {
+        color: #000 !important;
+        font-size: 16px !important;
+        margin-top: 0.5rem;
+    }
 
     table#tableTicketDetails td {
         font-size: 16px;
@@ -430,6 +430,7 @@
                     /*margin-top: 100px !important;*/
                     position: relative !important;
                 }
+
         </style>
 
         <div class="row mt-2">
@@ -450,18 +451,18 @@
 
                             <div class="tab-pane fade show active" id="nav-operator-filter" role="tabpanel" aria-labelledby="nav-operator-filter-tab">
 
-                                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '4'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id.includes('4')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
 
                             </div>
                             <div class="tab-pane fade" id="nav-worker-filter" role="tabpanel" aria-labelledby="nav-worker-filter-tab">
 
 
-                                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '5'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id.includes('5')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
 
                             </div>
                             <div class="tab-pane fade" id="nav-trailer-filter" role="tabpanel" aria-labelledby="nav-trailer-filter-tab">
 
-                                <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '7'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' &&  item.Role_Id.includes('7')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
                             </div>
                         </div>
                     </div>
@@ -498,6 +499,12 @@
     <div class="card card-default">
         <div class="card-body p-3">
             <div class="row">
+                <div class="col-md-12 mb-4">
+                    <div style="height: 12px; width: 12px; border-radius: 2px; background: #df4a67; display: inline-block; "></div> Duplicate Staff
+                    <div style="height: 12px; width: 12px; border-radius: 2px; background: #95BADE; margin-left: 12px; display: inline-block;"></div> Operator
+                    <div style="height: 12px; width: 12px; border-radius: 2px; background: #e88f21; margin-left: 12px; display: inline-block;"></div> Workers
+                    <div style="height: 12px; width: 12px; border-radius: 2px; background: green; margin-left:12px; display: inline-block;"></div> Trailer
+                </div>
                 <div class="col-md-12">
                     <nav>
                         <div class="nav nav-tabs" id="nav-tab" role="tablist">

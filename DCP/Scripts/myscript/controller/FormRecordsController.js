@@ -554,6 +554,7 @@
                 editor1.on("change blur", function (e) {
                     //setDropdownHeaderFilter(cell.getField(), editor1.val());
                     //success(editor1.find('option:selected').text());
+                    debugger;
                     var input = []; var json = {}; var columnName = cell.getColumn().getField();
                     json[columnName] = (columnName === "status" ? formStatus.indexOf(cell.getValue()) : cell.getValue());
                     input['url'] = "{{url('')}}";
@@ -2653,6 +2654,7 @@
             editorSelect.val((cell.getValue()) ? cell.getValue().trim() : '');
             onRendered(function () { editorSelect.focus(); });
             editorSelect.on("change blur", function (e) {
+                debugger;
                 $scope.dllGroup = $('#selectGroup option:selected').attr('id');
                 success(editorSelect.val());
             });

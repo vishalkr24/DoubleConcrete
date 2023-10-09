@@ -1,8 +1,8 @@
 ﻿(function () {
 
+
     'use strict';
     FormGeneratorApp.controller('dcpCalendarController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-
 
         $scope.TicketDetailsList = [];
         $scope.labelList = [];
@@ -12,6 +12,7 @@
             'Operator': '#95BADE',
             'Workers': '#e88f21',
             'Trailer': 'green',
+            'Duplicate': '#df4a67'
         }
 
 
@@ -123,7 +124,7 @@
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
-                                    accept: ".draggable", // Specify the draggable elements that are allowed to be dropped here
+                                    accept: (x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
                                         $rootScope.$emit("ShowLoading");
@@ -719,7 +720,7 @@
 
                 if (url != "") {
                     adminService.postAsync(url, { startDate: currentStartDate }).then(function (response) {
-
+                        debugger;
                         $rootScope.$emit("HideLoading");
                         $scope.labelList = [];
                         var result = response.data;
