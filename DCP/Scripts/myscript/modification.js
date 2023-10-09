@@ -1,13 +1,17 @@
 ﻿
+$(document).ready(function () {
+    localStorage.setItem("ContractPrintableQuotation", null);
+})
+
 $(document).on("change", "input[type=number]", function (e) {
 
-    
+
     if (parseInt(this.value) < 0) {
         this.value = 0;
         console.log(this.value);
-        
+
     } else {
-        
+
     }
 })
 
@@ -107,9 +111,9 @@ function removeColumns(formid, columns) {
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
-    
-   
-    
+
+
+
 
     return columns;
 }
@@ -123,8 +127,8 @@ function customRemoveEditColumn(formid, columns) {
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
-    
-    
+
+
 
     return columns;
 
@@ -500,7 +504,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             $("#ContractStatusSelector").append(`<option>Approved</option>`);
             $("#ContractStatusSelector").append(`<option>Completed</option>`);
             $("#ContractStatusSelector").append(`<option>Cancelled</option>`);
-            
+
 
             setTimeout(function () {
                 if (document.getElementById("Contract_Status").value == "Draft") {
@@ -654,7 +658,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 $(".border-Pump_number").show()
             }
         }, 1000);
-        
+
 
         $(document).on("change", "input[name=Need_Pump_Machine]", function () {
             if ($("input[name=Need_Pump_Machine]:checked").val() == "No") {
@@ -1597,6 +1601,8 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
 
     }
 
+
+
     if (tabularId == "formGeneratorTabulatorPipeDetails_Tabulator") {
         var addAccess = checkAccess(formid, "Add");
         var delAccess = checkAccess(formid, "Delete");
@@ -1612,6 +1618,55 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
     }
 
     if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
+
+
+        columns.unshift({
+            title: '<input type="checkbox" class="select-all-row" aria-label="select all rows" />',
+            field: 'IsSelected',
+            formatter: function (cell, formatterParams, onRendered) {
+                return '<input type="checkbox" class="select-row" aria-label="select this row" />';
+            },
+            width: 100,
+            headerSort: false,
+            headerFilter: false,
+            cssClass: 'text-center',
+            frozen: true,
+            tooltips: false,
+            resizable: false,
+            cellClick: function (e, cell) {
+                var element = cell.getElement();
+                var chkbox = element.querySelector('.select-row');
+                if (cell.getData().IsSelected) {
+                    cell.getRow().deselect();
+                    document.querySelector('.select-all-row').checked = false;
+                } else {
+                    cell.getRow().select();
+                    if (cell.getColumn().getTable().getSelectedRows().length === cell.getColumn().getTable().getDataCount()) {
+                        document.querySelector('.select-all-row').checked = true;
+                    }
+                }
+                chkbox.checked = !cell.getData().IsSelected;
+                cell.getData().IsSelected = !cell.getData().IsSelected;
+
+                var a = "";
+                cell.getColumn().getTable().getSelectedRows().forEach(x => a += "," + x.getData().Id);
+                localStorage.setItem("ContractPrintableQuotation", JSON.stringify(a.substring(1, a.length)));
+            },
+            headerClick: function (e, column) {
+                if (column.getTable().getSelectedRows().length !== column.getTable().getDataCount()) {
+                    document.querySelectorAll('.select-row,.select-all-row').forEach(cb => cb.checked = true);
+                    column.getTable().selectRow();
+                } else {
+                    document.querySelectorAll('.select-row,.select-all-row').forEach(cb => cb.checked = false);
+                    column.getTable().deselectRow();
+                }
+                column.getCells().forEach(cell => cell.getData().IsSelected = !cell.getData().IsSelected);
+
+                var a = "";
+                column.getTable().getSelectedRows().forEach(x => a += "," + x.getData().Id);
+                localStorage.setItem("ContractPrintableQuotation", JSON.stringify(a.substring(1, a.length)));
+            }
+        });
 
         var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Type', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
         var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate', 'Item_Unit_Rate'];
@@ -1639,6 +1694,7 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
             }
 
         });
+
     }
 
 

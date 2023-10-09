@@ -265,7 +265,19 @@ namespace DCP.Controllers
                 }
                 if (data.action == (int)FormAction.Update)
                 {
-                   
+                    var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    UserIdentity user = new UserIdentity();
+
+                    if (postDataPairList.FirstOrDefault(x => x.name == "Updated_User_Id") == null)
+                    {
+                        postDataPairList.Add(new NameValuePairClass() { name = "Updated_User_Id", value = user.GetUserId().ToString()});
+                    }
+                    else
+                    {
+                        postDataPairList.FirstOrDefault(x => x.name == "Updated_User_Id").value = user.GetUserId().ToString();
+                    }
+                    data.formfieldDataListTemp = JsonConvert.SerializeObject(postDataPairList);
 
                     var result = (await formAPIRepository.GeneratedFormData(data)).Data;
                     return Json(result);
