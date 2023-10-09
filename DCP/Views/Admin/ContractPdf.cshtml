@@ -53,7 +53,8 @@
 </head>
 <body style="background:white!important;">
     @{
-
+        double day_rate = 0.00;
+        double month_rate = 0.00;
     }
     <style>
         body {
@@ -142,11 +143,11 @@
                                         @Resource.DISCOUNT
                                     </td>
 
-                                    <td width="15%">
+                                    <td width="15%" style="text-align:right!important">
                                         @Resource.DAY_RATE
                                     </td>
 
-                                    <td width="15%">
+                                    <td width="15%" style="text-align:right!important">
                                         @Resource.MONTH_RATE
                                     </td>
 
@@ -182,6 +183,7 @@
                                         <td>
                                             @item.Work_item_Group
                                         </td>
+
                                         <td>
                                             @item.Item_Number
 
@@ -192,9 +194,56 @@
                                         </td>
 
                                         <td class="text-center">@item.Discount</td>
-                                        <td class="text-center">@item.Item_Day_Rate</td>
-                                        <td class="text-center">@item.Item_Month_Rate</td>
+                                        <td class="text-center" style="text-align:right!important">@item.Item_Day_Rate</td>
+                                        <td class="text-center" style="text-align:right!important">@item.Item_Month_Rate</td>
                                     </tr>
+                                    if (i == Model.Items.Count - 1)
+                                    {
+                                        <tr style="border-top:1px solid black;">
+                                            <td colspan="3" style="text-align:right; padding-right:16px;">
+                                                <b>@Resource.Total_Amount:</b>
+                                            </td>
+                                            <td style="text-align: right">
+                                                @{
+                                                    day_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Day_Rate));
+                                                }
+                                                HK$@day_rate.ToString("N2")
+                                            </td>
+                                            <td style="text-align: right">
+                                                @{
+                                                    month_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Month_Rate));
+                                                }
+
+                                                HK$@month_rate.ToString("N2")
+                                            </td>
+                                        </tr>
+                                    }
+                                    else
+                                    {
+                                        if (item.Template != Model.Items[i + 1].Template)
+                                        {
+                                            <tr style="border-top:1px solid black;">
+                                                <td colspan="3" style="text-align:right; padding-right:16px;">
+                                                    <b>@Resource.Total_Amount:</b>
+                                                </td>
+                                                <td style="text-align: right">
+                                                    @{
+                                                        day_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Day_Rate));
+                                                    }
+                                                    HK$@day_rate.ToString("N2")
+                                                </td>
+                                                <td style="text-align: right">
+                                                    @{
+                                                        month_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Month_Rate));
+                                                    }
+
+                                                    HK$@month_rate.ToString("N2")
+                                                </td>
+                                            </tr>
+                                        }
+
+                                    }
+
                                 }
 
                             </tbody>

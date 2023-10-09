@@ -738,8 +738,7 @@
                 $rootScope.$emit("HideLoading");
             });
         }
-       
-
+        
         $scope.PrintEndorseForm = function () {
             debugger;
             $rootScope.$emit("ShowLoading");
@@ -774,7 +773,6 @@
 
         }
 
-
         $scope.OpenClientEndorseDeliveryLogDetailsform = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
 
             var params = windowParams();
@@ -796,14 +794,12 @@
         if ($stateParams.Id != undefined) {
             adminService.postAsync('DeliveryDriver/GetClientEndorseReturn/' + $stateParams.Id, {}).then(function (response) {
                 $scope.ReturnClientEndorse = response.data.Data;
-
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
             });
         }
         
-
         $scope.OpenClientEndorseReturnLogDetails = function (Id) {
             $scope.OpenClientEndorseReturnLogformDetails(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id + "&LogId=" + Id);
         }
@@ -1270,7 +1266,6 @@
             });
         };
 
-
         $scope.entryPageCustom = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
             var params = windowParams();
 
@@ -1289,9 +1284,6 @@
             }, 500);
         };
 
-
-
-
         $scope.CustomId = '';
         $scope.CustomEdit = false;
 
@@ -1308,7 +1300,6 @@
         }
 
         $scope.getUserAccessibility();
-
 
         if ($scope.isEdit) {
             /*$scope.ticketNo = String("00000" + ).slice(-5);*/

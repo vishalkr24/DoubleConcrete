@@ -777,8 +777,11 @@
                             alertmsg += "\n" + alertcounter + ".) " + templabel.substring(0, templabel.length - 1);
                             alertcounter++;
                         })
+
+                        if (alertmsg.length > 3) {
+                            alert("Following fields are required: " + alertmsg);
+                        }
                         
-                        alert("Following fields are required: " + alertmsg);
 
                     }, 100);
 

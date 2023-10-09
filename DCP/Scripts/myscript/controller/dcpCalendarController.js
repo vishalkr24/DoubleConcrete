@@ -106,7 +106,7 @@
                                     }
 
                                     $scope.TicketDetailsList = result.Data;
-
+                                    debugger;
 
                                 },
                                 error: function (error) {
@@ -123,8 +123,9 @@
 
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
+                                debugger;
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
-                                    accept: (x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
+                                    accept: (x == "pump-machine") ?  ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
                                         $rootScope.$emit("ShowLoading");
