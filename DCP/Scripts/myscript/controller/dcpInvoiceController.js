@@ -13,15 +13,15 @@
                         return `<a target="_blank" href="${cell.getData().Pdf_Path.replace("~", "..")}" class="btn btn-primary" style="color:white;">PDF</a>`
                     }
                 },
-                { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
-                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
-                { title: $scope.translation.Site_name, field: 'Site_Name' },
+                { title: $scope.translation.Customer_Name, field: 'Customer_Name', headerFilter: "input" },
+                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref', headerFilter: "input" },
+                { title: $scope.translation.Site_name, field: 'Site_Name', headerFilter: "input" },
                 {
-                    title: $scope.translation.Invoice + ' #', field: 'Invoice_Number',
+                    title: $scope.translation.Invoice + ' #', field: 'Invoice_Number', headerFilter: "input"
                 },
-                { title: $scope.translation.Created_By, field: 'English_Name' },
+                { title: $scope.translation.Created_By, field: 'English_Name', headerFilter: "input" },
                 {
-                    title: $scope.translation.Created_At, field: 'created_at', formatter: function (cell, formatter) {
+                    title: $scope.translation.Created_At, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return moment(cell.getData().created_at).format("YYYY-MM-DD");
                     }
                 },
@@ -39,6 +39,7 @@
                     initialSort: [
                         { column: "created_at", dir: "desc" }
                     ],
+                    selectable: true,
                     persistenceID: "persisrecords",
                     persistenceMode: true,
                     persistentLayout: true,
@@ -127,6 +128,35 @@
 
         $scope.PdfMaster();
 
+        $scope.deleteInvoicePdf = function () {
+            debugger;
+            var selectedRows = $scope.tabulator2.getSelectedData();
+
+            if (selectedRows.length == 0) {
+                alert("Please select atleast 1 PDF.");
+                return;
+            }
+
+            var selectedIds = "";
+
+            selectedRows.forEach(x => {
+                selectedIds += "," + x.Id
+            });
+
+            if (selectedIds != "") {
+
+                selectedIds = selectedIds.substring(1, selectedIds.length);
+
+                if (confirm("Are you sure you want to delete " + selectedRows.length + " PDFs?")) {
+                    adminService.postAsync('Invoice/DeleteInvoicePdfRows', { Ids: selectedIds }).then(function (response) {
+                        notifierService.notifyMessage((response.data.Status) ? 'success' : 'error', (response.data.Status) ? 'Success' : 'Error', response.data.Message);
+                        $scope.PdfMaster();
+                    })
+                }
+
+            }
+        }
+
     });
 
     FormGeneratorApp.controller('dcpInvoiceController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
@@ -141,20 +171,33 @@
 
                 var result = response.data;
                 $scope.InvoiceItem = null;
+                
+                debugger;
                 if (result.Status) {
 
                     if (result.Data.Invoice_Item_Type == 'Ticket') {
                         result.Data.TicketDate = (result.Data.TicketDate != null) ? moment(result.Data.TicketDate).format("YYYY-MM-DD") : "--";
                         result.Data.Ticket_No = (result.Data.Ticket_No != null) ? result.Data.Ticket_No : "--";
-                        $("#modalStatusSelector").val(result.Data.Status)
-                        $scope.InvoiceItem = result.Data;
-                        $("#EditInvoiceModal").modal("show");
+                        if (result.Data.Status == "System") {
+                            $("#modalStatusSelector2").prop("disabled", true);
+                            $("#modalStatusSelector2").val("Manual");
+                        } else {
+                            $("#modalStatusSelector2").prop("disabled", false);
+                            $("#modalStatusSelector2").val(result.Data.Status);
+                        }
+                        
+                        //$("#modalStatusSelector").val(result.Data.Status)
+                        //$scope.InvoiceItem = result.Data;
+                        //$("#EditInvoiceModal").modal("show");
                     } else {
-
-                        $scope.InvoiceItem = result.Data;
-                        $("#modalStatusSelector").val(result.Data.Status);
-                        $("#EditInvoiceModal2").modal("show");
+                        $("#modalStatusSelector2").prop("disabled", false);
+                        $("#modalStatusSelector2").val(result.Data.Status);
                     }
+
+                    (result.Data.Item_description == null) ? $("#txtItemDescription").val('') : $("#txtItemDescription").val(result.Data.Item_description)
+                    $scope.InvoiceItem = result.Data;
+                    
+                    $("#EditInvoiceModal2").modal("show");
 
                 }
 
@@ -195,11 +238,12 @@
                 Id: $scope.InvoiceItem.InvoiceId,
                 Invoice_Item_Quantity: $("#txtItemQuantity").val(),
                 Invoice_Item_Price: $("#txtItemPrice").val(),
+                Invoice_Item_Description: $("#txtItemDescription").val(),
                 Quotation_Item_Id: $scope.InvoiceItem.Id,
                 Invoice_Item_Rate_By: $scope.InvoiceItem.Invoice_Item_Rate_By
             }
 
-            adminService.postAsync('Invoice/UpdateInvoiceItem', { model: finalData, Status: $("#modalStatusSelector2 option:selected").val() }).then(function (response) {
+            adminService.postAsync('Invoice/UpdateInvoiceItem', { model: finalData, Status: $("#modalStatusSelector2 option:selected").val(), ItemType: $scope.InvoiceItem.Invoice_Item_Type }).then(function (response) {
 
                 var result = response.data;
 
@@ -413,7 +457,7 @@
                 },
                 {
                     title: $scope.translation.Ticket + ' #', field: 'Ticket_No', formatter: function (cell, formatter) {
-                        return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
+                        return (cell.getData().Ticket_No != null) ? `<a href="#/ticket/edit/208495/${cell.getData().formGroupKey}/${cell.getData().TicketId}">${cell.getData().Ticket_No}</a>` : "--";
                     }
                 },
                 { title: $scope.translation.Item_Type, field: 'Item_Type' },
@@ -692,7 +736,8 @@
                 $scope.SelectedItemList.push({
                     Quotation_Item_Id: x.Id,
                     Invoice_Item_Quantity: x.Quantity,
-                    Invoice_Item_Rate_By: x.Rate_By
+                    Invoice_Item_Rate_By: x.Rate_By,
+                    Invoice_Item_Description: x.Item_Description
                 })
             })
 
@@ -805,7 +850,7 @@
                         }
                     },
                     { title: 'Item Type', field: 'Item_Type_TM' },
-                    { title: 'Item Description', field: 'Item_description' },
+                    { title: 'Item Description', field: 'Item_Description' },
                     { title: 'Day rate', field: 'Item_Day_Rate' },
                     {
                         title: 'Month rate', field: 'Item_Month_Rate'

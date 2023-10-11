@@ -65,6 +65,7 @@ namespace DCP
             container.RegisterType<IParttimeUserService, ParttimeUserService>();
             container.RegisterType<IInvoiceService, InvoiceService>();
             container.RegisterType<IReportsService, ReportsService>();
+            container.RegisterType<IWhatsappService, WhatsappService>();
 
             //DependencyResolver.SetResolver(new Unity.Mvc5.UnityDependencyResolver(container));
             GlobalConfiguration.Configuration.DependencyResolver = new UnityDependencyResolver(container);

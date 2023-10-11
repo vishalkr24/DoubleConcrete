@@ -778,16 +778,22 @@ namespace DCP.Service.Repository
                     List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
                     sqlQuery = $@"declare @ItemTypes varchar(max)
-                                        set @ItemTypes = (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) ))
+										declare @tempStartTime varchar(100) set @tempStartTime = '{dataRaw.PartTimeStart}'
+										declare @tempEndTime varchar(100) set @tempEndTime = '{dataRaw.PartTimeEnd}'
+										declare @tempOPStartTime varchar(100) set @tempOPStartTime = '{dataRaw.OperationStart}'
+										declare @tempOPEndTime varchar(100) set @tempOPEndTime = '{dataRaw.OperationEnd}'
+                                        set @ItemTypes = (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) ));
 										
                                         ; with formdata as (
                                         select
                                         it.Item_Type_EN,
+
 										case when (it.Item_Type_EN = 'Trailer')
 										then
 											quote.Item_Day_Rate
-										else
-											case when (it.Item_Type_EN = 'Pipe fixer')
+
+
+										when (it.Item_Type_EN = 'Pipe Fixer')
 											then
 												case when (ord.Part_time_pipe_fixer_name is not null)
 												then
@@ -802,112 +808,255 @@ namespace DCP.Service.Repository
 												else 
 													0
 												end
+
+
+										when (it.Item_Type_EN = 'Pipe-fixer Overtime')
+										then
+											case when ((cont.Start_Time is not null and cont.Start_Time <> '') or (cont.End_Time is not null and cont.End_Time <> ''))
+											then 
+												quote.Item_Unit_Rate
 											else
-												case when (ord.Need_Pump_Machine = 'Yes')
-												then
-													case when (ord.Pump_number is not null)
+												0
+											end
+											
+
+										when (it.Item_Type_EN = 'Operator Overtime')
+										then
+											case when ((cont.Start_Time is not null and cont.Start_Time <> '') or (cont.End_Time is not null and cont.End_Time <> ''))
+											then 
+												quote.Item_Unit_Rate
+											else
+												0
+											end
+
+										
+										when (it.Item_Type_EN = 'Pump machine' or it.Item_Type_EN = 'Operator')
+										then
+													case when (ord.Need_Pump_Machine = 'Yes')
 													then
-														case when ord.Rate_by = 'Month' 
-														then 
-															-- month rate of machine no need to calculate operator fee
-															case when (it.Item_Type_EN = 'Pump machine')
-															then
-																-- machine price
-																quote.Item_Month_Rate
-															else 
-																-- operator price
-																0
-															end
-														else 
-															-- day rate of machine
-															-- need to count the operator fee
-															-- pump machine and operator fee count
-															case when (it.Item_Type_EN = 'Pump machine')
-															then
-																-- machine price
-																quote.Item_Day_Rate
-															else 
-																-- operator price
-																case when (it.Item_Type_EN = 'Operator')
+														case when (ord.Pump_number is not null)
+														then
+															case when ord.Rate_by = 'Month' 
+															then 
+																-- month rate of machine no need to calculate operator fee
+																case when (it.Item_Type_EN = 'Pump machine')
 																then
-																	case when (ord.Operator_Name is not null)
-																	then
-																		case when ord.Operator_Rate_by = 'Month' 
-																		then 
-																			-- Pump Category Price
-																			quote.Item_Month_Rate 
-																		else 
-																			-- Pump Category Price
-																			quote.Item_Day_Rate
-																		end
-																	else 
-																		0
-																	end
-																else
+																	-- machine price
+																	quote.Item_Month_Rate
+																else 
+																	-- operator price
 																	0
 																end
-															end
-												
-														end
-													else 
-														case when (it.Item_Type_EN = 'Operator')
-														then
-															case when (ord.Operator_Name is not null)
-															then
-																case when ord.Operator_Rate_by = 'Month' 
-																then 
-																	-- Pump Category Price
-																	quote.Item_Month_Rate 
-																else 
-																	-- Pump Category Price
-																	quote.Item_Day_Rate
-																end
 															else 
+																-- day rate of machine
+																-- need to count the operator fee
+																-- pump machine and operator fee count
+																case when (it.Item_Type_EN = 'Pump machine')
+																then
+																	-- machine price
+																	quote.Item_Day_Rate
+																else 
+																	-- operator price
+																	case when (it.Item_Type_EN = 'Operator')
+																	then
+																		case when (ord.Operator_Name is not null)
+																		then
+																			case when ord.Operator_Rate_by = 'Month' 
+																			then 
+																				-- Pump Category Price
+																				quote.Item_Month_Rate 
+																			else 
+																				-- Pump Category Price
+																				quote.Item_Day_Rate
+																			end
+																		else 
+																			0
+																		end
+																	else
+																		0
+																	end
+																end
+												
+															end
+														else 
+															case when (it.Item_Type_EN = 'Operator')
+															then
+																case when (ord.Operator_Name is not null)
+																then
+																	case when ord.Operator_Rate_by = 'Month' 
+																	then 
+																		-- Pump Category Price
+																		quote.Item_Month_Rate 
+																	else 
+																		-- Pump Category Price
+																		quote.Item_Day_Rate
+																	end
+																else 
+																	0
+																end
+															else
 																0
 															end
+														end
+													else
+															case when (it.Item_Type_EN = 'Operator')
+															then
+																case when (ord.Operator_Name is not null)
+																then
+																	case when ord.Operator_Rate_by = 'Month' 
+																	then 
+																		-- Pump Category Price
+																		quote.Item_Month_Rate 
+																	else 
+																		-- Pump Category Price
+																		quote.Item_Day_Rate
+																	end
+																else 
+																	0
+																end
+															else
+																0
+															end
+													end
+
+										
+										else 
+											0
+										end as 'Item_Price'
+
+										,it.Id 'ItemDeliveredTypeId'
+
+										,ticket.Contract_No
+										, 
+										case when (it.Item_type_EN = 'Trailer') 
+										then 
+											ticket.Towing 
+										else 
+											case when (it.Item_type_EN = 'Pipe-fixer Overtime' or it.Item_Type_EN = 'Operator Overtime')
+											then
+												-- item is pipe fixer over time
+												case when (cont.Start_Time is not null and cont.Start_Time <> '')
+												then
+													-- start time has some value
+													case when (DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast(cont.Start_Time as time)) >= 30 and DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast (cont.Start_Time as time)) <= 59 )
+													then
+														-- part time has done 1 unit start overtime
+														case when (cont.End_Time is not null and cont.End_Time <> '')
+														then
+															-- end time has some value
+															case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
+															then
+																-- part time has also done 1 unit end overtime
+																2 -- 1(unit for start time overtime) + 1(unit for end time overtime)
+															else 
+																case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
+																then
+																	-- part time has done 2 unit end overtime
+																	3 -- 1(unit for start time overtime) + 2(unit for end time overtime)
+																else
+																	-- part time has not not any end overtime
+																	1 -- 1(unit for start time overtime)
+																end
+															end
 														else
-															0
+															-- end time do not have any value return only start overtime
+															1
+														end
+													else 
+														case when (DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast(cont.Start_Time as time)) >= 60 )
+														then
+															-- part time has done 2 unit start overtime
+															case when (cont.End_Time is not null and cont.End_Time <> '')
+															then
+																-- end time has some value
+																case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
+																then
+																	-- part time has also done 1 unit end overtime
+																	3 -- 2(unit for start time overtime) + 1(unit for end time overtime)
+																else 
+																	case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
+																	then
+																		-- part time has done 2 unit end overtime
+																		4 -- 2(unit for start time overtime) + 2(unit for end time overtime)
+																	else
+																		-- part time has not not any end overtime
+																		2 -- 1(unit for start time overtime)
+																	end
+																end
+															else
+																-- end time do not have any value return only start overtime
+																2
+															end
+														else
+															-- part time has done no start overtime
+															case when (cont.End_Time is not null and cont.End_Time <> '')
+															then
+																-- end time has some value
+																case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
+																then
+																	-- part time has also done 1 unit end overtime
+																	1 -- 0(unit for start time overtime) + 1(unit for end time overtime)
+																else 
+																	case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
+																	then
+																		-- part time has done 2 unit end overtime
+																		2 -- 0(unit for start time overtime) + 2(unit for end time overtime)
+																	else
+																		-- part time has not not any end overtime
+																		0 -- 0(unit for start time overtime)
+																	end
+																end
+															else
+																-- end time do not have any value return only start overtime
+																0
+															end
 														end
 													end
 												else
-													case when (it.Item_Type_EN = 'Operator')
+													-- start time does not have any value so calculate end time overtime
+													case when (cont.End_Time is not null and cont.End_Time <> '')
+													then
+														-- end time has some value
+														case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
 														then
-															case when (ord.Operator_Name is not null)
+															-- part time has also done 1 unit end overtime
+															1 -- 0(unit for start time overtime) + 1(unit for end time overtime)
+														else 
+															case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
 															then
-																case when ord.Operator_Rate_by = 'Month' 
-																then 
-																	-- Pump Category Price
-																	quote.Item_Month_Rate 
-																else 
-																	-- Pump Category Price
-																	quote.Item_Day_Rate
-																end
-															else 
-																0
+																-- part time has done 2 unit end overtime
+																2 -- 0(unit for start time overtime) + 2(unit for end time overtime)
+															else
+																-- part time has not not any end overtime
+																0 -- 0(unit for start time overtime)
 															end
-														else
-															0
 														end
+													else
+														-- end time do not have any value return only start overtime
+														0
+													end
 												end
+											else
+												1
 											end
-										end
-                                        as 'Item_Price'
-										,it.Id 'ItemDeliveredTypeId'
-										,ticket.Contract_No
-										,ord.Pipe_delivery_date
-										,ord.Pipe_return_date
+										end as Quantity
+										, ord.Pipe_delivery_date
+                                        , quote.Item_Description
+										, DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) as 'end timeing'
+										, DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast(cont.Start_Time as time)) as 'start timeing'
+										, ord.Pipe_return_date
 										, quote.Item_Day_Rate
 										, quote.Item_Month_Rate
 										, quote.Item_number
 										, quote.Is_Pump_Machine
 										, case when (Is_Pump_Machine = 'Yes') then ord.Need_Pump_Machine else null end as 'Need_Pump_Machine'
-										,quote.Id as OrderItem_Id,  ticket.Id as Ticket_no, case when (it.Item_type_EN = 'Trailer') then ticket.Towing else 1 end as Quantity 
+										, quote.Id as OrderItem_Id,  ticket.Id as Ticket_no
 										from Ticket_Master_1926 ticket
 										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
 										join Contract_1922 cont on cont.Id = ticket.Contract_No
 										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
 										join Item_type_master_1956 it on it.Id = quote.Item_type
-										where ticket.Id = {data.TicketId} and quote.Item_number like '%' + @ItemTypes + '%' and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer')
+										where ticket.Id = {data.TicketId} and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or quote.Item_number = 'PFOVT') and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime')
 										)
 										select * from formdata where (Item_Type_EN <> 'Pump machine' or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES' and Need_Pump_Machine = 'Yes'))";
 
@@ -920,6 +1069,7 @@ namespace DCP.Service.Repository
                             Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
                             Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
                             Invoice_Item_Type = "Ticket",
+                            Invoice_Item_Description = result2[i]["Item_Description"]?.ToString(),
                             Item = result2[i]["OrderItem_Id"]?.ToString(),
                             Status = "System",
                             Ticket = result2[i]["Ticket_no"]?.ToString()

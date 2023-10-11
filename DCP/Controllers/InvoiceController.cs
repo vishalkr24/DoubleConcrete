@@ -138,6 +138,13 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> DeleteInvoicePdfRows(string Ids)
+        {
+            var result = await invoiceService.DeleteInvoicePdfRows(Ids);
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> CreateNewInvoicePDf(InvoicePDFFGModel model)
         {
             model.invoice.Created_By_User_Id = User.Identity.Name;
@@ -382,9 +389,9 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> UpdateInvoiceItem(InvoiceMaster model, string Status)
+        public async Task<ActionResult> UpdateInvoiceItem(InvoiceMaster model, string Status, string ItemType)
         {
-            var result = await invoiceService.UpdateInvoiceItem(model, Status);
+            var result = await invoiceService.UpdateInvoiceItem(model, Status, ItemType);
 
             return Json(result);
         }

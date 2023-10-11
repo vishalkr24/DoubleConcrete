@@ -332,11 +332,11 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                 
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                    select f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId',
+                                    select ticket.formGroupKey as 'formGroupKey', f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId',
                                     case when (it.Item_Type is null) then (select itm.Item_Type from Contract_Quotation_1931 temp join Item_type_master_1956 itm on itm.Id = temp.Item_type where temp.Id = f.Item) else it.Item_Type end as 'Item_Type', ticket.created_at as 'TicketDate', ticket.Ticket_No, 
                                     pipe.Id,
 									case when (pipe.Item_name is null) then (select temp.Item_number from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_name end as 'Item_name',
-									(select temp.Item_description from Contract_Quotation_1931 temp where temp.Id = f.Item) as Item_description,
+									f.Invoice_Item_Description as Item_description,
 									case when (pipe.Item_category is null) then (select temp.Item_type from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_category end as 'Item_category',
 									f.Invoice_Item_Price as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, 
 									case when (pipe.UM is null) then (select temp.Item_Unit from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.UM end as 'UM',
@@ -355,8 +355,8 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     union all
-                                    select f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
-                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, f.created_at, f.updated_at, f.created_by, f.updated_by, null as 'Order_Details_Id'
+                                    select null as 'formGroupKey', f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
+                                    pipe.Id, pipe.Item_number as 'Item_name', f.Invoice_Item_Description as Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, f.created_at, f.updated_at, f.created_by, f.updated_by, null as 'Order_Details_Id'
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_type
@@ -420,6 +420,26 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                             {
 
                             }
+                            else if (item.field == "Customer_Name")
+                            {
+                                string filter = "client.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                            else if (item.field == "Contract_Ref")
+                            {
+                                string filter = "contract.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                            else if (item.field == "Site_Name")
+                            {
+                                string filter = "contract.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                            else if (item.field == "English_Name")
+                            {
+                                string filter = "um.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
                             else
                             {
                                 string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
@@ -465,7 +485,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                                     case when (it.Item_Type is null) then (select itm.Item_Type from Contract_Quotation_1931 temp join Item_type_master_1956 itm on itm.Id = temp.Item_type where temp.Id = f.Item) else it.Item_Type end as 'Item_Type', ticket.created_at as 'TicketDate', ticket.Ticket_No, 
                                     pipe.Id,
 									case when (pipe.Item_name is null) then (select temp.Item_number from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_name end as 'Item_name',
-									(select temp.Item_description from Contract_Quotation_1931 temp where temp.Id = f.Item) as Item_description,
+									f.Invoice_Item_Description as Item_description,
 									case when (pipe.Item_category is null) then (select temp.Item_type from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_category end as 'Item_category',
 									f.Invoice_Item_Price as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, 
 									case when (pipe.UM is null) then (select temp.Item_Unit from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.UM end as 'UM',
@@ -485,7 +505,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                     union all
                                     select f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
-                                    pipe.Id, pipe.Item_number as 'Item_name', pipe.Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
+                                    pipe.Id, pipe.Item_number as 'Item_name', f.Invoice_Item_Description as Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, pipe.created_at, pipe.updated_at, pipe.created_by, pipe.updated_by, null as 'Order_Details_Id'
                                     ,f.Invoice_Item_Rate_By 
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
@@ -553,7 +573,33 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
-        
+
+        public async Task<AddUpdateDelete> DeleteInvoicePdfRows(string Ids)
+        {
+            try
+            {
+                string strSql = $@"Delete from Invoice_PDF_Master_1980 where Id in ({Ids})
+                                    select * from Invoice_PDF_Item_Master_1981 where Pdf_Id in ({Ids})";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(strSql);
+
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = "Items deleted successfully!" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = "Items not deleted!" };
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
 
         public async Task<AddUpdateDelete> CreateNewInvoicePDf(InvoicePDFFGModel model)
         {
@@ -615,12 +661,23 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
             }
         }
 
-        public async Task<AddUpdateDelete> UpdateInvoiceItem(InvoiceMaster model, string Status)
+        public async Task<AddUpdateDelete> UpdateInvoiceItem(InvoiceMaster model, string Status, string ItemType)
         {
             try
             {
-                string strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}' where Id = {model.Id}
+                string strSql = "";
+
+                if (ItemType == "Quotation")
+                {
+                    strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}', Invoice_Item_Description = '{model.Invoice_Item_Description}' where Id = {model.Id}
                                    update Contract_Quotation_1931 set Item_{model.Invoice_Item_Rate_By}_Rate = '{model.Invoice_Item_Price}' where Id = {model.Quotation_Item_Id}";
+
+                }
+                else
+                {
+                    strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}', Invoice_Item_Price = '{model.Invoice_Item_Price}', Invoice_Item_Description = '{model.Invoice_Item_Description}' where Id = {model.Id}";
+
+                }
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(strSql);
                 if (result > 0)

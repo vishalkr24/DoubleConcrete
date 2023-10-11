@@ -16,6 +16,7 @@ namespace DCP.DTO.Invoice
         public string Invoice_Item_Price { get; set; }
         public string Invoice_Item_Type { get; set; } = "Quotation";
         public string Quotation_Item_Id { get; set; }
+        public string Invoice_Item_Description { get; set; }
         public string Invoice_Item_Rate_By { get; set; }
     }
 }

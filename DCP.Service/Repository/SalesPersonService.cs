@@ -148,7 +148,7 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                     select machine.Pump_Number, pump_type.Pump_Type,f.* from Ticket_Master_1926 f
+                                     select ord.Pipe_delivery_date, ord.Pipe_return_date, machine.Pump_Number, pump_type.Pump_Type,f.* from Ticket_Master_1926 f
                                     join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
                                     left join Pump_type_1927 pump_type on pump_type.Id = ord.Pump_category
                                     left join Machine_master_1925 machine on machine.Id = ord.Pump_number

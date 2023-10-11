@@ -64,6 +64,9 @@
     <Compile Include="Operator\OperatorData.cs" />
     <Compile Include="PartTime\ParttimeData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Whatsapp\DispatchDTO.cs" />
+    <Compile Include="Whatsapp\DispatchTemplates.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
