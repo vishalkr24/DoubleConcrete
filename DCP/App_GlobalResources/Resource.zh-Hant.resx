@@ -282,6 +282,9 @@
   <data name="Pump Type Master" xml:space="preserve">
     <value>泵機類型</value>
   </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>數量</value>
+  </data>
   <data name="Remember Me" xml:space="preserve">
     <value>記住賬號</value>
   </data>

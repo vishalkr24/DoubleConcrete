@@ -56,9 +56,14 @@
             });
         }
 
+        $(document).on("click", "#pills-home-tab-1-5", function () {
+            $scope.bindMaterials();
+        })
+
         $scope.bindMaterials = function () {
-            $("#pills-home-1-5").empty();
-            $("#pills-home-1-5").append(`<div class="row">
+            
+                $("#pills-home-1-5").empty();
+                $("#pills-home-1-5").append(`<div class="row">
 
                                         <div class="col-lg-12 mt-4" style="margin-left:8px;">
 <div style="width:100%; padding:8px;">
@@ -215,12 +220,12 @@
 
 `);
 
-            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: false }).then(function (response) {
-                console.log(response.data.Data)
-                var data = response.data.Data;
+                adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: false }).then(function (response) {
+                    console.log(response.data.Data)
+                    var data = response.data.Data;
 
-                for (var i = 0; i < data.length; i++) {
-                    $("#Materials-1 tbody").append(`<tr>
+                    for (var i = 0; i < data.length; i++) {
+                        $("#Materials-1 tbody").append(`<tr>
                                                                     <td>
                                                                         <span class="d-block">${(i + 1)}</span>
                                                                     </td>
@@ -252,15 +257,15 @@
                                                                         <span class="d-block">${data[i].BilledQuantity}</span>
                                                                     </td>
                                                                 </tr>`);
-                }
-            });
+                    }
+                });
 
-            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true }).then(function (response) {
-                console.log(response.data.Data)
-                var data = response.data.Data;
+                adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true }).then(function (response) {
+                    console.log(response.data.Data)
+                    var data = response.data.Data;
 
-                for (var i = 0; i < data.length; i++) {
-                    $("#Materials-2 tbody").append(`<tr>
+                    for (var i = 0; i < data.length; i++) {
+                        $("#Materials-2 tbody").append(`<tr>
                                                                     <td>
                                                                         <span class="d-block">${(i + 1)}</span>
                                                                     </td>
@@ -295,16 +300,17 @@
                                                                         <span class="d-block">${data[i].BilledQuantity}</span>
                                                                     </td>
                                                                 </tr>`);
-                }
-            });
+                    }
+                });
 
+            
         }
 
-        setTimeout(function () {
-            if ($scope.isEdit) {
-                $scope.bindMaterials();
-            }
-        }, 1000);
+        //setTimeout(function () {
+        //    if ($scope.isEdit) {
+        //        $scope.bindMaterials();
+        //    }
+        //}, 5000);
 
         $scope.insertRecordsIntoOneManyCustom = function () {
             //var temp = {};

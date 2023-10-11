@@ -23,9 +23,10 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetSingleInvoiceItem(string id);
         Task<AddUpdateDelete> GenerateInvoiceNumber();
         Task<AddUpdateDelete> DeleteInvoiceRows(string Ids);
+        Task<AddUpdateDelete> DeleteInvoicePdfRows(string Ids);
         Task<AddUpdateDelete> CreateNewInvoicePDf(InvoicePDFFGModel model);
         Task<AddUpdateDelete> UpdateInvoiceStatus(string id, string Status);
-        Task<AddUpdateDelete> UpdateInvoiceItem(InvoiceMaster model, string Status);
+        Task<AddUpdateDelete> UpdateInvoiceItem(InvoiceMaster model, string Status, string ItemType);
         Task<AddUpdateDelete> CreateInvoice(List<InvoiceMaster> model);
 
     }

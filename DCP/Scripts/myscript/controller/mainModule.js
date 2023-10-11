@@ -1043,6 +1043,16 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
             { title: 'Pump category', field: 'Pump_Type' },
             { title: 'Pump number', field: 'Pump_Number' },
             {
+                title: 'Delivery date', field: 'Pipe_delivery_date', formatter: function (cell, formatter) {
+                    return moment(cell.getData().Pipe_delivery_date).format("YYYY-MM-DD")
+                }
+            },
+            {
+                title: 'Return date', field: 'Pipe_return_date', formatter: function (cell, formatter) {
+                    return moment(cell.getData().Pipe_return_date).format("YYYY-MM-DD")
+                }
+            },
+            {
                 title: 'Status', field: 'Status', formatter: function (cell, formatter) {
 
                     return `<label style="background: ${(cell.getData().Status == "Draft") ? "lightgrey" : (cell.getData().Status == "Deleted") ? "#ff7373" : (cell.getData().Status == "Completed") ? "lightgreen" : "pink"}; padding:2px 8px; border-radius: 2px;">${cell.getData().Status}</label>`

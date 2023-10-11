@@ -15,6 +15,7 @@ using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using DCP.DTO.Calendar;
 using static Microsoft.IO.RecyclableMemoryStreamManager;
+using DCP.DTO.Whatsapp;
 
 namespace DCP.Service.Repository
 {
@@ -22,11 +23,13 @@ namespace DCP.Service.Repository
     {
         private readonly ISqlFunction sqlFunction;
         private readonly IFormAPIRepository formAPIRepository;
+        private readonly IWhatsappService whatsappService;
 
-        public AdminService(ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository)
+        public AdminService(ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository, IWhatsappService whatsappService)
         {
             this.sqlFunction = sqlFunction;
             this.formAPIRepository = formAPIRepository;
+            this.whatsappService = whatsappService;
         }
 
 
@@ -2121,6 +2124,10 @@ end as 'Duplicate_Id'
             {
                 var sqlString = $@"declare @value varchar
                                     ";
+
+                bool hasOperatorDispatch = false;
+                bool hasPipeFixerDispatch = false;
+
                 var counter = 0;
                 foreach (var x in DispatchData)
                 {
@@ -2128,6 +2135,15 @@ end as 'Duplicate_Id'
                     CalendarDispatch data = new CalendarDispatch();
                     data.id = x["Type_Id"]?.ToString();
                     data.type = x["Dispatch_Type"]?.ToString();
+                    if (data.type == "operator")
+                    {
+                        hasOperatorDispatch = true;
+                    }
+                    else if (data.type == "workres")
+                    {
+                        hasPipeFixerDispatch = true;
+                    }
+
                     var ticketId = x["Ticket_Id"]?.ToString();
 
                     if (data.type == "pump-machine")
@@ -2187,6 +2203,11 @@ end as 'Duplicate_Id'
 
                 var updateResult = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
 
+                // Send Whatsapp notification
+
+                var WhatsappResult = await whatsappService.SendDispatchNotification(hasOperatorDispatch, hasPipeFixerDispatch, new DispatchDTO());
+
+                // sort the ids of pipe fixer name
                 for (int i = 0; i < DispatchData.Count; i++)
                 {
                     var ticketId = DispatchData[i]["Ticket_Id"]?.ToString();

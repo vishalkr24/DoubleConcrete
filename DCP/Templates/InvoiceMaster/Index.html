@@ -60,7 +60,7 @@
     }
 </style>
 
-<div id="EditInvoiceModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+<!--<div id="EditInvoiceModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -70,31 +70,35 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4">
-                        <label>Customer</label>
+                        <label>{{translation.Customer_Name}}</label>
                         <span>{{InvoiceItem.Customer_Name}}</span>
                     </div>
                     <div class="col-sm-4">
-                        <label>Contract #</label>
+                        <label>{{translation.Contract}} #</label>
                         <span>{{InvoiceItem.Contract_Ref}}</span>
                     </div>
                     <div class="col-sm-4">
-                        <label>Ticket Date</label>
+                        <label>{{translation.Ticket}} {{translation.Date}}</label>
                         <span>{{InvoiceItem.TicketDate}}</span>
                     </div>
                     <div class="col-sm-4">
-                        <label>Ticket #</label>
+                        <label>{{translation.Ticket}} #</label>
                         <span>{{InvoiceItem.Ticket_No}}</span>
                     </div>
                     <div class="col-sm-4">
-                        <label>Item Type</label>
+                        <label>{{translation.Item_Type}}</label>
                         <span>{{InvoiceItem.Item_Type}}</span>
                     </div>
                     <div class="col-sm-4">
-                        <label>Item name</label>
+                        <label>{{translation.Item_Name}}</label>
                         <span>{{InvoiceItem.Item_name}}</span>
                     </div>
+                    <div class="col-sm-12">
+                        <label>{{translation.Item_Description}}</label>
+                        <span>{{InvoiceItem.Item_description}}</span>
+                    </div>
                     <div class="col-sm-auto">
-                        <label>Status</label>
+                        <label>{{translation.Status}}</label>
                         <span>
                             <select class="form-control" id="modalStatusSelector" style="width: 200px;">
                                 <option>System</option>
@@ -112,7 +116,7 @@
             </div>
         </div>
     </div>
-</div>
+</div>-->
 
 <div id="EditInvoiceModal2" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
     <div class="modal-dialog modal-lg" role="document">
@@ -124,30 +128,35 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-3">
-                        <label>Customer</label>
+                        <label>{{translation.Customer_Name}}</label>
                         <span>{{InvoiceItem.Customer_Name}}</span>
                     </div>
                     <div class="col-sm-3">
-                        <label>Contract #</label>
+                        <label>{{translation.Contract}} #</label>
                         <span>{{InvoiceItem.Contract_Ref}}</span>
                     </div>
                     <!--<div class="col-sm-3">
-                        <label>Ticket Date</label>
-                        <span>{{InvoiceItem.TicketDate}}</span>
-                    </div>-->
+        <label>Ticket Date</label>
+        <span>{{InvoiceItem.TicketDate}}</span>
+    </div>-->
                     <!--<div class="col-sm-4">
-                        <label>Ticket #</label>
-                        <span>{{InvoiceItem.Ticket_No}}</span>
-                    </div>-->
+        <label>Ticket #</label>
+        <span>{{InvoiceItem.Ticket_No}}</span>
+    </div>-->
                     <div class="col-sm-3">
-                        <label>Item Type</label>
+                        <label>{{translation.Item_Type}}</label>
                         <span>{{InvoiceItem.Item_Type}}</span>
                     </div>
                     <div class="col-sm-3">
-                        <label>Item name</label>
+                        <label>{{translation.Item_Name}}</label>
                         <span>{{InvoiceItem.Item_name}}</span>
                     </div>
-
+                    <div class="col-sm-4">
+                        <label>{{translation.Item_Description}}</label>
+                        <span>
+                            <input class="form-control" type="text" value="{{InvoiceItem.Item_description}}" id="txtItemDescription" style="width: 200px;" />
+                        </span>
+                    </div>
                     <div class="col-sm-4">
                         <label>Status</label>
                         <span>

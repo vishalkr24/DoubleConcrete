@@ -282,6 +282,9 @@
   <data name="Pump Type Master" xml:space="preserve">
     <value>Pump Type Master</value>
   </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
   <data name="Remember Me" xml:space="preserve">
     <value>Remember Me</value>
   </data>
