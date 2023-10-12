@@ -204,7 +204,7 @@
                                                 $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, droppedLabel.text());
                                             else
                                                 alert(dragType + " already exist!");
-
+                                            $rootScope.$emit("HideLoading");
                                         }
 
 
