@@ -14,6 +14,6 @@ namespace DCP.Service.IRepository
 {
     public interface IWhatsappService
     {
-        Task<AddUpdateDelete> SendDispatchNotification(bool OperatorDispatch = false, bool PipeFixerDispatch = false, DispatchDTO model);
+        Task<AddUpdateDelete> SendDispatchNotification(List<DispatchDTO> model);
     }
 }
