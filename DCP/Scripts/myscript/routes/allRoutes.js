@@ -2647,6 +2647,20 @@
                     parent: 'home'
                 }
             })
+            .state('CustomReports', {
+                url: '/dcp/reports/CustomReports',
+                onEnter: function ($window) { $window.document.title = "Custom Reports"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Reports/CustomReports.html?token=' + uuid,
+                        controller: 'CustomReportsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
             .state('ItemsMaster', {
                 url: '/dcp/Items/ItemMaster',
                 onEnter: function ($window) { $window.document.title = "Item Master"; },

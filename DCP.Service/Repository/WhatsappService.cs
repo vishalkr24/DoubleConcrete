@@ -89,7 +89,7 @@ namespace DCP.Service.Repository
                                     bodyMessage = bodyMessage.Replace("<parttime_list>", x.Parttime_List);
                                     try
                                     {
-                                        message = MessageResource.Create(
+                                        var message = MessageResource.Create(
                                             body: bodyMessage,
                                             from: new Twilio.Types.PhoneNumber("whatsapp:+14155238886"),
                                             to: new Twilio.Types.PhoneNumber("whatsapp:+91" + Contacts[i])
@@ -119,7 +119,7 @@ namespace DCP.Service.Repository
                                 
                                 try
                                 {
-                                    message = MessageResource.Create(
+                                    var message = MessageResource.Create(
                                        body: bodyMessage,
                                        from: new Twilio.Types.PhoneNumber("whatsapp:+14155238886"),
                                        to: new Twilio.Types.PhoneNumber("whatsapp:+91" + x.PipeFixerContactNo)
