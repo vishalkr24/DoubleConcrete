@@ -3169,6 +3169,7 @@
     <Content Include="Templates\GaisStation\ViewTicket.html" />
     <Content Include="Templates\GaisStation\WorkHistory.html" />
     <Content Include="Templates\InvoiceMaster\Index.html" />
+    <Content Include="Templates\Reports\CustomReports.html" />
     <Content Include="Templates\Reports\RepairTransactionReport.html" />
     <Content Include="Templates\Reports\GasRefillTransactionReport.html" />
     <Content Include="Templates\Reports\ClaimTransactionReport.html" />
@@ -3285,6 +3286,7 @@
     <Folder Include="fg-newAssets\icons\" />
     <Folder Include="Invoice\" />
     <Folder Include="Logs\" />
+    <Folder Include="Reports\" />
     <Folder Include="uploadImages\" />
     <Folder Include="Views\Accessibility\" />
     <Folder Include="Views\Base\" />

@@ -303,7 +303,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
 
-
+    if (formid == 208526) {
+        if (window.location.href.includes("cname=Machine_Id")) {
+            $("#Machine_Id").val(getParameterByName("value"));
+        }
+    }
 
     if (formid == 208495) {
 

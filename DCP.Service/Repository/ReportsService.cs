@@ -369,5 +369,135 @@ namespace DCP.Service.Repository
             }
 
         }
+
+        public async Task<AddUpdateDelete> GetTicketSummaryReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"select f.Ticket_No, f.Status, client.Customer_Name, cont.Contract_Ref, f.Start_Date, f.Site_Name, f.Site_Address, pt.Pump_Type, machine.Pump_Number, ord.Number_of_part_time
+                                ,STUFF((SELECT ', ' + R.English_Name  FROM UsersMaster_1938 AS R WHERE R.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
+                                ,case when (ce.Id is null) then 'N' else 'Y' end as 'Client_Endorse'
+                                , opr.Stone_quantity, opr.Operator_Report_Gas_Refill, opr.Operator_Report_Urine_Refill, opr.Operator_Report_Waste_Oil, opr.Operator_Report_Lubricant
+                                , case when (opr.Operator_Report_Details like '%Broken%') then 'Yes' else 'No' end as 'Broken'
+                                , case when (opr.Operator_Report_Details like '%Broken pipe%') then 'Yes' else 'No' end as 'Broken_Pipe'
+                                , case when (opr.Operator_Report_Details like '%Stuck pipe%') then 'Yes' else 'No' end as 'Stuck_Pipe'
+                                ,user_m.English_Name as 'Operator_Name'
+                                ,user_m2.English_Name as 'Trailer_Name'
+                                from Ticket_Master_1926 f
+                                left join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
+                                left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
+                                left join UsersMaster_1938 user_m2 on user_m.Id = ord.Trailer_driver
+                                left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Id
+                                left join Contract_1922 cont on cont.Id = f.Contract_No
+                                left join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                left join Pump_type_1927 pt on pt.Id = ord.Pump_category
+                                left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                                left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Id
+                                where f.created_at >= '{fromDate}' and f.created_at <= '{toDate}'";
+
+                var data = await sqlFunction.ExecuteSqlQuery(query);
+
+                return new AddUpdateDelete() { Status = true, Data = data};
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetPumpMachineReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"select pt.Pump_Type, f.Pump_Number, f.Year_Of_Purchase, f.Vehicle_Inspection_Date, user_m.English_Name as 'Prefer_Operator'
+                                ,STUFF((SELECT ', ' + R.Certificate_Name  FROM Machine_Certificate_Master_1961 AS R WHERE R.Machine_Id = f.Id FOR XML PATH('') ) ,1,1,'') 'Machine_Certificates'
+                                ,STUFF((SELECT ', ' + R.Certificate_Expiry_Date  FROM Machine_Certificate_Master_1961 AS R WHERE R.Machine_Id = f.Id FOR XML PATH('') ) ,1,1,'') 'Machine_Certificates_Exp'
+                                ,STUFF((SELECT ', ' + R.Status  FROM Ticket_repair_1954 AS R WHERE R.Pump_number = f.Id FOR XML PATH('') ) ,1,1,'') 'Repair_Status'
+                                from Machine_master_1925 f
+                                left join Pump_type_1927 pt on pt.Id = f.Pump_Type
+                                left join UsersMaster_1938 user_m on user_m.Id = f.Prefer_Operator
+                                where f.created_at >= '{fromDate}' and f.created_at <= '{toDate}'";
+
+                var data = await sqlFunction.ExecuteSqlQuery(query);
+
+                return new AddUpdateDelete() { Status = true, Data = data };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetOperatorWorkloadReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"select Id, English_Name, Chinese_Name from UsersMaster_1938 where Role_Id like '%4%'";
+
+                var userData = await sqlFunction.ExecuteSqlQuery(query);
+
+                query = $@"select OperatorIds = 
+                            STUFF((SELECT ', ' + cast(Type_Id as varchar)
+                                   FROM DispatchLogMaster_1977 b 
+                                   WHERE b.Dispatch_Date = a.Dispatch_Date and Dispatch_Type = 'operator'
+                                  FOR XML PATH('')), 1, 2, ''),
+		                          Dispatch_Date, count(*) as 'Operator_Dispatched' from DispatchLogMaster_1977 a where Dispatch_Type = 'operator' group by Dispatch_Date";
+
+                var dispatchData = await sqlFunction.ExecuteSqlQuery(query);
+
+
+
+                userData.ForEach(x =>
+                {
+                    IDictionary<string, object> data = new Dictionary<string, object>();
+                    
+                    DateTime TempDate = Convert.ToDateTime(fromDate);
+
+                    while (TempDate <= Convert.ToDateTime(toDate))
+                    {
+                        int dispatchCount = 0;
+                        dispatchData.ForEach(y =>
+                        {
+                            if (Convert.ToDateTime(y["Dispatch_Date"]?.ToString()) == TempDate)
+                            {
+                                if (!string.IsNullOrEmpty(y["OperatorIds"]?.ToString()))
+                                {
+                                    if (y["OperatorIds"].ToString().Contains(","))
+                                    {
+                                        var splitOperatorIds = y["OperatorIds"].ToString().Split(',').ToList();
+                                        splitOperatorIds.ForEach(z =>
+                                        {
+                                            if (z == x["Id"].ToString())
+                                            {
+                                                dispatchCount++;
+                                            }
+                                        });
+                                    }
+                                    else
+                                    {
+                                        if (y["OperatorIds"].ToString() == x["Id"].ToString())
+                                        {
+                                            dispatchCount++;
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                        data.Add(TempDate.ToString("dd-MM-yyyy"), dispatchCount);
+                        TempDate = TempDate.AddDays(1);
+                    }
+
+                    x.Add("DispatchLog", data);
+                });
+
+                return new AddUpdateDelete() { Status = true, Data = userData };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
     }
 }

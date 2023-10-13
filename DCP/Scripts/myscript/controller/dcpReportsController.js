@@ -6,7 +6,7 @@
         $scope.CustomerList = [];
 
         $scope.UpdateClaimStatus = function (action, Id) {
-            if (!confirm("Are you sure to " + ((action == 1)? "approve": "reject") + " this claim?")) {
+            if (!confirm("Are you sure to " + ((action == 1) ? "approve" : "reject") + " this claim?")) {
                 return;
             }
             adminService.postAsync('Reports/UpdateClaimStatus', { Claim_Id: Id, Status: ((action == 1) ? "Approved" : "Rejected") }).then(function (response) {
@@ -473,5 +473,79 @@
         };
 
         $scope.ClaimTransaction();
+    });
+
+    FormGeneratorApp.controller('CustomReportsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+
+        $scope.closeRepairModal = function () {
+            $scope.RepairRecord = {};
+            $("#RepairRecordModal").modal("hide");
+        }
+
+        $scope.GenerateReport = function () {
+
+            var reportId = $("#report-selector option:selected").val();
+            var fromDate = $("#from-date").val();
+            var toDate = $("#to-date").val();
+
+            if (reportId == "-1") {
+                swal({
+                    icon: "warning",
+                    title: "Warning",
+                    text: "Please select a Report Type"
+                });
+                return;
+            }
+
+            if ((fromDate == "" || fromDate == null || fromDate == "null") && (toDate == "" || toDate == null || toDate == "null")) {
+                swal({
+                    icon: "warning",
+                    title: "Warning",
+                    text: "Please choose from and to date"
+                });
+                return;
+            } else if ((fromDate == "" || fromDate == null || fromDate == "null") || (toDate == "" || toDate == null || toDate == "null")) {
+                if ((fromDate == "" || fromDate == null || fromDate == "null"))
+                {
+                    swal({
+                        icon: "warning",
+                        title: "Warning",
+                        text: "Please choose from date"
+                    });
+                } else {
+                    swal({
+                        icon: "warning",
+                        title: "Warning",
+                        text: "Please choose to date"
+                    });
+                }
+                return;
+            } else {
+
+                fromDate = moment(fromDate).format("YYYY-MM-DD")
+                toDate = moment(toDate).format("YYYY-MM-DD")
+
+                var d1 = Date.parse(fromDate);
+                var d2 = Date.parse(toDate);
+
+                if (d2 < d1) {
+                    swal({
+                        icon: "warning",
+                        title: "Warning",
+                        text: "To Date can not be earlier than the From Date!"
+                    });
+                    return;
+                }
+
+            }
+
+            adminService.postAsync('Reports/GenerateReportInExcel', { ReportId: reportId, FromDate: fromDate, ToDate: toDate }).then(function (response) {
+
+                window.open(response.data, "_blank");
+
+            })
+
+        }
+
     });
 }(FormGeneratorApp));

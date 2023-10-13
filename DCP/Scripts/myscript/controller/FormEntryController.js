@@ -4535,6 +4535,7 @@
         };
 
         $scope.insertRecordsIntoOneMany = function (formId, fieldName) {
+            debugger;
             var temp = {};
             temp.formId = formId;
             temp.fieldName = fieldName;
@@ -4545,6 +4546,9 @@
             var freshEntryformGroupKeyTemp = create_UUID();
             localStorage.setItem("formGroupKey" + formId, freshEntryformGroupKeyTemp);
             var extraParams = GetChildFormParams($scope.currentFormId, $stateParams.Id);
+            if (formId == "208526") {
+                extraParams = "&cname=Machine_Id&value=" + $stateParams.Id;
+            }
             if (extraParams) {
                 $scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true, undefined, extraParams);
             } else {

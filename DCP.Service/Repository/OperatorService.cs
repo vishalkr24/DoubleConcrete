@@ -719,7 +719,6 @@ namespace DCP.Service.Repository
         {
             try
             {
-
                 OperatorEndorse data = dataRaw.endorse;
 
                 string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";

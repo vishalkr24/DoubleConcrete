@@ -2061,6 +2061,44 @@ end as 'Duplicate_Id'
 
                 }
 
+                List<DispatchDTO> whatsappDTOList = new List<DispatchDTO>();
+                UserIdentity userIdentity = new UserIdentity();
+
+                var dataRequestQuery = $@"select (f.Site_Contact_Person + ' ' + f.Site_Contact_Phone) as 'site_contact_person_phone', user_m2.English_Name, f.Id as TicketId, f.Start_Date, client.Customer_Name, cont.Site_Name, cont.Site_Address, f.Start_Time, machine.Pump_Number, ord.Number_of_part_time, user_m.Mobile_No
+                                        ,STUFF((SELECT ', ' + R.English_Name  FROM UsersMaster_1938 AS R WHERE R.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
+                                        ,STUFF((SELECT ', ' + R.Mobile_No FROM UsersMaster_1938 AS R WHERE R.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerMobile'
+                                        from Ticket_Master_1926 f
+                                        join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
+										join UsersMaster_1938 user_m2 on user_m2.Id = {userIdentity.GetUserId()}
+                                        join Contract_1922 cont on cont.Id = f.Contract_No
+                                        join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                        left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                                        left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
+                                      where f.Id in = {data.ticket}";
+                var TemplateData = await sqlFunction.ExecuteSqlQuery(dataRequestQuery);
+
+                foreach (var item in TemplateData)
+                {
+                    whatsappDTOList.Add(new DispatchDTO()
+                    {
+                        Customer_Company = item["Customer_Name"]?.ToString(),
+                        Staff_Name = item["English_Name"]?.ToString(),
+                        TicketId = item["TicketId"]?.ToString(),
+                        Number_Of_Parttime = item["Number_of_part_time"]?.ToString(),
+                        Pump_Machine_Number = item["Pump_Number"]?.ToString(),
+                        Site_Location = item["Site_Address"]?.ToString(),
+                        Site_Name = item["Site_Name"]?.ToString(),
+                        Site_Contact_Person_Phone = item["site_contact_person_phone"]?.ToString(),
+                        Ticket_Start_Time = item["Start_Time"]?.ToString(),
+                        Ticket_Work_Date = item["Start_Date"]?.ToString(),
+                        OperatorContactNo = item["Mobile_No"]?.ToString(),
+                        PipeFixerContactNo = item["PartTimeFixerMobile"]?.ToString(),
+                        Parttime_List = item["PartTimeFixerName"]?.ToString(),
+                    });
+                }
+
+                // Send Whatsapp notification
+                var WhatsappResult = await whatsappService.SendDispatchNotification(whatsappDTOList);
 
                 return new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest };
 
