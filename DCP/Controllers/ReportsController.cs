@@ -144,6 +144,20 @@ namespace DCP.Controllers
 
             }
 
+            if (ReportId == 3)
+            {
+                // Pump Machine
+                try
+                {
+                    var ws = await GenerateMachineWorkloadReport(wbook, FromDate, ToDate);
+                }
+                catch (Exception ex)
+                {
+
+                }
+
+            }
+
             if (ReportId == 4)
             {
                 // Pump Machine
@@ -158,12 +172,57 @@ namespace DCP.Controllers
 
             }
 
+            if (ReportId == 5)
+            {
+                // Pump Machine
+                try
+                {
+                    var ws = await GeneratePipeFixerWorkloadReport(wbook, FromDate, ToDate);
+                }
+                catch (Exception ex)
+                {
+
+                }
+
+            }
+
+            if (ReportId == 6)
+            {
+                // Pump Machine
+                try
+                {
+                    var ws = await GenerateOilRefillWorkloadReport(wbook, FromDate, ToDate);
+                }
+                catch (Exception ex)
+                {
+
+                }
+
+            }
+
+            if (ReportId == 7)
+            {
+                // Pump Machine
+                try
+                {
+                    var ws = await GeneratePipePerTicketReport(wbook, FromDate, ToDate);
+                }
+                catch (Exception ex)
+                {
+
+                }
+
+            }
+
+            wbook.CalculateMode = XLCalculateMode.Default;
+
             foreach (var ws in wbook.Worksheets)
             {
                 ws.Row(1).Height = 24;
                 ws.Columns().Width = 17;
+                
             }
-
+            
             string uid = Guid.NewGuid().ToString();
 
             string folderPath = Server.MapPath("~/Reports/" + DateTime.Now.ToString("dd-MM-yyyy") + "/");
@@ -250,6 +309,66 @@ namespace DCP.Controllers
 
             return ws;
         }
+        private async Task<IXLWorksheet> GeneratePipePerTicketReport(IXLWorkbook wbook, string FromDate, string ToDate)
+        {
+            var ws = wbook.AddWorksheet("Pipe Usage per Ticket");
+            ws.Cell(1, 1).Value = "工作單號";
+            ws.Cell(1, 2).Value = "客戶名稱";
+            ws.Cell(1, 3).Value = "合約編號";
+            ws.Cell(1, 4).Value = "工作日期";
+            ws.Cell(1, 5).Value = "地盤名稱";
+            ws.Cell(1, 6).Value = "地盤地址";
+            ws.Cell(1, 7).Value = "喉管名稱";
+            ws.Cell(1, 8).Value = "收費模式(月/日/固定喉)";
+            ws.Cell(1, 9).Value = "日租費用";
+            ws.Cell(1, 10).Value = "月租費用";
+            ws.Cell(1, 11).Value = "訂單數量";
+            ws.Cell(1, 12).Value = "送貨狀態";
+            ws.Cell(1, 13).Value = "收貨狀態";
+            ws.Cell(1, 14).Value = "已送貨數量";
+            ws.Cell(1, 15).Value = "總收貨數量";
+            ws.Cell(1, 16).Value = "收貨餘額";
+            ws.Cell(1, 17).Value = "總額";
+
+            var data = (await reportsService.GetPipePerTicketReport(FromDate, ToDate)).Data as List<IDictionary<string, object>>;
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                ws.Cell(i + 2, 1).Value = data[i]["Ticket_No"]?.ToString();
+                ws.Cell(i + 2, 2).Value = data[i]["Customer_Name"]?.ToString();
+                ws.Cell(i + 2, 3).Value = data[i]["Contract_Ref"]?.ToString();
+                ws.Cell(i + 2, 4).Value = data[i]["Start_Date"]?.ToString();
+                ws.Cell(i + 2, 5).Value = data[i]["Site_Name"]?.ToString();
+                ws.Cell(i + 2, 6).Value = data[i]["Site_Address"]?.ToString();
+                ws.Cell(i + 2, 7).Value = data[i]["Item_Name"]?.ToString();
+                ws.Cell(i + 2, 8).Value = data[i]["Rate_By_2"]?.ToString();
+                ws.Cell(i + 2, 9).Value = data[i]["Day_rate"]?.ToString();
+                ws.Cell(i + 2, 10).Value = data[i]["Month_rate"]?.ToString();
+                ws.Cell(i + 2, 11).Value = data[i]["Quantity"]?.ToString();
+                ws.Cell(i + 2, 12).Value = data[i]["Delivery_Status"]?.ToString();
+                ws.Cell(i + 2, 13).Value = data[i]["Return_Status"]?.ToString();
+                ws.Cell(i + 2, 14).Value = data[i]["Total_Delivered"]?.ToString();
+                ws.Cell(i + 2, 15).Value = data[i]["Total_Returned"]?.ToString();
+                ws.Cell(i + 2, 16).Value = data[i]["Balance"]?.ToString();
+                ws.Cell(i + 2, 17).Value = data[i]["Total_Amount"]?.ToString();
+                for (int j = 1; j <= 17; j++)
+                {
+                    ws.Cell(i + 2, j).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                }
+            }
+
+            for (int i = 1; i <= 17; i++)
+            {
+                ws.Cell(1, i).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(1, i).Style.Font.Bold = true;
+                ws.Cell(1, i).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(1, i).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(1, i).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            }
+
+            return ws;
+        }
+        
         private async Task<IXLWorksheet> GeneratePumpMachineReport(IXLWorkbook wbook, string FromDate, string ToDate)
         {
             var ws = wbook.AddWorksheet("Pump Machine");
@@ -292,9 +411,167 @@ namespace DCP.Controllers
 
             return ws;
         }
+        private async Task<IXLWorksheet> GenerateMachineWorkloadReport(IXLWorkbook wbook, string FromDate, string ToDate)
+        {
+            var ws = wbook.AddWorksheet("Machine Workload Summary");
+            ws.Cell(1, 1).Value = "泵機類型";
+            ws.Cell(1, 2).Value = "泵機號碼";
+            ws.Cell(1, 3).Value = "狀態";
+
+            ws.Cell(1, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 1).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 1).Style.Font.Bold = true;
+            ws.Cell(1, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            ws.Cell(1, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 2).Style.Font.Bold = true;
+            ws.Cell(1, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            ws.Cell(1, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 3).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 3).Style.Font.Bold = true;
+            ws.Cell(1, 3).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 3).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            var data = (await reportsService.GetMachineWorkloadReport(FromDate, ToDate)).Data as List<IDictionary<string, object>>;
+
+            List<IDictionary<string, string>> finalResult = new List<IDictionary<string, string>>();
+
+            DateTime TempDate = Convert.ToDateTime(FromDate);
+
+            int colCounter = 4;
+            while (TempDate <= Convert.ToDateTime(ToDate))
+            {
+                ws.Cell(1, colCounter).Value = TempDate.ToString("MMM dd");
+                ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(1, colCounter).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(1, colCounter).Style.Font.Bold = true;
+                ws.Cell(1, colCounter).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                colCounter++;
+
+                if (TempDate == Convert.ToDateTime(ToDate))
+                {
+                    ws.Cell(1, colCounter).Value = "Subtotal";
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Cell(1, colCounter).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                    ws.Cell(1, colCounter).Style.Font.Bold = true;
+                    ws.Cell(1, colCounter).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                    ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                }
+
+                TempDate = TempDate.AddDays(1);
+            }
+
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                ws.Cell(i + 2, 1).Value = data[i]["Pump_Type"]?.ToString();
+                ws.Cell(i + 2, 2).Value = data[i]["Pump_Number"]?.ToString();
+                ws.Cell(i + 2, 3).Value = data[i]["Repair_Status"]?.ToString();
+
+                ws.Cell(i + 2, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 1).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 1).Style.Font.Bold = true;
+                ws.Cell(i + 2, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                ws.Cell(i + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 2).Style.Font.Bold = true;
+                ws.Cell(i + 2, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                ws.Cell(i + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 3).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 3).Style.Font.Bold = true;
+                ws.Cell(i + 2, 3).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 3).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                var tempData = (data[i]["DispatchLog"] as IDictionary<string, object>);
+
+                int rowTotal = 0;
+                colCounter = 4;
+                for (int j = 0; j < tempData.Count(); j++)
+                {
+                    string key = tempData.Keys.ToList()[j];
+                    try
+                    {
+                        rowTotal += Convert.ToInt32(tempData[key]);
+                    }
+                    catch (Exception ex)
+                    {
+                        rowTotal += 0;
+                    }
+
+                    ws.Cell(i + 2, colCounter).Value = Convert.ToInt32(tempData[key]?.ToString());
+                    ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                    colCounter++;
+                    if (j == tempData.Count() - 1)
+                    {
+                        ws.Cell(i + 2, colCounter).Value = rowTotal;
+                        ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                        ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    }
+
+
+                    
+                }
+
+            }
+
+
+            // create row for subtotal
+            ws.Cell(data.Count + 2, 2).Value = "Subtotal";
+
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(data.Count + 2, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(data.Count + 2, 2).Style.Font.Bold = true;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            ws.Cell(data.Count + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(data.Count + 2, 3).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(data.Count + 2, 3).Style.Font.Bold = true;
+            ws.Cell(data.Count + 2, 3).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(data.Count + 2, 3).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(data.Count + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            TempDate = Convert.ToDateTime(FromDate);
+
+            // sum total values bind on footer
+            colCounter = 4;
+            while (TempDate <= Convert.ToDateTime(ToDate).AddDays(1))
+            {
+                string firstCell = ws.Cell(2, colCounter).Address.ColumnLetter + ws.Cell(2, colCounter).Address.RowNumber;
+                string lastCell = ws.Cell((data.Count + 1), colCounter).Address.ColumnLetter + ws.Cell((data.Count + 1), colCounter).Address.RowNumber;
+                ws.Cell(data.Count + 2, colCounter).FormulaA1 = $@"=SUM({firstCell}:{lastCell})";
+                ws.Cell(data.Count + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(data.Count + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                colCounter++;
+                TempDate = TempDate.AddDays(1);
+            }
+
+
+            return ws;
+        }
         private async Task<IXLWorksheet> GenerateOperatorWorkloadReport(IXLWorkbook wbook, string FromDate, string ToDate)
         {
-            var ws = wbook.AddWorksheet("Pump Machine");
+            var ws = wbook.AddWorksheet("Operator Workload Summary");
             ws.Cell(1, 1).Value = "機手簡稱";
             ws.Cell(1, 2).Value = "機手名稱";
 
@@ -329,6 +606,16 @@ namespace DCP.Controllers
                 ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                 ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
                 colCounter++;
+                if (TempDate == Convert.ToDateTime(ToDate))
+                {
+                    ws.Cell(1, colCounter).Value = "Subtotal";
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Cell(1, colCounter).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                    ws.Cell(1, colCounter).Style.Font.Bold = true;
+                    ws.Cell(1, colCounter).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                    ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                }
                 TempDate = TempDate.AddDays(1);
             }
 
@@ -355,20 +642,345 @@ namespace DCP.Controllers
                 var tempData = (data[i]["DispatchLog"] as IDictionary<string, object>);
                 
                 colCounter = 3;
+                int rowTotal = 0;
                 for(int j = 0; j < tempData.Count(); j++)
                 {
                     string key = tempData.Keys.ToList()[j];
-                    ws.Cell(i + 2, colCounter).Value = tempData[key]?.ToString()??"";
+                    try
+                    {
+                        rowTotal += Convert.ToInt32(tempData[key]);
+                    }
+                    catch (Exception ex)
+                    {
+                        rowTotal += 0;
+                    }
+
+                    ws.Cell(i + 2, colCounter).Value = Convert.ToInt32(tempData[key]?.ToString());
                     ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
                     ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                     colCounter++;
+
+                    if (j == tempData.Count() - 1)
+                    {
+                        ws.Cell(i + 2, colCounter).Value = rowTotal;
+                        ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                        ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    }
+
                 }
 
             }
 
+            // create row for subtotal
+            ws.Cell(data.Count + 2, 2).Value = "Subtotal";
+
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(data.Count + 2, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(data.Count + 2, 2).Style.Font.Bold = true;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            TempDate = Convert.ToDateTime(FromDate);
+
+            // sum total values bind on footer
+            colCounter = 3;
+            while (TempDate <= Convert.ToDateTime(ToDate).AddDays(1))
+            {
+                string firstCell = ws.Cell(2, colCounter).Address.ColumnLetter + ws.Cell(2, colCounter).Address.RowNumber;
+                string lastCell = ws.Cell((data.Count + 1), colCounter).Address.ColumnLetter + ws.Cell((data.Count + 1), colCounter).Address.RowNumber;
+                ws.Cell(data.Count + 2, colCounter).FormulaA1 = $@"=SUM({firstCell}:{lastCell})";
+                ws.Cell(data.Count + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(data.Count + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                colCounter++;
+                TempDate = TempDate.AddDays(1);
+            }
+
             return ws;
         }
+        private async Task<IXLWorksheet> GeneratePipeFixerWorkloadReport(IXLWorkbook wbook, string FromDate, string ToDate)
+        {
+            var ws = wbook.AddWorksheet("Pipe Fixer Workload Summary");
+            ws.Cell(1, 1).Value = "喉工簡稱";
+            ws.Cell(1, 2).Value = "喉工名稱";
 
+            ws.Cell(1, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 1).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 1).Style.Font.Bold = true;
+            ws.Cell(1, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            ws.Cell(1, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 2).Style.Font.Bold = true;
+            ws.Cell(1, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            var data = (await reportsService.GetPipeFixerWorkloadReport(FromDate, ToDate)).Data as List<IDictionary<string, object>>;
+
+            List<IDictionary<string, string>> finalResult = new List<IDictionary<string, string>>();
+
+            DateTime TempDate = Convert.ToDateTime(FromDate);
+
+            int colCounter = 3;
+            while (TempDate <= Convert.ToDateTime(ToDate))
+            {
+                ws.Cell(1, colCounter).Value = TempDate.ToString("MMM dd");
+                ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(1, colCounter).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(1, colCounter).Style.Font.Bold = true;
+                ws.Cell(1, colCounter).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                colCounter++;
+                if (TempDate == Convert.ToDateTime(ToDate))
+                {
+                    ws.Cell(1, colCounter).Value = "Subtotal";
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Cell(1, colCounter).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                    ws.Cell(1, colCounter).Style.Font.Bold = true;
+                    ws.Cell(1, colCounter).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                    ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                }
+                TempDate = TempDate.AddDays(1);
+            }
+
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                ws.Cell(i + 2, 1).Value = data[i]["English_Name"]?.ToString();
+                ws.Cell(i + 2, 2).Value = data[i]["Chinese_Name"]?.ToString();
+
+                ws.Cell(i + 2, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 1).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 1).Style.Font.Bold = true;
+                ws.Cell(i + 2, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                ws.Cell(i + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 2).Style.Font.Bold = true;
+                ws.Cell(i + 2, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                var tempData = (data[i]["DispatchLog"] as IDictionary<string, object>);
+
+                colCounter = 3;
+                int rowTotal = 0;
+                for (int j = 0; j < tempData.Count(); j++)
+                {
+                    string key = tempData.Keys.ToList()[j];
+                    try
+                    {
+                        rowTotal += Convert.ToInt32(tempData[key]);
+                    }
+                    catch (Exception ex)
+                    {
+                        rowTotal += 0;
+                    }
+
+                    ws.Cell(i + 2, colCounter).Value = Convert.ToInt32(tempData[key]?.ToString());
+                    ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    colCounter++;
+
+                    if (j == tempData.Count() - 1)
+                    {
+                        ws.Cell(i + 2, colCounter).Value = rowTotal;
+                        ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                        ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    }
+
+                }
+
+            }
+
+            // create row for subtotal
+            ws.Cell(data.Count + 2, 2).Value = "Subtotal";
+
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(data.Count + 2, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(data.Count + 2, 2).Style.Font.Bold = true;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            TempDate = Convert.ToDateTime(FromDate);
+
+            // sum total values bind on footer
+            colCounter = 3;
+            while (TempDate <= Convert.ToDateTime(ToDate).AddDays(1))
+            {
+                string firstCell = ws.Cell(2, colCounter).Address.ColumnLetter + ws.Cell(2, colCounter).Address.RowNumber;
+                string lastCell = ws.Cell((data.Count + 1), colCounter).Address.ColumnLetter + ws.Cell((data.Count + 1), colCounter).Address.RowNumber;
+                ws.Cell(data.Count + 2, colCounter).FormulaA1 = $@"=SUM({firstCell}:{lastCell})";
+                ws.Cell(data.Count + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(data.Count + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                colCounter++;
+                TempDate = TempDate.AddDays(1);
+            }
+
+            return ws;
+        }
+        private async Task<IXLWorksheet> GenerateOilRefillWorkloadReport(IXLWorkbook wbook, string FromDate, string ToDate)
+        {
+            var ws = wbook.AddWorksheet("Oil Refill Summary");
+            ws.Cell(1, 1).Value = "泵機類型";
+            ws.Cell(1, 2).Value = "泵機號碼";
+            ws.Cell(1, 3).Value = "狀態";
+
+            ws.Cell(1, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 1).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 1).Style.Font.Bold = true;
+            ws.Cell(1, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            ws.Cell(1, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 2).Style.Font.Bold = true;
+            ws.Cell(1, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            ws.Cell(1, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(1, 3).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(1, 3).Style.Font.Bold = true;
+            ws.Cell(1, 3).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(1, 3).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(1, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            var data = (await reportsService.GetOilRefillWorkloadReport(FromDate, ToDate)).Data as List<IDictionary<string, object>>;
+
+            List<IDictionary<string, string>> finalResult = new List<IDictionary<string, string>>();
+
+            DateTime TempDate = Convert.ToDateTime(FromDate);
+
+            // dates binding on header
+            int colCounter = 4;
+            while (TempDate <= Convert.ToDateTime(ToDate))
+            {
+                ws.Cell(1, colCounter).Value = TempDate.ToString("MMM dd");
+                ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(1, colCounter).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(1, colCounter).Style.Font.Bold = true;
+                ws.Cell(1, colCounter).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                colCounter++;
+                
+                if (TempDate == Convert.ToDateTime(ToDate))
+                {
+                    ws.Cell(1, colCounter).Value = "Subtotal";
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Cell(1, colCounter).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                    ws.Cell(1, colCounter).Style.Font.Bold = true;
+                    ws.Cell(1, colCounter).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                    ws.Cell(1, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    ws.Cell(1, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                }
+                TempDate = TempDate.AddDays(1);
+            }
+
+            // data binding of stats
+            for (int i = 0; i < data.Count; i++)
+            {
+                ws.Cell(i + 2, 1).Value = data[i]["Pump_Type"]?.ToString();
+                ws.Cell(i + 2, 2).Value = data[i]["Pump_Number"]?.ToString();
+                ws.Cell(i + 2, 3).Value = data[i]["Repair_Status"]?.ToString();
+
+                ws.Cell(i + 2, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 1).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 1).Style.Font.Bold = true;
+                ws.Cell(i + 2, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 1).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                ws.Cell(i + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 2).Style.Font.Bold = true;
+                ws.Cell(i + 2, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                ws.Cell(i + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(i + 2, 3).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(i + 2, 3).Style.Font.Bold = true;
+                ws.Cell(i + 2, 3).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(i + 2, 3).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(i + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+                var tempData = (data[i]["DispatchLog"] as IDictionary<string, object>);
+
+                colCounter = 4;
+                int rowTotal = 0;
+                for (int j = 0; j < tempData.Count(); j++)
+                {
+                    string key = tempData.Keys.ToList()[j];
+                    try
+                    {
+                        rowTotal += Convert.ToInt32(tempData[key]);
+                    }
+                    catch (Exception ex)
+                    {
+                        rowTotal += 0;
+                    }
+                    
+                    ws.Cell(i + 2, colCounter).Value = Convert.ToInt32(tempData[key]?.ToString());
+                    ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    colCounter++;
+
+                    if (j == tempData.Count()-1)
+                    {
+                        ws.Cell(i + 2, colCounter).Value = rowTotal;
+                        ws.Cell(i + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                        ws.Cell(i + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    }
+
+                }
+
+            }
+
+            // create row for subtotal
+            ws.Cell(data.Count + 2, 2).Value = "Subtotal";
+
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(data.Count + 2, 2).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(data.Count + 2, 2).Style.Font.Bold = true;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(data.Count + 2, 2).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            ws.Cell(data.Count + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            ws.Cell(data.Count + 2, 3).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+            ws.Cell(data.Count + 2, 3).Style.Font.Bold = true;
+            ws.Cell(data.Count + 2, 3).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            ws.Cell(data.Count + 2, 3).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            ws.Cell(data.Count + 2, 3).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+
+            TempDate = Convert.ToDateTime(FromDate);
+
+            // sum total values bind on footer
+            colCounter = 4;
+            while (TempDate <= Convert.ToDateTime(ToDate).AddDays(1))
+            {
+                string firstCell = ws.Cell(2, colCounter).Address.ColumnLetter + ws.Cell(2, colCounter).Address.RowNumber;
+                string lastCell = ws.Cell((data.Count + 1), colCounter).Address.ColumnLetter + ws.Cell((data.Count + 1), colCounter).Address.RowNumber;
+                ws.Cell(data.Count + 2, colCounter).FormulaA1 = $@"=SUM({firstCell}:{lastCell})";
+                ws.Cell(data.Count + 2, colCounter).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                ws.Cell(data.Count + 2, colCounter).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                colCounter++;
+                TempDate = TempDate.AddDays(1);
+            }
+            
+            return ws;
+        }
         #endregion
     }
 }

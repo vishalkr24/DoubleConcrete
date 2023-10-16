@@ -405,6 +405,41 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> GetPipePerTicketReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"with formdata as (
+                                select f.Ticket_No, client.Customer_Name, cont.Contract_Ref, f.Start_Date, cont.Site_Name, cont.Site_Address, pipe.Item_name + ' (Pipe Rental)' as Item_Name, ord.Rate_By_2,  
+                                Delivery_Status, Return_Status
+                                ,(select count(*) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id) as 'Total_Delivered'
+                                ,(select count(*) from Pipe_delivery_1974 where LogId in (select cast(item as integer) from dbo.SplitString(
+                                stuff((select ',' + cast(ptl.Id as varchar) from Pipe_transection_log_1975 ptl where Ticket_Id = f.Id and ptl.Transection_Type = 'Return' and Status = 'Signed' for xml path('')), 1, 1, ''), ',')
+                                )) as 'Total_Returned'
+                                ,pipe.Day_rate
+                                ,pipe.Month_rate
+                                ,pipe.Quantity
+                                ,f.created_at
+                                from Pipe_details_1942 pipe
+                                join Ticket_Order_Details_1941 ord on ord.Ticket_Id = pipe.Order_Details_Id
+                                join Ticket_Master_1926 f on f.Id = ord.Ticket_Id
+                                left join Contract_1922 cont on cont.Id = f.Contract_No
+                                left join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                )
+
+                                select *, Total_Delivered-Total_Returned as 'Balance', case when (Rate_By_2 = 'Month') then Total_Delivered*Month_rate else Total_Delivered*Day_rate end as 'Total_Amount' from formdata 
+                                where created_at >= '{fromDate}' and created_at <= '{toDate}'";
+
+                var data = await sqlFunction.ExecuteSqlQuery(query);
+
+                return new AddUpdateDelete() { Status = true, Data = data };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
         public async Task<AddUpdateDelete> GetPumpMachineReport(string fromDate, string toDate)
         {
             try
@@ -412,7 +447,9 @@ namespace DCP.Service.Repository
                 var query = $@"select pt.Pump_Type, f.Pump_Number, f.Year_Of_Purchase, f.Vehicle_Inspection_Date, user_m.English_Name as 'Prefer_Operator'
                                 ,STUFF((SELECT ', ' + R.Certificate_Name  FROM Machine_Certificate_Master_1961 AS R WHERE R.Machine_Id = f.Id FOR XML PATH('') ) ,1,1,'') 'Machine_Certificates'
                                 ,STUFF((SELECT ', ' + R.Certificate_Expiry_Date  FROM Machine_Certificate_Master_1961 AS R WHERE R.Machine_Id = f.Id FOR XML PATH('') ) ,1,1,'') 'Machine_Certificates_Exp'
-                                ,STUFF((SELECT ', ' + R.Status  FROM Ticket_repair_1954 AS R WHERE R.Pump_number = f.Id FOR XML PATH('') ) ,1,1,'') 'Repair_Status'
+                                ,(select top 1 rt_temp.Status from Ticket_repair_1954 rt_temp where Ticket_Id in (select cast(item as integer) from dbo.SplitString(
+									(select stuff( (select ',' + cast(Id as varchar) from Ticket_Order_Details_1941 where Pump_number = f.Id for xml path('')), 1, 1, '')), ',')
+									) order by Id desc) as 'Repair_Status'
                                 from Machine_master_1925 f
                                 left join Pump_type_1927 pt on pt.Id = f.Pump_Type
                                 left join UsersMaster_1938 user_m on user_m.Id = f.Prefer_Operator
@@ -421,6 +458,79 @@ namespace DCP.Service.Repository
                 var data = await sqlFunction.ExecuteSqlQuery(query);
 
                 return new AddUpdateDelete() { Status = true, Data = data };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetMachineWorkloadReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"select f.Id, pt.Pump_Type, Pump_Number,
+                                (select top 1 rt_temp.Status from Ticket_repair_1954 rt_temp where Ticket_Id in (select cast(item as integer) from dbo.SplitString(
+                                (select stuff( (select ',' + cast(Id as varchar) from Ticket_Order_Details_1941 where Pump_number = f.Id for xml path('')), 1, 1, '')), ',')
+                                ) order by Id desc) as 'Repair_Status' from Machine_master_1925 f join Pump_type_1927 pt on pt.Id = f.Pump_Type";
+
+                var userData = await sqlFunction.ExecuteSqlQuery(query);
+
+                query = $@"select PumpIds = 
+                         STUFF((SELECT ', ' + cast(Type_Id as varchar)
+                                   FROM DispatchLogMaster_1977 b 
+                                   WHERE b.Dispatch_Date = a.Dispatch_Date and Dispatch_Type = 'pump-machine'
+                                  FOR XML PATH('')), 1, 2, ''), Dispatch_Date, count(*) as 'Machine_Dispatched' from DispatchLogMaster_1977 a where Dispatch_Type = 'pump-machine' group by Dispatch_Date";
+
+                var dispatchData = await sqlFunction.ExecuteSqlQuery(query);
+
+
+
+                userData.ForEach(x =>
+                {
+                    IDictionary<string, object> data = new Dictionary<string, object>();
+
+                    DateTime TempDate = Convert.ToDateTime(fromDate);
+
+                    while (TempDate <= Convert.ToDateTime(toDate))
+                    {
+                        int dispatchCount = 0;
+                        dispatchData.ForEach(y =>
+                        {
+                            if (Convert.ToDateTime(y["Dispatch_Date"]?.ToString()) == TempDate)
+                            {
+                                if (!string.IsNullOrEmpty(y["PumpIds"]?.ToString()))
+                                {
+                                    if (y["PumpIds"].ToString().Contains(","))
+                                    {
+                                        var splitOperatorIds = y["PumpIds"].ToString().Split(',').ToList();
+                                        splitOperatorIds.ForEach(z =>
+                                        {
+                                            if (z == x["Id"].ToString())
+                                            {
+                                                dispatchCount++;
+                                            }
+                                        });
+                                    }
+                                    else
+                                    {
+                                        if (y["PumpIds"].ToString() == x["Id"].ToString())
+                                        {
+                                            dispatchCount++;
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                        data.Add(TempDate.ToString("dd-MM-yyyy"), dispatchCount);
+                        TempDate = TempDate.AddDays(1);
+                    }
+
+                    x.Add("DispatchLog", data);
+                });
+
+                return new AddUpdateDelete() { Status = true, Data = userData };
             }
             catch (Exception ex)
             {
@@ -499,5 +609,132 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> GetPipeFixerWorkloadReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"select Id, English_Name, Chinese_Name from UsersMaster_1938 where Role_Id like '%5%'";
+
+                var userData = await sqlFunction.ExecuteSqlQuery(query);
+
+                query = $@"select PipeFixerIds = 
+                            STUFF((SELECT ', ' + cast(Type_Id as varchar)
+                                   FROM DispatchLogMaster_1977 b 
+                                   WHERE b.Dispatch_Date = a.Dispatch_Date and Dispatch_Type = 'workres'
+                                  FOR XML PATH('')), 1, 2, ''),
+		                          Dispatch_Date, count(*) as 'PipeFixer_Dispatched' from DispatchLogMaster_1977 a where Dispatch_Type = 'workres' group by Dispatch_Date";
+
+                var dispatchData = await sqlFunction.ExecuteSqlQuery(query);
+
+
+
+                userData.ForEach(x =>
+                {
+                    IDictionary<string, object> data = new Dictionary<string, object>();
+
+                    DateTime TempDate = Convert.ToDateTime(fromDate);
+
+                    while (TempDate <= Convert.ToDateTime(toDate))
+                    {
+                        int dispatchCount = 0;
+                        dispatchData.ForEach(y =>
+                        {
+                            if (Convert.ToDateTime(y["Dispatch_Date"]?.ToString()) == TempDate)
+                            {
+                                if (!string.IsNullOrEmpty(y["PipeFixerIds"]?.ToString()))
+                                {
+                                    if (y["PipeFixerIds"].ToString().Contains(","))
+                                    {
+                                        var splitOperatorIds = y["PipeFixerIds"].ToString().Split(',').ToList();
+                                        splitOperatorIds.ForEach(z =>
+                                        {
+                                            if (z == x["Id"].ToString())
+                                            {
+                                                dispatchCount++;
+                                            }
+                                        });
+                                    }
+                                    else
+                                    {
+                                        if (y["PipeFixerIds"].ToString() == x["Id"].ToString())
+                                        {
+                                            dispatchCount++;
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                        data.Add(TempDate.ToString("dd-MM-yyyy"), dispatchCount);
+                        TempDate = TempDate.AddDays(1);
+                    }
+
+                    x.Add("DispatchLog", data);
+                });
+
+                return new AddUpdateDelete() { Status = true, Data = userData };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetOilRefillWorkloadReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"select f.Id, pt.Pump_Type, Pump_Number,
+                                (select top 1 rt_temp.Status from Ticket_repair_1954 rt_temp where Ticket_Id in (select cast(item as integer) from dbo.SplitString(
+                                (select stuff( (select ',' + cast(Id as varchar) from Ticket_Order_Details_1941 where Pump_number = f.Id for xml path('')), 1, 1, '')), ',')
+                                ) order by Id desc) as 'Repair_Status' from Machine_master_1925 f join Pump_type_1927 pt on pt.Id = f.Pump_Type";
+
+                var userData = await sqlFunction.ExecuteSqlQuery(query);
+
+                query = $@"select case when Oil_Quantity is null then 0 else Oil_Quantity end as Oil_Quantity, Gais_refill_date, ord.Pump_number as 'PumpId'
+                            from Ticket_Gas_refill_1953 f
+                            join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id";
+
+                var dispatchData = await sqlFunction.ExecuteSqlQuery(query);
+
+
+
+                userData.ForEach(x =>
+                {
+                    IDictionary<string, object> data = new Dictionary<string, object>();
+
+                    DateTime TempDate = Convert.ToDateTime(fromDate);
+
+                    while (TempDate <= Convert.ToDateTime(toDate))
+                    {
+                        int dispatchCount = 0;
+                        dispatchData.ForEach(y =>
+                        {
+                            if (Convert.ToDateTime(y["Gais_refill_date"]?.ToString()) == TempDate)
+                            {
+                                if (!string.IsNullOrEmpty(y["PumpId"]?.ToString()))
+                                {
+                                    if (y["PumpId"].ToString() == x["Id"].ToString())
+                                    {
+                                        dispatchCount += Convert.ToInt32(y["Oil_Quantity"].ToString());
+                                    }
+                                }
+                            }
+                        });
+
+                        data.Add(TempDate.ToString("dd-MM-yyyy"), dispatchCount);
+                        TempDate = TempDate.AddDays(1);
+                    }
+
+                    x.Add("DispatchLog", data);
+                });
+
+                return new AddUpdateDelete() { Status = true, Data = userData };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
     }
 }
