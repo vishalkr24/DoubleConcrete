@@ -518,10 +518,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 }
             }, 800);
 
-            $("#button_save").prop("disabled", true)
+            //$("#button_save").prop("disabled", true)
         } else {
             //$("#Contract_Status").val("Draft");
-            $("#button_submit").prop("disabled", true)
+            /*$("#button_submit").prop("disabled", true)*/
         }
 
         var term_el = $('.border-Terms_Condition')[0];

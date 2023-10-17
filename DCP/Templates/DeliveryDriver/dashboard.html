@@ -40,10 +40,10 @@
 
                             <ul class="nav nav-pills mb-3  w-100" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">Delivery</button>
+                                    <button class="nav-link active" id="pills-basic-info-tab" data-bs-toggle="pill" data-bs-target="#pills-basic-info" role="tab" aria-controls="pills-basic-info" aria-selected="true">{{translation.Delivery}}</button>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" role="tab" aria-controls="pills-order-details" aria-selected="false">Return</button>
+                                    <button class="nav-link" id="pills-order-details-tab" data-bs-toggle="pill" data-bs-target="#pills-order-details" role="tab" aria-controls="pills-order-details" aria-selected="false">{{translation.Return}}</button>
                                 </li>
 
 
@@ -60,7 +60,7 @@
                                             <div class="det-tab">
                                                 <table>
                                                     <tbody>
-                                                        <tr><td><h4>{{m.Header}}</h4></td></tr>
+                                                        <tr><td><h4>{{translation.Delivery}}</h4></td></tr>
                                                         <tr>
                                                             <td class="mdb" width="50%">{{translation.Contract}} #</td>
                                                             <td width="45%">{{m.Contract_Ref}}</td>
@@ -134,7 +134,7 @@
                                             <div class="det-tab">
                                                 <table>
                                                     <tbody>
-                                                        <tr><td colspan="5"><h4>{{m.Header}} <span style="font-size:small;">({{m.DaysAgo}} Days Ago)</span></h4></td></tr>
+                                                        <tr><td colspan="5"><h4>{{translation.Return}} <span style="font-size:small;">({{m.DaysAgo}} Days Ago)</span></h4></td></tr>
                                                         <tr>
                                                             <td class="mdb" width="50%">{{translation.Contract}} #</td>
                                                             <td width="45%">{{m.Contract_Ref}}</td>

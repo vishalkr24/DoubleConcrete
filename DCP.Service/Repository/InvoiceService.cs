@@ -669,13 +669,13 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 
                 if (ItemType == "Quotation")
                 {
-                    strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}', Invoice_Item_Description = '{model.Invoice_Item_Description}' where Id = {model.Id}
+                    strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}', Invoice_Item_Description = N'{model.Invoice_Item_Description}' where Id = {model.Id}
                                    update Contract_Quotation_1931 set Item_{model.Invoice_Item_Rate_By}_Rate = '{model.Invoice_Item_Price}' where Id = {model.Quotation_Item_Id}";
 
                 }
                 else
                 {
-                    strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}', Invoice_Item_Price = '{model.Invoice_Item_Price}', Invoice_Item_Description = '{model.Invoice_Item_Description}' where Id = {model.Id}";
+                    strSql = $@"update Invoice_master_1979 set Status = '{Status}', Invoice_Item_Quantity = '{model.Invoice_Item_Quantity}', Invoice_Item_Price = '{model.Invoice_Item_Price}', Invoice_Item_Description = N'{model.Invoice_Item_Description}' where Id = {model.Id}";
 
                 }
 

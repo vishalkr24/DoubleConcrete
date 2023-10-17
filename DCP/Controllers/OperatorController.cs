@@ -130,10 +130,25 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> SaveClienEndorse(OperatorEndorseViewModel data)
         {
-            if (string.IsNullOrEmpty(data.OperationStart) || string.IsNullOrEmpty(data.OperationEnd) || string.IsNullOrEmpty(data.PartTimeStart) || string.IsNullOrEmpty(data.PartTimeEnd))
+            UserIdentity user = new UserIdentity();
+
+            if (user.Role == "Operator")
             {
-                return Json(new AddUpdateDelete() { Status = false, Message = "Please mention the start and end time."});
+                if (string.IsNullOrEmpty(data.OperationStart) || string.IsNullOrEmpty(data.OperationEnd))
+                {
+                    string timePrefix = (string.IsNullOrEmpty(data.OperationStart) && string.IsNullOrEmpty(data.OperationEnd)) ? "start and end" : (string.IsNullOrEmpty(data.OperationStart))? "start": "end";
+                    return Json(new AddUpdateDelete() { Status = false, Message = $"Please mention the operator {timePrefix} time." });
+                }
             }
+            else
+            {
+                if (string.IsNullOrEmpty(data.PartTimeStart) || string.IsNullOrEmpty(data.PartTimeEnd))
+                {
+                    string timePrefix = (string.IsNullOrEmpty(data.PartTimeStart)) ? "start" : "end";
+                    return Json(new AddUpdateDelete() { Status = false, Message = $"Please mention the part-time {timePrefix} time." });
+                }
+            }
+            
             var result = await OperatorService.SaveClienEndorse(data);
             return Json(result);
         }

@@ -46,7 +46,7 @@
                         <label>{{translation.Select}} {{translation.Contract}}</label>
                         <select class="form-control" id="ddlContractSelector" onchange="angular.element(this).scope().BindContractItemsMaster()">
                             <option selected value="-1">{{translation.Select}} {{translation.Contract}} </option>
-                            <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}}</option>
+                            <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}} <span ng-if="item.Site_Name && item.Site_Name != ''">({{item.Site_Name}})</span></option>
                         </select>
                     </div>
                     
