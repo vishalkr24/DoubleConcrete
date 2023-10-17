@@ -1050,6 +1050,8 @@ namespace DCP.Service.Repository
 										, quote.Is_Pump_Machine
 										, case when (Is_Pump_Machine = 'Yes') then ord.Need_Pump_Machine else null end as 'Need_Pump_Machine'
 										, quote.Id as OrderItem_Id,  ticket.Id as Ticket_no
+										, cont.Start_Time
+										, cont.End_Time
 										from Ticket_Master_1926 ticket
 										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
 										join Contract_1922 cont on cont.Id = ticket.Contract_No
@@ -1057,7 +1059,22 @@ namespace DCP.Service.Repository
 										join Item_type_master_1956 it on it.Id = quote.Item_type
 										where ticket.Id = {data.TicketId} and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or quote.Item_number = 'PFOVT') and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime')
 										)
-										select * from formdata where (Item_Type_EN <> 'Pump machine' or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES' and Need_Pump_Machine = 'Yes'))";
+										select * from formdata 
+										where 
+										(
+											Item_Type_EN <> 'Pump machine'
+											or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES' and Need_Pump_Machine = 'Yes')
+										)
+										and
+										(
+											Item_Type_EN <> 'Operator Overtime'
+											or (Item_Type_EN = 'Operator Overtime' and ((@tempOPStartTime != '' and @tempOPStartTime != 'null' and Start_Time != @tempOPStartTime and @tempOPStartTime < Start_Time) or (@tempOPEndTime != '' and @tempOPEndTime != 'null' and End_Time != @tempOPEndTime and @tempOPEndTime > End_Time)))
+										)
+										and
+										(
+											Item_Type_EN <> 'Pipe-fixer Overtime'
+											or (Item_Type_EN = 'Pipe-fixer Overtime' and ((@tempStartTime != '' and @tempStartTime != 'null' and Start_Time != @tempStartTime and @tempStartTime < Start_Time) or (@tempEndTime != '' and @tempEndTime != 'null' and End_Time != @tempEndTime and @tempEndTime > End_Time)))
+										)";
 
                     var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 

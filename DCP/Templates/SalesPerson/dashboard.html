@@ -9,7 +9,7 @@
                 <label>{{translation.Select}} {{translation.Contract}}</label>
                 <select class="form-control" id="ContractSelector">
                     <option value="null">{{translation.Select}}</option>
-                    <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}}</option>
+                    <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}} <span ng-if="item.Site_Name && item.Site_Name != ''">({{item.Site_Name}})</span></option>
                 </select>
                 <br />
                 <div>

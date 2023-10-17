@@ -340,7 +340,8 @@
                                                         <div class="">
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">{{translation.Operator_name}}</strong>
-                                                                <br>{{operatorDetails_parttime.OperatorName}}
+                                                                <br><span ng-if="operatorDetails_parttime.OperatorName != null">{{operatorDetails_parttime.OperatorName}}</span>
+                                                                <span ng-if="operatorDetails_parttime.OperatorName == null">{{translation.NA}}</span>
                                                             </address>
                                                         </div>
                                                     </div>

@@ -4291,7 +4291,7 @@
                         // layout: "fitColumns",
                         responsiveLayout: false,
                         initialSort: [
-                            { column: "formRecordOrder", dir: "asc" }
+                            { column: "created_at", dir: "desc" }
                         ],
                         groupToggleElement: "header",
                         persistenceID: "persisrecords",

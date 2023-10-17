@@ -471,20 +471,20 @@ FormGeneratorApp.controller('GasStationDashboardController', function ($scope, $
     $scope.GetGasStationDashboardData = function () {
         var columns = [
             {
-                title: "Action", field: "Action", formatter: function (cell, formatter) {
+                title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
                     return `<a onclick="angular.element(this).scope().FillGasForm(${cell.getData().Id}, ${cell.getData().Pump_category}, ${cell.getData().Pump_number_Id})" href="javascript:void(0)" class="btn btn-primary" style="padding-top: 2px;"><i class="bi bi-gear-fill" style="color:white;"></i></button>`
                 }
             },
-            { title: 'Ticket#', field: 'Ticket_No' },
-            { title: 'Pump category', field: 'Pump_Type' },
-            { title: 'Pump#', field: 'Pump_Number' },
-            { title: 'Request day', field: 'Start_Date' },
+            { title: $scope.translation.Ticket + '#', field: 'Ticket_No' },
+            { title: $scope.translation.Pump_category, field: 'Pump_Type' },
+            { title: $scope.translation.Pump_number, field: 'Pump_Number' },
+            { title: $scope.translation.Request_time, field: 'Start_Date' },
             
             {
-                title: 'Refill time', field: 'Refill_Time'
+                title: $scope.translation.Refill_time, field: 'Refill_Time'
             },
             {
-                title: 'Status', field: 'Status', formatter: function (cell, formatter) {
+                title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
 
                     return `<label style="color: ${(cell.getData().Status == "In request") ? "red" : "black"};">${cell.getData().Status}</label>`
 
@@ -796,23 +796,23 @@ FormGeneratorApp.controller('RepairDashboardController', function ($scope, $http
     $scope.GetRepairShopDashboardData = function () {
         var columns = [
             {
-                title: "Action", field: "Action", formatter: function (cell, formatter) {
+                title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
                     return `<a href="#/RepairShop/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/${cell.getData().Id}" class="btn btn-primary" style="padding-top: 2px;"><i class="bi bi-gear-fill" style="color:white;"></i></button>`
                 }
             },
-            { title: 'Ticket#', field: 'Ticket_No' },
-            { title: 'Pump category', field: 'Pump_Type' },
-            { title: 'Pump#', field: 'Pump_Number' },
+            { title: $scope.translation.Ticket + '#', field: 'Ticket_No' },
+            { title: $scope.translation.Pump_category, field: 'Pump_Type' },
+            { title: $scope.translation.Pump_number, field: 'Pump_Number' },
             {
-                title: 'Report day', field: 'Start_Date', formatter: function (cell, formatter) {
+                title: $scope.translation.Report_date, field: 'Start_Date', formatter: function (cell, formatter) {
                     return moment(cell.getData().Start_Date).format("YYYY-MM-DD")
                 }
             },
             {
-                title: 'Wait day', field: 'Wait_Day'
+                title: $scope.translation.Wait_day, field: 'Wait_Day'
             },
             {
-                title: 'Status', field: 'Status', formatter: function (cell, formatter) {
+                title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
 
                     return `<label style="color: ${(cell.getData().Status == "In request") ? "red" : "black"};">${cell.getData().Status}</label>`
 
@@ -1034,26 +1034,26 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
                 }
             },
             {
-                title: 'Date', field: 'created_at', formatter: function (cell, formatter) {
+                title: $scope.translation.Date, field: 'created_at', formatter: function (cell, formatter) {
                     return moment(cell.getData().created_at).format("YYYY-MM-DD HH:mm")
                 }
             },
-            { title: 'Site name', field: 'Site_Name' },
-            { title: 'Ticket #', field: 'Ticket_No' },
-            { title: 'Pump category', field: 'Pump_Type' },
-            { title: 'Pump number', field: 'Pump_Number' },
+            { title: $scope.translation.Site_name, field: 'Site_Name' },
+            { title: $scope.translation.Ticket + ' #', field: 'Ticket_No' },
+            { title: $scope.translation.Pump_category, field: 'Pump_Type' },
+            { title: $scope.translation.Pump_number, field: 'Pump_Number' },
             {
-                title: 'Delivery date', field: 'Pipe_delivery_date', formatter: function (cell, formatter) {
+                title: $scope.translation.Delivery_Date, field: 'Pipe_delivery_date', formatter: function (cell, formatter) {
                     return moment(cell.getData().Pipe_delivery_date).format("YYYY-MM-DD")
                 }
             },
             {
-                title: 'Return date', field: 'Pipe_return_date', formatter: function (cell, formatter) {
+                title: $scope.translation.Return_date, field: 'Pipe_return_date', formatter: function (cell, formatter) {
                     return moment(cell.getData().Pipe_return_date).format("YYYY-MM-DD")
                 }
             },
             {
-                title: 'Status', field: 'Status', formatter: function (cell, formatter) {
+                title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
 
                     return `<label style="background: ${(cell.getData().Status == "Draft") ? "lightgrey" : (cell.getData().Status == "Deleted") ? "#ff7373" : (cell.getData().Status == "Completed") ? "lightgreen" : "pink"}; padding:2px 8px; border-radius: 2px;">${cell.getData().Status}</label>`
 

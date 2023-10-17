@@ -1352,7 +1352,7 @@ else
 	end
 end as 'Duplicate_Id'
 
-, ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,t_order.Pump_number Pump_Number_Id, 
+, ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,case when (t_order.Pump_number = '' or t_order.Pump_number is null) then null else t_order.Pump_number end as Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
                                     trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
                                     LEFT(p_type.Pump_Type, 3) as 'Pump_Type',machine_master.Pump_Number,

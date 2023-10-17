@@ -493,7 +493,7 @@
                     },
                     groupHeader: [
                         function (value, count, data, group) {
-                            
+                            debugger;
                             if (groupBy == "Item_name") {
                                 return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
                             }
@@ -501,7 +501,8 @@
                             return value + tempCount;
                         },
                         function (value, count, data, group) { //generate header contents for color groups
-                            return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
+                            debugger;
+                            return value + " " + ((data.length > 0 ) ? ("(" + data[0].Site_Name + ")") : "") + " <span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
                         },
                     ],
                     height: "530px",

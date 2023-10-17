@@ -44,8 +44,9 @@
                     <td>{{item.Site_Address}}</td>
                     <td>{{item.Pump_Type}}</td>
                     <td id="{{item.Id}}_pump-machine" data-id="" data-ticket="{{item.Ticket_No}}" data-type="pump-machine" ng-class="(item.Need_Pump_Machine == 'Yes')? 'drop-pump-machine': 'no-pump-machine'">
-                        <label class="badge" ng-if="item.Pump_Number_Id && item.Pump_Number_Id!='' && item.Need_Pump_Machine == 'Yes'" data-toggle="tooltip" title="{{item.Pump_Type}}, {{item.Pump_Prefered_Operator}}" ng-style="{'background-color':lableColor.Pump_Machine}">{{item.Pump_Number}}</label>
+                        <label class="badge" ng-if="item.Pump_Number_Id != null && item.Pump_Number_Id != '' && item.Need_Pump_Machine == 'Yes'" data-toggle="tooltip" title="{{item.Pump_Type}}, {{item.Pump_Prefered_Operator}}" ng-style="{'background-color':lableColor.Pump_Machine}">{{item.Pump_Number}}</label>
                         <label class="badge badge-placeholder" ng-click="dispatchItem(item.Ticket_No, subItem.Type_Id, 'pump-machine')" ng-repeat="subItem in item.PumpPendingDispatch">{{subItem.Display_Name}}</label>
+                        <label ng-if="(item.Pump_Number_Id == null || item.Pump_Number_Id=='') && item.Need_Pump_Machine == 'Yes'" class="badge" style="background: rgb(190, 222, 255, 0.55); margin-right: 0.5rem;">_ _ _ _</label>
                     </td>
                     
                     <td id="{{item.Id}}_operator" data-id="" data-ticket="{{item.Ticket_No}}" data-type="operator" class=""  ng-class="(item.Need_Operator == 'Yes')? 'drop-operator': 'no-operator'">
