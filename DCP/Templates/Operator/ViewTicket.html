@@ -267,7 +267,7 @@
                         </div>
                     </div>
                     <div ng-include src="'Templates/Common/TicketHeader.html?v=5'"></div>
-                    
+
                     <div class="card-body">
                         <div class="">
                             <div id="tabs" class="col-sm-12 col-lg-12 text-left" ng-init="myForm">
@@ -379,9 +379,9 @@
                                                             </tr>
                                                         </table>
                                                         <!--<button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px; margin-right:12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
-                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_end_recorded =='N' && clientEndorseFormDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>-->
+                                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_end_recorded =='N' && clientEndorseFormDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>-->
                                                     </div>
-                                                    
+
                                                 </div>
                                                 <div class="row mb-4">
                                                     <div class="col-sm-12">
@@ -414,15 +414,15 @@
                                                             </tr>
                                                         </table>
                                                         <!--<button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="clientEndorseFormDetails.Part_time_start ==null" style="background: #27bc00; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStartPartTime()">{{translation.Part_time}} {{translation.Start}}</button>
-                                        <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" ng-if="clientEndorseFormDetails.Part_time_start !=null && clientEndorseFormDetails.Part_time_end ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnishPartTime()">{{translation.Finish}}</button>-->
+                                                        <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" ng-if="clientEndorseFormDetails.Part_time_start !=null && clientEndorseFormDetails.Part_time_end ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnishPartTime()">{{translation.Finish}}</button>-->
                                                     </div>
-                                                    
+
                                                 </div>
 
                                                 <div class="row mb-4">
                                                     <div class="col-sm-12">
-                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Stone_quantity">{{translation.Stone_quantity}}</label>
-                                                        <input name="CE_Stone_quantity" id="CE_Stone_quantity" value="{{clientEndorseFormDetails.Stone_quantity}}" type="text" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Stone_quantity">{{translation.Stone_Quantity}}</label>
+                                                        <input name="CE_Stone_quantity" id="CE_Stone_quantity" value="{{clientEndorseFormDetails.Stone_Quantity}}" type="text" placeholder="" class="inputClass form-control" maxlength="255" minlength="1">
                                                     </div>
                                                 </div>
 
@@ -466,7 +466,7 @@
                                                         <div class="col-12 col-lg-6 text-md-end">
                                                             <!--<button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>-->
                                                             <!--<button class="btn btn-primary" style=" padding: 6px 20px;">{{translation.Cancel}}</button>-->
-                                                            
+
                                                             <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px; display:none;" id="operator-client-endorse-button" onclick="angular.element(this).scope().SaveOperatorClientEndorse()">{{translation.Submit}}</button>
                                                         </div>
                                                     </div>
@@ -498,14 +498,14 @@
                                             <div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
                                                 <div class="row">
                                                     <!--<div class="row align-items-center g-3">
-                                        <div class="col-12 col-lg-6">
-                                        </div>
-                                        <div class="col-12 col-lg-6 text-md-end">
-                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
-                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_end_recorded =='N' && TicketDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
-                                            <button class="btn btn-primary" ng-if="TicketDetails.Status != 'Completed' && TicketDetails.Status != 'Cancelled' " style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
-                                        </div>
-                                    </div>-->
+                                                        <div class="col-12 col-lg-6">
+                                                        </div>
+                                                        <div class="col-12 col-lg-6 text-md-end">
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
+                                                            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px;" class="btn btn-success" ng-if="TicketDetails.Operator_end_recorded =='N' && TicketDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>
+                                                            <button class="btn btn-primary" ng-if="TicketDetails.Status != 'Completed' && TicketDetails.Status != 'Cancelled' " style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">{{translation.Client_endorse}}</button>
+                                                        </div>
+                                                    </div>-->
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-sm-6">
@@ -555,39 +555,39 @@
 
                                                 <div class="row">
                                                     <!--<div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5 ng-binding">
-                                                <strong class="text-inverse">{{translation.Operation_Start}}</strong>
-                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                            </address>
-                                        </div>
-                                    </div>
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Operation_Start}}</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+                                                    </div>
 
-                                    <div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5 ng-binding">
-                                                <strong class="text-inverse">{{translation.Operation_End}}</strong>
-                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_End_Time}}" id="Operaton_End" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                            </address>
-                                        </div>
-                                    </div>-->
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Operation_End}}</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_End_Time}}" id="Operaton_End" disabled type="text" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+                                                    </div>-->
                                                     <!--<div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5 ng-binding">
-                                                <strong class="text-inverse">Clock in</strong>
-                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                            </address>
-                                        </div>
-                                    </div>
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Clock in</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" value="{{TicketDetails.Operation_Start_Time}}" id="Operaton_start" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+                                                    </div>
 
-                                    <div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5 ng-binding">
-                                                <strong class="text-inverse">Clock out</strong>
-                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{TicketDetails.Operation_End_Time}}" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
-                                            </address>
-                                        </div>
-                                    </div>-->
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">Clock out</strong>
+                                                                <br><div class="col-sm-12"><div class="input-group date Operaton_start" style="width :%"><input name="Operaton_start" class="form-control inputClass form-control" id="Operaton_End" value="{{TicketDetails.Operation_End_Time}}" type="time" placeholder="" value="" fdprocessedid="2pnnlk"><span class="input-group-append"><span class="fa fa-clock-o input-group-text"></span></span></div></div>
+                                                            </address>
+                                                        </div>
+                                                    </div>-->
 
                                                     <div class="col-sm-6">
                                                         <div class="">
@@ -617,22 +617,22 @@
                                                     </div>
 
                                                     <!--<div class="form-group col-sm-6 border-Stone_quantity">
-                                        <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Stone_quantity">Stone quantity(M<strong class="Latn headword" lang="mul" style="font-weight: bold; color: rgb(32, 33, 34); font-family: sans-serif; background-color: rgb(255, 255, 255);"><sup style="line-height: 1em;">3</sup></strong>)</label><input type="number" style="width :%" name="Stone_quantity" id="Stone_quantity" min="0" max="100" step="any" value="{{operatorDetails.Stone_quantity}}" placeholder="" class="form-control inputClass"></div>
-                                    </div>-->
+                                                        <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Stone_quantity">Stone quantity(M<strong class="Latn headword" lang="mul" style="font-weight: bold; color: rgb(32, 33, 34); font-family: sans-serif; background-color: rgb(255, 255, 255);"><sup style="line-height: 1em;">3</sup></strong>)</label><input type="number" style="width :%" name="Stone_quantity" id="Stone_quantity" min="0" max="100" step="any" value="{{operatorDetails.Stone_quantity}}" placeholder="" class="form-control inputClass"></div>
+                                                    </div>-->
                                                     <!--<div class="form-group col-sm-6 border-Part_time_remarks">
-                                        <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Part_time_remarks">Part time remarks</label><input name="Part_time_remarks" id="Part_time_remarks" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="{{operatorDetails.Part_time_remarks}}" maxlength="255" minlength="1"></div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="row align-items-center g-3">
-                                            <div class="col-12 col-lg-6">
-                                            </div>
-                                            <div class="col-12 col-lg-6 text-md-end">-->
+                                                        <div class="col-sm-12"><label style="display: block;text-align: left;!important" class="pull-left" for="Part_time_remarks">Part time remarks</label><input name="Part_time_remarks" id="Part_time_remarks" type="Text Field" placeholder="" style="width :%" class="inputClass form-control" value="{{operatorDetails.Part_time_remarks}}" maxlength="255" minlength="1"></div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="row align-items-center g-3">
+                                                            <div class="col-12 col-lg-6">
+                                                            </div>
+                                                            <div class="col-12 col-lg-6 text-md-end">-->
                                                     <!--<button class="btn btn-primary" style=" padding: 6px 20px;" ng-click="openClientEndorseForm()">Client endorse</button>-->
                                                     <!--<button class="btn btn-primary" style=" padding: 6px 20px;">{{translation.Cancel}}</button>
-                                                <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px;" onclick="angular.element(this).scope().SaveOperatorData()">{{translation.Save}}</button>
-                                            </div>
-                                        </div>
-                                    </div>-->
+                                                                <button class="btn btn-primary" style="padding: 6px 20px; background: #0075BC; padding: 7px 44px 7px;" onclick="angular.element(this).scope().SaveOperatorData()">{{translation.Save}}</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>-->
                                                 </div>
 
                                             </div>
@@ -646,8 +646,23 @@
                                             <iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
+                                            <div class="card-body">
 
-                                            <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
+
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group borderSet col-sm-3">
+                                                            <div class="col-sm-12" style="margin-left: 40px;">
+                                                                <label style="display: block;text-align: left!important" class="pull-left">{{translation.Stone_Quantity}}</label>
+                                                                <input name="" id="" placeholder="" disabled readonly type="text" class="inputClass form-control" value="{{operatorReportDetails.Stone_Quantity}}" maxlength="255" minlength="1">
+                                                            </div>
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <iframe id="frame-pills-operator-report" style="width: 100%; top: -10px; position: relative;" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
                                         </div>
                                         <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
 
@@ -666,34 +681,35 @@
                                         <div class="tab-pane hide fade" id="pills-claim-form" role="tabpanel" aria-labelledby="pills-claim-form-tab">
 
                                             <!--<div class="card-header py-2" style="width: 100%; border-bottom: none; padding-left: 3%; ">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5 ng-binding">
-                                                <strong class="text-inverse">{{translation.Time_Start}}</strong>
-                                                <br>{{TicketDetails.Start_Time}}
-                                            </address>
-                                        </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Time_Start}}</strong>
+                                                                <br>{{TicketDetails.Start_Time}}
+                                                            </address>
+                                                        </div>
 
-                                    </div>
+                                                    </div>
 
-                                    <div class="col-sm-6">
-                                        <div class="">
-                                            <address class="m-t-5 m-b-5 ng-binding">
-                                                <strong class="text-inverse">{{translation.Time_End}}</strong>
-                                                <br>{{TicketDetails.End_Time}}
-                                            </address>
-                                        </div>
-                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="">
+                                                            <address class="m-t-5 m-b-5 ng-binding">
+                                                                <strong class="text-inverse">{{translation.Time_End}}</strong>
+                                                                <br>{{TicketDetails.End_Time}}
+                                                            </address>
+                                                        </div>
+                                                    </div>
 
 
-                                </div>
-                            </div>-->
+                                                </div>
+                                            </div>-->
 
                                             <br />
                                             <div class="content">
                                                 <div class="row">
                                                     <div class="col-lg-12">
+                                                        
                                                         <div ng-include src="'Templates/Operator/ClaimFormReport.html?v=5'"></div>
                                                     </div>
                                                 </div>
@@ -712,8 +728,8 @@
                                         </div>
 
                                         <!--<div class="tab-pane hide fade" id="Client_Endorse" role="tabpanel" aria-labelledby="pills-repair-tab">
-                            <iframe id="frame-Client_Endors" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{Client_endorse}}"></iframe>
-                        </div>-->
+                                            <iframe id="frame-Client_Endors" style="width:100%;" onload="resizeIFrameToFitContent(this)" src="{{Client_endorse}}"></iframe>
+                                        </div>-->
                                     </div>
                                 </div>
 

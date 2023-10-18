@@ -103,7 +103,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
             try
             {
                 string sqlQuery = $@"select ord.Number_of_part_time, 
-									opr.Stone_quantity,
+									f.Stone_Quantity,
 									f.Client_remark,
                                     ticket.Ticket_No,
                                     um.English_Name,

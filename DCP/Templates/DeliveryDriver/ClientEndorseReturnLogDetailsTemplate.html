@@ -343,6 +343,14 @@
                                     </div>
 
                                 </div>
+                                <div class="col-md-12 mt-2" ng-if="ClientEndorseDetails.Status=='Signed'">
+                                    <div>
+                                        <b>Client Signature</b>
+                                    </div>
+                                    <div>
+                                        <img src="{{ClientEndorseDetails.signature_1691673831898}}" />
+                                    </div>
+                                </div>
                                 <div class="col-md-12 text-md-end" style="padding-bottom: 10px;" ng-if="ClientEndorseDetails.Status=='Unsigned'">
                                     <button type="submit" id="button_save" name="button_save" value="Submit" class="btn btn-DCPsuccess" onclick="angular.element(this).scope().SaveReturn()">{{translation.Save}}</button>
                                 </div>

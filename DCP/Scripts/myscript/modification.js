@@ -240,7 +240,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         $("#Status").prop("disabled", true);
 
-        $("#Stone_quantity").prop("disabled", true);
+        $("#Stone_Qty_Readonly").prop("disabled", true);
 
         $("#Operator_Report_Audio_File").prop("accept", ".mp3,audio/*")
     }

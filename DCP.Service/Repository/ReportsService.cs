@@ -377,7 +377,7 @@ namespace DCP.Service.Repository
                 var query = $@"select f.Ticket_No, f.Status, client.Customer_Name, cont.Contract_Ref, f.Start_Date, f.Site_Name, f.Site_Address, pt.Pump_Type, machine.Pump_Number, ord.Number_of_part_time
                                 ,STUFF((SELECT ', ' + R.English_Name  FROM UsersMaster_1938 AS R WHERE R.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
                                 ,case when (ce.Id is null) then 'N' else 'Y' end as 'Client_Endorse'
-                                , opr.Stone_quantity, opr.Operator_Report_Gas_Refill, opr.Operator_Report_Urine_Refill, opr.Operator_Report_Waste_Oil, opr.Operator_Report_Lubricant
+                                , ce.Stone_Quantity, opr.Operator_Report_Gas_Refill, opr.Operator_Report_Urine_Refill, opr.Operator_Report_Waste_Oil, opr.Operator_Report_Lubricant
                                 , case when (opr.Operator_Report_Details like '%Broken%') then 'Yes' else 'No' end as 'Broken'
                                 , case when (opr.Operator_Report_Details like '%Broken pipe%') then 'Yes' else 'No' end as 'Broken_Pipe'
                                 , case when (opr.Operator_Report_Details like '%Stuck pipe%') then 'Yes' else 'No' end as 'Stuck_Pipe'

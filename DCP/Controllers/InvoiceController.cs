@@ -246,7 +246,7 @@ namespace DCP.Controllers
                         Ticket_No = InvoiceClientEndorseData[i]["Ticket_No"]?.ToString(),
                         Endorse_Type = InvoiceClientEndorseData[i]["Endorse_Type"]?.ToString(),
                         Endorsed_By = InvoiceClientEndorseData[i]["EndorsedBy"]?.ToString(),
-                        Stone_Quantity = InvoiceClientEndorseData[i]["Stone_quantity"]?.ToString()
+                        Stone_Quantity = InvoiceClientEndorseData[i]["Stone_Quantity"]?.ToString()
                     };
 
                     var ClientEndorsePdf = new ViewAsPdf("ClientEndorsePdf", clientModel)
@@ -324,7 +324,7 @@ namespace DCP.Controllers
                         Ticket_No = InvoiceClientEndorseData[i]["Ticket_No"]?.ToString(),
                         Endorse_Type = InvoiceClientEndorseData[i]["Endorse_Type"]?.ToString(),
                         Endorsed_By = InvoiceClientEndorseData[i]["EndorsedBy"]?.ToString(),
-                        Stone_Quantity = InvoiceClientEndorseData[i]["Stone_quantity"]?.ToString()
+                        Stone_Quantity = InvoiceClientEndorseData[i]["Stone_Quantity"]?.ToString()
                     };
                     var htmlResponse = PartialView("~/Views/Invoice/ClientEndorsePdf_Inv.cshtml", clientModel).RenderToString();
 

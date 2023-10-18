@@ -144,7 +144,7 @@ namespace DCP.Controllers
             {
                 if (string.IsNullOrEmpty(data.PartTimeStart) || string.IsNullOrEmpty(data.PartTimeEnd))
                 {
-                    string timePrefix = (string.IsNullOrEmpty(data.PartTimeStart)) ? "start" : "end";
+                    string timePrefix = (string.IsNullOrEmpty(data.PartTimeStart) && string.IsNullOrEmpty(data.PartTimeEnd)) ? "start and end" : (string.IsNullOrEmpty(data.PartTimeStart)) ? "start" : "end";
                     return Json(new AddUpdateDelete() { Status = false, Message = $"Please mention the part-time {timePrefix} time." });
                 }
             }
@@ -182,7 +182,7 @@ namespace DCP.Controllers
                         Ticket_No = InvoiceClientEndorseData["Ticket_No"]?.ToString(),
                         Endorse_Type = InvoiceClientEndorseData["Endorse_Type"]?.ToString(),
                         Endorsed_By = InvoiceClientEndorseData["EndorsedBy"]?.ToString(),
-                        Stone_Quantity = InvoiceClientEndorseData["Stone_quantity"]?.ToString(),
+                        Stone_Quantity = InvoiceClientEndorseData["Stone_Quantity"]?.ToString(),
                         Id = InvoiceClientEndorseData["Id"]?.ToString()
                     };
 

@@ -33,6 +33,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetClientEndorseListForReturn(int Id);
 
         Task<AddUpdateDelete> GetClientEndorseDetails(int Id);
+        Task<IDictionary<string, object>> GetEndorseFormDetails(int Id);
 
         Task<AddUpdateDelete> SaveClienEndorse(DeliveryReturnEndorse data);
 

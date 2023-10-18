@@ -10,7 +10,7 @@ namespace DCP.DTO.Operator
     {
         public int Id { get; set; }        
         public string Part_time_remarks { get; set; }
-        public string Stone_quantity { get; set; }
+        public string Stone_Quantity { get; set; }
         public int Ticket_Id { get; set; }
         public string Part_time_start { get; set; }
         public string Part_time_end { get; set; }
