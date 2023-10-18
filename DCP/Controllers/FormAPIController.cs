@@ -48,6 +48,21 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> ManageForm(FormTable data)
         {
+            UserIdentity userIdentity = new UserIdentity();
+            var UserRole= userIdentity.GetRole();
+            if (data.formId == 208484 && !UserRole.Contains("Admin") )
+            {
+                
+                var UserId = userIdentity.GetUserId();
+
+                if (UserId != data.Id)
+                {
+
+                    return Json(new { Status = false, Data = new List<FormTable>(), Message = "Invalied request !" });
+                }
+            }
+            
+
             return Json((await formAPIRepository.ManageForm(data)).Data);
         }
 
@@ -118,7 +133,16 @@ namespace DCP.Controllers
 
             if (data.formId== 208484 && (data.action==1 || data.action==2))
             {
-               
+
+                UserIdentity userIdentity = new UserIdentity();
+                var UserId = userIdentity.GetUserId();
+
+                if(UserId != data.Id)
+                {                  
+
+                    return Json(new { Status = false, Message = "invalied request" });
+                }
+
                 var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
 
                 foreach(var item in formFieldsDataFrom)
