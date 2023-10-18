@@ -902,23 +902,23 @@
                     </a>
                 </li>
                 @*
-        <li id="DDWorkHistory">
-            <a href="/Home/Index#/form/records/208536">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Delivery @Resource.Work_History</div>
-            </a>
-        </li>
+                    <li id="DDWorkHistory">
+                        <a href="/Home/Index#/form/records/208536">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Delivery @Resource.Work_History</div>
+                        </a>
+                    </li>
 
-        <li id="SPWorkHistory">
-            <a href="/Home/Index#/form/records/208533">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Sales @Resource.Work_History</div>
-            </a>
-        </li>*@
+                    <li id="SPWorkHistory">
+                        <a href="/Home/Index#/form/records/208533">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Sales @Resource.Work_History</div>
+                        </a>
+                    </li>*@
 
 
                 <li id="Calendar">
@@ -932,15 +932,21 @@
                 </li>
 
 
-                <li id="UserMaster">
-                    <a href="/Home/Index#/form/records/208484">
-                        <div class="parent-icon">
-                            <i class="bi bi-person-fill"></i>
-                        </div>
-                        <div class="menu-title">@Resource.User_Master</div>
-                    </a>
 
-                </li>
+
+                @if (currentRole.Contains("Admin"))
+                {
+                    <li id="UserMaster">
+                        <a href="/Home/Index#/form/records/208484">
+                            <div class="parent-icon">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.User_Master</div>
+                        </a>
+
+                    </li>
+                }
+
                 <li id="ClientMaster">
                     <a href="/Home/Index#/form/records/208493">
                         <div class="parent-icon">

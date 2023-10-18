@@ -231,6 +231,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         }
     }
 
+    
+    
+
+
+
     if (formid == 208512) {
         //debugger;
         var value = $("#Status").val();
@@ -273,6 +278,41 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         });
     }
+    if (formid == 208484) {
+        var UserRole = $("#txtCurrentRole").val();
+        console.log(UserRole, "UserRole");
+        if (UserRole.includes("Admin") == true) {
+
+        }
+        else {
+           // $("#Status").hide();
+
+            $('#Staff_Id').attr("readonly", true);
+            $('#Staff_Id').attr("disabled", true);
+
+          
+            $("[id=Status]").hide();
+            $("[for=Status]").hide();
+
+            $("[id=Role_Id]").hide();
+            $("[for=Role_Id]").hide();
+            $("[data-id=Role_Id]").hide(); 
+            $(".border-Role_Id").hide(); 
+            $('#Role_Id').next(".select2-container").hide();
+            
+
+
+            $("[id=ID_Number]").hide();
+            $("[for=ID_Number]").hide();
+            
+
+        }
+       
+
+    }
+
+
+
 
     if (formid == 208519) {
         $('#Pump_number').empty();
