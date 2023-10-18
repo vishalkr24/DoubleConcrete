@@ -284,7 +284,7 @@ namespace DCP.Controllers
                 ws.Cell(i + 2, 12).Value = data[i]["Number_of_part_time"]?.ToString();
                 ws.Cell(i + 2, 13).Value = data[i]["PartTimeFixerName"]?.ToString();
                 ws.Cell(i + 2, 14).Value = data[i]["Client_Endorse"]?.ToString();
-                ws.Cell(i + 2, 15).Value = data[i]["Stone_quantity"]?.ToString();
+                ws.Cell(i + 2, 15).Value = data[i]["Stone_Quantity"]?.ToString();
                 ws.Cell(i + 2, 16).Value = data[i]["Operator_Report_Gas_Refill"]?.ToString();
                 ws.Cell(i + 2, 17).Value = data[i]["Operator_Report_Urine_Refill"]?.ToString();
                 ws.Cell(i + 2, 18).Value = data[i]["Operator_Report_Waste_Oil"]?.ToString();

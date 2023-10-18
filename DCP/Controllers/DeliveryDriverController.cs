@@ -184,6 +184,13 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetEndorseFormDetails(int id)
+        {
+            var result = await DeliveryDriverService.GetEndorseFormDetails(id);
+            return Json(result);
+        }
+
+        [HttpPost]
         public async Task<ActionResult> GetdeliveryItemsByLogId(ClientEndorseData data)
         {
 

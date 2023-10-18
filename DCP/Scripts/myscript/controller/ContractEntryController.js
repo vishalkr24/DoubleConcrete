@@ -1125,6 +1125,7 @@
                     if (!DataService.isEmpty(result.operatorReportDetails)) {
                         if ($scope.operatorReportPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorReportPermit.find(x => x.Permissions.includes("Read"))) {
                             var operatorReportDetails = result.operatorReportDetails;
+                            $scope.operatorReportDetails = result.operatorReportDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorReportUrl = `/Template/Index/#/form/editEntry/${operatorReportDetails.formID}/${operatorReportDetails.formGroupKey}/${operatorReportDetails.Id}?popup=1`;
@@ -1588,9 +1589,14 @@
                     if (!DataService.isEmpty(result.operatorReportDetails)) {
                         if ($scope.operatorReportPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorReportPermit.find(x => x.Permissions.includes("Read"))) {
                             var operatorReportDetails = result.operatorReportDetails;
+                            $scope.operatorReportDetails = result.operatorReportDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorReportUrl = `/Template/Index/#/form/editEntry/${operatorReportDetails.formID}/${operatorReportDetails.formGroupKey}/${operatorReportDetails.Id}?popup=1`;
+                            //setTimeout(function () {
+                            //    debugger;
+                            //    $("#Stone_Qty_Readonly").val(operatorReportDetails.Stone_Quantity);
+                            //}, 5000)
                         }
 
                     } else {
@@ -2635,6 +2641,7 @@
                     if (!DataService.isEmpty(result.operatorReportDetails)) {
                         if ($scope.operatorReportPermit.find(x => x.Permissions.includes("Update")) || $scope.operatorReportPermit.find(x => x.Permissions.includes("Read"))) {
                             var operatorReportDetails = result.operatorReportDetails;
+                            $scope.operatorReportDetails = result.operatorReportDetails;
                             $scope.CustomEdit = true;
                             $scope.CustomId = $stateParams.Id;
                             $scope.operatorReportUrl = `/Template/Index/#/form/editEntry/${operatorReportDetails.formID}/${operatorReportDetails.formGroupKey}/${operatorReportDetails.Id}?popup=1`;
@@ -3801,6 +3808,8 @@
                         setTimeout(function () {
                             window.location.reload();
                         }, 2000);
+                    } else {
+                        notifierService.notifyMessage('error', 'Warning', 'Kinly endorse the pending deliveries.');
                     }
                 }, function (err) {
                     notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -3830,6 +3839,8 @@
                         setTimeout(function () {
                             window.location.reload();
                         }, 2000);
+                    } else {
+                        notifierService.notifyMessage('error', 'Warning', 'Kinly endorse the pending returns.');
                     }
                 }, function (err) {
                     notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -4048,7 +4059,6 @@
 
 
 
-
         var data = { id: $stateParams.Id, LogId: $stateParams.LogId };
         adminService.postAsync('DeliveryDriver/GetReturnedItemsByLogId', data).then(function (response) {
             $scope.ClientEndorseReturnItem = response.data.Data;
@@ -4143,6 +4153,7 @@
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
             $rootScope.$emit("HideLoading");
         });
+
 
         var data = { id: $stateParams.Id, LogId: $stateParams.LogId };
         adminService.postAsync('DeliveryDriver/GetdeliveryItemsByLogId', data).then(function (response) {

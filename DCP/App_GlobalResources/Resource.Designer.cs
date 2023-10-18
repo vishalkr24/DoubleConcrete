@@ -630,9 +630,9 @@ namespace DCP.App_GlobalResources {
         /// <summary>
         ///   Looks up a localized string similar to Stone quantity.
         /// </summary>
-        public static string Stone_quantity {
+        public static string Stone_Quantity {
             get {
-                return ResourceManager.GetString("Stone quantity", resourceCulture);
+                return ResourceManager.GetString("Stone Quantity", resourceCulture);
             }
         }
         
