@@ -142,7 +142,7 @@
                     <div class="row mb-3">
                         <div class="col-xl-12 mb-2 mb-lg-0">
                             <div class="heading" style="float:unset">
-                                <h1 id="Master-Label">Customize your reports</h1>
+                                <h1 id="Master-Label">{{translation.Customize_your_reports}}</h1>
                             </div>
                         </div>
                     </div>
@@ -150,19 +150,16 @@
                 </div>
             </div>
 
-            
-
             <div id="ticket-tabulator-area">
                 <div class="w-100 pt-1 pb-2">
                     <div class="row">
                         <div class="col-md-auto">
                             <div class="" style="padding-left:0px!important;">
-                                
+
                                 <label for="filter-field">
-                                    Report Type
+                                    {{translation.report_type}}
                                 </label>
-                                
-                                <select class="form-control" id="report-selector">
+                                <select class="form-control" id="report-selector" onchange="angular.element(this).scope().UpdateReportType()">
                                     <option value="-1" selected>Select a report</option>
                                     <option value="1">Ticket Summary</option>
                                     <option value="2">Pump Machine</option>
@@ -173,21 +170,40 @@
                                     <option value="7">Pipe usage summary per Ticket</option>
                                     <option value="8">Pipe usage summary per Contract</option>
                                 </select>
-
                             </div>
                         </div>
-                        <div class="col-md-auto">
-                            <label>From {{translation.Date}}</label>
-                            <input class="form-control" type="date" id="from-date"/>
+                        <div class="col-md-auto" style="display:none;" id="TicketSelectionTab">
+                            <label>
+                                {{translation.Ticket}}
+                            </label>
+                            <select class="form-control" id="Report_Ticket_Id" onchange="angular.element(this).scope().UpdateFromAndToTime()">
+                                <option value="-1">All Tickets</option>
+                                <option ng-repeat="item in TicketList" value="{{item.Id}}">{{item.Ticket_No}}</option>
+                            </select>
                         </div>
-                        <div class="col-md-auto">
+                        <div class="col-md-auto" style="display:none;" id="ContractSelectionTab">
+                            <label>
+                                {{translation.Contract}}
+                            </label>
+                            <select class="form-control" id="Report_Contract_Id" onchange="angular.element(this).scope().UpdateFromAndToTime()">
+                                <option value="-1">All Contracts</option>
+                                <option ng-repeat="item in ContractList" value="{{item.Id}}">{{item.Contract_Ref}} ({{item.Site_Name}})</option>
+                            </select>
+                        </div>
+                        <div class="col-md-auto from-to-time">
+                            <label>
+                                From {{translation.Date}}
+                            </label>
+                            <input class="form-control" type="date" id="from-date" />
+                        </div>
+                        <div class="col-md-auto from-to-time">
                             <label>To {{translation.Date}}</label>
-                            <input class="form-control" type="date" id="to-date"/>
+                            <input class="form-control" type="date" id="to-date" />
                         </div>
-                        
+
                         <div class="col-md-auto">
                             <br />
-                            <button class="btn btn-primary" ng-click="GenerateReport()">Generate Report</button> <button class="btn btn-danger" style="margin-right: 16px;"><i class="fa fa-trash" style=" font-size: 18px;" aria-hidden="true"></i></button>
+                            <button class="btn btn-primary" ng-click="GenerateReport()">{{translation.Generate_report}}</button>
                         </div>
 
 

@@ -178,6 +178,15 @@ namespace DCP.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Customized reports.
+        /// </summary>
+        public static string Customized_reports {
+            get {
+                return ResourceManager.GetString("Customized reports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dashboard.
         /// </summary>
         public static string Dashboard {

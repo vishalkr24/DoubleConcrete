@@ -2444,6 +2444,8 @@
 
                 var result = response.data;
 
+                $scope.clientEndorseDetails = result.clientEndorseDetails;
+
                 // for basic Info details
                 $scope.ticketPermit = $rootScope.permissions.filter(x => x.Form_Id == "208495");
                 if ($scope.ticketPermit != undefined) {

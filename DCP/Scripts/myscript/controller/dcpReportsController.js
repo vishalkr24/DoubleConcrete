@@ -476,37 +476,57 @@
     });
 
     FormGeneratorApp.controller('CustomReportsController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
-
+        
         $scope.closeRepairModal = function () {
             $scope.RepairRecord = {};
             $("#RepairRecordModal").modal("hide");
         }
 
-        $scope.GenerateReport = function () {
+        adminService.postAsync('Admin/GetAllContractList', {}).then(function (response) {
+            $scope.ContractList = response.data.Data;
+        })
 
-            var reportId = $("#report-selector option:selected").val();
-            var fromDate = $("#from-date").val();
-            var toDate = $("#to-date").val();
+        adminService.postAsync('Admin/GetAllTicketList', {}).then(function (response) {
+            $scope.TicketList = response.data.Data;
+        })
 
-            if (reportId == "-1") {
-                swal({
-                    icon: "warning",
-                    title: "Warning",
-                    text: "Please select a Report Type"
-                });
-                return;
+        $scope.UpdateReportType = function () {
+            $scope.reportType = $("#report-selector option:selected").val();
+            $("#ContractSelectionTab").hide();
+            $("#TicketSelectionTab").hide();
+            if ($("#report-selector option:selected").val() == "8") $("#ContractSelectionTab").show(); else
+                if ($("#report-selector option:selected").val() == "7") $("#TicketSelectionTab").show();
+            $scope.UpdateFromAndToTime();
+        }
+
+        $scope.UpdateFromAndToTime = function () {
+            if ($scope.reportType == "7") {
+                if ($("#Report_Ticket_Id option:selected").val() != "-1") {
+                    $(".from-to-time").hide();
+                } else {
+                    $(".from-to-time").show();
+                }
+            } else if ($scope.reportType == "8") {
+                if ($("#Report_Contract_Id option:selected").val() != "-1") {
+                    $(".from-to-time").hide();
+                } else {
+                    $(".from-to-time").show();
+                }
             }
 
+
+        }
+
+        function validateDates(fromDate, toDate) {
             if ((fromDate == "" || fromDate == null || fromDate == "null") && (toDate == "" || toDate == null || toDate == "null")) {
                 swal({
                     icon: "warning",
                     title: "Warning",
                     text: "Please choose from and to date"
                 });
-                return;
+                return false;
             } else if ((fromDate == "" || fromDate == null || fromDate == "null") || (toDate == "" || toDate == null || toDate == "null")) {
-                if ((fromDate == "" || fromDate == null || fromDate == "null"))
-                {
+                if ((fromDate == "" || fromDate == null || fromDate == "null")) {
                     swal({
                         icon: "warning",
                         title: "Warning",
@@ -519,7 +539,7 @@
                         text: "Please choose to date"
                     });
                 }
-                return;
+                return false;
             } else {
 
                 fromDate = moment(fromDate).format("YYYY-MM-DD")
@@ -534,15 +554,53 @@
                         title: "Warning",
                         text: "To Date can not be earlier than the From Date!"
                     });
-                    return;
+                    return false;
                 }
 
             }
 
-            adminService.postAsync('Reports/GenerateReportInExcel', { ReportId: reportId, FromDate: fromDate, ToDate: toDate }).then(function (response) {
+            return true;
+        }
+
+        $scope.GenerateReport = function () {
+
+            var reportId = $("#report-selector option:selected").val();
+            var fromDate = $("#from-date").val();
+            var toDate = $("#to-date").val();
+            var id = null;
+
+            if (reportId == "-1") {
+                swal({
+                    icon: "warning",
+                    title: "Warning",
+                    text: "Please select a Report Type"
+                });
+                return;
+            }
+            
+            if ($scope.reportType == "7") {
+                if ($("#Report_Ticket_Id option:selected").val() == "-1") {
+                    if (!validateDates(fromDate, toDate)) {
+                        return false;
+                    }
+                } else {
+                    id = $("#Report_Ticket_Id option:selected").val();
+                }
+            } else if ($scope.reportType == "8") {
+                if ($("#Report_Contract_Id option:selected").val() == "-1") {
+                    if (!validateDates(fromDate, toDate)) {
+                        return false;
+                    }
+                } else {
+                    id = $("#Report_Contract_Id option:selected").val();
+                }
+            }
+
+            $rootScope.$emit("ShowLoading");
+            adminService.postAsync('Reports/GenerateReportInExcel', { ReportId: reportId, FromDate: fromDate, ToDate: toDate, Id: id }).then(function (response) {
 
                 window.open(response.data, "_blank");
-
+                $rootScope.$emit("HideLoading");
             })
 
         }

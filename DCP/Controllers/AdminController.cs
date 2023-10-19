@@ -121,10 +121,24 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GetMachineList(int pumpType)
         {
-
             var result = await adminService.GetMachineList(pumpType);
             return Json(result);
         }
+
+        [HttpPost]
+        public async Task<ActionResult> GetAllContractList()
+        {
+            var result = await adminService.GetAllContractList();
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetAllTicketList()
+        {
+            var result = await adminService.GetAllTicketList();
+            return Json(result);
+        }
+
         [HttpPost]
         public async Task<ActionResult> GetMachinePreperOperatorList(int machineId)
         {

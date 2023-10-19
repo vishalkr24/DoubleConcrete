@@ -143,7 +143,8 @@
   "Enter_Folder_Title": "輸入文件夾標題",
   "Enter_Folder_Tag": "輸入文件夾標籤",
   "Status": "狀態",
-
+  "report_type": "報告類型",
+  "Generate_report": "產生報告",
   "Folder_Grid_Color": "文件夾方格顏色",
   "Public_Template": "公共模板",
   "Yes": "是的",
@@ -567,7 +568,7 @@
   "Trailer_End_Point": "拖車終點",
   "Trailer_Park_Address": "拖車泊車地址",
   "Ticket_Master": "工作單列表",
-
+  "Customize_your_reports": "客製化您的報告",
   "Invoice_Master": "發票列表",
   "Invoice_Pdf": "發票PDF",
   "combine_by_pump_number": "按泵機號碼組合",
