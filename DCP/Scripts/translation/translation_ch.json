@@ -502,6 +502,8 @@
   "Wait_day": "等待日數",
   "Remarks": "備註",
   "Report_by": "報告者",
+  "report_type": "報告類型",
+  "Generate_report": "產生報告",
   "Floor_pump": "座地泵",
   "Repair": "維修",
   "tickets_reach_pipe_return_day": "喉管已達收貨日",
@@ -541,7 +543,7 @@
 
 
 
-
+  "Customize_your_reports": "客製化您的報告",
   "combine_by_pump_number": "按泵機號碼組合",
   "Generate_Pdf": "產生 PDF",
   "New_Invoice_Items": "新發票項目",

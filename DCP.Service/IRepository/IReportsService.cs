@@ -19,7 +19,8 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetGasRefillTransactionReport(GenerateDynamicFormData data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetRepairTransactionReport(GenerateDynamicFormData data);
         Task<AddUpdateDelete> GetTicketSummaryReport(string fromDate, string toDate);
-        Task<AddUpdateDelete> GetPipePerTicketReport(string fromDate, string toDate);
+        Task<AddUpdateDelete> GetPipePerTicketReport(string fromDate, string toDate, string Ticket_Id);
+        Task<AddUpdateDelete> GetPipePerContractReport(string fromDate, string toDate, string Contract_Id);
         Task<AddUpdateDelete> GetPumpMachineReport(string fromDate, string toDate);
         Task<AddUpdateDelete> GetOperatorWorkloadReport(string fromDate, string toDate);
         Task<AddUpdateDelete> GetPipeFixerWorkloadReport(string fromDate, string toDate);

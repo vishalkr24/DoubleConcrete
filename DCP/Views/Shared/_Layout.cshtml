@@ -902,23 +902,23 @@
                     </a>
                 </li>
                 @*
-                    <li id="DDWorkHistory">
-                        <a href="/Home/Index#/form/records/208536">
-                            <div class="parent-icon">
-                                <i class="bi bi-file-earmark-break-fill"></i>
-                            </div>
-                            <div class="menu-title">Delivery @Resource.Work_History</div>
-                        </a>
-                    </li>
+        <li id="DDWorkHistory">
+            <a href="/Home/Index#/form/records/208536">
+                <div class="parent-icon">
+                    <i class="bi bi-file-earmark-break-fill"></i>
+                </div>
+                <div class="menu-title">Delivery @Resource.Work_History</div>
+            </a>
+        </li>
 
-                    <li id="SPWorkHistory">
-                        <a href="/Home/Index#/form/records/208533">
-                            <div class="parent-icon">
-                                <i class="bi bi-file-earmark-break-fill"></i>
-                            </div>
-                            <div class="menu-title">Sales @Resource.Work_History</div>
-                        </a>
-                    </li>*@
+        <li id="SPWorkHistory">
+            <a href="/Home/Index#/form/records/208533">
+                <div class="parent-icon">
+                    <i class="bi bi-file-earmark-break-fill"></i>
+                </div>
+                <div class="menu-title">Sales @Resource.Work_History</div>
+            </a>
+        </li>*@
 
 
                 <li id="Calendar">
@@ -1023,15 +1023,20 @@
 
                 </li>
 
-                <li id="CustomReports">
-                    <a href="javascript:void(0)" ui-sref="CustomReports()">
-                        <div class="parent-icon">
-                            <i class="fadeIn animated bx bx-wrench"></i>
-                        </div>
-                        <div class="menu-title">Reporting</div>
-                    </a>
+                @if (currentRole.Contains("Admin"))
+                {
+                    <li id="CustomReports">
+                        <a href="javascript:void(0)" ui-sref="CustomReports()">
+                            <div class="parent-icon">
+                                <i class="fadeIn animated bx bx-wrench"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Customized_reports</div>
+                        </a>
 
-                </li>
+                    </li>
+                }
+
+                
 
                 <li class="" id="ItemMaster">
                     <a href="javascript:;" class="has-arrow" aria-expanded="false">

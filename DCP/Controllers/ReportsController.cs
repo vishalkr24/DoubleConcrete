@@ -120,7 +120,7 @@ namespace DCP.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult> GenerateReportInExcel(int ReportId, string FromDate, string ToDate)
+        public async Task<ActionResult> GenerateReportInExcel(int ReportId, string FromDate, string ToDate, string Id)
         {
             var wbook = new XLWorkbook();
 
@@ -205,7 +205,21 @@ namespace DCP.Controllers
                 // Pump Machine
                 try
                 {
-                    var ws = await GeneratePipePerTicketReport(wbook, FromDate, ToDate);
+                    var ws = await GeneratePipePerTicketReport(wbook, FromDate, ToDate, Id);
+                }
+                catch (Exception ex)
+                {
+
+                }
+
+            }
+
+            if (ReportId == 8)
+            {
+                // Pump Machine
+                try
+                {
+                    var ws = await GeneratePipePerContractReport(wbook, FromDate, ToDate, Id);
                 }
                 catch (Exception ex)
                 {
@@ -309,7 +323,7 @@ namespace DCP.Controllers
 
             return ws;
         }
-        private async Task<IXLWorksheet> GeneratePipePerTicketReport(IXLWorkbook wbook, string FromDate, string ToDate)
+        private async Task<IXLWorksheet> GeneratePipePerTicketReport(IXLWorkbook wbook, string FromDate, string ToDate, string Ticket_Id)
         {
             var ws = wbook.AddWorksheet("Pipe Usage per Ticket");
             ws.Cell(1, 1).Value = "工作單號";
@@ -330,7 +344,7 @@ namespace DCP.Controllers
             ws.Cell(1, 16).Value = "收貨餘額";
             ws.Cell(1, 17).Value = "總額";
 
-            var data = (await reportsService.GetPipePerTicketReport(FromDate, ToDate)).Data as List<IDictionary<string, object>>;
+            var data = (await reportsService.GetPipePerTicketReport(FromDate, ToDate, Ticket_Id)).Data as List<IDictionary<string, object>>;
 
             for (int i = 0; i < data.Count; i++)
             {
@@ -342,15 +356,15 @@ namespace DCP.Controllers
                 ws.Cell(i + 2, 6).Value = data[i]["Site_Address"]?.ToString();
                 ws.Cell(i + 2, 7).Value = data[i]["Item_Name"]?.ToString();
                 ws.Cell(i + 2, 8).Value = data[i]["Rate_By_2"]?.ToString();
-                ws.Cell(i + 2, 9).Value = data[i]["Day_rate"]?.ToString();
-                ws.Cell(i + 2, 10).Value = data[i]["Month_rate"]?.ToString();
+                ws.Cell(i + 2, 9).Value = Convert.ToDouble(data[i]["Day_rate"]?.ToString()).ToString("N2");
+                ws.Cell(i + 2, 10).Value = Convert.ToDouble(data[i]["Month_rate"]?.ToString()).ToString("N2");
                 ws.Cell(i + 2, 11).Value = data[i]["Quantity"]?.ToString();
                 ws.Cell(i + 2, 12).Value = data[i]["Delivery_Status"]?.ToString();
                 ws.Cell(i + 2, 13).Value = data[i]["Return_Status"]?.ToString();
                 ws.Cell(i + 2, 14).Value = data[i]["Total_Delivered"]?.ToString();
                 ws.Cell(i + 2, 15).Value = data[i]["Total_Returned"]?.ToString();
                 ws.Cell(i + 2, 16).Value = data[i]["Balance"]?.ToString();
-                ws.Cell(i + 2, 17).Value = data[i]["Total_Amount"]?.ToString();
+                ws.Cell(i + 2, 17).Value = Convert.ToDouble(data[i]["Total_Amount"]?.ToString()).ToString("N2");
                 for (int j = 1; j <= 17; j++)
                 {
                     ws.Cell(i + 2, j).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
@@ -368,7 +382,64 @@ namespace DCP.Controllers
 
             return ws;
         }
-        
+
+        private async Task<IXLWorksheet> GeneratePipePerContractReport(IXLWorkbook wbook, string FromDate, string ToDate, string Contract_Id)
+        {
+            var ws = wbook.AddWorksheet("Pipe Usage per Contract");
+
+            ws.Cell(1, 1).Value = "合約編號";
+            ws.Cell(1, 2).Value = "客戶名稱";
+            ws.Cell(1, 3).Value = "地盤名稱";
+            ws.Cell(1, 4).Value = "地盤地址";
+            ws.Cell(1, 5).Value = "喉管名稱";
+            ws.Cell(1, 6).Value = "收費模式(月/日/固定喉)";
+            ws.Cell(1, 7).Value = "日租費用";
+            ws.Cell(1, 8).Value = "月租費用";
+            ws.Cell(1, 9).Value = "訂單數量";
+            ws.Cell(1, 10).Value = "送貨狀態";
+            ws.Cell(1, 11).Value = "收貨狀態";
+            ws.Cell(1, 12).Value = "已送貨數量";
+            ws.Cell(1, 13).Value = "總收貨數量";
+            ws.Cell(1, 14).Value = "收貨餘額";
+            ws.Cell(1, 15).Value = "總額";
+
+            var data = (await reportsService.GetPipePerContractReport(FromDate, ToDate, Contract_Id)).Data as List<IDictionary<string, object>>;
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                ws.Cell(i + 2, 1).Value = data[i]["Contract_Ref"]?.ToString();
+                ws.Cell(i + 2, 2).Value = data[i]["Customer_Name"]?.ToString();
+                ws.Cell(i + 2, 3).Value = data[i]["Site_Name"]?.ToString();
+                ws.Cell(i + 2, 4).Value = data[i]["Site_Address"]?.ToString();
+                ws.Cell(i + 2, 5).Value = data[i]["Item_Name"]?.ToString();
+                ws.Cell(i + 2, 6).Value = data[i]["Rate_By_2"]?.ToString();
+                ws.Cell(i + 2, 7).Value = Convert.ToDouble(data[i]["Day_rate"]?.ToString()).ToString("N2");
+                ws.Cell(i + 2, 8).Value = Convert.ToDouble(data[i]["Month_rate"]?.ToString()).ToString("N2");
+                ws.Cell(i + 2, 9).Value = data[i]["Quantity"]?.ToString();
+                ws.Cell(i + 2, 10).Value = data[i]["Delivery_Status"]?.ToString();
+                ws.Cell(i + 2, 11).Value = data[i]["Return_Status"]?.ToString();
+                ws.Cell(i + 2, 12).Value = data[i]["Total_Delivered"]?.ToString();
+                ws.Cell(i + 2, 13).Value = data[i]["Total_Returned"]?.ToString();
+                ws.Cell(i + 2, 14).Value = data[i]["Balance"]?.ToString();
+                ws.Cell(i + 2, 15).Value = Convert.ToDouble(data[i]["Total_Amount"]?.ToString()).ToString("N2");
+                for (int j = 1; j <= 15; j++)
+                {
+                    ws.Cell(i + 2, j).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                }
+            }
+
+            for (int i = 1; i <= 15; i++)
+            {
+                ws.Cell(1, i).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(1, i).Style.Font.Bold = true;
+                ws.Cell(1, i).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(1, i).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(1, i).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            }
+
+            return ws;
+        }
+
         private async Task<IXLWorksheet> GeneratePumpMachineReport(IXLWorkbook wbook, string FromDate, string ToDate)
         {
             var ws = wbook.AddWorksheet("Pump Machine");

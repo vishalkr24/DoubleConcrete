@@ -156,6 +156,9 @@
   <data name="Credit Memo" xml:space="preserve">
     <value>Credit Memo</value>
   </data>
+  <data name="Customized reports" xml:space="preserve">
+    <value>Customized reports</value>
+  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>

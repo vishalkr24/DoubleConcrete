@@ -405,7 +405,7 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> GetPipePerTicketReport(string fromDate, string toDate)
+        public async Task<AddUpdateDelete> GetPipePerTicketReport(string fromDate, string toDate, string Ticket_Id)
         {
             try
             {
@@ -425,10 +425,47 @@ namespace DCP.Service.Repository
                                 join Ticket_Master_1926 f on f.Id = ord.Ticket_Id
                                 left join Contract_1922 cont on cont.Id = f.Contract_No
                                 left join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                {((!string.IsNullOrEmpty(Ticket_Id)) ? $"where f.Id = '{Ticket_Id}'" : $"")}
                                 )
 
                                 select *, Total_Delivered-Total_Returned as 'Balance', case when (Rate_By_2 = 'Month') then Total_Delivered*Month_rate else Total_Delivered*Day_rate end as 'Total_Amount' from formdata 
-                                where created_at >= '{fromDate}' and created_at <= '{toDate}'";
+                                {((string.IsNullOrEmpty(Ticket_Id)) ? $"where created_at >= '{fromDate}' and created_at <= '{toDate}'" : $"")}";
+
+                var data = await sqlFunction.ExecuteSqlQuery(query);
+
+                return new AddUpdateDelete() { Status = true, Data = data };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetPipePerContractReport(string fromDate, string toDate, string Contract_Id)
+        {
+            try
+            {
+                var query = $@"with formdata as (
+                                select f.Ticket_No, client.Customer_Name, cont.Contract_Ref, f.Start_Date, cont.Site_Name, cont.Site_Address, pipe.Item_name + ' (Pipe Rental)' as Item_Name, ord.Rate_By_2,  
+                                Delivery_Status, Return_Status
+                                ,(select count(*) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id) as 'Total_Delivered'
+                                ,(select count(*) from Pipe_delivery_1974 where LogId in (select cast(item as integer) from dbo.SplitString(
+                                stuff((select ',' + cast(ptl.Id as varchar) from Pipe_transection_log_1975 ptl where Ticket_Id = f.Id and ptl.Transection_Type = 'Return' and Status = 'Signed' for xml path('')), 1, 1, ''), ',')
+                                )) as 'Total_Returned'
+                                ,pipe.Day_rate
+                                ,pipe.Month_rate
+                                ,pipe.Quantity
+                                ,f.created_at
+                                from Pipe_details_1942 pipe
+                                join Ticket_Order_Details_1941 ord on ord.Ticket_Id = pipe.Order_Details_Id
+                                join Ticket_Master_1926 f on f.Id = ord.Ticket_Id
+                                left join Contract_1922 cont on cont.Id = f.Contract_No
+                                left join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                {((!string.IsNullOrEmpty(Contract_Id)) ? $"where cont.Id = '{Contract_Id}'" : $"")}
+                                )
+
+                                select *, Total_Delivered-Total_Returned as 'Balance', case when (Rate_By_2 = 'Month') then Total_Delivered*Month_rate else Total_Delivered*Day_rate end as 'Total_Amount' from formdata 
+                                {((string.IsNullOrEmpty(Contract_Id)) ? $"where created_at >= '{fromDate}' and created_at <= '{toDate}'" : $"")}";
 
                 var data = await sqlFunction.ExecuteSqlQuery(query);
 

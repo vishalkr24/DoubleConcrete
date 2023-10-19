@@ -26,6 +26,8 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId, string QuotationItems = null);
         Task<AddUpdateDelete> UpdateContractStatus(string ContractId, string Status);
         Task<AddUpdateDelete> GetAccessibilityData(string role);
+        Task<AddUpdateDelete> GetAllContractList();
+        Task<AddUpdateDelete> GetAllTicketList();
         Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id);
         Task<AddUpdateDelete> SubmitAccessibilityData(List<IDictionary<string, object>> data);
         Task<AddUpdateDelete> updateContractref(string contractRef, int id);

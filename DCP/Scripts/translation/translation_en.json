@@ -419,7 +419,8 @@
   "This_is_just_the_basic_preview_and_it_may_look_different_when_used_in_frontend_as_per_your_theme_styles": "This is just the basic preview and it may look different when used in frontend as per your theme's styles",
   "Connect_my_form_with_excel_macro_formula": "Connect my form with excel macro formula",
   "You_are_not_allowed to_do_this_operation_Form_Based_Role": "You are not allowed to do this operation based on Form Roles",
-
+  "report_type": "Report type",
+  "Generate_report": "Generate report",
   "Item_Master": "Item Master",
   "Permissions_Master": "Permissions Master",
   "Invoice_Master": "Invoice Master",
@@ -564,7 +565,7 @@
   "Trailer_Park_Address": "Trailer Parked Address",
   "Ticket_Master": "Ticket Master",
   "Remove_after_drag": "Remove after drag",
-
+  "Customize_your_reports": "Customize your reports",
   "combine_by_pump_number": "combine by pump number",
   "Generate_Pdf": "Generate PDF",
   "New_Invoice_Items": "New Invoice Items",
