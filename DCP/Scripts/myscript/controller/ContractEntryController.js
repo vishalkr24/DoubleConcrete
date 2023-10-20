@@ -1041,7 +1041,7 @@
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
                                 //debugger;
-                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mov") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".MKV")) {
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
@@ -1505,7 +1505,7 @@
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
                                 //debugger;
-                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mov") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".MKV")) {
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
@@ -2559,7 +2559,7 @@
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
                                 //debugger;
-                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mov") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".MKV")) {
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
