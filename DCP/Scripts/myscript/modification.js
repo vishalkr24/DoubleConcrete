@@ -1621,7 +1621,7 @@ function UpdateTicketStatus(ticketId, status) {
     return data;
 }
 
-function OnetoManyTabulatorHeader(formid, columns, tabularId) {
+function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
 
 
     if (formid == 208506) {
@@ -1650,6 +1650,31 @@ function OnetoManyTabulatorHeader(formid, columns, tabularId) {
     if (tabularId == "formGeneratorTabulatorPipeDetails_Tabulator") {
         var addAccess = checkAccess(formid, "Add");
         var delAccess = checkAccess(formid, "Delete");
+
+
+        if (columns.find(x => x.field == "Pipe_Rate_By")) {
+            
+            var index = columns.findIndex(x => x.field == "Pipe_Rate_By");
+            var col = columns[index];
+            col.formatter = function (cell, formatter) {
+
+                var langId = "1";
+                if (localStorage.getItem("globalLangForm") != null && localStorage.getItem("globalLangForm") != 'null') {
+                    langId = localStorage.getItem("globalLangForm");
+                }
+                else if (localStorage.getItem("globalLang") != null && localStorage.getItem("globalLang") != 'null') {
+                    langId = localStorage.getItem("globalLang");
+                }
+                else {
+                    langId = "1";
+                }
+
+                let text = (cell.getData().Pipe_Rate_By == 'Fixed pipe') ? "Fixed_Pipe" : cell.getData().Pipe_Rate_By;
+                let multi_text = $scope.translation[text];
+                return multi_text;
+            };
+            columns[index] = col;
+        }
 
         if (!addAccess) {
             $("#btnAddRecord_tabulator_PipeDetails_Tabulator").hide();
