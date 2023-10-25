@@ -123,11 +123,13 @@ namespace DCP.Controllers
         public async Task<ActionResult> GenerateReportInExcel(int ReportId, string FromDate, string ToDate, string Id)
         {
             var wbook = new XLWorkbook();
+            string fileName = "";
 
             if (ReportId == 1)
             {
                 // ticket Summary Report
                 var ws = await GenerateTicketSummaryReport(wbook, FromDate, ToDate);
+                fileName = "TicketSummaryReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
             }
 
             if (ReportId == 2)
@@ -136,6 +138,7 @@ namespace DCP.Controllers
                 try
                 {
                     var ws = await GeneratePumpMachineReport(wbook, FromDate, ToDate);
+                    fileName = "PumpMachineReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
                 }
                 catch (Exception ex)
                 {
@@ -150,6 +153,7 @@ namespace DCP.Controllers
                 try
                 {
                     var ws = await GenerateMachineWorkloadReport(wbook, FromDate, ToDate);
+                    fileName = "MachineWorkloadReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
                 }
                 catch (Exception ex)
                 {
@@ -164,6 +168,7 @@ namespace DCP.Controllers
                 try
                 {
                     var ws = await GenerateOperatorWorkloadReport(wbook, FromDate, ToDate);
+                    fileName = "OperatorWorkloadReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
                 }
                 catch (Exception ex)
                 {
@@ -178,6 +183,7 @@ namespace DCP.Controllers
                 try
                 {
                     var ws = await GeneratePipeFixerWorkloadReport(wbook, FromDate, ToDate);
+                    fileName = "PipeFixerWorkloadReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
                 }
                 catch (Exception ex)
                 {
@@ -192,6 +198,7 @@ namespace DCP.Controllers
                 try
                 {
                     var ws = await GenerateOilRefillWorkloadReport(wbook, FromDate, ToDate);
+                    fileName = "OilRefillWorkloadReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
                 }
                 catch (Exception ex)
                 {
@@ -206,6 +213,10 @@ namespace DCP.Controllers
                 try
                 {
                     var ws = await GeneratePipePerTicketReport(wbook, FromDate, ToDate, Id);
+                    if(string.IsNullOrEmpty(Id))
+                        fileName = "PipePerTicketReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
+                    else
+                        fileName = "PipePerTicketReport-" + Id;
                 }
                 catch (Exception ex)
                 {
@@ -220,6 +231,25 @@ namespace DCP.Controllers
                 try
                 {
                     var ws = await GeneratePipePerContractReport(wbook, FromDate, ToDate, Id);
+                    if (string.IsNullOrEmpty(Id))
+                        fileName = "PipePerContractReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
+                    else
+                        fileName = "PipePerContractReport-" + Id;
+                }
+                catch (Exception ex)
+                {
+
+                }
+
+            }
+
+            if (ReportId == 9)
+            {
+                // Pump Machine
+                try
+                {
+                    var ws = await GenerateStaffWorkloadReport(wbook, FromDate, ToDate);
+                    fileName = "StaffWorkloadReport-" + Convert.ToDateTime(FromDate).ToString("yyyyMMdd") + "-" + Convert.ToDateTime(ToDate).ToString("yyyyMMdd");
                 }
                 catch (Exception ex)
                 {
@@ -245,10 +275,17 @@ namespace DCP.Controllers
             {
                 Directory.CreateDirectory(folderPath);
             }
+            else
+            {
+                if (System.IO.File.Exists(Server.MapPath("~/Reports/" + DateTime.Now.ToString("dd-MM-yyyy") + "/" + fileName + "_DCPReports.xlsx")))
+                {
+                    System.IO.File.Delete(Server.MapPath("~/Reports/" + DateTime.Now.ToString("dd-MM-yyyy") + "/" + fileName + "_DCPReports.xlsx"));
+                }
+            }
 
-            wbook.SaveAs(Server.MapPath("~/Reports/" + DateTime.Now.ToString("dd-MM-yyyy") + "/" + uid + "_reports.xlsx"));
+            wbook.SaveAs(Server.MapPath("~/Reports/" + DateTime.Now.ToString("dd-MM-yyyy") + "/" + fileName + "_DCPReports.xlsx"));
 
-            return Json("/Reports/" + DateTime.Now.ToString("dd-MM-yyyy") + "/" + uid + "_reports.xlsx");
+            return Json("/Reports/" + DateTime.Now.ToString("dd-MM-yyyy") + "/" + fileName + "_DCPReports.xlsx");
         }
 
         #region reports worksheet generation
@@ -1050,6 +1087,62 @@ namespace DCP.Controllers
                 TempDate = TempDate.AddDays(1);
             }
             
+            return ws;
+        }
+        
+        private async Task<IXLWorksheet> GenerateStaffWorkloadReport(IXLWorkbook wbook, string FromDate, string ToDate)
+        {
+            var ws = wbook.AddWorksheet("Staff Workload Summary");
+
+            ws.Cell(1, 1).Value = "職員名稱";
+            ws.Cell(1, 2).Value = "職員簡稱";
+            ws.Cell(1, 3).Value = "工作單號";
+            ws.Cell(1, 4).Value = "角式";
+            ws.Cell(1, 5).Value = "工作日期";
+            ws.Cell(1, 6).Value = "合約編號";
+            ws.Cell(1, 7).Value = "地盤名稱";
+            ws.Cell(1, 8).Value = "實際泵機類型";
+            ws.Cell(1, 9).Value = "泵機號碼";
+            ws.Cell(1, 10).Value = "工作開始時間";
+            ws.Cell(1, 11).Value = "工作結束時間";
+            ws.Cell(1, 12).Value = "地盤開工時間";
+            ws.Cell(1, 13).Value = "地盤收工時間";
+            ws.Cell(1, 14).Value = "超時工作";
+
+            var data = (await reportsService.GetStaffWorkloadReport(FromDate, ToDate)).Data as List<IDictionary<string, object>>;
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                ws.Cell(i + 2, 1).Value = data[i]["Chinese_Name"]?.ToString();
+                ws.Cell(i + 2, 2).Value = data[i]["English_Name"]?.ToString();
+                ws.Cell(i + 2, 3).Value = data[i]["Ticket_No"]?.ToString();
+                ws.Cell(i + 2, 4).Value = data[i]["Role"]?.ToString();
+                ws.Cell(i + 2, 5).Value = data[i]["Start_Date"]?.ToString();
+                ws.Cell(i + 2, 6).Value = data[i]["Contract_Ref"]?.ToString();
+                ws.Cell(i + 2, 7).Value = data[i]["Site_Name"]?.ToString();
+                ws.Cell(i + 2, 8).Value = data[i]["Pump_Category"]?.ToString();
+                ws.Cell(i + 2, 9).Value = data[i]["Pump_Number"]?.ToString();
+                ws.Cell(i + 2, 10).Value = data[i]["Start_Time"]?.ToString();
+                ws.Cell(i + 2, 11).Value = data[i]["End_Time"]?.ToString();
+                ws.Cell(i + 2, 12).Value = data[i]["Site_Start_Time"]?.ToString();
+                ws.Cell(i + 2, 13).Value = data[i]["Site_End_Time"]?.ToString();
+                ws.Cell(i + 2, 14).Value = Convert.ToDouble(Convert.ToInt32(data[i]["Total_Overtime"]?.ToString())/60.00).ToString("F1") + " hours";
+                
+                for (int j = 1; j <= 14; j++)
+                {
+                    ws.Cell(i + 2, j).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                }
+            }
+
+            for (int i = 1; i <= 14; i++)
+            {
+                ws.Cell(1, i).Style.Fill.BackgroundColor = XLColor.GoldenYellow;
+                ws.Cell(1, i).Style.Font.Bold = true;
+                ws.Cell(1, i).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+                ws.Cell(1, i).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(1, i).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            }
+
             return ws;
         }
         #endregion
