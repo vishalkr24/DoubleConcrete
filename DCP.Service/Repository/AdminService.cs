@@ -1263,7 +1263,7 @@ namespace DCP.Service.Repository
                             join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
                             left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Id
                             left join Machine_master_1925 machine on machine.Id = ord.Pump_number
-                            left join Pump_type_1927 pt on pt.Id = machine.Pump_Type
+                            left join Pump_type_1927 pt on pt.Id = ord.Pump_category
                             left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
                             left join Ticket_part_time_1944 parttime on parttime.Ticket_Id = f.Id
                             left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Id

@@ -915,8 +915,8 @@
 
                 $scope.clientEndorseDetails = result.clientEndorseDetails;
                 $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
-
-                if (result.clientEndorseDetails == null) {
+                debugger;
+                if (result.clientEndorseDetails == null || result.clientEndorseDetails == undefined) {
                     $("#operator-client-endorse-button").show();
                     $(".for-new").show();
                     $(".for-update").hide();

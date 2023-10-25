@@ -160,15 +160,16 @@
                                     {{translation.report_type}}
                                 </label>
                                 <select class="form-control" id="report-selector" onchange="angular.element(this).scope().UpdateReportType()">
-                                    <option value="-1" selected>Select a report</option>
-                                    <option value="1">Ticket Summary</option>
-                                    <option value="2">Pump Machine</option>
-                                    <option value="3">Machine Workload Summary</option>
-                                    <option value="4">Operator Workload Summary</option>
-                                    <option value="5">PipeFixer Workload Summary</option>
-                                    <option value="6">Oil Refill Summary</option>
-                                    <option value="7">Pipe usage summary per Ticket</option>
-                                    <option value="8">Pipe usage summary per Contract</option>
+                                    <option value="-1" selected>{{translation.Select}} {{translation.report}}</option>
+                                    <option value="1">{{translation.Ticket_Summary}}</option>
+                                    <option value="2">{{translation.Pump_Machine}}</option>
+                                    <option value="3">{{translation.Machine_Workload_Summary}}</option>
+                                    <option value="4">{{translation.Operator_Workload_Summary}}</option>
+                                    <option value="5">{{translation.Pipefixer_Workload_Summary}}</option>
+                                    <option value="6">{{translation.Oil_Refill_Workload_Summary}}</option>
+                                    <option value="9">Staff Workload Summary</option>
+                                    <option value="7">{{translation.Pipe_usage_summary_per_ticket}}</option>
+                                    <option value="8">{{translation.Pipe_usage_summary_per_contract}}</option>
                                 </select>
                             </div>
                         </div>
