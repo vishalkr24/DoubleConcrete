@@ -115,7 +115,7 @@
                                     }
 
                                     $scope.TicketDetailsList = result.Data;
-                                    
+
                                 },
                                 error: function (error) {
 
@@ -131,7 +131,6 @@
 
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
-                                
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
                                     accept: (x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
@@ -157,7 +156,6 @@
                                             }
                                         }
 
-                                        debugger;
                                         var dragAlreadyExist = false;
                                         if (dragType == "operator" || dragType == "workres") {
                                             if (dragType == "operator") {
@@ -193,6 +191,7 @@
                                                 }
                                             }
                                         }
+
 
 
                                         if (createDispatchPrompt) {
@@ -771,7 +770,7 @@
 
                 if (url != "") {
                     adminService.postAsync(url, { startDate: currentStartDate }).then(function (response) {
-                        
+
                         $rootScope.$emit("HideLoading");
                         $scope.labelList = [];
                         var result = response.data;

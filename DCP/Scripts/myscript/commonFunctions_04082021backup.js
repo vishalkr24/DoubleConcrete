@@ -2881,7 +2881,7 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
                 _.each(listExisting, function (item) {
                     var formlist = item.customForms.split(',');
                     var formIdslist = item.customFormIds.split(',');
-                    ////debugger;
+                    ////        
                     var formExist = _.filter(formlist, function (formItem) { return formItem.toString().trim() === eventBasicData.actFormIdParam.toString() });
                     var formIdExist = _.filter(formIdslist, function (formIdItem) { return formIdItem.toString().trim() === eventData.id.toString() });
                     if (formExist.length > 0 && formIdExist.length > 0) {
@@ -2894,7 +2894,7 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
                         var eventOverlapping = _.filter(checkOverlapping, function (item) {
                             return item.eventOverlap == "1" || item.activitiesOverlap == "1";
                         });
-                        //debugger;
+                        //        
                         if (eventOverlapping.length > 0 && _checkIfExistsIds) {
                             eventData.formGroupKey = undefined;
                             if (!_checkIfExistsIds) {
@@ -3617,7 +3617,7 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
                     _.each(listExisting, function (item) {
                         var formlist = item.customForms.split(',');
                         var formIdslist = item.customFormIds.split(',');
-                        //debugger;
+                        //        
                         var formExist = _.filter(formlist, function (formItem) { return formItem.toString().trim() === actFormIdParam.toString() });
                         var formIdExist = _.filter(formIdslist, function (formIdItem) { return formIdItem.toString().trim() === eventData.id.toString() });
                         if (formExist.length > 0 && formIdExist.length > 0) {
@@ -3630,7 +3630,7 @@ function loadCalendar(calenderType, calenderData, resourceData, resColumns, acti
                             var eventOverlapping = _.filter(checkOverlapping, function (item) {
                                 return item.eventOverlap == "1" || item.activitiesOverlap == "1";
                             });
-                            //debugger;
+                            //        
                             if (eventOverlapping.length > 0 && _checkIfExistsIds) {
                                 eventData.formGroupKey = undefined;
                                 if (!_checkIfExistsIds) {
