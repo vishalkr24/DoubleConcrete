@@ -106,7 +106,7 @@
                                     }
 
                                     $scope.TicketDetailsList = result.Data;
-                                    debugger;
+                                            
 
                                 },
                                 error: function (error) {
@@ -123,7 +123,7 @@
 
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
-                                debugger;
+                                        
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
                                     accept: (x == "pump-machine") ?  ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
@@ -148,7 +148,7 @@
                                                 }
                                             }
                                         }
-                                        //debugger;
+                                        //        
 
                                         if (createDispatchPrompt) {
 
@@ -721,7 +721,7 @@
 
                 if (url != "") {
                     adminService.postAsync(url, { startDate: currentStartDate }).then(function (response) {
-                        debugger;
+                                
                         $rootScope.$emit("HideLoading");
                         $scope.labelList = [];
                         var result = response.data;

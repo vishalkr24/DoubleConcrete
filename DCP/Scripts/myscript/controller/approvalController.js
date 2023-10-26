@@ -8375,7 +8375,7 @@
 
     //start of tasklist
     FormGeneratorApp.controller('TaskListController', function ($scope, $http, $state, $rootScope, $location, $window, mainService, notifierService, googleService, Facebook, DataService, $timeout, $ngBootbox, tabulatorConfiguratorSettings) {
-        debugger;
+                
         function cellFormatterBackgroundColor(cell) {
             $scope.cellFormatterBackgroundColorCustom(cell, $scope.tabulatorConfiguratorSettings);
             if (!DataService.isEmpty(cell.getValue()))
@@ -8735,7 +8735,7 @@
             };
 
             $scope.ApplyMultilingualText = function () {
-                debugger;
+                        
                 var langId = '1';
                 if (localStorage.getItem("globalLangForm") != null && localStorage.getItem("globalLangForm") != 'null') {
                     langId = localStorage.getItem("globalLangForm");
@@ -9312,7 +9312,7 @@
             };
 
             $scope.ApplyMultilingualText = function () {
-                debugger;
+                        
                 var langId = '1';
                 if (localStorage.getItem("globalLangForm") != null && localStorage.getItem("globalLangForm") != 'null') {
                     langId = localStorage.getItem("globalLangForm");

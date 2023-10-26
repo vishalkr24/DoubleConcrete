@@ -305,7 +305,7 @@
             window["listOfOutput"] = [];
             $scope.keypressIdle = 1500;
             $scope.formFieldsParam = {};
-            bootbox.hideAll();
+           // bootbox.hideAll();
             $scope.formFields = [];
             $scope.formDataList = {};
             $scope.subscription = {};
@@ -1816,7 +1816,7 @@
                    
                     
                     if (response.data != null && angular.isDefined(response.data)) {
-                        debugger;
+                        
                         if (response.config.data.formId == '208484') {  
                             if (response.data.Status == false) {
                                 $rootScope.$emit("HideLoading");
