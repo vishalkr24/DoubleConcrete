@@ -128,19 +128,16 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GeneratedFormData(Form_DataTable data)
         {
-
-            
-
+            // for user master
             if (data.formId== 208484 && (data.action==1 || data.action==2))
             {
 
                 UserIdentity userIdentity = new UserIdentity();
                 var UserId = userIdentity.GetUserId();
 
-                if(UserId != data.Id)
-                {                  
-
-                    return Json(new { Status = false, Message = "invalied request" });
+                if(UserId != data.Id && userIdentity.Role != "Admin")
+                {
+                    return Json(new { Status = false, Message = "Invalid request" });
                 }
 
                 var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);

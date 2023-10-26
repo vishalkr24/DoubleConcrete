@@ -132,7 +132,9 @@ namespace DCP.Controllers
         {
             UserIdentity user = new UserIdentity();
 
-            if (user.Role == "Operator")
+            var ticketData = (await OperatorService.GetTicketDetails(data.endorse.TicketId)).Data as List<IDictionary<string, object>>;
+
+            if (ticketData[0]["Operator_Name"]?.ToString() == user.GetUserId().ToString())
             {
                 if (string.IsNullOrEmpty(data.OperationStart) || string.IsNullOrEmpty(data.OperationEnd))
                 {

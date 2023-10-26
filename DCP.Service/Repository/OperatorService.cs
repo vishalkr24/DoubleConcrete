@@ -350,7 +350,9 @@ namespace DCP.Service.Repository
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id
                                     join Ticket_Order_Details_1941 Tio on Tio.Ticket_Id=  Ticket.Id 
 									left join Client_Endorse_1965 ce on ce.Ticket_Id = Ticket.Id
-									where Tio.Operator_Name= {userId} 
+									where (Tio.Operator_Name= {userId} or EXISTS (SELECT 1
+                                    FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',') AS part_time
+                                    WHERE CAST(part_time.Item AS INTEGER) IN ({userId})) )
 									and (Ticket.Status <> 'Completed' or (Ticket.Status = 'Completed' and (datediff(day,ce.created_at, getDate()) <= 2 and datediff(day,ce.created_at, getDate()) >= 0 )))";
 
 
@@ -404,7 +406,7 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlQuery = $@"select Ticket.Operator_start_recorded, Ticket.Operator_end_recorded, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
-                                    Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref,
+                                    Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref, Tio.Operator_Name, Tio.Part_time_pipe_fixer_name,
                                     Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time ,Tio.Number_of_part_time,
                                     (SELECT STUFF ( (   select ','+ English_Name +'('+ text_1688926847710+')' from UsersMaster_1938  us left join District_Master_1966 Dis on us.Address_District=Dis.Id where us.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ),1,1,'') )as Part_time_pipe_fixer_name 
 
@@ -425,7 +427,6 @@ namespace DCP.Service.Repository
             }
             catch (Exception ex)
             {
-
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
         }
@@ -634,7 +635,6 @@ namespace DCP.Service.Repository
         }
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorTicketMaster(GenerateDynamicFormData data)
-
         {
             try
             {
@@ -700,7 +700,9 @@ namespace DCP.Service.Repository
                                     join Contract_1922 cont on cont.Id = ticket.Contract_No
                                     join Client_Master_1924 client on client.Id = cont.Customer_Company
                                     join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
-                                    where ord.Operator_Name = '{user.GetUserId()}'
+                                    where ord.Operator_Name = '{user.GetUserId()}' OR EXISTS (SELECT 1
+                                        FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',') AS part_time
+                                        WHERE CAST(part_time.Item AS INTEGER) IN ({user.GetUserId()})) 
                                     {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";

@@ -199,6 +199,34 @@ $(document).on("change", "#ContractStatusSelector", function () {
 
 })
 
+function onChangeOperator(textbox) {
+    debugger;
+    var textvalue = $("#Part_time_pipe_fixer_name").val();
+    if (textvalue != null) {
+        if (textvalue.find(x => x == textbox.value)) {
+            alert($("#Operator_Name option:selected").text() + " already exist in pipe fixer.");
+            $("#Operator_Name").val(textbox.oldvalue);
+        }
+    }
+    
+}
+
+//function onChangePipeFixer(textbox) {
+//    debugger;
+//    var oldval = textbox.oldvalue;
+//    var textvalue = $(textbox).val();
+//    var texttext = $(textbox).text();
+//    if (textvalue != null) {
+//        if (textvalue.find(x=> x == $("#Operator_Name option:selected").val())) {
+//            alert("worker already exist in operator");
+//            $("#Part_time_pipe_fixer_name").val(oldval);
+//            document.getElementById("Part_time_pipe_fixer_name").value = oldval;
+//            return;
+//        }
+//    }
+//    document.getElementById("Part_time_pipe_fixer_name").oldvalue = $(textbox).val();
+//}
+
 function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
     var langId = "1";
@@ -267,7 +295,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     
 
 
-
     if (formid == 208512) {
              
         var value = $("#Status").val();
@@ -282,10 +309,23 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         $("#Operator_Report_Audio_File").prop("accept", ".mp3,audio/*")
     }
 
-
     if (formid == 208506) {
+        debugger;
+        $("#Operator_Name").attr("onfocus", "this.oldvalue = this.value;");
 
+        $("#Operator_Name").attr("onchange", "onChangeOperator(this);this.oldvalue = this.value;");
 
+        $("#Part_time_pipe_fixer_name").attr("disabled", true);
+
+        //$(".border-Part_time_pipe_fixer_name").click(function () {
+        //    $("#Part_time_pipe_fixer_name").focus();
+        //})
+
+        //$("#Part_time_pipe_fixer_name").focus(function () {
+        //    this.oldvalue = $(this).val();
+        //});
+
+        //$("#Part_time_pipe_fixer_name").attr("onchange", "onChangePipeFixer(this);");
 
         $("#select_1691489461354").change(function () {
             var id = $(this).val();

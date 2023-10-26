@@ -132,7 +132,7 @@
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
-                                    accept: (x == "pump-machine") ?  ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
+                                    accept: (x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
                                         $rootScope.$emit("ShowLoading");
@@ -155,7 +155,44 @@
                                                 }
                                             }
                                         }
-                                        //        
+
+                                        var dragAlreadyExist = false;
+                                        if (dragType == "operator" || dragType == "workres") {
+                                            if (dragType == "operator") {
+                                                if (ticketDetails.part_time_users_Id_list.length > 0) {
+                                                    if (ticketDetails.part_time_users_Id_list.find(x => x == droppedLabel.data('id')) != null) {
+                                                        createDispatchPrompt = false;
+                                                        dragAlreadyExist = true;
+                                                    } else {
+                                                        if (ticketDetails.WorkersPendingDispatch != null) {
+                                                            if (ticketDetails.WorkersPendingDispatch.find(x => x.Type_Id == droppedLabel.data('id')) != null) {
+                                                                createDispatchPrompt = false;
+                                                                dragAlreadyExist = true;
+                                                            }
+                                                        }
+                                                        
+                                                    }
+                                                }
+                                                
+                                            }
+
+                                            if (dragType == "workres") {
+                                                if (ticketDetails.OP_Id == droppedLabel.data('id')) {
+                                                    createDispatchPrompt = false;
+                                                    dragAlreadyExist = true;
+                                                } else {
+                                                    if (ticketDetails.OperatorPendingDispatch != null) {
+                                                        if (ticketDetails.OperatorPendingDispatch.find(x => x.Type_Id == droppedLabel.data('id')) != null) {
+                                                            createDispatchPrompt = false;
+                                                            dragAlreadyExist = true;
+                                                        }
+                                                    }
+                                                    
+                                                }
+                                            }
+                                        }
+
+
 
                                         if (createDispatchPrompt) {
 
@@ -212,6 +249,11 @@
                                             else
                                                 alert(dragType + " already exist!");
                                             $rootScope.$emit("HideLoading");
+                                        } else {
+                                            if (dragAlreadyExist) {
+                                                alert(((dragType == 'operator') ? "Staff" : dragType) + " already exist in " + ((dragType == 'operator') ? "workers" : "operator"));
+                                                $rootScope.$emit("HideLoading");
+                                            }
                                         }
 
 

@@ -1,6 +1,7 @@
 {
   "Ticket_Summary": "Ticket Summary",
   "Pump_Machine": "Pump Machine",
+  "Staff_Workload_Summary": "Staff Workload Summary",
   "Machine_Workload_Summary": "Machine Workload Summary",
   "Operator_Workload_Summary": "Operator Workload Summary",
   "Pipefixer_Workload_Summary": "Pipefixer Workload Summary",
@@ -431,7 +432,7 @@
   "Connect_my_form_with_excel_macro_formula": "Connect my form with excel macro formula",
   "You_are_not_allowed to_do_this_operation_Form_Based_Role": "You are not allowed to do this operation based on Form Roles",
   "report_type": "Report type",
-  "report":  "report",
+  "report": "report",
   "Generate_report": "Generate report",
   "Item_Master": "Item Master",
   "Permissions_Master": "Permissions Master",
