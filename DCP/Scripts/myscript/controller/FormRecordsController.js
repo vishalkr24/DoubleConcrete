@@ -554,7 +554,7 @@
                 editor1.on("change blur", function (e) {
                     //setDropdownHeaderFilter(cell.getField(), editor1.val());
                     //success(editor1.find('option:selected').text());
-                    debugger;
+                   
                     var input = []; var json = {}; var columnName = cell.getColumn().getField();
                     json[columnName] = (columnName === "status" ? formStatus.indexOf(cell.getValue()) : cell.getValue());
                     input['url'] = "{{url('')}}";
@@ -1381,7 +1381,7 @@
                         if ($scope.currentFormId == 208495) {
 
                             adminService.postAsync('Admin/DeleteTicketRecords/', { TicketIds: param.formGroupKeyList }).then(function (response) {
-                                debugger;
+                               
                                 if (response.data.Status) {
 
                                     swal({
@@ -2654,7 +2654,7 @@
             editorSelect.val((cell.getValue()) ? cell.getValue().trim() : '');
             onRendered(function () { editorSelect.focus(); });
             editorSelect.on("change blur", function (e) {
-                debugger;
+                
                 $scope.dllGroup = $('#selectGroup option:selected').attr('id');
                 success(editorSelect.val());
             });
@@ -4196,7 +4196,7 @@
                 });
         };
         function bindtabulatorOnly(type, data) {
-            //debugger;
+           
             var details = JSON.parse(localStorage.getItem("detail"));
             var languageIdForm = localStorage.getItem("globalLangForm");
             var languageId = localStorage.getItem("globalLang");
@@ -4261,7 +4261,7 @@
             }
 
             if ($scope.currentFormId == 208491) {
-                debugger;
+               
                 var excludeColumAllTable = ['Customer_Contact_Person_Name', 'Contact_Phone_Number', 'Contact_Person_Email', 'Contact_Person_Fax', 'Start_Time', 'End_Time', 'Operation_Start_Time', 'Operation_End_Time', 'Trailer_In_Time', 'Trailer_Out_Time', 'Payment_Term', 'Sales_Phone_Number', 'Site_Address', 'Latitude', 'Longitude', 'Password_Option', 'Text_password', 'Pdf_Path', 'Cement_Mortar_Alternate', 'Towing', 'Whole_Day', 'Include_Oil', 'Discount', 'Remarks'];
                 headers = headers.filter(x => !excludeColumAllTable.find(y => x.field == y))
             }

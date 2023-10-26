@@ -129,7 +129,7 @@
         $scope.PdfMaster();
 
         $scope.deleteInvoicePdf = function () {
-            debugger;
+                    
             var selectedRows = $scope.tabulator2.getSelectedData();
 
             if (selectedRows.length == 0) {
@@ -172,7 +172,7 @@
                 var result = response.data;
                 $scope.InvoiceItem = null;
                 
-                debugger;
+                        
                 if (result.Status) {
 
                     if (result.Data.Invoice_Item_Type == 'Ticket') {
@@ -233,7 +233,7 @@
         }
 
         $scope.UpdateInvoiceItem = function () {
-            //debugger;
+            //        
             var finalData = {
                 Id: $scope.InvoiceItem.InvoiceId,
                 Invoice_Item_Quantity: $("#txtItemQuantity").val(),
@@ -279,7 +279,7 @@
         }
 
         $scope.DeleteManualRows = function () {
-            //debugger;
+            //        
             var selectedRows = $scope.tabulator.getSelectedData();
 
             if (selectedRows.length == 0) {
@@ -405,7 +405,7 @@
         $scope.manageSelectAll = function () {
 
             var value = $("#selectAllInput").is(":checked");
-            //debugger;
+            //        
             if (value) {
                 $("#selectAllLabel").text($scope.translation.Deselect_All)
                 $("#selectAllLabel").removeClass("btn-primary")
@@ -493,7 +493,7 @@
                     },
                     groupHeader: [
                         function (value, count, data, group) {
-                            debugger;
+                                    
                             if (groupBy == "Item_name") {
                                 return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
                             }
@@ -501,7 +501,7 @@
                             return value + tempCount;
                         },
                         function (value, count, data, group) { //generate header contents for color groups
-                            debugger;
+                                    
                             return value + " " + ((data.length > 0 ) ? ("(" + data[0].Site_Name + ")") : "") + " <span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
                         },
                     ],
@@ -599,7 +599,7 @@
                 };
                 $scope.tabulator = initTabulator('form-records', options);
                 setTimeout(function () {
-                    //debugger;
+                    //        
                     var groups = $scope.tabulator.getGroups();
                     var subGroups = [];
                     var rows = [];
@@ -697,7 +697,7 @@
         }
 
         $scope.UpdateContractItem = function (Action, Item) {
-            //debugger;
+            //        
             if (Action == 'Add') {
                 $scope.tabulatorNew.selectRow($scope.tabulatorNew.getRows().filter(row => row.getData().Id == Item))
                 $(".item-counter").text(($scope.tabulatorNew.getSelectedData().length) + " Items selected")
@@ -717,7 +717,7 @@
 
         $scope.CreateInvoice = function () {
 
-            //debugger;
+            //        
             var selectedData = $scope.tabulatorNew.getSelectedData();
 
             if (selectedData.length <= 0) {

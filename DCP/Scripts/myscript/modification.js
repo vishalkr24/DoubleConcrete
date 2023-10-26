@@ -90,7 +90,7 @@ $(document).on("click", "#button_machine_location_primary", function () {
         }
     })
 
-})
+})              
 
 function IsJsonString(str) {
     try {
@@ -231,13 +231,45 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         }
     }
 
-    
+
+    if (formid == 208495) {
+
+        setTimeout(function () {
+        var latitude = $("#Latitude").val();
+        var longitude = $("#Longitude").val();
+            if (latitude != '' && longitude != '') {
+
+
+                var mapDivId = document.getElementById('MarkerMap_1689057789245');
+                var latlng = new google.maps.LatLng(latitude, longitude);
+                var map = new google.maps.Map(mapDivId, {
+                    center: latlng,
+                    zoom: 12
+                });
+                var marker = new google.maps.Marker({
+                    map: map,
+                    position: latlng,
+                    draggable: true
+                });
+                google.maps.event.addListener(marker, 'dragend', function (evt) {
+                    var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
+                    document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
+                    document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
+                    $('#Latitude').trigger('input');
+                    $('#Longitude').trigger('input');
+                    document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
+                });
+            }
+
+        }, 2000)
+
+    }
     
 
 
 
     if (formid == 208512) {
-        //debugger;
+             
         var value = $("#Status").val();
         if (value == "" || value == null) {
             $("#Status").val("In request");
@@ -365,7 +397,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         $('[data-bs-toggle="pill"]').click(function (e) {
             //e.preventDefault();
-            ////debugger;
+            ////        
             //var loadurl = BASE_URL+"Template/Index/"+ $(this).attr('href')
             var targ = $(this).attr('data-bs-target')
             //$.get(loadurl, function (data) {
@@ -535,6 +567,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
 
 
+
+
     if (formid == 208491) {
 
         let addRecordEle = $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation');
@@ -620,7 +654,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             s.text = code;
             document.body.appendChild(s);
         }
-        //debugger;
+            
         $('div[id^=mceu_]').show();
 
         $('#button_Select_Contact_Person').attr("type", "button");
@@ -1052,7 +1086,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
     if (formid == 208513) {
-        //debugger;
+                
         //var a = window.location.href.split('/')
         //var value = a[a.length - 1];
 
@@ -1306,7 +1340,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
     //if (ticketOtherformlist.find(x => x == formid)) {
     //    window.location.reload();
     //}
-    //debugger;
+            
     if (formid == 208506) {
         if (!isEdit) {
             ticketId = $("#Ticket_Id").val();
@@ -1332,7 +1366,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
                 $state.go("orderDetailsEdit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else if (formid == 208508 || formid == 208512 || formid == 208517 || formid == 208530 || formid == 208518 || formid == 208513 || formid == 208519) {
-                //debugger;
+                        
                 $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else {
@@ -1385,7 +1419,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
         var Pump_number = tempEditData['Pump_number'];
         var Operator_Name = tempEditData['Operator_Name'];
         var Part_time_pipe_fixer_name = tempEditData['Part_time_pipe_fixer_name'];
-        debugger;
+                
         var Ticket_Id = tempEditData['Ticket_Id_Id'];
         var Pump_category_contract = tempEditData['Pump_category_contract'];
 
@@ -1497,7 +1531,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
     if (formid == 208495) {
 
-        //debugger;
+                
         var id = tempEditData['Customer_Company_Id'];
         var contract_no = tempEditData['Contract_No_Id'];
         /* angular.element(document.getElementById('Contract_No')).scope().BindContracts(id);*/
@@ -1530,7 +1564,12 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
 
     }
+    
 }
+
+$(document).ready(function () {
+    // Your code here
+});
 
 function isNumeric(str) {
     if (typeof str != "string") return false // we only process strings!  
@@ -1623,7 +1662,7 @@ function UpdateTicketStatus(ticketId, status) {
 
 function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
 
-
+   
     if (formid == 208506) {
 
         var data = getAccessibilityData();
@@ -1637,7 +1676,6 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
                     col.editor = "number";
                     columns[index] = col;
                 }
-
             }
 
         }
@@ -1648,6 +1686,8 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
 
 
     if (tabularId == "formGeneratorTabulatorPipeDetails_Tabulator") {
+
+
         var addAccess = checkAccess(formid, "Add");
         var delAccess = checkAccess(formid, "Delete");
 

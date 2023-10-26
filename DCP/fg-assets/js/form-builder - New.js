@@ -2966,7 +2966,7 @@
                 var a = n.default.getRegistered();
                 a && jQuery.merge(r, a), t.sortableControls && this.dom.classList.add("sort-enabled"), this.controlList = [], this.allControls = {};
                 for (var l = 0; l < r.length; l++) {
-                    debugger;
+                            
                     var s = r[l],
                         u = n.default.lookup(s),
                         f = void 0;
