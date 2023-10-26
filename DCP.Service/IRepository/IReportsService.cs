@@ -21,6 +21,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetTicketSummaryReport(string fromDate, string toDate);
         Task<AddUpdateDelete> GetPipePerTicketReport(string fromDate, string toDate, string Ticket_Id);
         Task<AddUpdateDelete> GetPipePerContractReport(string fromDate, string toDate, string Contract_Id);
+        Task<AddUpdateDelete> GetStaffWorkloadReport(string fromDate, string toDate);
         Task<AddUpdateDelete> GetPumpMachineReport(string fromDate, string toDate);
         Task<AddUpdateDelete> GetOperatorWorkloadReport(string fromDate, string toDate);
         Task<AddUpdateDelete> GetPipeFixerWorkloadReport(string fromDate, string toDate);

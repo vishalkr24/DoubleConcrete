@@ -69,12 +69,21 @@
                                     startDate: startDate
                                 },
                                 success: function (response) {
+                                    
+                                    response.Data.forEach(x => {
+                                        if (response.Data.find(y => y.Type_Id == x.Type_Id && y.Id != x.Id) || (result.Data.find(y => y.OP_Id == x.Type_Id || y.TD_Id == x.Type_Id || y.Part_time_pipe_fixer_name.includes(x.Type_Id)))) {
+                                            x.IsDuplicate = true;
+                                        } else {
+                                            x.IsDuplicate = false;
+                                        }
+                                    });
 
                                     for (var i = 0; i < result.Data.length; i++) {
                                         result.Data[i].PumpPendingDispatch = [];
                                         result.Data[i].OperatorPendingDispatch = [];
                                         result.Data[i].TrailerPendingDispatch = [];
                                         result.Data[i].WorkersPendingDispatch = [];
+                                        
                                         result.Data[i].rowDispatch = false;
                                         for (var j = 0; j < response.Data.length; j++) {
                                             if (parseInt(result.Data[i].Id) == parseInt(response.Data[j].Ticket_Id)) {
@@ -106,14 +115,13 @@
                                     }
 
                                     $scope.TicketDetailsList = result.Data;
-                                            
 
                                 },
                                 error: function (error) {
 
                                 }
                             })
-
+                            
 
                         } else {
                             notifierService.notifyMessage('error', 'failed', result.Message);
@@ -123,7 +131,6 @@
 
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
-                                        
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
                                     accept: (x == "pump-machine") ?  ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
@@ -721,7 +728,7 @@
 
                 if (url != "") {
                     adminService.postAsync(url, { startDate: currentStartDate }).then(function (response) {
-                                
+
                         $rootScope.$emit("HideLoading");
                         $scope.labelList = [];
                         var result = response.data;

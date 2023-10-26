@@ -409,11 +409,13 @@ namespace DCP.Service.Repository
         {
             try
             {
-                var query = $@"with formdata as (
-                                select f.Ticket_No, client.Customer_Name, cont.Contract_Ref, f.Start_Date, cont.Site_Name, cont.Site_Address, pipe.Item_name + ' (Pipe Rental)' as Item_Name, ord.Rate_By_2,  
+                var query = $@" with formdata as (
+                                select pipe.Id, f.Ticket_No, client.Customer_Name, cont.Contract_Ref, f.Start_Date, cont.Site_Name, cont.Site_Address, pipe.Item_name + ' (Pipe Rental)' as Item_Name, ord.Rate_By_2,  
                                 Delivery_Status, Return_Status
-                                ,(select count(*) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id) as 'Total_Delivered'
-                                ,(select count(*) from Pipe_delivery_1974 where LogId in (select cast(item as integer) from dbo.SplitString(
+                                ,(select sum(del.Quantity) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id and del.Type = 'Delivery' and LogId in (select cast(item as integer) from dbo.SplitString(
+                                stuff((select ',' + cast(ptl.Id as varchar) from Pipe_transection_log_1975 ptl where Ticket_Id = f.Id and ptl.Transection_Type = 'Delivery' and Status = 'Signed' for xml path('')), 1, 1, ''), ',')
+                                )) as 'Total_Delivered'
+                                ,(select sum(del.Quantity) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id and del.Type = 'Return' and LogId in (select cast(item as integer) from dbo.SplitString(
                                 stuff((select ',' + cast(ptl.Id as varchar) from Pipe_transection_log_1975 ptl where Ticket_Id = f.Id and ptl.Transection_Type = 'Return' and Status = 'Signed' for xml path('')), 1, 1, ''), ',')
                                 )) as 'Total_Returned'
                                 ,pipe.Day_rate
@@ -421,14 +423,18 @@ namespace DCP.Service.Repository
                                 ,pipe.Quantity
                                 ,f.created_at
                                 from Pipe_details_1942 pipe
-                                join Ticket_Order_Details_1941 ord on ord.Ticket_Id = pipe.Order_Details_Id
+                                join Ticket_Order_Details_1941 ord on ord.Id = pipe.Order_Details_Id
                                 join Ticket_Master_1926 f on f.Id = ord.Ticket_Id
                                 left join Contract_1922 cont on cont.Id = f.Contract_No
                                 left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                 {((!string.IsNullOrEmpty(Ticket_Id)) ? $"where f.Id = '{Ticket_Id}'" : $"")}
                                 )
 
-                                select *, Total_Delivered-Total_Returned as 'Balance', case when (Rate_By_2 = 'Month') then Total_Delivered*Month_rate else Total_Delivered*Day_rate end as 'Total_Amount' from formdata 
+                                select Ticket_No, Customer_Name, Contract_Ref, Start_Date, Site_Name, Site_Address, Item_Name, Rate_By_2, Delivery_Status, Return_Status
+								, isnull(Total_Delivered, 0) as 'Total_Delivered'
+								, isnull(Total_Returned, 0) as 'Total_Returned'
+								, Day_rate, Month_rate, Quantity, created_at
+								, case when (isnull(Total_Delivered,0)-isnull(Total_Returned,0) is null) then 0 else isnull(Total_Delivered,0)-isnull(Total_Returned,0) end as 'Balance', case when (Rate_By_2 = 'Month') then case when (isnull(Total_Delivered, 0)*isnull(Month_rate, 0) is null) then 0 else isnull(Total_Delivered, 0)*isnull(Month_rate, 0) end else case when (isnull(Total_Delivered, 0)*isnull(Day_rate, 0) is null) then 0 else isnull(Total_Delivered, 0)*isnull(Day_rate, 0) end end as 'Total_Amount' from formdata f
                                 {((string.IsNullOrEmpty(Ticket_Id)) ? $"where created_at >= '{fromDate}' and created_at <= '{toDate}'" : $"")}";
 
                 var data = await sqlFunction.ExecuteSqlQuery(query);
@@ -448,8 +454,10 @@ namespace DCP.Service.Repository
                 var query = $@"with formdata as (
                                 select f.Ticket_No, client.Customer_Name, cont.Contract_Ref, f.Start_Date, cont.Site_Name, cont.Site_Address, pipe.Item_name + ' (Pipe Rental)' as Item_Name, ord.Rate_By_2,  
                                 Delivery_Status, Return_Status
-                                ,(select count(*) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id) as 'Total_Delivered'
-                                ,(select count(*) from Pipe_delivery_1974 where LogId in (select cast(item as integer) from dbo.SplitString(
+                                ,(select sum(del.Quantity) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id and del.Type = 'Delivery' and LogId in (select cast(item as integer) from dbo.SplitString(
+                                stuff((select ',' + cast(ptl.Id as varchar) from Pipe_transection_log_1975 ptl where Ticket_Id = f.Id and ptl.Transection_Type = 'Delivery' and Status = 'Signed' for xml path('')), 1, 1, ''), ',')
+                                )) as 'Total_Delivered'
+                                ,(select sum(del.Quantity) from Pipe_delivery_1974 del where del.OrderItem_Id = pipe.Id and del.Type = 'Return' and LogId in (select cast(item as integer) from dbo.SplitString(
                                 stuff((select ',' + cast(ptl.Id as varchar) from Pipe_transection_log_1975 ptl where Ticket_Id = f.Id and ptl.Transection_Type = 'Return' and Status = 'Signed' for xml path('')), 1, 1, ''), ',')
                                 )) as 'Total_Returned'
                                 ,pipe.Day_rate
@@ -457,15 +465,142 @@ namespace DCP.Service.Repository
                                 ,pipe.Quantity
                                 ,f.created_at
                                 from Pipe_details_1942 pipe
-                                join Ticket_Order_Details_1941 ord on ord.Ticket_Id = pipe.Order_Details_Id
+                                join Ticket_Order_Details_1941 ord on ord.Id = pipe.Order_Details_Id
                                 join Ticket_Master_1926 f on f.Id = ord.Ticket_Id
                                 left join Contract_1922 cont on cont.Id = f.Contract_No
                                 left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                 {((!string.IsNullOrEmpty(Contract_Id)) ? $"where cont.Id = '{Contract_Id}'" : $"")}
                                 )
 
-                                select *, Total_Delivered-Total_Returned as 'Balance', case when (Rate_By_2 = 'Month') then Total_Delivered*Month_rate else Total_Delivered*Day_rate end as 'Total_Amount' from formdata 
+                                select Ticket_No, Customer_Name, Contract_Ref, Start_Date, Site_Name, Site_Address, Item_Name, Rate_By_2, Delivery_Status, Return_Status
+								, isnull(Total_Delivered, 0) as 'Total_Delivered'
+								, isnull(Total_Returned, 0) as 'Total_Returned'
+								, Day_rate, Month_rate, Quantity, created_at
+								, case when (isnull(Total_Delivered,0)-isnull(Total_Returned,0) is null) then 0 else isnull(Total_Delivered,0)-isnull(Total_Returned,0) end as 'Balance', case when (Rate_By_2 = 'Month') then case when (isnull(Total_Delivered, 0)*isnull(Month_rate, 0) is null) then 0 else isnull(Total_Delivered, 0)*isnull(Month_rate, 0) end else case when (isnull(Total_Delivered, 0)*isnull(Day_rate, 0) is null) then 0 else isnull(Total_Delivered, 0)*isnull(Day_rate, 0) end end as 'Total_Amount' from formdata f
                                 {((string.IsNullOrEmpty(Contract_Id)) ? $"where created_at >= '{fromDate}' and created_at <= '{toDate}'" : $"")}";
+
+                var data = await sqlFunction.ExecuteSqlQuery(query);
+
+                return new AddUpdateDelete() { Status = true, Data = data };
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetStaffWorkloadReport(string fromDate, string toDate)
+        {
+            try
+            {
+                var query = $@"with cte as (
+                                select English_Name, Chinese_Name, 'Operator' as Role, ticket.Ticket_No, cont.Contract_Ref, ord.created_at
+                                , ticket.Start_Date, cont.Site_Name, pt.Pump_Type as 'Pump_Category'
+                                , case when (ce.Id is not null) then ticket.Operation_Start_Time else '' end as 'Start_Time'
+                                , case when (ce.Id is not null) then ticket.Operation_End_Time else '' end as 'End_Time'
+                                , isnull(ticket.Start_Time, '') as 'Site_Start_Time', isnull(ticket.End_Time, '') as 'Site_End_Time'
+                                ,
+								case when (ce.Id is not null) 
+								then
+									case when (ticket.Start_Time is not null and ticket.Start_Time <> '' and ticket.Operation_Start_Time is not null and ticket.Operation_Start_Time <> '')
+									 then 
+										case when (datediff(MINUTE,  cast(ticket.Operation_Start_Time as time), cast(ticket.Start_Time as time)) > 0) 
+										then 
+											datediff(MINUTE,  cast(ticket.Operation_Start_Time as time), cast(ticket.Start_Time as time)) 
+										else 
+											0 
+										end	
+									 else 
+										0
+									 end
+								else
+									0
+								end
+                                as 'Start_OverTime'
+                                ,
+								case when (ce.Id is not null) 
+								then
+									case when (ticket.End_Time is not null and ticket.End_Time <> '' and ticket.Operation_End_Time is not null and ticket.Operation_End_Time <> '')
+									 then 
+										case when (datediff(MINUTE, cast(ticket.End_Time as time), cast(ticket.Operation_End_Time as time)) > 0) 
+										then 
+											datediff(MINUTE, cast(ticket.End_Time as time), cast(ticket.Operation_End_Time as time)) 
+										else 
+											0 
+										end
+									 else 
+										0
+									 end
+								else 
+									0
+								end
+                                as 'End_OverTime'
+                                , machine.Pump_Number
+                                from Ticket_Order_Details_1941 ord 
+                                join UsersMaster_1938 f on f.Id = ord.Operator_Name
+                                join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
+                                join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                left join Pump_type_1927 pt on pt.Id = ord.Pump_category
+                                left join Client_Endorse_1965 ce on ce.Ticket_Id = ticket.Id
+                                left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                                where f.Role_Id like '%4%'
+                                union
+                                select English_Name, Chinese_Name, 'Pipe fixer' as Role, ticket.Ticket_No, cont.Contract_Ref, ord.created_at
+                                , ticket.Start_Date, cont.Site_Name, '' as 'Pump_Category'  
+                                , case when (ce.Id is not null) then isnull(partTime.Part_time_start, '') else '' end as 'Start_Time'
+                                , case when (ce.Id is not null) then isnull(partTime.Part_time_end, '') else '' end as 'End_Time'
+                                , isnull(ticket.Start_Time, '') as 'Site_Start_Time', isnull(ticket.End_Time, '') as 'Site_End_Time'
+
+                                ,
+								case when (ce.Id is not null) 
+								then 
+									case when (ticket.Start_Time is not null and ticket.Start_Time <> '' and partTime.Part_time_start is not null and partTime.Part_time_start <> '')
+									 then 
+										case when (datediff(MINUTE,  cast(partTime.Part_time_start as time), cast(ticket.Start_Time as time)) > 0) 
+										then 
+											datediff(MINUTE,  cast(partTime.Part_time_start as time), cast(ticket.Start_Time as time)) 
+										else 
+											0 
+										end	
+									 else 
+										0
+									 end
+								else
+									0
+								end
+								as 'Start_OverTime'
+                                ,
+								case when (ce.Id is not null) 
+								then 
+									case when (ticket.End_Time is not null and ticket.End_Time <> '' and partTime.Part_time_end is not null and partTime.Part_time_end <> '')
+									 then 
+										case when (datediff(MINUTE, cast(ticket.End_Time as time), cast(partTime.Part_time_end as time)) > 0) 
+										then 
+											datediff(MINUTE, cast(ticket.End_Time as time), cast(partTime.Part_time_end as time)) 
+										else 
+											0 
+										end
+									 else 
+										0
+									 end
+								else 
+									0
+								end
+                                as 'End_OverTime'
+                                , '' as 'Pump_Number'
+                                from Ticket_Order_Details_1941 ord 
+                                join UsersMaster_1938 f on f.Id in (select cast(item as integer) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))
+                                join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
+                                join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                left join Ticket_part_time_1944 partTime on partTime.Ticket_Id = ticket.Id
+                                left join Client_Endorse_1965 ce on ce.Ticket_Id = ticket.Id
+                                left join Machine_master_1925 machine on machine.Id = ord.Pump_number
+                                where f.Role_Id like '%5%'
+                                )
+
+                                select *, Start_OverTime+End_OverTime as 'Total_Overtime' from cte
+                                where created_at >= '{fromDate}' and created_at <= '{toDate}'
+                                Order by created_at";
 
                 var data = await sqlFunction.ExecuteSqlQuery(query);
 

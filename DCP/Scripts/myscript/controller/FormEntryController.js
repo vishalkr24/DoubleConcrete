@@ -5514,7 +5514,7 @@
                 }
             });
 
-            finalArray = OnetoManyTabulatorHeader($scope.currentFormId, finalArray, tabularId);
+            finalArray = OnetoManyTabulatorHeader($scope,$scope.currentFormId, finalArray, tabularId);
 
             // $timeout(function () {
             if ($("#" + tabularId).length) {

@@ -1263,7 +1263,7 @@ namespace DCP.Service.Repository
                             join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
                             left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Id
                             left join Machine_master_1925 machine on machine.Id = ord.Pump_number
-                            left join Pump_type_1927 pt on pt.Id = machine.Pump_Type
+                            left join Pump_type_1927 pt on pt.Id = ord.Pump_category
                             left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
                             left join Ticket_part_time_1944 parttime on parttime.Ticket_Id = f.Id
                             left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Id
@@ -1381,25 +1381,9 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlString = $@"
-                                      select 
-case when (t_order.Operator_Name = t_order.Trailer_driver)
-then 
-	t_order.Operator_Name
-else
-	case when (t_order.Trailer_driver in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(t_order.Part_time_pipe_fixer_name, ',')))
-	then
-		t_order.Trailer_driver
-	else
-		case when (t_order.Operator_Name in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(t_order.Part_time_pipe_fixer_name, ',')))
-		then
-			t_order.Operator_Name
-		else
-			0
-		end
-	end
-end as 'Duplicate_Id'
-
-, ticket.*,t_order.Trailer_driver TD_Id, t_order.Part_time_pipe_fixer_name,t_order.Operator_Name OP_Id, t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,case when (t_order.Pump_number = '' or t_order.Pump_number is null) then null else t_order.Pump_number end as Pump_Number_Id, 
+                                      select ticket.*,t_order.Trailer_driver TD_Id,
+case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_time_pipe_fixer_name end Part_time_pipe_fixer_name, t_order.Operator_Name OP_Id, 
+ t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,case when (t_order.Pump_number = '' or t_order.Pump_number is null) then null else t_order.Pump_number end as Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
                                     trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
                                     LEFT(p_type.Pump_Type, 3) as 'Pump_Type',machine_master.Pump_Number,
@@ -1417,6 +1401,8 @@ end as 'Duplicate_Id'
 									,t_order.Need_Operator
 									,t_order.Need_Pump_Machine
 									,t_order.Need_Trailer
+                                    , t_order.Operator_Name
+									, t_order.Trailer_driver
                                     from Ticket_Master_1926 ticket
                                     join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
                                     left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
@@ -1429,12 +1415,91 @@ end as 'Duplicate_Id'
                 var result = await sqlFunction.ExecuteSqlQuery(sqlString);
 
 
+
                 if (result.Count() > 0)
                 {
 
-                    result.ForEach(x =>
+                    //result.ForEach(x =>
+                    foreach (var x in result)
                     {
+                        // apply duplicate Logic
+                        // for duplicate Operator
+                        if (!string.IsNullOrEmpty(x["Operator_Name"]?.ToString()))
+                        {
+                            if (result.Where(y => (y["Operator_Name"]?.ToString() == x["Operator_Name"]?.ToString() && y["Id"]?.ToString() != x["Id"]?.ToString()) || (y["Trailer_driver"]?.ToString() == x["Operator_Name"]?.ToString()) || (y["Part_time_pipe_fixer_name"].ToString().Contains(x["Operator_Name"]?.ToString()))).ToList().Count > 0)
+                            {
+                                x.Add("Duplicate_Operator", x["Operator_Name"]?.ToString());
+                            }
+                            else
+                            {
+                                x.Add("Duplicate_Operator", "");
+                            }
+                        }
+                        else
+                        {
+                            x.Add("Duplicate_Operator", "");
+                        }
 
+                        // for duplicate Trailer
+                        if (!string.IsNullOrEmpty(x["Trailer_driver"]?.ToString()))
+                        {
+                            if (result.Where(y => (y["Operator_Name"]?.ToString() == x["Trailer_driver"]?.ToString()) || (y["Trailer_driver"]?.ToString() == x["Trailer_driver"]?.ToString() && y["Id"]?.ToString() != x["Id"]?.ToString()) || (y["Part_time_pipe_fixer_name"].ToString().Contains(x["Trailer_driver"]?.ToString()))).ToList().Count > 0)
+                            {
+                                x.Add("Duplicate_Trailer", x["Operator_Name"]?.ToString());
+                            }
+                            else
+                            {
+                                x.Add("Duplicate_Trailer", "");
+                            }
+                        }
+                        else
+                        {
+                            x.Add("Duplicate_Trailer", "");
+                        }
+
+                        // for duplicate pipe fixer
+                        if (!string.IsNullOrEmpty(x["Part_time_pipe_fixer_name"]?.ToString()))
+                        {
+                            if (!x["Part_time_pipe_fixer_name"].ToString().Contains(","))
+                            {
+                                if (result.Where(y => (y["Operator_Name"]?.ToString() == x["Part_time_pipe_fixer_name"]?.ToString()) || (y["Trailer_driver"]?.ToString() == x["Part_time_pipe_fixer_name"]?.ToString()) || (y["Part_time_pipe_fixer_name"].ToString().Contains(x["Part_time_pipe_fixer_name"]?.ToString()) && y["Id"]?.ToString() != x["Id"]?.ToString())).ToList().Count > 0)
+                                {
+                                    x.Add("Duplicate_Pipe_Fixer", x["Part_time_pipe_fixer_name"]?.ToString());
+                                }
+                                else
+                                {
+                                    x.Add("Duplicate_Pipe_Fixer", "");
+                                }
+                            }
+                            else
+                            {
+                                var SplitData = x["Part_time_pipe_fixer_name"].ToString().Split(',');
+                                string duplicateDataString = "";
+
+                                foreach (var split in SplitData)
+                                {
+                                    if (result.Where(y => (y["Operator_Name"]?.ToString() == split.ToString()) || (y["Trailer_driver"]?.ToString() == split.ToString()) || (y["Part_time_pipe_fixer_name"].ToString().Contains(split.ToString()) && y["Id"]?.ToString() != x["Id"]?.ToString())).ToList().Count > 0)
+                                    {
+                                        duplicateDataString += "," + split;
+                                    }
+
+                                }
+
+                                x.Add("Duplicate_Pipe_Fixer", duplicateDataString);
+                            }
+
+                        }
+                        else
+                        {
+                            x.Add("Duplicate_Pipe_Fixer", "");
+                        }
+
+
+
+
+
+
+                        // seperate part time users name and Ids
                         if (!string.IsNullOrEmpty(x["part_time_users"]?.ToString()))
                         {
                             string part_time_users = x["part_time_users"].ToString();
@@ -1456,7 +1521,7 @@ end as 'Duplicate_Id'
                         {
                             x.Add("part_time_users_Id_list", new List<object>());
                         }
-                    });
+                    };
                 }
                 return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
             }

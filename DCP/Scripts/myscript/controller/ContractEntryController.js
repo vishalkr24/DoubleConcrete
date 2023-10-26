@@ -915,8 +915,8 @@
 
                 $scope.clientEndorseDetails = result.clientEndorseDetails;
                 $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
-
-                if (result.clientEndorseDetails == null) {
+                debugger;
+                if (result.clientEndorseDetails == null || result.clientEndorseDetails == undefined) {
                     $("#operator-client-endorse-button").show();
                     $(".for-new").show();
                     $(".for-update").hide();
@@ -1040,8 +1040,9 @@
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
-                                //        
-                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mov") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".MKV")) {
+
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
@@ -1504,8 +1505,10 @@
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
-                                //        
+       
                                 if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mov") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".WMV") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".AVI")) {
+
+                                
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
@@ -2558,8 +2561,9 @@
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
-                                //        
-                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4")) {
+
+                                if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mov") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".MKV")) {
+
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
