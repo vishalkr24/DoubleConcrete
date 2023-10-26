@@ -1,6 +1,7 @@
 {
   "Ticket_Summary": "工作單摘要",
   "Pump_Machine": "泵機摘要",
+  "Staff_Workload_Summary": "員工工作摘要",
   "Machine_Workload_Summary": "泵機工作量匯總",
   "Operator_Workload_Summary": "機手工作量匯總",
   "Pipefixer_Workload_Summary": "駁喉工工作量匯總",

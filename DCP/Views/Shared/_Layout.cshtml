@@ -707,7 +707,7 @@
         <aside class="sidebar-wrapper" data-simplebar="true">
 
             <ul id="menu" class="hide">
-                @if (currentRole.Contains("Operator"))
+                @if (currentRole.Contains("Operator") || currentRole.Contains("Pipefixer"))
                 {
                     <li class="" id="OperatorDashboard">
                         <a href="/#/OperatorDasboard">
@@ -716,7 +716,7 @@
                             </div>
 
 
-                            <div class="menu-title">@Resource.Operator_Dashboard</div>
+                            <div class="menu-title">@Resource.Dashboard</div>
 
                         </a>
 
@@ -765,7 +765,7 @@
                     </li>
                 }
 
-                @if (currentRole.Contains("Part-time"))
+                @*@if (currentRole.Contains("Pipefixer"))
                 {
                     <li class="" id="PartTimeDasboard">
                         <a href="/#/PartTimeDasboard">
@@ -777,7 +777,7 @@
                         </a>
 
                     </li>
-                }
+                }*@
                 @if (currentRole.Contains("Trailer driver"))
                 {
                     <li class="" id="TraileryDriverDasboard">
@@ -856,10 +856,9 @@
                             </div>
                             <div class="menu-title">@Resource.Ticket_Master</div>
                         </a>
-
                     </li>
                 }
-                else if (currentRole.Contains("Part-time"))
+                @*else if (currentRole.Contains("Part-time"))
                 {
                     <li id="PartTimeTicketMaster">
                         <a ui-sref="PartTimeTicketMaster()">
@@ -870,7 +869,7 @@
                         </a>
 
                     </li>
-                }
+                }*@
                 else
                 {
                     <li id="TicketMaster">
@@ -884,7 +883,7 @@
                     </li>
                 }
 
-                <li id="OPWorkHistory">
+                @*<li id="OPWorkHistory">
                     <a ui-sref="OperatorWorkHistory()">
                         <div class="parent-icon">
                             <i class="bi bi-file-earmark-break-fill"></i>
@@ -900,7 +899,7 @@
                         </div>
                         <div class="menu-title">@Resource.Part_time @Resource.Work_History</div>
                     </a>
-                </li>
+                </li>*@
                 @*
         <li id="DDWorkHistory">
             <a href="/Home/Index#/form/records/208536">

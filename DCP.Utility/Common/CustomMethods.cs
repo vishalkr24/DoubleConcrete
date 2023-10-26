@@ -16,7 +16,22 @@ namespace DCP.Utility.Common
             {
                 Dictionary<string, object> keyValue = new Dictionary<string, object>();
                 keyValue.Add("name", prop);
-                keyValue.Add("value", data[prop]);
+                if (data[prop] is string)
+                {
+                    if (data[prop] != null)
+                    {
+                        keyValue.Add("value", data[prop].ToString().Replace("'", "''"));
+                    }
+                    else
+                    {
+                        keyValue.Add("value", data[prop]);
+                    }
+                }
+                else
+                {
+                    keyValue.Add("value", data[prop]);
+                }
+                
                 datalist.Add(keyValue);
             }
             return JsonConvert.SerializeObject(datalist);
