@@ -17,6 +17,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 using DCP.DTO.DeliveryDriver;
 using DCP.DTO.Operator;
 using DCP.DTO.Invoice;
+using DCP.Utility.Resources;
 
 namespace DCP.Service.Repository
 {
@@ -1112,11 +1113,11 @@ namespace DCP.Service.Repository
                     var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
 
 
-                    return new AddUpdateDelete() { Status = true, Message = "Submitted Successfully!" };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.Submitted_successfully };
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Password did not mached !" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.Password_did_not_matched };
                 }
 
             }

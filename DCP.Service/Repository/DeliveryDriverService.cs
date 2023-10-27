@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using DCP.DTO.DeliveryDriver;
 using System.Data.SqlTypes;
 using DCP.DTO.Invoice;
+using DCP.Utility.Resources
 
 namespace DCP.Service.Repository
 {
@@ -214,7 +215,7 @@ namespace DCP.Service.Repository
 
                 if (NonEndorseData.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Kinly endorse the pending deliveries." };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.Kindly_endorse_the_pending_deliveries };
                 }
 
                 string sqlQuery = $@"update Ticket_Order_Details_1941 set Delivery_Status = 'Completed' where Ticket_Id = {TicketId}";
@@ -315,7 +316,7 @@ namespace DCP.Service.Repository
 
                 if (NonEndorseData.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Kinly endorse the pending returns." };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.kindly_endorse_the_pending_returns };
                 }
 
                 string sqlQuery = $@"update Ticket_Order_Details_1941 set Return_Status = 'Completed' where Ticket_Id = {TicketId}
@@ -537,7 +538,7 @@ namespace DCP.Service.Repository
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Password did not mached !" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.Password_did_not_matched };
                 }
             }
             catch (Exception ex)

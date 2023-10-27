@@ -15,6 +15,7 @@ using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 using DCP.DTO.PartTime;
+using DCP.Utility.Resources;
 
 namespace DCP.Service.Repository
 {
@@ -303,7 +304,7 @@ namespace DCP.Service.Repository
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Operation did not started yet !" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.Operation_did_not_started_yet };
                 }
 
             }
@@ -378,7 +379,7 @@ namespace DCP.Service.Repository
                 }
                 else
                 { 
-                    return new AddUpdateDelete() { Status = true, Message = "this operation is not started or finished !", Data = time };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.this_operation_is_not_started_or_finished, Data = time };
                 }
 
 
