@@ -34,19 +34,29 @@
     <style>
 
         #owl-demo2 .pro-im {
-            height: 200px;
+            height: 100px;
             max-width: 216px;
             background: #D9D9D9;
             margin-bottom: 6px;
         }
 
             #owl-demo2 .pro-im img,video {
-                max-height: 200px;
+                height: 100px;
                 max-width: 100%;
+                object-fit:fill;
             }
 
         .owl-carousel .owl-item img{
             width: unset;
+        }
+        @media screen and (max-width:767px){
+            #owl-demo2 .pro-im {
+                height: 135px;
+                max-width: fit-content;
+            }
+                #owl-demo2 .pro-im img, video {
+                    height: 135px;
+                }
         }
     </style>
 

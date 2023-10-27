@@ -452,7 +452,11 @@ a {
     transition: all .2s;
     z-index: 16;
 }
-
+/*@media screen and (min-width:1024px) and (max-width:1280px) {
+	.sidebar-wrapper {
+		height: 65vh;
+	}
+}*/
 
 .sidebar-wrapper .sidebar-header {
     width: 260px;
@@ -508,6 +512,9 @@ a {
 	-webkit-box-direction: normal;
 	-ms-flex-direction: column;
 	flex-direction: column
+}
+.sidebar-wrapper .metismenu {
+	padding-bottom: 75px;
 }
 
 .sidebar-wrapper .metismenu li+li {
