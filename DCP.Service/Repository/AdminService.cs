@@ -1222,7 +1222,7 @@ namespace DCP.Service.Repository
             var returnMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"select top 4 * from [Claim_form_1952] where Ticket_Id={id}";
+            sqlString = $@"select top 4 f.*, user_m.English_Name from [Claim_form_1952] f left join UsersMaster_1938 user_m on user_m.User_Name = f.Created_User_Id where Ticket_Id={id} ";
 
             var claimFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 

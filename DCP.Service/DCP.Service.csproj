@@ -256,7 +256,6 @@
       <Name>DCP.Utility</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
     <None Include="app.config" />
     <None Include="libman.json" />

@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="already pending for dispatch" xml:space="preserve">
+    <value>already pending for dispatch</value>
+  </data>
   <data name="Calendar" xml:space="preserve">
     <value>Calendar</value>
   </data>
@@ -174,6 +177,9 @@
   <data name="DISCOUNT" xml:space="preserve">
     <value>DISCOUNT</value>
   </data>
+  <data name="Dispatched Successfully" xml:space="preserve">
+    <value>Dispatched Successfully!</value>
+  </data>
   <data name="Email Address" xml:space="preserve">
     <value>Email Address</value>
   </data>
@@ -182,6 +188,9 @@
   </data>
   <data name="Enter Password" xml:space="preserve">
     <value>Enter Password</value>
+  </data>
+  <data name="Failed to create the pdf" xml:space="preserve">
+    <value>Failed to create the pdf</value>
   </data>
   <data name="Fax" xml:space="preserve">
     <value>Fax</value>
@@ -216,6 +225,18 @@
   <data name="Item Type Master" xml:space="preserve">
     <value>Item Type Master</value>
   </data>
+  <data name="Items delete successfully" xml:space="preserve">
+    <value>Items delete successfully</value>
+  </data>
+  <data name="items not deleted" xml:space="preserve">
+    <value>items not deleted</value>
+  </data>
+  <data name="Kindly endorse the pending deliveries" xml:space="preserve">
+    <value>Kindly endorse the pending deliveries</value>
+  </data>
+  <data name="kindly endorse the pending returns" xml:space="preserve">
+    <value>kindly endorse the pending returns</value>
+  </data>
   <data name="Login" xml:space="preserve">
     <value>Login</value>
   </data>
@@ -231,8 +252,20 @@
   <data name="Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="No Permissions updated" xml:space="preserve">
+    <value>No Permissions updated</value>
+  </data>
+  <data name="No records deleted" xml:space="preserve">
+    <value>No records deleted</value>
+  </data>
+  <data name="Nothing pending to dispatch" xml:space="preserve">
+    <value>Nothing pending to dispatch</value>
+  </data>
   <data name="Number of part time" xml:space="preserve">
     <value>Number of part time</value>
+  </data>
+  <data name="Operation did not started yet" xml:space="preserve">
+    <value>Operation did not started yet</value>
   </data>
   <data name="Operation End" xml:space="preserve">
     <value>Operation End</value>
@@ -258,11 +291,17 @@
   <data name="Part time start" xml:space="preserve">
     <value>Part time start</value>
   </data>
+  <data name="Password did not matched" xml:space="preserve">
+    <value>Password did not matched</value>
+  </data>
   <data name="Payment Terms" xml:space="preserve">
     <value>Payment Terms</value>
   </data>
   <data name="Permissions Master" xml:space="preserve">
     <value>Permissions Master</value>
+  </data>
+  <data name="Permissions updated successfully" xml:space="preserve">
+    <value>Permissions updated successfully</value>
   </data>
   <data name="Phone Number" xml:space="preserve">
     <value>Phone Number</value>
@@ -297,6 +336,9 @@
   <data name="Sales Person" xml:space="preserve">
     <value>Sales Person</value>
   </data>
+  <data name="selected template is already added in the contract" xml:space="preserve">
+    <value>selected template is already added in the contract</value>
+  </data>
   <data name="Sign In" xml:space="preserve">
     <value>Sign In</value>
   </data>
@@ -312,8 +354,17 @@
   <data name="Stone Quantity" xml:space="preserve">
     <value>Stone quantity</value>
   </data>
+  <data name="Submitted successfully" xml:space="preserve">
+    <value>Submitted successfully</value>
+  </data>
+  <data name="Template items not found" xml:space="preserve">
+    <value>Template items not found</value>
+  </data>
   <data name="Template Master" xml:space="preserve">
     <value>Template Master</value>
+  </data>
+  <data name="Template not found" xml:space="preserve">
+    <value>Template not found</value>
   </data>
   <data name="Terms and Condition Template" xml:space="preserve">
     <value>Terms and Condition Template</value>
@@ -321,11 +372,17 @@
   <data name="TERMS AND CONDITIONS" xml:space="preserve">
     <value>TERMS &amp; CONDITIONS</value>
   </data>
+  <data name="this operation is not started or finished" xml:space="preserve">
+    <value>this operation is not started or finished</value>
+  </data>
   <data name="Ticket" xml:space="preserve">
     <value>Ticket</value>
   </data>
   <data name="Ticket Master" xml:space="preserve">
     <value>Ticket Master</value>
+  </data>
+  <data name="Ticket not found" xml:space="preserve">
+    <value>Ticket not found</value>
   </data>
   <data name="Total Amount" xml:space="preserve">
     <value>Total Amount</value>
@@ -347,5 +404,8 @@
   </data>
   <data name="Work History" xml:space="preserve">
     <value>Work History</value>
+  </data>
+  <data name="You have already added maximum no of workers" xml:space="preserve">
+    <value>You have already added maximum no. of workers</value>
   </data>
 </root>

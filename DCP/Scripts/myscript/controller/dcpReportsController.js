@@ -6,7 +6,7 @@
         $scope.CustomerList = [];
 
         $scope.UpdateClaimStatus = function (action, Id) {
-            if (!confirm("Are you sure to " + ((action == 1) ? "approve" : "reject") + " this claim?")) {
+            if (!confirm($scope.translation.Are_you_sure_to + " " + ((action == 1) ? $scope.translation.Approve : $scope.translation.Reject) + " " + $scope.translation.this_claim)) {
                 return;
             }
             adminService.postAsync('Reports/UpdateClaimStatus', { Claim_Id: Id, Status: ((action == 1) ? "Approved" : "Rejected") }).then(function (response) {
@@ -522,7 +522,7 @@
                 swal({
                     icon: "warning",
                     title: "Warning",
-                    text: "Please choose from and to date"
+                    text: $scope.translation.Please_choose_from_and_to_date
                 });
                 return false;
             } else if ((fromDate == "" || fromDate == null || fromDate == "null") || (toDate == "" || toDate == null || toDate == "null")) {
@@ -530,13 +530,13 @@
                     swal({
                         icon: "warning",
                         title: "Warning",
-                        text: "Please choose from date"
+                        text: $scope.translation.please_choose_from_date
                     });
                 } else {
                     swal({
                         icon: "warning",
                         title: "Warning",
-                        text: "Please choose to date"
+                        text: $scope.translation.please_choose_to_date
                     });
                 }
                 return false;
@@ -552,7 +552,7 @@
                     swal({
                         icon: "warning",
                         title: "Warning",
-                        text: "To Date can not be earlier than the From Date!"
+                        text: $scope.translation.To_date_can_not_be_earlier_than_from_date
                     });
                     return false;
                 }
@@ -573,7 +573,7 @@
                 swal({
                     icon: "warning",
                     title: "Warning",
-                    text: "Please select a Report Type"
+                    text: $scope.translation.Please_select_a_report_type
                 });
                 return;
             }

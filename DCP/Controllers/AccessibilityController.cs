@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 
-namespace MOODIES_CARE.Controllers
+namespace DCP.Controllers
 {
     [Authorize]
     public class AccessibilityController : BaseController
