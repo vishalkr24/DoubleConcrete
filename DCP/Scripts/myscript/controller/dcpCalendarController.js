@@ -247,11 +247,11 @@
                                             if (createDispatchPrompt)
                                                 $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, droppedLabel.text());
                                             else
-                                                alert(dragType + " already exist!");
+                                                alert(dragType + " " + $scope.translation.already_exist);
                                             $rootScope.$emit("HideLoading");
                                         } else {
                                             if (dragAlreadyExist) {
-                                                alert(((dragType == 'operator') ? "Staff" : dragType) + " already exist in " + ((dragType == 'operator') ? "workers" : "operator"));
+                                                alert(((dragType == 'operator') ? "Staff" : dragType) + " " + $scope.already_exist_in + " " + ((dragType == 'operator') ? "workers" : "operator"));
                                                 $rootScope.$emit("HideLoading");
                                             }
                                         }
@@ -411,7 +411,7 @@
 
         $scope.DispatchAll = function (ticketId = null) {
 
-            if (confirm("Are you sure you want to dispatch " + ((ticketId == null) ? "selected date?" : "this row?"))) {
+            if (confirm($scope.translation.are_you_sure_you_want_to_dispatch + " " + ((ticketId == null) ? ($scope.translation.selected_date + "?") : ($scope.translation.this_row + "") ))) {
                 if (ticketId == null) {
                     // for dispatch all
                     adminService.postAsync("Admin/DispatchAll", { startDate: $scope.DispatchAllDate }).then(function (response) {
@@ -530,7 +530,7 @@
 
         $scope.removeWorker = function (Item_Id, type, ticket, master) { // type 1 for existing worker, 2 for new worker
             // master : 1 for operator, 2 for worker, 3 for trailer
-            if (!confirm("You are about to remove this " + ((type == 1) ? "existing" : "temporary") + " " + ((master == 1) ? "Operator" : (master == 2) ? "Worker" : "Trailer"))) {
+            if (!confirm($scope.translation.You_are_about_to_remove_this + " " + ((type == 1) ? $scope.translation.existing : $scope.translation.temporary) + " " + ((master == 1) ? "Operator" : (master == 2) ? "Worker" : "Trailer"))) {
                 return;
             }
             if (type == 1) {
@@ -863,14 +863,14 @@
         $scope.changeFilter = function () {
 
             if (!($scope.filterDate && $scope.filterDate != '')) {
-                alert('field is required!');
+                alert($scope.translation.field_is_required);
                 return;
             }
 
             var date = $scope.filterDate;
 
             if (!moment(date).isValid()) {
-                alert('invalid date!');
+                alert($scope.translation.invalid_date);
                 return;
             }
 

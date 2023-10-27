@@ -300,12 +300,12 @@
                         <label class="header-label">{{translation.Status}}</label>
                         <div class="header-detail">
                             <select id="TicketStatusSelector" class="form-control" onchange="angular.element(this).scope().UpdateTicketStatus()">
-                                <option>Draft</option>
-                                <option>In progress</option>
-                                <option>Published</option>
-                                <option>Wait for sign</option>
-                                <option>Completed</option>
-                                <option>Cancelled</option>
+                                <option value="Draf">{{translation.Draft}}</option>
+                                <option value="In progress">{{translation.In_progress}}</option>
+                                <option value="Published">{{translation.Published}}</option>
+                                <option value="Wait for sign">{{translation.Wait_for_sign}}</option>
+                                <option value="Completed">{{translation.Completed}}</option>
+                                <option value="Cancelled">{{translation.Cancelled}}</option>
                             </select>
                             <!--<span id="lblOperatorName">{{headerDetails.Status}}</span>-->
                         </div>

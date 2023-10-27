@@ -7,13 +7,13 @@
         $scope.CopyCurrentContract = function () {
             $scope.ContractId = $stateParams.Id;
 
-            if (confirm("You are about to copy this contract. Are you sure you want to copy the contract?")) {
+            if (confirm($scope.translation.You_are_about_to_copy_this_contract_Are_you_sure_you_want_to_copy_this_contract)) {
                 adminService.postAsync('Admin/CopyContract/', { ContractId: $scope.ContractId }).then(function (response) {
                     if (response.data.Status) {
                         swal({
                             icon: "success",
                             title: "Success!",
-                            text: "Contract Copied Successfully!"
+                            text: $scope.translation.Contract_copied_successfully
                         }).then(function () {
                             window.location.href = "/Home/Index#/form/records/208491";
                         });
@@ -511,7 +511,7 @@
 
             var customer = $('#Customer_Company').val();
             if (!(customer && customer != '' && customer != '0')) {
-                alert('Please select Customer');
+                alert($scope.translation.Please_select_customer);
                 return;
             }
             $scope.BindContactPerson(customer);
@@ -660,7 +660,7 @@
 
             } else {
 
-                alert('please select data');
+                alert($scope.translation.please_select_data);
             }
 
         }
@@ -753,7 +753,7 @@
                     window.open(response.data.Data, "_blank");
                     $rootScope.$emit("HideLoading");
                 } else {
-                    alert("unable to create Pdf!");
+                    alert($scope.translation.unable_to_create_pdf);
                     $rootScope.$emit("HideLoading");
                 }
 
@@ -767,7 +767,7 @@
                     window.open(response.data.Data, "_blank");
                     $rootScope.$emit("HideLoading");
                 } else {
-                    alert("Client endorse details not found!");
+                    alert($scope.translation.Client_endorse_details_not_found);
                     $rootScope.$emit("HideLoading");
                 }
 
@@ -848,7 +848,7 @@
                 }
             }
 
-            if (confirm("Are you sure you want to dispatch this ticket?")) {
+            if (confirm($scope.translation.Are_you_sure_you_want_to_dispatch_this_ticket)) {
 
                 var resp = UpdateTicketStatus($scope.TicketDetails.Id, "Published");
 
@@ -1784,7 +1784,7 @@
                     window.open(response.data.Data, "_blank");
                     $rootScope.$emit("HideLoading");
                 } else {
-                    alert("unable to create Pdf!");
+                    alert($scope.translation.unable_to_create_pdf);
                     $rootScope.$emit("HideLoading");
                 }
 
@@ -1816,13 +1816,13 @@
         $scope.SaveOperatorClientEndorse = function () {
 
             if ($("#CE_Password").val() == "") {
-                swal("warning!", "Please enter Password!", "warning")
+                swal("warning!", $scope.translation.please_enter_password, "warning")
                 return false;
             }
 
             if (signaturePad.isEmpty()) {
 
-                swal("warning!", "Please provide signature!", "warning")
+                swal("warning!", $scope.translation.please_provide_signature, "warning")
                 return false;
             }
 
@@ -1993,7 +1993,7 @@
                 for (var i = 0; i < $scope.ClaimList.length; i++) {
                     if ($("input[name=Amount_recipt_" + i + "]").get(0).files.length > 0) {
                         if (!($("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("image") || $("input[name=Amount_recipt_" + i + "]").get(0).files[0].type.includes("pdf"))) {
-                            alert("Please select image or pdf file only.")
+                            alert($scope.translation.Please_select_image_or_pdf_file_only)
                             return;
                         }
                     }
@@ -2044,6 +2044,7 @@
                 Amount_recipt: "",
                 Ticket_Id: a[a.length - 1],
                 isRemovable: true,
+                English_Name: "",
                 Claim_Status: "Draft"
             };
 
@@ -2076,7 +2077,7 @@
                 var Claim = angular.copy($scope.ClaimObject);
                 $scope.ClaimList.push(Claim);
             } else {
-                alert("You have already added 4 claims!");
+                alert($scope.translation.You_have_already_added_4_claims);
             }
 
         }
@@ -2922,7 +2923,7 @@
                 //console.log(response,"response");
 
                 if (response.data.Status == true) {
-                    alert("Ticket claimed");
+                    alert($scope.translation.Ticket_claimed);
                 }
 
             }, function (err) {
@@ -2939,7 +2940,7 @@
                 //console.log(response,"response");
 
                 if (response.data.Status == true) {
-                    alert("Ticket claimed");
+                    alert($scope.translation.Ticket_claimed);
                 }
 
             }, function (err) {
@@ -2982,13 +2983,13 @@
         $scope.SaveOperatorClientEndorse = function () {
 
             if ($("#Password").val() == "") {
-                swal("warning!", "Please enter Password!", "warning")
+                swal("warning!", $scope.translation.please_enter_password, "warning")
                 return false;
             }
 
             if (signaturePad.isEmpty()) {
 
-                swal("warning!", "Please provide signature!", "warning")
+                swal("warning!", $scope.translation.please_provide_signature, "warning")
                 return false;
             }
 
@@ -3076,7 +3077,7 @@
                 //console.log(response,"response");
 
                 if (response.data.Status == true) {
-                    alert("Ticket claimed");
+                    alert($scope.translation.Ticket_claimed);
                 }
 
             }, function (err) {
@@ -3093,7 +3094,7 @@
                 //console.log(response,"response");
 
                 if (response.data.Status == true) {
-                    alert("Ticket claimed");
+                    alert($scope.translation.Ticket_claimed);
                 }
 
             }, function (err) {
@@ -3136,13 +3137,13 @@
         $scope.SaveOperatorClientEndorse = function () {
 
             if ($("#Password").val() == "") {
-                swal("warning!", "Please enter Password!", "warning")
+                swal("warning!", $scope.translation.please_enter_password, "warning")
                 return false;
             }
 
             if (signaturePad.isEmpty()) {
 
-                swal("warning!", "Please provide signature!", "warning")
+                swal("warning!", $scope.translation.please_provide_signature, "warning")
                 return false;
             }
 
@@ -3322,7 +3323,7 @@
             var TempPartTimeUserDetails = angular.copy($scope.PartTimeUserDetails);
 
             if (TempPartTimeUserDetails == null) {
-                alert('This operation is not started or finished !');
+                alert($scope.translation.This_operation_is_not_started_or_finished);
 
             } else {
                 var data = { Id: $scope.PartTimeUserDetails.Id, TicketId: $stateParams.Id, Part_time_remarks: $("#Part_time_remarks").val() };
@@ -3344,13 +3345,13 @@
         $scope.SaveOperatorClientEndorse = function () {
 
             if ($("#CE_Password").val() == "") {
-                swal("warning!", "Please enter Password!", "warning")
+                swal("warning!", $scope.translation.please_enter_password, "warning")
                 return false;
             }
 
             if (signaturePad.isEmpty()) {
 
-                swal("warning!", "Please provide signature!", "warning")
+                swal("warning!", $scope.translation.please_provide_signature, "warning")
                 return false;
             }
 
@@ -3720,7 +3721,7 @@
                     window.open(response.data.Data, "_blank");
                     $rootScope.$emit("HideLoading");
                 } else {
-                    alert("Client endorse details not found!");
+                    alert($scope.translation.Client_endorse_details_not_found);
                     $rootScope.$emit("HideLoading");
                 }
 
@@ -3804,10 +3805,10 @@
                 $scope.DeliverItem.filter(x => parseInt(x.Remaining) > 0).forEach(x => {
                     sum += parseInt(x.Remaining)
                 });
-                remainingQtyWarning = sum + " Quantity are still remaining to be delivered for this ticket order.";
+                remainingQtyWarning = sum + " " + $scope.translation.Quantity_are_still_remaining_to_be_delivered_for_this_ticket_order;
             }
 
-            if (confirm(remainingQtyWarning + " \n\nAre you sure you want to Complete this delivery?")) {
+            if (confirm(remainingQtyWarning + " \n\n" + $scope.translation.Are_you_sure_you_want_to_complete_this_delivery)) {
                 adminService.postAsync('DeliveryDriver/ClientEndorseAllDelivery/', { TicketId: $stateParams.Id }).then(function (response) {
                     if (response.data.Status) {
                         notifierService.notifyMessage('success', 'Success', 'All Deliveries Endorsed');
@@ -3835,10 +3836,10 @@
                 $scope.ReturnItem.filter(x => parseInt(x.Remaining) > 0).forEach(x => {
                     sum += parseInt(x.Remaining)
                 });
-                remainingQtyWarning = sum + " Quantity are still remaining to be returned for this ticket order.";
+                remainingQtyWarning = sum + " " + $scope.translation.Quantity_are_still_remaining_to_be_delivered_for_this_ticket_order;
             }
 
-            if (confirm(remainingQtyWarning + " \n\nAre you sure you want to Complete this return?")) {
+            if (confirm(remainingQtyWarning + " \n\n" + $scope.translation.Are_you_sure_you_want_to_complete_this_return)) {
                 adminService.postAsync('DeliveryDriver/ClientEndorseAllReturn/', { TicketId: $stateParams.Id }).then(function (response) {
                     if (response.data.Status) {
                         notifierService.notifyMessage('success', 'Success', 'All Returns Endorsed');
@@ -4077,13 +4078,13 @@
         $scope.SaveReturnClientEndorse = function () {
 
             if ($("#Password").val() == "") {
-                swal("warning!", "Please enter Password!", "warning")
+                swal("warning!", $scope.translation.please_enter_password, "warning")
                 return false;
             }
 
             if (signaturePad.isEmpty()) {
 
-                swal("warning!", "Please provide signature!", "warning")
+                swal("warning!", $scope.translation.please_provide_signature, "warning")
                 return false;
             }
 
@@ -4173,12 +4174,12 @@
         $scope.SaveDeliveryClientEndorse = function () {
 
             if ($("#Password").val() == "") {
-                swal("warning!", "Please enter Password!", "warning")
+                swal("warning!", $scope.translation.please_enter_password, "warning")
                 return false;
 
             }
             if (signaturePad.isEmpty()) {
-                swal("warning!", "Please provide signature!", "warning")
+                swal("warning!", $scope.translation.please_provide_signature, "warning")
                 return false;
             }
 
@@ -4552,7 +4553,7 @@
             var selectedRows = table.getSelectedData();
 
             if (selectedRows == 0) {
-                alert('Please select item');
+                alert($scope.translation.Please_select_item);
                 return;
             }
 
@@ -4690,7 +4691,7 @@
         $scope.OpenSiteContactPersons = function () {
             var contractId = $('#Contract_No').val();
             if (!(contractId && contractId != '' && contractId != '0')) {
-                alert('Please select Contract');
+                alert($scope.translation.Please_select_contract);
                 return;
             }
 

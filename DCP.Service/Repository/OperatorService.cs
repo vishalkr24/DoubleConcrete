@@ -107,7 +107,7 @@ namespace DCP.Service.Repository
                     string updateFile = (!string.IsNullOrEmpty(template.Amount_recipt)) ? ", Amount_recipt = '" + template.Amount_recipt + "'" : "";
                     if (!(string.IsNullOrEmpty(template.Id) || template.Id == "null"))
                     {
-                        sqlQuery += $@"update Claim_form_1952 set Claim_status = 'Pending', Start_point = '{template.Start_point}', End_point = '{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Claim_status in ('Pending','Rejected') and Id = {template.Id}";
+                        sqlQuery += $@"update Claim_form_1952 set Claim_status = 'Pending', Start_point = N'{template.Start_point}', End_point = N'{template.End_point}', Amount = '{template.Amount}'{updateFile}, Updated_User_Id = '{template.Updated_User_Id}' where Claim_status in ('Pending','Rejected') and Id = {template.Id}";
                     }
                 };
 
@@ -213,7 +213,7 @@ namespace DCP.Service.Repository
             var returnMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"select *from [Claim_form_1952] where Ticket_Id={id}";
+            sqlString = $@"select f.*, user_m.English_Name from [Claim_form_1952] f left join UsersMaster_1938 user_m on user_m.User_Name = f.Created_User_Id where Ticket_Id={id}";
 
             var claimFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
@@ -531,7 +531,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select top 4 Id, Claim_Status, Start_point, End_point, Amount, Amount_recipt, Ticket_Id from Claim_form_1952 where Ticket_Id = '{TicketId}' order by Id";
+                string sqlQuery = $@"select top 4 f.Id, f.Claim_Status, f.Start_point, f.End_point, f.Amount, f.Amount_recipt, f.Ticket_Id, user_m.English_Name from Claim_form_1952 f left join UsersMaster_1938 user_m on user_m.User_Name = f.Created_User_Id where Ticket_Id = '{TicketId}' order by Id";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 

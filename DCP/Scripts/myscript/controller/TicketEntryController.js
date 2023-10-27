@@ -4577,7 +4577,7 @@
 
         $scope.deleteRecordsIntoOneMany = function (formid, fieldName) {
 
-            if (confirm('Are you sure to delete selected Record?')) {
+            if (confirm($scope.translation.Are_you_sure_to_delete_selected_record)) {
                 var deletedList = window["formGroupKeyList"]
                 var param = {};
                 param.action = 3;

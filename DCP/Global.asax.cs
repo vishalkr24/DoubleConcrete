@@ -26,40 +26,40 @@ namespace DCP
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             AntiForgeryConfig.UniqueClaimTypeIdentifier = ClaimTypes.NameIdentifier;
         }
-        protected void Application_Error()
-        {
-            var ex = Server.GetLastError();
-            var httpException = ex as HttpException;
-            //logger.Info(ex.Message.ToString() + Environment.NewLine + DateTime.Now);                      
-            if (httpException != null)
-            {
-                Response.StatusCode = httpException.GetHttpCode();
-                HttpContext.Current.ClearError();
-                if (Response.StatusCode == 401)
-                {
-                    Response.Redirect("~/Account/login", false);
-                }
-                if (Response.StatusCode == 404)
-                {
-                    Response.Redirect("~/error/notfound", false);
-                }
-                if (Response.StatusCode == 500)
-                {
-                    Response.Redirect("~/error/internalerror", false);
-                }
-                else
-                {
-                    logger.Error(ex);
-                }
-            }
-            else
-            {
-                logger.Error(ex);
-            }
+        //protected void Application_Error()
+        //{
+        //    var ex = Server.GetLastError();
+        //    var httpException = ex as HttpException;
+        //    //logger.Info(ex.Message.ToString() + Environment.NewLine + DateTime.Now);                      
+        //    if (httpException != null)
+        //    {
+        //        Response.StatusCode = httpException.GetHttpCode();
+        //        HttpContext.Current.ClearError();
+        //        if (Response.StatusCode == 401)
+        //        {
+        //            Response.Redirect("~/Account/login", false);
+        //        }
+        //        if (Response.StatusCode == 404)
+        //        {
+        //            Response.Redirect("~/error/notfound", false);
+        //        }
+        //        if (Response.StatusCode == 500)
+        //        {
+        //            Response.Redirect("~/error/internalerror", false);
+        //        }
+        //        else
+        //        {
+        //            logger.Error(ex);
+        //        }
+        //    }
+        //    else
+        //    {
+        //        logger.Error(ex);
+        //    }
 
-            //Response.Redirect("~/Error/ Index", false);
+        //    //Response.Redirect("~/Error/ Index", false);
 
-        }
+        //}
 
     }
 }

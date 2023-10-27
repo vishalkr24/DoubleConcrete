@@ -133,7 +133,7 @@
             var selectedRows = $scope.tabulator2.getSelectedData();
 
             if (selectedRows.length == 0) {
-                alert("Please select atleast 1 PDF.");
+                alert($scope.translation.Please_select_atleast_one_pdf);
                 return;
             }
 
@@ -147,7 +147,7 @@
 
                 selectedIds = selectedIds.substring(1, selectedIds.length);
 
-                if (confirm("Are you sure you want to delete " + selectedRows.length + " PDFs?")) {
+                if (confirm($scope.translation.Are_you_sure_you_want_to_delete + " " + selectedRows.length + " PDFs?")) {
                     adminService.postAsync('Invoice/DeleteInvoicePdfRows', { Ids: selectedIds }).then(function (response) {
                         notifierService.notifyMessage((response.data.Status) ? 'success' : 'error', (response.data.Status) ? 'Success' : 'Error', response.data.Message);
                         $scope.PdfMaster();
@@ -283,7 +283,7 @@
             var selectedRows = $scope.tabulator.getSelectedData();
 
             if (selectedRows.length == 0) {
-                alert("Please select atleast 1 Manually generated invoice item.");
+                alert($scope.translation.Please_select_atleast_one_manually_generated_invoice_item);
                 return;
             }
 
@@ -291,7 +291,7 @@
                 swal({
                     icon: "error",
                     title: "Warning",
-                    text: "Only Manually generated Invoice items can be deleted\n\nPlease select manually generated invoice items only."
+                    text: $scope.translation.Only_Manually_generated_Invoice_items_can_be_deleted_Please_select_manually_generated_invoice_items_only
                 })
                 return;
             }
@@ -306,7 +306,7 @@
 
                 selectedIds = selectedIds.substring(1, selectedIds.length);
 
-                if (confirm("Are you sure you want to delete " + selectedRows.length + " Items?")) {
+                if (confirm($scope.translation.Are_you_sure_you_want_to_delete + " " + selectedRows.length + " " + $scope.translation.items + "?")) {
                     adminService.postAsync('Invoice/DeleteInvoiceRows', { Ids: selectedIds }).then(function (response) {
                         notifierService.notifyMessage((response.data.Status) ? 'success' : 'error', (response.data.Status) ? 'Success' : 'Error', response.data.Message);
                         $scope.InvoiceMaster();
@@ -322,13 +322,13 @@
 
             var customer = $("#customer-selector option:selected").val();
             if (customer == "-1" || customer == "") {
-                alert("Please select a customer!");
+                alert($scope.translation.Please_select_customer);
                 return;
             }
 
             var selectedRows = $scope.tabulator.getSelectedData();
             if (selectedRows.length == 0) {
-                alert("Please select at least 1 item for the invoice!");
+                alert($scope.translation.please_select_atleast_one_item_for_the_invoice);
                 return;
             }
 
@@ -346,17 +346,17 @@
             });
 
             if (contracts.length > 1) {
-                alert("Please select Items from one contract only.");
+                alert($scope.translation.Please_select_items_from_one_contract);
                 return;
             }
 
             var invoiceNumber = $scope.InvoiceNo.trim();
             if (invoiceNumber == "-1" || invoiceNumber == "") {
-                alert("Please enter a invoice number!");
+                alert($scope.translation.Please_enter_a_invoice_number);
                 return;
             }
 
-            if (confirm("You are about to create a Invoice with " + selectedRows.length + " Items. Are you sure to create invoice?")) {
+            if (confirm($scope.translation.you_are_about_to_create_a_invoice_with + " " + selectedRows.length + " " + $scope.translation.items_Are_you_sure_to_create_this_invoice + "?")) {
                 $rootScope.$emit("ShowLoading");
                 var ItemsList = [];
 
@@ -443,7 +443,7 @@
             var columns = [
                 {
                     title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
-                        return `<button onclick="angular.element(this).scope().showModalForEditInvoice(${cell.getData().InvoiceId})" class="btn btn-primary" style="color:white;">Edit</button>
+                        return `<button onclick="angular.element(this).scope().showModalForEditInvoice(${cell.getData().InvoiceId})" class="btn btn-primary" style="color:white; padding: 8px 24px;">Edit</button>
                                 <input type="checkbox" class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem(${cell.getData().InvoiceId})" id="Item_${cell.getData().InvoiceId}"/>`
                     }
                 },
@@ -725,7 +725,7 @@
                 return;
             } else {
                 if (selectedData.find(x => x.Quantity == '' || x.Quantity < 1 || x.Quantity == null)) {
-                    alert("Enter a valid quantity");
+                    alert($scope.translation.enter_a_valid_quantity);
                     return;
                 }
             }
@@ -745,7 +745,7 @@
 
             let Customer_Id = $("#ddlCustomerSelector option:selected").val();
 
-            if (confirm("Are you sure about creating invoice with " + $scope.SelectedItemList.length + " items?")) {
+            if (confirm($scope.translation.you_are_about_to_create_a_invoice_with + " " + $scope.SelectedItemList.length + " " + $scope.translation.items + "?")) {
                 adminService.postAsync('Invoice/CreateInvoice', { model: $scope.SelectedItemList }).then(function (response) {
 
                     var result = response.data;
