@@ -443,7 +443,7 @@
             var columns = [
                 {
                     title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
-                        return `<button onclick="angular.element(this).scope().showModalForEditInvoice(${cell.getData().InvoiceId})" class="btn btn-primary" style="color:white; padding: 8px 24px;">Edit</button>
+                        return `<button onclick="angular.element(this).scope().showModalForEditInvoice(${cell.getData().InvoiceId})" class="btn btn-primary" style="color:white; padding: 8px 10px;">Edit</button>
                                 <input type="checkbox" class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem(${cell.getData().InvoiceId})" id="Item_${cell.getData().InvoiceId}"/>`
                     }
                 },

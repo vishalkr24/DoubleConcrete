@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using DCP.DTO.Calendar;
 using static Microsoft.IO.RecyclableMemoryStreamManager;
 using DCP.DTO.Whatsapp;
+using DCP.Utility.Resources
 
 namespace DCP.Service.Repository
 {
@@ -668,11 +669,11 @@ namespace DCP.Service.Repository
 
                 if (ResultsUpdate)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = "Permissions Updated Successfully!" };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.Permissions_updated_successfully };
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = true, Message = "No Permissions Updated!" };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.No_Permissions_updated };
                 }
 
             }
@@ -840,7 +841,7 @@ namespace DCP.Service.Repository
 
                 if (templates == null)
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Template not found" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.Template_not_found };
                 }
 
                 sqlString = $@"select * from Contract_Quotation_1931 where Contract_Id = {data.ContractId} and Template_Id = {data.TemplateId}";
@@ -849,7 +850,7 @@ namespace DCP.Service.Repository
 
                 if (contItems.Count > 0)
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Selected template is already added in the contract." };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.selected_template_is_already_added_in_the_contract };
                 }
 
                 //sqlString = $@"select *from Contract_Template_items_1933 where Quotation_Temp_Id={data.TemplateId}";
@@ -868,7 +869,7 @@ namespace DCP.Service.Repository
                 var templatesItemsResult = (await formAPIRepository.GetFormRecordList(reqRecord)).Data;
                 if (templatesItemsResult.data == null || templatesItemsResult.data.Count() == 0)
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Template items not found" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.Template_items_not_found };
                 }
 
                 var templatesItems = templatesItemsResult.data;
@@ -1631,7 +1632,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "No Records Deleted!" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.No_records_deleted };
                 }
 
 
@@ -1758,7 +1759,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = ((data.Dispatch_Type == "workres") ? "Worker" : data.Dispatch_Type) + " already pending for dispatch" };
+                    return new AddUpdateDelete() { Status = false, Message = ((data.Dispatch_Type == "workres") ? "Worker" : data.Dispatch_Type) + Resource.already_pending_for_dispatch };
                 }
 
             }
@@ -2164,7 +2165,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
 
                     if (updateResult == -1)
                     {
-                        return new AddUpdateDelete() { Status = true, Message = "You have added the maximum no. of workers" };
+                        return new AddUpdateDelete() { Status = true, Message = Resource.You_have_already_added_maximum_no_of_workers };
                     }
                     else
                     {
@@ -2215,7 +2216,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
                 return new AddUpdateDelete() { Status = false, Message = AppMessage.InvaidRequest };
 
             }
-            return new AddUpdateDelete() { Status = false, Message = "Ticket not found" };
+            return new AddUpdateDelete() { Status = false, Message = Resource.Ticket_not_found };
         }
 
         public async Task<AddUpdateDelete> DispatchAll(CalendarDispatchAll model)
@@ -2422,16 +2423,16 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
 
                 if (updateResult > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = "Dispatched successfully!" };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.Dispatched_Successfully };
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "You have already added the maximum no. of workers" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.You_have_already_added_maximum_no_of_workers };
                 }
             }
             else
             {
-                return new AddUpdateDelete() { Status = true, Message = "Nothing Pending to dispatch!" };
+                return new AddUpdateDelete() { Status = true, Message = Resource.Nothing_pending_to_dispatch };
             }
 
         }

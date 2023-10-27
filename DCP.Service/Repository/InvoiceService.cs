@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using DCP.DTO.Calendar;
 using static Microsoft.IO.RecyclableMemoryStreamManager;
 using DCP.DTO.Invoice;
+using DCP.Utility.Resources;
 
 namespace DCP.Service.Repository
 {
@@ -559,11 +560,11 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 
                 if (result > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = "Items deleted successfully!" };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.Items_delete_successfully };
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Items not deleted!" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.items_not_deleted };
                 }
                 
 
@@ -585,11 +586,11 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 
                 if (result > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = "Items deleted successfully!" };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.Items_delete_successfully };
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = "Items not deleted!" };
+                    return new AddUpdateDelete() { Status = false, Message = Resource.items_not_deleted };
                 }
 
 
