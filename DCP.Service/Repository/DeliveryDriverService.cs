@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 using DCP.DTO.DeliveryDriver;
 using System.Data.SqlTypes;
 using DCP.DTO.Invoice;
-using DCP.Utility.Resources
+using DCP.Utility.Resources;
 
 namespace DCP.Service.Repository
 {
