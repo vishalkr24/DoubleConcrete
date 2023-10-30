@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 using DCP.DTO.Calendar;
 using static Microsoft.IO.RecyclableMemoryStreamManager;
 using DCP.DTO.Whatsapp;
-using DCP.Utility.Resources
+using DCP.Utility.Resources;
 
 namespace DCP.Service.Repository
 {

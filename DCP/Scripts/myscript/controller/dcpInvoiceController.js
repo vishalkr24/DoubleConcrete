@@ -5,7 +5,7 @@
 
         $scope.InvoiceData = [];
         $scope.InvoiceNo = "";
-        
+
         $scope.PdfMaster = function () {
             var columns = [
                 {
@@ -121,7 +121,7 @@
 
                 };
                 $scope.tabulator2 = initTabulator('form-records2', options);
-                
+
             }, 150);
             $('.form-builder-loader2').hide();
         };
@@ -129,7 +129,7 @@
         $scope.PdfMaster();
 
         $scope.deleteInvoicePdf = function () {
-                    
+
             var selectedRows = $scope.tabulator2.getSelectedData();
 
             if (selectedRows.length == 0) {
@@ -171,8 +171,8 @@
 
                 var result = response.data;
                 $scope.InvoiceItem = null;
-                
-                        
+
+
                 if (result.Status) {
 
                     if (result.Data.Invoice_Item_Type == 'Ticket') {
@@ -185,7 +185,7 @@
                             $("#modalStatusSelector2").prop("disabled", false);
                             $("#modalStatusSelector2").val(result.Data.Status);
                         }
-                        
+
                         //$("#modalStatusSelector").val(result.Data.Status)
                         //$scope.InvoiceItem = result.Data;
                         //$("#EditInvoiceModal").modal("show");
@@ -196,7 +196,7 @@
 
                     (result.Data.Item_description == null) ? $("#txtItemDescription").val('') : $("#txtItemDescription").val(result.Data.Item_description)
                     $scope.InvoiceItem = result.Data;
-                    
+
                     $("#EditInvoiceModal2").modal("show");
 
                 }
@@ -461,14 +461,28 @@
                     }
                 },
                 { title: $scope.translation.Item_Type, field: 'Item_Type' },
-                { title: $scope.translation.Quantity, field: 'Quantity' },
+                {
+                    title: $scope.translation.Quantity, field: 'Quantity', formatter: function (cell, formatter) {
+                        return `<div style="text-align:right">${cell.getData().Quantity}</div>`;
+                    }
+                },
                 { title: $scope.translation.Item + ' #', field: 'Item_name' },
                 { title: $scope.translation.Pump_machine + ' #', field: 'Pump_Number' },
                 { title: $scope.translation.Item_Description, field: 'Item_description' },
-                { title: $scope.translation.PRICE, field: 'Item_Price' },
-                { title: $scope.translation.DISCOUNT, field: 'Discount' },
                 {
-                    title: $scope.translation.Total, field: 'Total'
+                    title: $scope.translation.PRICE, field: 'Item_Price', formatter: function (cell, formatter) {
+                        return `<div style="text-align:right">${cell.getData().Item_Price.toFixed(2) }</div>`;
+                    }
+                },
+                {
+                    title: $scope.translation.DISCOUNT, field: 'Discount', formatter: function (cell, formatter) {
+                        return `<div style="text-align:right">${cell.getData().Discount.toFixed(2) }</div>`;
+                    }
+                },
+                {
+                    title: $scope.translation.Total, field: 'Total', formatter: function (cell, formatter) {
+                        return `<div style="text-align:right">${cell.getData().Total.toFixed(2) }</div>`;
+                    }
                 },
                 {
                     title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
@@ -493,7 +507,7 @@
                     },
                     groupHeader: [
                         function (value, count, data, group) {
-                                    
+
                             if (groupBy == "Item_name") {
                                 return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
                             }
@@ -501,8 +515,8 @@
                             return value + tempCount;
                         },
                         function (value, count, data, group) { //generate header contents for color groups
-                                    
-                            return value + " " + ((data.length > 0 ) ? ("(" + data[0].Site_Name + ")") : "") + " <span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
+
+                            return value + " " + ((data.length > 0) ? ("(" + data[0].Site_Name + ")") : "") + " <span style='color:#d00; margin-left:10px;'>(" + count + " Items)</span>";
                         },
                     ],
                     height: "530px",
