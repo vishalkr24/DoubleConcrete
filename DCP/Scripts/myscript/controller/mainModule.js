@@ -486,7 +486,7 @@ FormGeneratorApp.controller('GasStationDashboardController', function ($scope, $
             {
                 title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
 
-                    return `<label style="color: ${(cell.getData().Status == "In request") ? "red" : "black"};">${cell.getData().Status}</label>`
+                    return `<label style="color: ${(cell.getData().Status == "In request") ? "red" : "black"};">${$scope.translation[cell.getData().Status]}</label>`
 
                 }
             }
@@ -814,7 +814,7 @@ FormGeneratorApp.controller('RepairDashboardController', function ($scope, $http
             {
                 title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
 
-                    return `<label style="color: ${(cell.getData().Status == "In request") ? "red" : "black"};">${cell.getData().Status}</label>`
+                    return `<label style="color: ${(cell.getData().Status == "In request") ? "red" : "black"};">${$scope.translation[cell.getData().Status]}</label>`
 
                 }
             }
@@ -1055,7 +1055,7 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
             {
                 title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
 
-                    return `<label style="background: ${(cell.getData().Status == "Draft") ? "lightgrey" : (cell.getData().Status == "Deleted") ? "#ff7373" : (cell.getData().Status == "Completed") ? "lightgreen" : "pink"}; padding:2px 8px; border-radius: 2px;">${cell.getData().Status}</label>`
+                    return `<label style="background: ${(cell.getData().Status == "Draft") ? "lightgrey" : (cell.getData().Status == "Deleted") ? "#ff7373" : (cell.getData().Status == "Completed") ? "lightgreen" : "pink"}; padding:2px 8px; border-radius: 2px;">${$scope.translation[cell.getData().Status]}</label>`
 
                 }
             }
