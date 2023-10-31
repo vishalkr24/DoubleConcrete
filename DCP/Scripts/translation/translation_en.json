@@ -1,4 +1,12 @@
 {
+  "Submitted": "Submitted",
+  "Approved": "Approved",
+  "Pending": "Pending",
+  "Manual": "Manual",
+  "System": "System",
+  "In request": "In request",
+  "In_request": "In request",
+  "Deleted": "Deleted",
   "Please_select_customer": "Please select customer",
   "please_select_data": "please select data",
   "unable_to_create_pdf": "unable to create pdf",

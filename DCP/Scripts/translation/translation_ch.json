@@ -1,5 +1,12 @@
 {
-
+  "Submitted": "提交",
+  "Approved": "批准",
+  "Pending": "待定",
+  "Manual": "手動",
+  "System": "系統",
+  "In request": "在請求中",
+  "In_request": "在請求中",
+  "Deleted": "刪除",
   "Please_select_customer": "請選擇客戶",
   "please_select_data": "請選擇數據",
   "unable_to_create_pdf": "無法建立PDF",

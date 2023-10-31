@@ -2120,9 +2120,13 @@
                         return `<a href="#/ticket/View/208495/${cell.getData().formGroupKey}/${cell.getData().Id}" class="btn btn-primary" style="color:white; padding-top:2px;"><i class="bi bi-info-circle"></i></a>`
                     }
                 },
-                { title: $scope.translation.Ticket + ' #', field: 'Ticket_No' },
                 {
-                    title: $scope.translation.Status, field: 'Status',
+                    title: $scope.translation.Ticket + ' #', field: 'Ticket_No'
+                },
+                {
+                    title: $scope.translation.Status, field: 'Status', formatter: function(cell, formatter) {
+                        return $scope.translation[cell.getData().Status];
+                    }
                 },
                 
                 { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
@@ -2284,7 +2288,9 @@
                 },
                 { title: $scope.translation.Ticket + ' #', field: 'Ticket_No' },
                 {
-                    title: $scope.translation.Status, field: 'Status',
+                    title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
+                        return $scope.translation[cell.getData().Status];
+                    }
                 },
 
                 { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
@@ -3427,7 +3433,9 @@
                 { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
                 { title: $scope.translation.Site_name, field: 'Site_Name' },
                 {
-                    title: $scope.translation.Status, field: 'Status',
+                    title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
+                        return $scope.translation[cell.getData().Status]
+                    }
                 },
                 {
                     title: $scope.translation.Claim_status, field: 'Claim_Status',
@@ -3551,7 +3559,9 @@
                 { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
                 { title: $scope.translation.Site_name, field: 'Site_Name' },
                 {
-                    title: $scope.translation.Status, field: 'Status',
+                    title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
+                        return $scope.translation[cell.getData().Status]
+                    }
                 }
             ];
 

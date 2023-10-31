@@ -618,10 +618,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         if ($("#IsEditChecker").val() == 'true') {
             //$("option[value=Draft]").prop("disabled", true);
-            $("#ContractStatusSelector").append(`<option>Submitted</option>`);
-            $("#ContractStatusSelector").append(`<option>Approved</option>`);
-            $("#ContractStatusSelector").append(`<option>Completed</option>`);
-            $("#ContractStatusSelector").append(`<option>Cancelled</option>`);
+            $("#ContractStatusSelector").append(`<option value="Submitted">${scope.translation.Submitted}</option>`);
+            $("#ContractStatusSelector").append(`<option value="Approved">${scope.translation.Approved}</option>`);
+            $("#ContractStatusSelector").append(`<option value="Completed">${scope.translation.Completed}</option>`);
+            $("#ContractStatusSelector").append(`<option value="Cancelled">${scope.translation.Completed}</option>`);
 
 
             setTimeout(function () {
