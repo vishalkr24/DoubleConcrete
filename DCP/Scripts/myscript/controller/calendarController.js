@@ -21517,7 +21517,7 @@
                 $scope.importFormSettings.language = localStorage.getItem("globalLangForm");
             }
             else {
-                $scope.importFormSettings.language = 1;
+                $scope.importFormSettings.language = 2;
             }
 
         }

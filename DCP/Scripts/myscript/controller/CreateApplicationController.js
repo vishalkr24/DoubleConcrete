@@ -5,7 +5,7 @@
     FormGeneratorApp.controller('CreateApplicationController', function ($scope, $ngBootbox, $rootScope, $http, $location, $window, $state, mainService, notifierService, translationService) {
         $scope.init = function () {
             $scope.applicationData = {};
-            $scope.importFormSettings = { language: 1 };
+            $scope.importFormSettings = { language: 2 };
             $scope.getLanguage();
             $scope.ApplyMultilingualText();
 

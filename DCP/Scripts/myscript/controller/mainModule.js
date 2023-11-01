@@ -208,7 +208,7 @@ FormGeneratorApp.controller('IndexController', function ($scope, $http, $timeout
         $scope.allFormsList = [];
        
         $scope.isShowHeader = true;
-        $scope.importFormSettings = { language: 1 };
+        $scope.importFormSettings = { language: 2 };
         $scope.SetLanguage();
         $scope.ApplyMultilingualText();
     };
@@ -322,7 +322,7 @@ FormGeneratorApp.controller('IndexController', function ($scope, $http, $timeout
                 $scope.importFormSettings.language = localStorage.getItem("globalLangForm");
             }
             else {
-                $scope.importFormSettings.language = 1;
+                $scope.importFormSettings.language = 2;
             }
 
         }
@@ -368,7 +368,7 @@ FormGeneratorApp.controller('IndexController', function ($scope, $http, $timeout
                 $scope.selectedLanguage = 'ch';
             }
             else {
-                $scope.selectedLanguage = 'en';
+                $scope.selectedLanguage = 'tc';
             }
 
         }
@@ -383,11 +383,11 @@ FormGeneratorApp.controller('IndexController', function ($scope, $http, $timeout
                 $scope.selectedLanguage = 'ch';
             }
             else {
-                $scope.selectedLanguage = 'en';
+                $scope.selectedLanguage = 'tc';
             }
         }
         else {
-            $scope.selectedLanguage = 'en';
+            $scope.selectedLanguage = 'tc';
         }
 
         
@@ -2346,7 +2346,7 @@ FormGeneratorApp.controller('tabulatorConfigurationsController', function ($scop
 
     $scope.init = function () {
 
-        $scope.importFormSettings = { language: 1 };
+        $scope.importFormSettings = { language: 2 };
         $scope.getLanguage();
         $scope.ApplyMultilingualText();
         $scope.getLanguage = function () {
@@ -2387,7 +2387,7 @@ FormGeneratorApp.controller('tabulatorConfigurationsController', function ($scop
                     $scope.selectedLanguage = 'ch';
                 }
                 else {
-                    $scope.selectedLanguage = 'en';
+                    $scope.selectedLanguage = 'tc';
                 }
 
             }
@@ -2402,11 +2402,11 @@ FormGeneratorApp.controller('tabulatorConfigurationsController', function ($scop
                     $scope.selectedLanguage = 'ch';
                 }
                 else {
-                    $scope.selectedLanguage = 'en';
+                    $scope.selectedLanguage = 'tc';
                 }
             }
             else {
-                $scope.selectedLanguage = 'en';
+                $scope.selectedLanguage = 'tc';
             }
             
 
@@ -2437,7 +2437,7 @@ FormGeneratorApp.controller('tabulatorConfigurationsController', function ($scop
                 langId = localStorage.getItem("globalLangForm");
             }
             else {
-                $scope.importFormSettings.language = 1;
+                $scope.importFormSettings.language = 2;
             }
 
         }

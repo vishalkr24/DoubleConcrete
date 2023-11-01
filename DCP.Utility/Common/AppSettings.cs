@@ -15,7 +15,7 @@ namespace DCP.Utility.Common
         public static string dateformat = "dd/MM/yyyy";
         public static int token_expire_time = 24 * 60;
         public static string app_name = "MOODIES CARE";
-        public static string default_image = "https://geliform.geligulu.com/moodies-web/Content/assets/img/160x160/img6.jpg";
+        public static string default_image = "https://geliform.geligulu.com/moodies-web/Content/assets/images/logo-icon.png";
         public static string default_admin_name = "Admin";
         public static string[] exclude_columns = new string[] { "Id", "formGroupKey", "formID", "userID", "Current_Status", "cycle", "MasterFormID", "MasterFormRow", "formRecordOrder", "formRecordStatus", "ApprovalStatus", "created_at", "updated_at", "created_by", "updated_by" };
 

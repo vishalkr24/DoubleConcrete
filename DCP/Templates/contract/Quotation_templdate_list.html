@@ -42,6 +42,37 @@
     </div>
 </div>
 
+<div class="modal fade" id="tblItemMasterModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{translation.Item_Master}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button class="btn btn-outline-primary" style="margin-left:8px;" ng-click="AddItemMastertemp()">{{translation.Add}}</button>
+            </div>
+            <div class="modal-body">
+                <div class="card-body pt-0 mp-0 p-1">
+                    <div id="pageActions">
+
+                        <div class="tabulator-section">
+                            <div class="form-builder-loader text-center">
+                                <div class="loader">
+                                    <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                                    <div>
+                                        {{translation.Loading_Form_Tabulator}}...
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="form-records-item-master"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <div class="modal fade" id="tblItemModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
         <div class="modal-content">

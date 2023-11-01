@@ -22,8 +22,8 @@ namespace DCP.Controllers
             }
             else
             {
-                Thread.CurrentThread.CurrentCulture = new CultureInfo("en");
-                Thread.CurrentThread.CurrentUICulture = new CultureInfo("en");
+                Thread.CurrentThread.CurrentCulture = new CultureInfo("zh-Hant");
+                Thread.CurrentThread.CurrentUICulture = new CultureInfo("zh-Hant");
             }
 
 

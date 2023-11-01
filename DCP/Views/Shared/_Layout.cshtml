@@ -16,7 +16,7 @@
     }
     else
     {
-        language = "en";
+        language = "zh-Hant";
     }
 
 }
@@ -638,7 +638,7 @@
                 <div class="dropdown dropdown-user-setting">
                     <a class="dropdown-toggle dropdown-toggle-nocaret" href="#" data-bs-toggle="dropdown">
                         <div class="user-setting d-flex align-items-center gap-3">
-                            <img src='@User.GetClaimValue("Profile_picture")' onerror="this.src = '../Content/assets/images/avatars/avatar-1.png'" class="user-img" alt="" />
+                            <img src='@User.GetClaimValue("Profile_picture")' onerror="this.src = '../Content/assets/images/logo-icon.png'" class="user-img" alt="" />
                             <div class="d-none d-sm-block">
                                 <p class="user-name mb-0">@User.Identity.Name</p>
                                 <small class="mb-0 dropdown-user-designation">@currentRole</small>

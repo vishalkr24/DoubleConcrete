@@ -1,4 +1,5 @@
 {
+  "from_template": "從模版",
   "Submitted": "提交",
   "Approved": "批准",
   "Pending": "待定",
@@ -487,7 +488,7 @@
   "Set_Default": "默認設置",
   "Select_Form": "選擇表格",
   "Activities_Settings": "活動設置",
-  "Add": "添加",
+  "Add": "加入",
   "Delete": "刪除",
   "Activities_Form_if_any": "活動表格（如有）",
   "Activities_Overlap": "活動重疊",
@@ -508,7 +509,7 @@
 
 
   "Item_Master": "產品列表",
-  "Item": "產品",
+  "Item": "項目",
   "Permissions_Master": "權限管理",
   "Customer_Name": "顧客姓名",
   "Invoice": "发票",
@@ -533,7 +534,6 @@
   "Site_name": "地盤名稱",
   "Copy_Contract": "複製合同",
   "Item_List": "項目清單",
-  "Add": "加入",
   "Quotation_Template": "報價模板",
   "Template_name": "模板名稱",
   "View": "詳情",
@@ -651,7 +651,7 @@
   "Trailer_End_Point": "拖車終點",
   "Trailer_Park_Address": "拖車泊車地址",
   "Ticket_Master": "工作單列表",
-  "Customize_your_reports": "客製化您的報告",
+  "Customize_your_reports": "報告",
   "Invoice_Master": "發票列表",
   "Invoice_Pdf": "發票PDF",
   "combine_by_pump_number": "按泵機號碼組合",
@@ -691,5 +691,14 @@
   "Towing": "拖車",
   "Whole_Day": "中午直落",
   "Include_Oil": "包油",
-  "You_replied_all_resources_request_as_No_Are_you_sure": "您將所有資源請求回覆為「否」您確定嗎"
+  "You_replied_all_resources_request_as_No_Are_you_sure": "您將所有資源請求回覆為「否」您確定嗎",
+  "User_Master": "",
+  "Pump_type": "",
+  "Machine_master": "",
+  "Client_Master": "",
+  "Ticket_Trailer_Master": "",
+  "Item_master": "",
+  "Item_type_master": "",
+  "Item_templates": "",
+  "Terms_and_condition_template": ""
 }

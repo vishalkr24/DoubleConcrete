@@ -24,43 +24,44 @@
         $scope.ClaimTransaction = function () {
             var columns = [
                 {
-                    title: 'Action', field: '', formatter: function (cell, formatter) {
+                    title: $scope.translation.Action, field: '', formatter: function (cell, formatter) {
                         if (cell.getData().Claim_status == "Pending") {
-                            return `<button type="button" class="btn btn-primary" onclick="angular.element(this).scope().UpdateClaimStatus(1, ${cell.getData().Id})">Approve</button> <button type="button" class="btn btn-danger" onclick="angular.element(this).scope().UpdateClaimStatus(2, ${cell.getData().Id})">Reject</button>`;
+                            return `<button type="button" class="btn btn-primary" onclick="angular.element(this).scope().UpdateClaimStatus(1, ${cell.getData().Id})">${$scope.translation.Approve}</button> <button type="button" class="btn btn-danger" onclick="angular.element(this).scope().UpdateClaimStatus(2, ${cell.getData().Id})">${$scope.translation.Reject}</button>`;
                         } else {
                             return "";
                         }
                     }
                 },
-                { title: 'Staff Name', field: 'English_Name', headerFilter: "input" },
-                { title: 'Staff ID', field: 'Staff_Id', headerFilter: "input" },
-                { title: 'Contract #', field: 'Contract_Ref', headerFilter: "input" },
+                { title: $scope.translation.Staff + ' ' + $scope.translation.Name, field: 'English_Name', headerFilter: "input" },
+                { title: $scope.translation.Staff + ' ID', field: 'Staff_Id', headerFilter: "input" },
+                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref', headerFilter: "input" },
                 {
-                    title: 'Ticket #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Ticket + ' #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
                     }
                 },
-                { title: 'Site Name', field: 'Site_Name', headerFilter: "input" },
+                { title: $scope.translation.Site_name, field: 'Site_Name', headerFilter: "input" },
                 {
                     title: 'Claim Date', field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
                     }
                 },
-                { title: 'Start Point', field: 'Start_point', headerFilter: "input" },
-                { title: 'End Point', field: 'End_point', headerFilter: "input" },
-                { title: 'Amount', field: 'Amount', headerFilter: "input" },
+                {
+                    title: $scope.translation.Start_Point, field: 'Start_point', headerFilter: "input" },
+                { title: $scope.translation.End_Point, field: 'End_point', headerFilter: "input" },
+                { title: $scope.translation.Total_amount, field: 'Amount', headerFilter: "input" },
                 {
                     title: 'Receipt', field: 'Amount_recipt', formatter: function (cell, formatter) {
                         return (cell.getData().Amount_recipt != null && cell.getData().Amount_recipt != "") ? `<a class="btn btn-primary" style="color:white;" href="${cell.getData().Amount_recipt.replace("~", "..")}" download>Download</a>` : 'No receipt'
                     }
                 },
                 {
-                    title: 'Submit Date', field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Submit + ' ' + $scope.translation.Date, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
                     }
                 },
                 {
-                    title: 'Status', field: 'Claim_status', headerFilter: "input"
+                    title: $scope.translation.Status, field: 'Claim_status', headerFilter: "input"
                 }
             ];
 
@@ -172,30 +173,32 @@
         $scope.ClaimTransaction = function () {
             var columns = [
                 {
-                    title: 'Pump Category', field: 'Pump_Type', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Pump_category, field: 'Pump_Type', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Pump_Type != null) ? cell.getData().Pump_Type : "--";
                     }
                 },
                 {
-                    title: 'Pump Number', field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Pump_number, field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Pump_Number != null) ? cell.getData().Pump_Number : "--";
                     }
                 },
                 {
-                    title: 'Gas Refill Date', field: 'Gais_refill_date', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Gas_Refill + ' ' + $scope.translation.Date, field: 'Gais_refill_date', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Gais_refill_date != null) ? moment(cell.getData().Gais_refill_date).format("YYYY-MM-DD") : "--";
                     }
                 },
 
-                { title: 'Oil Qty', field: 'Oil_Quantity', headerFilter: "input" },
-
-                { title: 'Oil Car #', field: 'Oil_car_number', headerFilter: "input" },
-                { title: 'Meter Reading', field: 'Meter_reading', headerFilter: "input" },
                 {
-                    title: 'Status', field: 'Status', headerFilter: "input"
+                    title: $scope.translation.Oil_Quantity, field: 'Oil_Quantity', headerFilter: "input" },
+
+                { title: $scope.translation.Oil_Car_Number, field: 'Oil_car_number', headerFilter: "input" },
+                {
+                    title: $scope.translation.Meter_Reading, field: 'Meter_reading', headerFilter: "input" },
+                {
+                    title: $scope.translation.Status, field: 'Status', headerFilter: "input"
                 },
                 {
-                    title: 'Ticket #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Ticket + ' #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
                     }
                 },
@@ -341,33 +344,36 @@
         $scope.ClaimTransaction = function () {
             var columns = [
                 {
-                    title: 'Action', field: '', formatter: function (cell, formatter) {
+                    title: $scope.translation.Action, field: '', formatter: function (cell, formatter) {
                         return `<button class="btn btn-primary" onclick="angular.element(this).scope().ViewRepairRecord(${cell.getData().Id})">View</button>`;
                     }
                 },
                 {
-                    title: 'Pump Category', field: 'Pump_Type', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Pump_category, field: 'Pump_Type', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Pump_Type != null) ? cell.getData().Pump_Type : "--";
                     }
                 },
                 {
-                    title: 'Pump Number', field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Pump_number, field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Pump_Number != null) ? cell.getData().Pump_Number : "--";
                     }
                 },
                 {
-                    title: 'Report Date', field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Report_Date, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
                     }
                 },
-                { title: 'Wait Days', field: 'Wait_Day' },
-                { title: 'Remarks', field: 'Operator_Report_Remarks' },
-                { title: 'Reported By', field: 'English_Name', headerFilter: "input" },
                 {
-                    title: 'Status', field: 'Status', headerFilter: "input"
+                    title: $scope.translation.Wait_day, field: 'Wait_Day'
+                },
+                { title: $scope.translation.Remarks, field: 'Operator_Report_Remarks' },
+                {
+                    title: $scope.translation.Reported_By, field: 'English_Name', headerFilter: "input" },
+                {
+                    title: $scope.translation.Status, field: 'Status', headerFilter: "input"
                 },
                 {
-                    title: 'Ticket #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Ticket + ' #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
                     }
                 },
