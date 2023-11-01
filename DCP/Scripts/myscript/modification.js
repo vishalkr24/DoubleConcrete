@@ -611,7 +611,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
     if (formid == 208491) {
 
+        $("label[for=Tabulator_Contract_Quotation]").append(`<a id="btnAddItem_tabulator_Tabulator_Contract_Quotation" class="btn btn-primary pull-right mr-5 ms-2" onclick="angular.element(this).scope().insertRecordsIntoOneManyCustomForItem()" data-bs-toggle="modal" data-bs-target="#tblItemMasterModal">+ ${scope.translation.Item}</a>`);
+
         let addRecordEle = $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation');
+        addRecordEle.text(`+ ${scope.translation.from_template}`);
         addRecordEle.attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom()");
         addRecordEle.attr("data-bs-toggle", "modal");
         addRecordEle.attr("data-bs-target", "#tbltemplateModal");
@@ -623,7 +626,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             $("#ContractStatusSelector").append(`<option value="Completed">${scope.translation.Completed}</option>`);
             $("#ContractStatusSelector").append(`<option value="Cancelled">${scope.translation.Completed}</option>`);
 
-
             setTimeout(function () {
                 if (document.getElementById("Contract_Status").value == "Draft") {
                     //document.getElementById("Contract_Status").value = "Wait for Sign";
@@ -634,7 +636,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
             //$("#button_save").prop("disabled", true)
         } else {
-            //$("#Contract_Status").val("Draft");
+            $("#Contract_Status").val("Draft");
             /*$("#button_submit").prop("disabled", true)*/
         }
 

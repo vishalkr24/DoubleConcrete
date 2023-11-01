@@ -937,6 +937,139 @@ namespace DCP.Service.Repository
 
         }
 
+        public async Task<AddUpdateDelete> AddItemsInContractFromItemMaster(ContractItemsMasterModel data)
+        {
+            try
+            {
+                var sqlString = $@"select * from Item_master_1955 where Id in ({data.Ids})";
+
+                var contItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+                sqlString = $@"select * from Contract_Quotation_1931 where Contract_Id = {data.ContractId}";
+
+                var quoteItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+                
+                bool DuplicacyCheck = false;
+
+                quoteItems.ForEach(x =>
+                {
+                    if (contItems.Find(y => y["Item_number"]?.ToString() == x["Item_number"]?.ToString() && y["Item_type"]?.ToString() == x["Item_type"]?.ToString()) != null)
+                    {
+                        DuplicacyCheck = true;
+                    }
+                });
+
+                if (DuplicacyCheck)
+                {
+                    return new AddUpdateDelete() { Status = false, Message = Resource.selected_template_is_already_added_in_the_contract };
+                }
+
+                //if (contItems.Count > 0)
+                //{
+                //    return new AddUpdateDelete() { Status = false, Message = Resource.selected_template_is_already_added_in_the_contract };
+                //}
+
+                string sqlQuery = "";
+
+                contItems.ForEach(x =>
+                {
+                    sqlQuery += $@"INSERT INTO [dbo].[Contract_Quotation_1931]
+                                           ([formGroupKey]
+                                           ,[formID]
+                                           ,[userID]
+                                           ,[Current_Status]
+                                           ,[cycle]
+                                           ,[MasterFormID]
+                                           ,[MasterFormRow]
+                                           ,[formRecordOrder]
+                                           ,[formRecordStatus]
+                                           ,[ApprovalStatus]
+                                           ,[Work_item_Group]
+                                           ,[Item_number]
+                                           ,[Item_Description]
+                                           ,[Item_type]
+                                           ,[Price]
+                                           ,[Discount]
+                                           ,[created_at]
+                                           ,[updated_at]
+                                           ,[created_by]
+                                           ,[updated_by]
+                                           ,[Contract_Id]
+                                           ,[Description_2]
+                                           ,[Item_Photo]
+                                           ,[Item_Unit]
+                                           ,[Item_Day_Rate]
+                                           ,[Item_Month_Rate]
+                                           ,[Item_Unit_Rate]
+                                           ,[Item_Size]
+                                           ,[Item_Brand]
+                                           ,[Item_Standard]
+                                           ,[Item_Remarks]
+                                           ,[Is_Pump_Machine]
+                                           ,[Item_Type_English]
+                                           ,[Template_Id]
+                                           ,[Pdf_Path])
+                                     VALUES
+                                           ('{Guid.NewGuid().ToString()}'
+                                           ,208520
+                                           ,30314
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,null
+                                           ,''
+                                           ,N'{x["Item_number"]?.ToString()}'
+                                           ,N'{x["Item_description"]?.ToString()}'
+                                           ,N'{x["Item_type"]?.ToString()}'
+                                           ,0
+                                           ,0
+                                           ,'{DateTime.Now.ToString("yyyy-MM-dd")}'
+                                           ,'{DateTime.Now.ToString("yyyy-MM-dd")}'
+                                           ,null
+                                           ,null
+                                           ,{data.ContractId}
+                                           ,''
+                                           ,''
+                                           ,''
+                                           ,N'{x["Item_Day_Rate"]?.ToString()}'
+                                           ,N'{x["Item_Month_Rate"]?.ToString()}'
+                                           ,N'{x["Item_Unit_Rate"]?.ToString()}'
+                                           ,N'{x["Item_Size"]?.ToString()}'
+                                           ,N'{x["Item_Brand"]?.ToString()}'
+                                           ,N'{x["Item_Standard"]?.ToString()}'
+                                           ,N'{x["Item_Remarks"]?.ToString()}'
+                                           ,N'{x["Is_Pump_Machine"]?.ToString()}'
+                                           ,N'{x["Item_Type_English"]?.ToString()}'
+                                           ,'-1'
+                                           ,'')
+
+";
+                });
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = "Success" };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+                }
+
+
+
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+
+        }
 
         public async Task<AddUpdateDelete> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)
         {

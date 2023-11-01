@@ -486,7 +486,7 @@
                 },
                 {
                     title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
-                        return `<label style="color: ${(cell.getData().Status == "Cancelled") ? "#ff7373" : "black"};">${$cope.translation[cell.getData().Status]}</label>`
+                        return `<label style="color: ${(cell.getData().Status == "Cancelled") ? "#ff7373" : "black"};">${$scope.translation[cell.getData().Status]}</label>`
                     }
                 }
             ];

@@ -161,7 +161,7 @@
                                     {
                                         <tr>
                                             <td colspan="5" style="padding-left: 8px; border-bottom: 2px solid dimgrey !important; background: #F4EDE4;">
-                                                <b>@item.Template <span style="color: #3B5885; padding-left:8px;">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
+                                                <b>@((string.IsNullOrEmpty(item.Template))? "Item Master": item.Template) <span style="color: #3B5885; padding-left:8px;">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
                                             </td>
 
                                         </tr>
@@ -172,7 +172,7 @@
                                         {
                                             <tr>
                                                 <td colspan="5" style="padding-left: 8px; border-bottom: 2px solid dimgrey !important; border-top: 1px solid dimgrey !important; background: #F4EDE4;">
-                                                    <b>@item.Template <span style="color: #3B5885; padding-left: 8px; ">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
+                                                    <b>@((string.IsNullOrEmpty(item.Template))? "Item Master": item.Template) <span style="color: #3B5885; padding-left: 8px; ">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
                                                 </td>
 
                                             </tr>
@@ -181,7 +181,7 @@
                                     }
                                     <tr>
                                         <td>
-                                            @item.Work_item_Group
+                                            @((string.IsNullOrEmpty(item.Work_item_Group))? "--": item.Work_item_Group)
                                         </td>
 
                                         <td>

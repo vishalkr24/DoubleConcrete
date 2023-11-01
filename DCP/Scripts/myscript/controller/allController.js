@@ -1742,7 +1742,7 @@
             $scope.userDetails = mainService.loginDetails();
             $scope.usersRoles = [];
             $scope.usersTags = [];
-            $scope.importFormSettings = { language: 1 };
+            $scope.importFormSettings = { language: 2 };
             $scope.getLanguage();             
             $scope.ApplyMultilingualText();
 
@@ -2100,7 +2100,7 @@
                 $scope.importFormSettings.language = localStorage.getItem("globalLangForm");
             }
             else {
-                $scope.importFormSettings.language = 1;
+                $scope.importFormSettings.language = 2;
             }
 
         }
@@ -3517,7 +3517,7 @@
         }
         $scope.currentUrl = mainService.getCurrentEndPointUrl();
         $scope.userDetails = mainService.loginDetails();
-        $scope.importFormSettings = { language: 1 };
+        $scope.importFormSettings = { language: 2 };
 
         $scope.getLanguage();
         //Deisy 06102020  
@@ -4096,7 +4096,7 @@
                 $scope.importFormSettings.language = localStorage.getItem("globalLangForm");
             }
             else {
-                $scope.importFormSettings.language = 1;
+                $scope.importFormSettings.language = 2;
             }
 
         }
@@ -4159,7 +4159,7 @@
                 notifierService.notifyMessage('error', 'contact', 'please enter contact Username');
                 return false;
             }
-            $scope.importFormSettings = { language: 1 };
+            $scope.importFormSettings = { language: 2 };
 
             $scope.getLanguage();            
             $scope.ApplyMultilingualText();
@@ -4286,7 +4286,7 @@
                     $scope.importFormSettings.language = localStorage.getItem("globalLangForm");
                 }
                 else {
-                    $scope.importFormSettings.language = 1;
+                    $scope.importFormSettings.language = 2;
                 }
 
             }

@@ -1,4 +1,5 @@
 {
+  "from_template": "From Template",
   "Submitted": "Submitted",
   "Approved": "Approved",
   "Pending": "Pending",
@@ -688,6 +689,14 @@
   "Towing": "Towing",
   "Whole_Day": "Whole Day",
   "Include_Oil": "Include Oil",
-  "You_replied_all_resources_request_as_No_Are_you_sure": "You replied all resources request as 'No' Are you sure"
-
+  "You_replied_all_resources_request_as_No_Are_you_sure": "You replied all resources request as 'No' Are you sure",
+  "User_Master": "User Master",
+  "Pump_type": "Pump type",
+  "Machine_master": "Machine master",
+  "Client_Master": "Client Master",
+  "Ticket_Trailer_Master": "Ticket Trailer Master",
+  "Item_master": "Item master",
+  "Item_type_master": "Item type master",
+  "Item_templates": "Item templates",
+  "Terms_and_condition_template": "Terms and condition template"
 }

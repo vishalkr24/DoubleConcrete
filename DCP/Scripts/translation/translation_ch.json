@@ -1,4 +1,5 @@
 {
+  "from_template": "從模版",
   "Submitted": "提交",
   "Approved": "批准",
   "Pending": "待定",
@@ -477,7 +478,7 @@
 
 
   "Item_Master": "產品列表",
-  "Item": "產品",
+  "Item": "項目",
   "Permissions_Master": "權限管理",
   "Customer_Name": "顧客姓名",
   "Invoice": "发票",
@@ -627,7 +628,7 @@
 
 
 
-  "Customize_your_reports": "客製化您的報告",
+  "Customize_your_reports": "報告",
   "combine_by_pump_number": "按泵機號碼組合",
   "Generate_Pdf": "產生 PDF",
   "New_Invoice_Items": "新發票項目",
@@ -665,5 +666,14 @@
   "Towing": "拖車",
   "Whole_Day": "中午直落",
   "Include_Oil": "包油",
-  "You_replied_all_resources_request_as_No_Are_you_sure": "您將所有資源請求回覆為「否」您確定嗎"
+  "You_replied_all_resources_request_as_No_Are_you_sure": "您將所有資源請求回覆為「否」您確定嗎",
+  "User_Master": "",
+  "Pump_type": "",
+  "Machine_master": "",
+  "Client_Master": "",
+  "Ticket_Trailer_Master": "",
+  "Item_master": "",
+  "Item_type_master": "",
+  "Item_templates": "",
+  "Terms_and_condition_template": ""
 }

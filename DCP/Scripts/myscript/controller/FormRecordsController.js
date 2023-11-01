@@ -56,7 +56,7 @@
             $scope.getLanguage();
             //Deisy 06102020  
             $scope.ApplyMultilingualText();           
-           $scope.importFormSettings = { language: 1 };            
+           $scope.importFormSettings = { language: 2 };            
             localStorage.removeItem("newWindow");
             $scope.isInvoiceForm = false;
             $scope.calenderFormId = 0;
@@ -1030,7 +1030,7 @@
                                 $scope.importFormSettings.language = localStorage.getItem("globalLangForm");
                             }
                             else {
-                                $scope.importFormSettings.language = 1;
+                                $scope.importFormSettings.language = 2;
                             }
 
                         }

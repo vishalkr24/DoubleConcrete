@@ -325,10 +325,10 @@
 
             //$scope.entryPage(formId, false, $scope.freshEntryformGroupKey, fieldName, false, true, '', '&refField=Contract_Id&refValue=' + $stateParams.Id);
             //alert('Hello');
-
+            debugger;
             var tblItemModel = document.getElementById('tblItemModel');
             var tbltemplateModal = document.getElementById('tbltemplateModal');
-
+            
             var myModal = bootstrap.Modal.getInstance(tbltemplateModal);
 
             tblItemModel.addEventListener('show.bs.modal', function (event) {
@@ -341,6 +341,15 @@
             $scope.BindQuotationList();
 
         };
+
+        $scope.insertRecordsIntoOneManyCustomForItem = function () {
+            
+            $("#tblItemMasterModal").modal("show");
+
+            $scope.BindItemMasterList();
+
+        };
+
         $scope.AddQuotationtemp = function (id) {
             var data = { TemplateId: id, ContractId: $scope.rowId };
             $rootScope.$emit("ShowLoading");
@@ -363,6 +372,46 @@
             });
         }
 
+        $scope.AddItemMastertemp = function () {
+            debugger;
+            var selectedData = $scope.ItemMasterTable.getSelectedData();
+            if (selectedData != null) {
+                if (selectedData.length <= 0) {
+                    notifierService.notifyMessage('error', 'Error', $scope.translation.select_atleast_one_item);
+                    return;
+                }
+            } else {
+                notifierService.notifyMessage('error', 'Error', $scope.translation.select_atleast_one_item);
+                return;
+            }
+
+            let id = "";
+
+            selectedData.forEach(x => {
+                id += "," + x["Id"];
+            });
+            id = id.substring(1, id.length);
+
+            var data = { Ids: id, ContractId: $scope.rowId };
+            $rootScope.$emit("ShowLoading");
+            adminService.postAsync("Admin/AddContractQuotatationItemsFromItemMaster", data).then(function (response) {
+                $rootScope.$emit("HideLoading");
+                var result = response.data;
+                if (result.Status) {
+                    notifierService.notifyMessage('success', 'Contract Quotation', result.Message);
+
+                } else {
+                    notifierService.notifyMessage('error', 'failed', result.Message);
+                }
+
+                $scope.RebindItemList();
+
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+                $scope.RebindItemList();
+            });
+        }
 
         $scope.RebindItemList = function () {
 
@@ -423,6 +472,72 @@
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
             });
+        };
+
+        $scope.BindItemMasterList = function () {
+            
+            var columns = [
+                {
+                    title: $scope.translation.Action, field: 'IsSelected', formatter: function (cell, formatterParams, onRendered) {
+                        return '<input type="checkbox" class="select-row" aria-label="select this row" />';
+                    },
+                    cellClick: function (e, cell) {
+                        var element = cell.getElement();
+                        var chkbox = element.querySelector('.select-row');
+                        if (cell.getData().IsSelected) {
+                            cell.getRow().deselect();
+                            document.querySelector('.select-all-row').checked = false;
+                        } else {
+                            cell.getRow().select();
+                            if (cell.getColumn().getTable().getSelectedRows().length === cell.getColumn().getTable().getDataCount()) {
+                                document.querySelector('.select-all-row').checked = true;
+                            }
+                        }
+                        chkbox.checked = !cell.getData().IsSelected;
+                        cell.getData().IsSelected = !cell.getData().IsSelected;
+                    },
+                },
+                { title: $scope.translation.ITEM_NUMBER, field: 'Item_number' },
+                { title: $scope.translation.ITEM_DESCRIPTION, field: 'Item_description' },
+                { title: $scope.translation.Month + ' ' + $scope.translation.PRICE, field: 'Item_Month_Rate' },
+                { title: $scope.translation.Day + ' ' + $scope.translation.PRICE, field: 'Item_Day_Rate' },
+                { title: $scope.translation.Item_Type, field: 'Item_Type_English' }
+            ];
+
+            $timeout(function () {
+                $scope.ItemMasterTable = new Tabulator('#form-records-item-master',
+                    {
+                        ajaxURL: BASE_URL + 'FormAPI/GetFormRecordList',
+                        ajaxResponse: function (url, params, response) {
+                            if (response) {
+                                return response.data;
+                            } else {
+                                return [];
+                            }
+                        },
+                        ajaxParams: { action: 32, formid: 208520 },
+                        ajaxConfig: "POST",
+                        ajaxContentType: "json",
+                        height: "500px",
+                        layout: "fitColumns",
+                        placeholder: "No Data Available",
+                        columns: columns,
+                        //pagination: "local",
+                        //paginationSize: 100,
+                        selectable: false,
+                        dataLoaded: function (data) {
+                            //data - all data loaded into the table                        
+                            var count = 0;
+                            if (data.length > 0)
+                                count = data.length;
+                            $('#form-records-item-master .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                        },
+                        footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    });
+            }, 150);
+            $('.form-builder-loader').hide();
+            $rootScope.$emit("HideLoading");
+
         };
 
 
@@ -561,6 +676,7 @@
 
 
         $scope.insertRecordsIntoOneManyCustom = function (formId, fieldName) {
+            
             //var temp = {};
             //temp.formId = formId;
             //temp.fieldName = fieldName;
