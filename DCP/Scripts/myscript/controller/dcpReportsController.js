@@ -42,7 +42,7 @@
                 },
                 { title: $scope.translation.Site_name, field: 'Site_Name', headerFilter: "input" },
                 {
-                    title: 'Claim Date', field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
+                    title: $scope.translation.Claim_Date, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
                     }
                 },
@@ -51,7 +51,7 @@
                 { title: $scope.translation.End_Point, field: 'End_point', headerFilter: "input" },
                 { title: $scope.translation.Total_amount, field: 'Amount', headerFilter: "input" },
                 {
-                    title: 'Receipt', field: 'Amount_recipt', formatter: function (cell, formatter) {
+                    title: $scope.translation.Receipt, field: 'Amount_recipt', formatter: function (cell, formatter) {
                         return (cell.getData().Amount_recipt != null && cell.getData().Amount_recipt != "") ? `<a class="btn btn-primary" style="color:white;" href="${cell.getData().Amount_recipt.replace("~", "..")}" download>Download</a>` : 'No receipt'
                     }
                 },
@@ -345,7 +345,7 @@
             var columns = [
                 {
                     title: $scope.translation.Action, field: '', formatter: function (cell, formatter) {
-                        return `<button class="btn btn-primary" onclick="angular.element(this).scope().ViewRepairRecord(${cell.getData().Id})">View</button>`;
+                        return `<button class="btn btn-primary" onclick="angular.element(this).scope().ViewRepairRecord(${cell.getData().Id})">${$scope.translation.View}</button>`;
                     }
                 },
                 {

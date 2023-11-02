@@ -698,5 +698,7 @@
   "Item_master": "Item master",
   "Item_type_master": "Item type master",
   "Item_templates": "Item templates",
-  "Terms_and_condition_template": "Terms and condition template"
+  "Terms_and_condition_template": "Terms and condition template",
+  "Receipt": "Receipt",
+  "Claim_Date": "Claim Date"
 }
