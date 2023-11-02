@@ -418,6 +418,7 @@ namespace DCP.Service.Repository
                         {
                             AllItems.Add(new ContractQuotationItems()
                             {
+                                Id = template["Id"]?.ToString(),
                                 Item_Number = template["Item_Number"]?.ToString(),
                                 Item_Description = template["Item_Description"]?.ToString(),
                                 Work_item_Group = template["Work_Item_Group"]?.ToString(),
@@ -935,6 +936,29 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
 
+        }
+
+        public async Task<AddUpdateDelete> UpdateQuotationTemplate(string QuoteId, string Id, string group)
+        {
+            try
+            {
+                string sqlQuery = $@"update Contract_Quotation_1931 set Template_Id = '{Id}', Work_item_Group = N'{group}' where Id = {QuoteId}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
         }
 
         public async Task<AddUpdateDelete> AddItemsInContractFromItemMaster(ContractItemsMasterModel data)

@@ -2,6 +2,17 @@
 
 @{
     Layout = null;
+
+    List<string> Template_Ids = new List<string>();
+
+    Model.Items.ForEach(x =>
+    {
+        if (Template_Ids.Find(y => y == x.Template) == null)
+        {
+            Template_Ids.Add(x.Template);
+        }
+    });
+
 }
 
 <!DOCTYPE html>
@@ -154,73 +165,43 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @for (int i = 0; i < Model.Items.Count; i++)
-                                {
-                                    var item = Model.Items[i];
-                                    if (i == 0)
-                                    {
-                                        <tr>
-                                            <td colspan="5" style="padding-left: 8px; border-bottom: 2px solid dimgrey !important; background: #F4EDE4;">
-                                                <b>@((string.IsNullOrEmpty(item.Template))? "Item Master": item.Template) <span style="color: #3B5885; padding-left:8px;">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
-                                            </td>
 
-                                        </tr>
-                                    }
-                                    else
+                                @for (int i = 0; i < Template_Ids.Count; i++)
+                                {
+                                    var processedData = Model.Items.Where(x => x.Template == Template_Ids[i]).ToList();
+
+                                    for (int j = 0; j < processedData.Count; j++)
                                     {
-                                        if (item.Template != Model.Items[i - 1].Template)
+                                        var item = processedData[j];
+                                        if (i == 0)
                                         {
                                             <tr>
-                                                <td colspan="5" style="padding-left: 8px; border-bottom: 2px solid dimgrey !important; border-top: 1px solid dimgrey !important; background: #F4EDE4;">
-                                                    <b>@((string.IsNullOrEmpty(item.Template))? "Item Master": item.Template) <span style="color: #3B5885; padding-left: 8px; ">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
+                                                <td colspan="5" style="padding-left: 8px; border-bottom: 2px solid dimgrey !important; background: #F4EDE4;">
+                                                    <b>@((string.IsNullOrEmpty(item.Template))? "Item Master": item.Template) <span style="color: #3B5885; padding-left:8px;">(@Model.Items.Where(x => x.Template == item.Template).ToList().Count Items)</span></b>
                                                 </td>
 
                                             </tr>
                                         }
-
-                                    }
-                                    <tr>
-                                        <td>
-                                            @((string.IsNullOrEmpty(item.Work_item_Group))? "--": item.Work_item_Group)
-                                        </td>
-
-                                        <td>
-                                            @item.Item_Number
-
-                                            <p style="color:dimgrey;">
-                                                @item.Item_Description
-                                            </p>
-
-                                        </td>
-
-                                        <td class="text-center">@item.Discount</td>
-                                        <td class="text-center" style="text-align:right!important">@item.Item_Day_Rate</td>
-                                        <td class="text-center" style="text-align:right!important">@item.Item_Month_Rate</td>
-                                    </tr>
-                                    if (i == Model.Items.Count - 1)
-                                    {
-                                        <tr style="border-top:1px solid black;">
-                                            <td colspan="3" style="text-align:right; padding-right:16px;">
-                                                <b>@Resource.Total_Amount:</b>
+                                        
+                                        <tr>
+                                            <td>
+                                                @((string.IsNullOrEmpty(item.Work_item_Group))? "--": item.Work_item_Group)
                                             </td>
-                                            <td style="text-align: right">
-                                                @{
-                                                    day_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Day_Rate));
-                                                }
-                                                HK$@day_rate.ToString("N2")
-                                            </td>
-                                            <td style="text-align: right">
-                                                @{
-                                                    month_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Month_Rate));
-                                                }
 
-                                                HK$@month_rate.ToString("N2")
+                                            <td>
+                                                @item.Item_Number
+
+                                                <p style="color:dimgrey;">
+                                                    @item.Item_Description
+                                                </p>
+
                                             </td>
+
+                                            <td class="text-center">@item.Discount</td>
+                                            <td class="text-center" style="text-align:right!important">@item.Item_Day_Rate</td>
+                                            <td class="text-center" style="text-align:right!important">@item.Item_Month_Rate</td>
                                         </tr>
-                                    }
-                                    else
-                                    {
-                                        if (item.Template != Model.Items[i + 1].Template)
+                                        if (j == processedData.Count - 1)
                                         {
                                             <tr style="border-top:1px solid black;">
                                                 <td colspan="3" style="text-align:right; padding-right:16px;">
@@ -228,20 +209,44 @@
                                                 </td>
                                                 <td style="text-align: right">
                                                     @{
-                                                        day_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Day_Rate));
+                                                        day_rate = processedData.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Day_Rate));
                                                     }
                                                     HK$@day_rate.ToString("N2")
                                                 </td>
                                                 <td style="text-align: right">
                                                     @{
-                                                        month_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Month_Rate));
+                                                        month_rate = processedData.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Month_Rate));
                                                     }
 
                                                     HK$@month_rate.ToString("N2")
                                                 </td>
                                             </tr>
                                         }
+                                        else
+                                        {
+                                            if (item.Template != Model.Items[i + 1].Template)
+                                            {
+                                                <tr style="border-top:1px solid black;">
+                                                    <td colspan="3" style="text-align:right; padding-right:16px;">
+                                                        <b>@Resource.Total_Amount:</b>
+                                                    </td>
+                                                    <td style="text-align: right">
+                                                        @{
+                                                            day_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Day_Rate));
+                                                        }
+                                                        HK$@day_rate.ToString("N2")
+                                                    </td>
+                                                    <td style="text-align: right">
+                                                        @{
+                                                            month_rate = Model.Items.Where(x => x.Template == item.Template).Sum(x => Convert.ToDouble(x.Item_Month_Rate));
+                                                        }
 
+                                                        HK$@month_rate.ToString("N2")
+                                                    </td>
+                                                </tr>
+                                            }
+
+                                        }
                                     }
 
                                 }

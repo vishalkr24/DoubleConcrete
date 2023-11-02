@@ -58,6 +58,15 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> UpdateQuotationTemplate(string QuoteId, string Id, string group)
+        {
+            var result = await adminService.UpdateQuotationTemplate(QuoteId, Id, group);
+            return Json(result);
+        }
+
+        
+
+        [HttpPost]
         public async Task<ActionResult> AddContractQuotatationItemsFromItemMaster(ContractItemsMasterModel data)
         {
 
