@@ -1846,6 +1846,41 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
 
         });
 
+
+        var index = columns.findIndex(x => x.field == "Work_Item_Group");
+        var col = columns[index];
+        col.formatter = function (cell, formatter) {
+            debugger;
+            if (cell.getData().Template_Id == null || cell.getData().Template_Id == "null" || cell.getData().Template_Id == "-1") {
+                var temp_options = "<option value='-1'>Select template</option>";
+                var raw_options = [];
+
+                cell.getTable().getRows().forEach(x => {
+                    if (raw_options.length > 0) {
+                        if (raw_options.find(y => y.Template_Id_Id == x.getData().Template_Id_Id) == null && (x.getData().Template_Id != null && x.getData().Template_Id != "null" && x.getData().Template_Id != "-1")) {
+                            raw_options.push(x.getData());
+                        }
+                    } else {
+                        if (x.getData().Template_Id != null && x.getData().Template_Id != "null" && x.getData().Template_Id != "-1") {
+                            raw_options.push(x.getData());
+                        }
+                    }
+                    
+                });
+
+                raw_options.forEach(x => {
+                    temp_options += `<option value="${x.Template_Id_Id}">${x.Template_Id}</option>`;
+                })
+
+                return `<select class="form-control" onchange="angular.element(this).scope().UpdateQuotationItemTemplate('${cell.getData().Id}', this)">${temp_options}</select>`;
+            } else {
+                return cell.getData().Work_Item_Group
+            }
+
+        }
+
+        columns[index] = col;
+
     }
 
 

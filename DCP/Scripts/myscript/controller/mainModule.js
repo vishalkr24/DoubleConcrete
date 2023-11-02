@@ -116,10 +116,10 @@ FormGeneratorApp.controller('IndexController', function ($scope, $http, $timeout
 
     
     if (localStorage.getItem("globalLang") == null || localStorage.getItem("globalLang") =="") {
-        localStorage.setItem('globalLang', '1');
+        localStorage.setItem('globalLang', '2');
     }
     if (localStorage.getItem("globalLangForm") == null || localStorage.getItem("globalLang") == "") {
-        localStorage.setItem('globalLangForm', '1');
+        localStorage.setItem('globalLangForm', '2');
     }
 
     $scope.setSpecialAccess = function (userDetails) {
