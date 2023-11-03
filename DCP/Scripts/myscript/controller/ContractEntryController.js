@@ -30,9 +30,14 @@
             let value = thisdata.value;
             let tex = thisdata.options[thisdata.selectedIndex].text;
 
-            if (!confirm($scope.translation.Are_you_sure_to + " " + $scope.translation.Update + "?")) {
+            if (value != "-1") {
+                if (!confirm($scope.translation.Are_you_sure_to + " " + $scope.translation.Update + "?")) {
+                    return;
+                }
+            } else {
                 return;
             }
+            
 
             adminService.postAsync('Admin/UpdateQuotationTemplate/', { QuoteId: rowDataId, Id: value, group: tex }).then(function (response) {
                 if (response.data.Status) {
