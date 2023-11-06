@@ -635,7 +635,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             }, 800);
 
             //$("#button_save").prop("disabled", true)
-        } else {
+        }
+        else {
             $("#Contract_Status").val("Draft");
             /*$("#button_submit").prop("disabled", true)*/
         }
@@ -707,12 +708,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         //window["tabulators"]['formGeneratorTabulatorTabulator_Contract_Quotation'].groupBy = "Work_Item_Group";
         var SalesPersonList = [];
-        $.ajax({
-            type: "POST",
-            url: BASE_URL + "Admin/GetAllSalesPerson",
-            contentType: "application/json",
-            datatype: "json",
-            success: function (response) {
+        if (!isEdit) {
+            ReferenceDropDown.GetAllSalesPerson().then(function (response) {
 
                 var result = response.Data;
                 SalesPersonList = result;
@@ -721,24 +718,29 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 result.forEach(x => {
                     $('#Sales_Person').append(`<option value="${x.Id}">${x.English_Name}</option>`);
                 });
-            },
-            error: function (err) {
-                console.log('Bind operator dropdown error');
-            }
-        });
 
-        $('#Sales_Person').change(function () {
+            }, function (err) {
 
-            var id = $(this).val();
+            });
 
-            if (id && id != '') {
+            $('#Sales_Person').change(function () {
 
-                var salesPerson = SalesPersonList.find(x => x.Id == id);
-                $('#Sales_Phone_Number').val(salesPerson.Mobile_No);
-            } else {
-                $('#Sales_Phone_Number').val('');
-            }
-        });
+                var id = $(this).val();
+
+                if (id && id != '') {
+
+                    var salesPerson = SalesPersonList.find(x => x.Id == id);
+                    $('#Sales_Phone_Number').val(salesPerson.Mobile_No);
+                } else {
+                    $('#Sales_Phone_Number').val('');
+                }
+            });
+        }
+        
+
+      
+
+
 
         $('input[name="Password_Option"]').change(function () {
 
@@ -1453,6 +1455,42 @@ function EditDataModify(formid, tempEditData, isEdit) {
         } else {
             $('#Text_password').attr('disabled', true).val('');
         }
+        debugger;
+        var Sales_Person = tempEditData['Sales_Person_Id'];
+        console.log(tempEditData);
+        var SalesPersonList = [];
+            ReferenceDropDown.GetAllSalesPerson().then(function (response) {
+
+                var result = response.Data;
+                SalesPersonList = result;
+                $('#Sales_Person').empty();
+                $('#Sales_Person').append('<option value="">Select Sales Person</option>');
+                result.forEach(x => {
+                    if (Sales_Person == x.Id) {
+                        $('#Sales_Person').append(`<option selected value="${x.Id}">${x.English_Name}</option>`);
+                    } else {
+                        $('#Sales_Person').append(`<option value="${x.Id}">${x.English_Name}</option>`);
+                    }
+                    
+                });
+
+            }, function (err) {
+
+            });
+
+            $('#Sales_Person').change(function () {
+
+                var id = $(this).val();
+
+                if (id && id != '') {
+
+                    var salesPerson = SalesPersonList.find(x => x.Id == id);
+                    $('#Sales_Phone_Number').val(salesPerson.Mobile_No);
+                } else {
+                    $('#Sales_Phone_Number').val('');
+                }
+            });
+        
     }
 
 
@@ -1678,6 +1716,24 @@ var ReferenceDropDown = {
             });
         });
 
+    },
+    GetAllSalesPerson: function () {
+        return new Promise(function (resolve, reject) {
+
+            $.ajax({
+                type: "POST",
+                url: BASE_URL + "Admin/GetAllSalesPerson",
+                contentType: "application/json",
+                datatype: "json",
+                success: function (response) {
+                    resolve(response);
+                },
+                error: function (err) {
+                    reject(err);
+                }
+            });
+
+        });
     }
 
 };
