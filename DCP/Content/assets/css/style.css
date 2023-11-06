@@ -439,7 +439,14 @@ a {
 
 
 /* Sidebar */
-
+@media (min-height: 320px) and (max-height: 600px) {
+	.simplebar-content {
+		height: 90vh;
+		width: 100%;
+		float: left;
+		overflow-x: auto;
+	}
+}
 .sidebar-wrapper {
     position: fixed;
     top: 60px;
