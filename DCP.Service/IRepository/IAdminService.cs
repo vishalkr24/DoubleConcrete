@@ -21,6 +21,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> AddItemsInContractFromItemMaster(ContractItemsMasterModel data);
         #endregion
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetItemMaster(GenerateDynamicFormData data);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetContractMasterList(GenerateDynamicFormData data);
         Task<AddUpdateDelete> CopyContract(string ContractId);
         Task<AddUpdateDelete> GetSingleContract(string ContractId);
         Task<AddUpdateDelete> UpdateContractPdfPath(string ContractId, string path);
@@ -29,6 +30,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetAccessibilityData(string role);
         Task<AddUpdateDelete> GetAllContractList();
         Task<AddUpdateDelete> GetAllTicketList();
+        Task<AddUpdateDelete> DeleteContractMasterItems(string Ids);
         Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id);
         Task<AddUpdateDelete> SubmitAccessibilityData(List<IDictionary<string, object>> data);
         Task<AddUpdateDelete> updateContractref(string contractRef, int id);
@@ -56,7 +58,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> updateDispatch(CalendarDispatch data);
         Task<AddUpdateDelete> DispatchAll(CalendarDispatchAll data);
         Task<AddUpdateDelete> updateOperatorReport(int id);
-        Task<AddUpdateDelete> updateTicketForm(int UserId,int id);
+        Task<AddUpdateDelete> updateTicketForm(int UserId, int id);
         Task<AddUpdateDelete> GetPumpCategoryFromContract(int id);
 
         Task<AddUpdateDelete> UpdateTicketStatus(int TicketId, string Status);

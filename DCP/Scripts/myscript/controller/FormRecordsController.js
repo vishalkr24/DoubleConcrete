@@ -4275,6 +4275,8 @@
                 headers = customRemoveEditColumn($scope.currentFormId, headers);
             }
 
+            FormRecordsCustomCellFormatter($scope, $scope.currentFormId, headers);
+
             $timeout(function () {
                 if (!DataService.isEmpty(data))
 

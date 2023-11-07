@@ -632,7 +632,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             $("#ContractStatusSelector").append(`<option value="Submitted">${scope.translation.Submitted}</option>`);
             $("#ContractStatusSelector").append(`<option value="Approved">${scope.translation.Approved}</option>`);
             $("#ContractStatusSelector").append(`<option value="Completed">${scope.translation.Completed}</option>`);
-            $("#ContractStatusSelector").append(`<option value="Cancelled">${scope.translation.Completed}</option>`);
+            $("#ContractStatusSelector").append(`<option value="Cancelled">${scope.translation.Cancelled}</option>`);
 
             setTimeout(function () {
                 if (document.getElementById("Contract_Status").value == "Draft") {
@@ -1768,7 +1768,6 @@ function UpdateTicketStatus(ticketId, status) {
 
 function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
 
-   
     if (formid == 208506) {
 
         var data = getAccessibilityData();
@@ -1788,8 +1787,6 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
         columns = columns.filter(x => x.field != 'editRow');
 
     }
-
-
 
     if (tabularId == "formGeneratorTabulatorPipeDetails_Tabulator") {
 
@@ -1883,7 +1880,7 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
             }
         });
 
-        var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Type', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
+        var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
         var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate', 'Item_Unit_Rate'];
 
         editinputcolumns.forEach(col => {
@@ -1949,8 +1946,53 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
         columns = columns.filter(x => !removeColumnName.find(y => x.field && x.field == y));
 
     }
-
+    
 
     return columns;
 
+}
+
+function FormRecordsCustomCellFormatter($scope,formid, columns) {
+    debugger;
+    if (columns.find(x => x.field == "Status")) {
+
+        var index = columns.findIndex(x => x.field == "Status");
+        var col = columns[index];
+        col.formatter = function (cell, formatter) {
+            if (cell.getData().Status == null || cell.getData().Status == "") {
+                return "";
+            } else {
+                let trnslt = $scope.translation[cell.getData().Status];
+
+                if (trnslt == undefined || trnslt == null || trnslt == "") {
+                    return cell.getData().Status;
+                } else {
+                    return trnslt;
+                }
+
+            }
+        };
+        columns[index] = col;
+    }
+
+    if (columns.find(x => x.field == "Contract_Status")) {
+
+        var index = columns.findIndex(x => x.field == "Contract_Status");
+        var col = columns[index];
+        col.formatter = function (cell, formatter) {
+            if (cell.getData().Contract_Status == null || cell.getData().Contract_Status == "") {
+                return "";
+            } else {
+                let trnslt = $scope.translation[cell.getData().Contract_Status];
+
+                if (trnslt == undefined || trnslt == null || trnslt == "") {
+                    return cell.getData().Contract_Status;
+                } else {
+                    return trnslt;
+                }
+
+            }
+        };
+        columns[index] = col;
+    }
 }
