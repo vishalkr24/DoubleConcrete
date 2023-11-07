@@ -704,7 +704,7 @@
                 }
         </style>
         <aside class="sidebar-wrapper" data-simplebar="true">
-
+            
             <ul id="menu" class="hide">
                 @if (currentRole.Contains("Operator") || currentRole.Contains("Pipefixer"))
                 {
@@ -808,12 +808,12 @@
 
 
                 <li class="" id="ContractMaster">
-                    <a href="/Home/Index#/form/records/208491">
+                    <a ui-sref="CustomContractMaster()">
                         <div class="parent-icon">
                             <i class="lni lni-coin"></i>
                         </div>
 
-                        <div class="menu-title">@Resource.Contract_Master</div>
+                        <div class="menu-title">@Resource.Contract_Master @Resource.Contact_Person_Name</div>
                     </a>
 
                 </li>
@@ -1285,11 +1285,11 @@
                 if (access.Data.find(x => x.Form_Id == "208491")) {
                     $("#ContractMaster").show();
 
-                    if (window.location.href.includes("208491")) {
+                    if (window.location.href.includes("ContractMaster")) {
                         $("#ContractMaster").addClass("mm-active");
                     }
                 } else {
-                    if (window.location.href.includes("208491")) {
+                    if (window.location.href.includes("ContractMaster")) {
                         window.location.href = "/Home/Index#/home";
                     }
                     $("#ContractMaster").hide();
