@@ -142,6 +142,24 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
+        ///    Looks up a localized string similar to Contact Person Name.
+        /// </summary>
+        public static string Contact_Person_Name {
+            get {
+                return ResourceManager.GetString("Contact Person Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///    Looks up a localized string similar to Contact Phone Number.
+        /// </summary>
+        public static string Contact_Phone_Number {
+            get {
+                return ResourceManager.GetString("Contact Phone Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///    Looks up a localized string similar to Contract.
         /// </summary>
         public static string Contract {
@@ -714,6 +732,15 @@ namespace DCP.Utility.Resources {
         public static string Sales_Person {
             get {
                 return ResourceManager.GetString("Sales Person", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///    Looks up a localized string similar to Sales Phone Number.
+        /// </summary>
+        public static string Sales_Phone_Number {
+            get {
+                return ResourceManager.GetString("Sales Phone Number", resourceCulture);
             }
         }
         
