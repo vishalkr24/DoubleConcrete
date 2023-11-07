@@ -104,7 +104,7 @@ function IsJsonString(str) {
 function removeColumns(formid, columns) {
     removeActionButtion(formid);
 
-    var removeColumnsFormid = [2240, 2242, 2267, 208491, 208495, 208501];
+    var removeColumnsFormid = [2240, 2242, 2267, 208491, 208495, 208501, 208500];
     var removeColumnName = ['Edit'];
     var excludeColumAllTable = ['Move Row'];
     columns = columns.filter(x => !excludeColumAllTable.find(y => x.field == y))
@@ -610,8 +610,16 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
 
     if (formid == 208491) {
-
+        debugger;
+        
         $("label[for=Tabulator_Contract_Quotation]").append(`<a id="btnAddItem_tabulator_Tabulator_Contract_Quotation" class="btn btn-primary pull-right mr-5 ms-2" onclick="angular.element(this).scope().insertRecordsIntoOneManyCustomForItem()" data-bs-toggle="modal" data-bs-target="#tblItemMasterModal">+ ${scope.translation.Item}</a>`);
+
+        var label = document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes;
+
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[0] = label[0];
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[1] = label[1];
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[2] = label[3];
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[3] = label[2];
 
         let addRecordEle = $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation');
         addRecordEle.text(`+ ${scope.translation.from_template}`);
@@ -1936,6 +1944,9 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
         }
 
         columns[index] = col;
+        
+        var removeColumnName = ['editRow'];
+        columns = columns.filter(x => !removeColumnName.find(y => x.field && x.field == y));
 
     }
 
