@@ -2675,6 +2675,20 @@
                     parent: 'home'
                 }
             })
+            .state('CustomContractMaster', {
+                url: '/dcp/contract/ContractMaster',
+                onEnter: function ($window) { $window.document.title = "Contract Master"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/contract/Contract_Master.html?token=' + uuid,
+                        controller: 'CustomContractMasterController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
 
 
 

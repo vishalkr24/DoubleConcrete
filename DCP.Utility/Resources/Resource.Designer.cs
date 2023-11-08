@@ -142,7 +142,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Contact Person Name.
+        ///    Looks up a localized string similar to Contact Person Name.
         /// </summary>
         public static string Contact_Person_Name {
             get {
@@ -151,7 +151,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Contact Phone Number.
+        ///    Looks up a localized string similar to Contact Phone Number.
         /// </summary>
         public static string Contact_Phone_Number {
             get {
@@ -736,7 +736,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sales Phone Number.
+        ///    Looks up a localized string similar to Sales Phone Number.
         /// </summary>
         public static string Sales_Phone_Number {
             get {
@@ -745,7 +745,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to selected template is already added in the contract.
+        ///    Looks up a localized string similar to selected template is already added in the contract.
         /// </summary>
         public static string selected_template_is_already_added_in_the_contract {
             get {

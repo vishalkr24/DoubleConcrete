@@ -61,7 +61,20 @@
                     }
                 },
                 {
-                    title: $scope.translation.Status, field: 'Claim_status', headerFilter: "input"
+                    title: $scope.translation.Status, field: 'Claim_status', headerFilter: "input", formatter: function (cell, formatter) {
+                        debugger;
+                        if (cell.getData().Claim_status == null || cell.getData().Claim_status == "") {
+                            return "";
+                        } else {
+                            let trnslt = $scope.translation[cell.getData().Claim_status];
+
+                            if (trnslt == undefined || trnslt == null || trnslt == "") {
+                                return cell.getData().Claim_status;
+                            } else {
+                                return trnslt;
+                            }
+                        }
+                    }
                 }
             ];
 
@@ -195,7 +208,19 @@
                 {
                     title: $scope.translation.Meter_Reading, field: 'Meter_reading', headerFilter: "input" },
                 {
-                    title: $scope.translation.Status, field: 'Status', headerFilter: "input"
+                    title: $scope.translation.Status, field: 'Status', headerFilter: "input", formatter: function (cell, formatter) {
+                        if (cell.getData().Status == null || cell.getData().Status == "") {
+                            return "";
+                        } else {
+                            let trnslt = $scope.translation[cell.getData().Status];
+
+                            if (trnslt == undefined || trnslt == null || trnslt == "") {
+                                return cell.getData().Status;
+                            } else {
+                                return trnslt;
+                            }
+                        }
+                    }
                 },
                 {
                     title: $scope.translation.Ticket + ' #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
@@ -370,7 +395,19 @@
                 {
                     title: $scope.translation.Reported_By, field: 'English_Name', headerFilter: "input" },
                 {
-                    title: $scope.translation.Status, field: 'Status', headerFilter: "input"
+                    title: $scope.translation.Status, field: 'Status', headerFilter: "input", formatter: function (cell, formatter) {
+                        if (cell.getData().Status == null || cell.getData().Status == "") {
+                            return "";
+                        } else {
+                            let trnslt = $scope.translation[cell.getData().Status];
+
+                            if (trnslt == undefined || trnslt == null || trnslt == "") {
+                                return cell.getData().Status;
+                            } else {
+                                return trnslt;
+                            }
+                        }
+                    }
                 },
                 {
                     title: $scope.translation.Ticket + ' #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {

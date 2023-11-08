@@ -26,13 +26,18 @@
         }
 
         $scope.UpdateQuotationItemTemplate = function (rowDataId, thisdata) {
-            
+
             let value = thisdata.value;
             let tex = thisdata.options[thisdata.selectedIndex].text;
 
-            if (!confirm($scope.translation.Are_you_sure_to + " " + $scope.translation.Update + "?")) {
+            if (value != "-1") {
+                if (!confirm($scope.translation.Are_you_sure_to + " " + $scope.translation.Update + "?")) {
+                    return;
+                }
+            } else {
                 return;
             }
+
 
             adminService.postAsync('Admin/UpdateQuotationTemplate/', { QuoteId: rowDataId, Id: value, group: tex }).then(function (response) {
                 if (response.data.Status) {
@@ -69,7 +74,7 @@
             }
 
             adminService.postAsync('Admin/ContractPdf/', { ContractId: $stateParams.Id, QuotationItems: quotes }).then(function (response) {
-                        
+
                 if (response.data.Status) {
                     window.open(response.data.Data.replace("~", ".."), "_blank")
                 }
@@ -82,9 +87,9 @@
         })
 
         $scope.bindMaterials = function () {
-            
-                $("#pills-home-1-5").empty();
-                $("#pills-home-1-5").append(`<div class="row">
+
+            $("#pills-home-1-5").empty();
+            $("#pills-home-1-5").append(`<div class="row">
 
                                         <div class="col-lg-12 mt-4" style="margin-left:8px;">
 <div style="width:100%; padding:8px;">
@@ -241,12 +246,12 @@
 
 `);
 
-                adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: false }).then(function (response) {
-                    console.log(response.data.Data)
-                    var data = response.data.Data;
+            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: false }).then(function (response) {
+                console.log(response.data.Data)
+                var data = response.data.Data;
 
-                    for (var i = 0; i < data.length; i++) {
-                        $("#Materials-1 tbody").append(`<tr>
+                for (var i = 0; i < data.length; i++) {
+                    $("#Materials-1 tbody").append(`<tr>
                                                                     <td>
                                                                         <span class="d-block">${(i + 1)}</span>
                                                                     </td>
@@ -278,15 +283,15 @@
                                                                         <span class="d-block">${data[i].BilledQuantity}</span>
                                                                     </td>
                                                                 </tr>`);
-                    }
-                });
+                }
+            });
 
-                adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true }).then(function (response) {
-                    console.log(response.data.Data)
-                    var data = response.data.Data;
+            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true }).then(function (response) {
+                console.log(response.data.Data)
+                var data = response.data.Data;
 
-                    for (var i = 0; i < data.length; i++) {
-                        $("#Materials-2 tbody").append(`<tr>
+                for (var i = 0; i < data.length; i++) {
+                    $("#Materials-2 tbody").append(`<tr>
                                                                     <td>
                                                                         <span class="d-block">${(i + 1)}</span>
                                                                     </td>
@@ -321,10 +326,10 @@
                                                                         <span class="d-block">${data[i].BilledQuantity}</span>
                                                                     </td>
                                                                 </tr>`);
-                    }
-                });
+                }
+            });
 
-            
+
         }
 
         //setTimeout(function () {
@@ -349,7 +354,7 @@
             debugger;
             var tblItemModel = document.getElementById('tblItemModel');
             var tbltemplateModal = document.getElementById('tbltemplateModal');
-            
+
             var myModal = bootstrap.Modal.getInstance(tbltemplateModal);
 
             tblItemModel.addEventListener('show.bs.modal', function (event) {
@@ -364,7 +369,7 @@
         };
 
         $scope.insertRecordsIntoOneManyCustomForItem = function () {
-            
+
             $("#tblItemMasterModal").modal("show");
 
             $scope.BindItemMasterList();
@@ -496,7 +501,7 @@
         };
 
         $scope.BindItemMasterList = function () {
-            
+
             var columns = [
                 {
                     title: $scope.translation.Action, field: 'IsSelected', formatter: function (cell, formatterParams, onRendered) {
@@ -697,7 +702,7 @@
 
 
         $scope.insertRecordsIntoOneManyCustom = function (formId, fieldName) {
-            
+
             //var temp = {};
             //temp.formId = formId;
             //temp.fieldName = fieldName;
@@ -857,7 +862,7 @@
 
         if ($stateParams.Id != undefined) {
             adminService.postAsync('DeliveryDriver/GetdeliveryItemsByTicketId/' + $stateParams.Id, {}).then(function (response) {
-                        
+
                 $scope.DeliverItem = response.data.Data;
                 console.log(response.data.Data, "DeliverItem");
             }, function (err) {
@@ -881,9 +886,9 @@
                 $rootScope.$emit("HideLoading");
             });
         }
-        
+
         $scope.PrintEndorseForm = function () {
-                    
+
             $rootScope.$emit("ShowLoading");
             adminService.postAsync('Operator/PrintEndorseForm', { Id: $scope.clientEndorseDetails.Id }).then(function (response) {
                 if (response.data.Status == true) {
@@ -942,7 +947,7 @@
                 $rootScope.$emit("HideLoading");
             });
         }
-        
+
         $scope.OpenClientEndorseReturnLogDetails = function (Id) {
             $scope.OpenClientEndorseReturnLogformDetails(208539, false, null, "Delivery client endorse", "&Id=" + $stateParams.Id + "&LogId=" + Id);
         }
@@ -1092,7 +1097,7 @@
 
 
                 // for order details
-                        
+
                 $scope.orderPermit = $rootScope.permissions.filter(x => x.Form_Id == "208506");
                 if ($scope.orderPermit != undefined) {
                     if (!DataService.isEmpty(result.orderDetails)) {
@@ -1642,10 +1647,10 @@
                         if ($scope.photoPermit.find(x => x.Permissions.includes("Read"))) {
                             for (var i = 0; i < result.ticketPhotoMasterDetails.length; i++) {
                                 var imgTag = `<img src="${result.ticketPhotoMasterDetails[i].Ticket_Media}">`;
-       
+
                                 if (result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mp4") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".mov") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".WMV") || result.ticketPhotoMasterDetails[i].Ticket_Media.includes(".AVI")) {
 
-                                
+
                                     imgTag = `<video src="${result.ticketPhotoMasterDetails[i].Ticket_Media}"></video>`;
                                 }
                                 $("#owl-demo2").append(`<div class="item" ng-repeat="photo in ticketPhotoList">
@@ -1914,7 +1919,7 @@
         };
 
         $scope.PrintEndorseForm = function () {
-                    
+
             $rootScope.$emit("ShowLoading");
             adminService.postAsync('Operator/PrintEndorseForm', { Id: $scope.clientEndorseDetails.Id }).then(function (response) {
                 if (response.data.Status == true) {
@@ -2227,7 +2232,7 @@
 
     });
 
-    
+
     FormGeneratorApp.controller('OperatorTicketMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
         $scope.gosaveForm = function (formId) {
 
@@ -2245,7 +2250,7 @@
             }
         }
 
-                
+
         $scope.currentFormId = "208495"
         $scope.hasCreateAccess = checkAccess($scope.currentFormId, "Add");
         $scope.hasDeleteAccess = checkAccess($scope.currentFormId, "Delete");
@@ -2261,11 +2266,11 @@
                     title: $scope.translation.Ticket + ' #', field: 'Ticket_No'
                 },
                 {
-                    title: $scope.translation.Status, field: 'Status', formatter: function(cell, formatter) {
+                    title: $scope.translation.Status, field: 'Status', formatter: function (cell, formatter) {
                         return $scope.translation[cell.getData().Status];
                     }
                 },
-                
+
                 { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
                 { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
                 {
@@ -2411,7 +2416,7 @@
                 $state.go("saveFormEntryData", { formId: formId })
             }
         }
-                
+
         $scope.currentFormId = "208495"
         $scope.hasCreateAccess = checkAccess($scope.currentFormId, "Add");
         $scope.hasDeleteAccess = checkAccess($scope.currentFormId, "Delete");
@@ -4192,6 +4197,193 @@
 
     });
 
+
+    FormGeneratorApp.controller('CustomContractMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+        $scope.WorkHistoryMaster = function () {
+            var columns = [
+                {
+                    title: $scope.translation.Edit, field: "", formatter: function (cell, formatter) {
+                        return `<a href="#/contract/edit/208491/${cell.getData().formGroupKey}/${cell.getData().Id}" class="btn btn-primary" style="color:white; padding-top:2px;"><i class="bi bi-info-circle"></i></a>`
+                    }
+                },
+                {
+                    title: $scope.translation.Customer_Name, field: 'Customer_Name', formatter: function (cell, formatter) {
+                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                    }
+                },
+                { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
+                { title: $scope.translation.Site_name, field: 'Site_Name' },
+                {
+                    title: $scope.translation.Contract + " " + $scope.translation.Start_Date, field: 'Contract_Start_Date', formatter: function (cell, formatter) {
+                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                    }
+                },
+                {
+                    title: $scope.translation.Contract + " " + $scope.translation.End_Date, field: 'Contract_End_Date', formatter: function (cell, formatter) {
+                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                    }
+                },
+                {
+                    title: $scope.translation.Sales_Person, field: 'Sales_Person'
+                },
+                {
+                    title: $scope.translation.Status, field: 'Contract_Status', formatter: function (cell, formatter) {
+                        return $scope.translation[cell.getData().Contract_Status]
+                    }
+                },
+                {
+                    title: $scope.translation.Updated_At, field: 'updated_by'
+                },
+                {
+                    title: $scope.translation.Created_At, field: 'created_at', formatter: function (cell, formatter) {
+                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                    }
+                },
+                {
+                    title: $scope.translation.Last_Updated_At, field: 'updated_at', formatter: function (cell, formatter) {
+                        return moment(cell.getData().updated_at).format("YYYY-MM-DD");
+                    }
+                },
+            ];
+
+            $timeout(function () {
+                var options = {
+                    placeholder: "No Data.",
+                    tooltips: function (cell) {
+                        return cell.getValue();
+                    },
+                    height: "630px",
+                    layout: "fitDataFill",
+                    responsiveLayout: false,
+                    initialSort: [
+                        { column: "created_at", dir: "desc" }
+                    ],
+                    persistenceID: "persisrecords",
+                    persistenceMode: true,
+                    persistentLayout: true,
+                    selectable: true,
+                    persistence: {
+                        sort: false, //persist column sorting
+                        filter: false, //persist filter sorting
+                        columns: false, //persist columns
+                    },
+                    persistenceWriterFunc: function (id, type, data) {
+                        localStorage.setItem(id + "-" + type, JSON.stringify(data));
+                    },
+                    persistenceReaderFunc: function (id, type) {
+                        //id - tables persistence id
+                        //type - type of data being persisted ("sort", "filter", "group", "page" or "columns")
+                        var data = localStorage.getItem(id + "-" + type);
+                        var dataParse = JSON.parse(data);
+                        if (!DataService.isEmpty(data) && type == "columns") {
+                            _.each(headers, function (item) {
+                                var exists = _.findWhere(dataParse, {
+                                    field: item.field
+                                });
+                                if (!DataService.isEmpty(exists)) {
+                                    exists.visible = item.visible;
+                                }
+                            })
+                        }
+                        else if (type == "page") {
+                            if (!DataService.isEmpty(data) && $scope.paginationSizeFormRecords != 0)
+                                dataParse.paginationSize = $scope.paginationSizeFormRecords;
+                        }
+                        return data ? dataParse : false;
+                    },
+                    columns: columns,
+                    footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    dataLoaded: function (data) {
+                        //data - all data loaded into the table                        
+                        var count = 0;
+                        if (data.length > 0)
+                            count = data[0].total_records;
+                        //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                    },
+                    /// pagination: "local",              
+                    ajaxFiltering: true,
+                    ajaxSorting: true,
+                    ajaxLoader: true,
+                    ajaxURL: BASE_URL + "Admin/GetContractMasterList/",
+                    ajaxConfig: "POST", //ajax HTTP request type
+                    ajaxContentType: "json",
+                    ajaxParams: {}, //ajax parameters
+                    ajaxProgressiveLoad: "scroll",
+                    ajaxProgressiveLoadScrollMargin: 75,
+                    ajaxRequesting: function (url, params) {
+
+                        var called = true;
+                        if (params.sorters.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        }
+                        if (called)
+                            $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
+                        return called; //abort ajax request
+                    },
+                    ajaxResponse: function (url, params, response) {
+                        //url - the URL of the request
+                        //params - the parameters passed with the request
+                        //response - the JSON object returned in the body of the response.
+                        $('#form-records').unblock();
+                        $.unblockUI();
+                        if (!DataService.isEmpty(response.data)) {
+
+                            return response;
+                        }
+                        else {
+
+                            return response;
+                        }
+
+                    },
+                    paginationSize: $scope.paginationSizeFormRecords,
+
+                };
+                $scope.tabulator2 = initTabulator('form-records', options);
+
+            }, 150);
+            $('.form-builder-loader').hide();
+        };
+
+        $scope.WorkHistoryMaster();
+
+
+        $scope.deleteRecords = function () {
+            var rows = $scope.tabulator2.getSelectedData();
+
+            if (rows.length <= 0) {
+                alert($scope.translation.select_atleast_one_item + "!");
+                return
+            } else {
+                if (!confirm($scope.translation.Are_you_sure_to_delete_selected_record + "?")) {
+                    return;
+                }
+            }
+
+            var tempIds = "";
+
+            rows.forEach(x => {
+                tempIds += "," + x.Id
+            });
+
+            tempIds = tempIds.substring(1, tempIds.length);
+
+            adminService.postAsync('Admin/DeleteContractMasterItems/', { Ids: tempIds }).then(function (response) {
+                if (response.data.Status) {
+                    notifierService.notifyMessage('success', 'Success', 'Records deleted successfully');
+                    $scope.WorkHistoryMaster();
+                } else {
+                    notifierService.notifyMessage('error', 'Failed', response.data.Message);
+                    $scope.WorkHistoryMaster();
+                }
+               
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            });
+
+        }
+    });
 
 
     FormGeneratorApp.controller('PipeReturnClientEndorse', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {

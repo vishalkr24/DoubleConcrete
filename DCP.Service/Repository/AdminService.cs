@@ -143,6 +143,90 @@ namespace DCP.Service.Repository
 
         }
 
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetContractMasterList(GenerateDynamicFormData data)
+        {
+            try
+            {
+
+                string column = "", dir = "";
+                if (data.sorters != null && data.sorters.Count() > 0)
+                {
+                    column = data.sorters.FirstOrDefault().field;
+                    dir = data.sorters.FirstOrDefault().dir;
+                }
+                else
+                {
+                    column = "Id";
+                    dir = "asc";
+                }
+
+
+
+                List<string> applyFilter = new List<string>();
+
+                if (data.filter != null)
+                {
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                        if (data.filter.type == "like")
+                        {
+                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                        }
+                        else
+                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                }
+
+
+                if (data.filters != null && data.filters.Count() > 0)
+                {
+                    foreach (var item in data.filters)
+                    {
+                        if (!string.IsNullOrEmpty(item.value))
+                        {
+                            if (item.field == "created_at" || item.field == "updated_at")
+                            {
+
+                            }
+                            else
+                            {
+                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                applyFilter.Add(filter);
+                            }
+                        }
+
+                    }
+                }
+
+                string applyFilterQuery = string.Join(" and ", applyFilter);
+                applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
+
+                int PageSize = data.size > 0 ? data.size : 20;
+                int PageNumber = data.page > 0 ? data.page : 1;
+
+                string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
+                                    select f.Id, f.formGroupKey, client.Customer_Name, f.Contract_Ref, f.Site_Name, f.Contract_Start_Date, f.Contract_End_Date, user_m.English_Name as 'Sales_Person', f.Contract_Status, f.created_at, f.created_by, user_m_2.English_Name as 'updated_by'  from Contract_1922 f
+                                    join Client_Master_1924 client on client.Id = f.Customer_Company
+                                    left join UsersMaster_1938 user_m on user_m.Id = f.Sales_Person
+                                    left join UsersMaster_1938 user_m_2 on user_m_2.Id = f.Updated_User_Id
+                                    {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
+                                    )
+                                    Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata  ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+                }
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
+
         public async Task<AddUpdateDelete> GetUserByEmail(string email)
         {
             try
@@ -544,6 +628,29 @@ namespace DCP.Service.Repository
                 else
                 {
                     return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        public async Task<AddUpdateDelete> DeleteContractMasterItems(string Ids)
+        {
+            try
+            {
+                string sqlQuery = $@"delete from Contract_1922 where Id in ({Ids})";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
                 }
             }
             catch (Exception ex)

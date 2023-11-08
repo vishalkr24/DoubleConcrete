@@ -5536,7 +5536,7 @@
                         //group - the group component for the group
                         if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
                             if (value == null || value == "null") {
-                                return "Item master<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
+                                return "Others<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
                             } else {
                                 return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
                             }

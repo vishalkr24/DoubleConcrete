@@ -801,51 +801,6 @@
 
 
                         setTimeout(function () {
-                            var classlist = ["pump-machine", "operator", "workres", "trailer"];
-
-                            classlist.forEach(x => {
-
-                                if (document.getElementById("autoSizingCheck").checked) {
-                                    $(".draggable-" + x).draggable({
-                                        revert: "invalid",
-                                        zIndex: 100,
-                                        scroll: false,
-                                        appendTo: 'body',
-                                        containment: 'window',
-                                        start: function () {
-                                            $(this).removeClass("active")
-                                            $(this).addClass("inactive")
-                                        },
-                                        stop: function () {
-                                            $(this).removeClass("inactive")
-                                            $(this).addClass("active")
-                                        }
-                                    });
-                                } else {
-                                    $(".draggable-" + x).draggable({
-                                        revert: "invalid",
-                                        helper: "clone",
-                                        scroll: false,
-                                        zIndex: 100,
-                                        appendTo: 'body',
-                                        containment: 'window',
-                                        start: function () {
-
-                                            $(this).removeClass("active")
-                                            $(this).addClass("inactive")
-                                        },
-                                        stop: function () {
-                                            $(this).removeClass("inactive")
-                                            $(this).addClass("active")
-                                        }
-                                    });
-
-                                }
-
-
-                            });
-
-                            $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
                             $scope.applyFilter();
                         }, 500);
 
@@ -859,6 +814,54 @@
             }
         }
 
+        $scope.ConfigDraggable = function () {
+            
+            var classlist = ["pump-machine", "operator", "workres", "trailer"];
+
+            classlist.forEach(x => {
+
+                if (document.getElementById("autoSizingCheck").checked) {
+                    $(".draggable-" + x).draggable({
+                        revert: "invalid",
+                        zIndex: 100,
+                        scroll: false,
+                        appendTo: 'body',
+                        containment: 'window',
+                        start: function () {
+                            $(this).removeClass("active")
+                            $(this).addClass("inactive")
+                        },
+                        stop: function () {
+                            $(this).removeClass("inactive")
+                            $(this).addClass("active")
+                        }
+                    });
+                } else {
+                    $(".draggable-" + x).draggable({
+                        revert: "invalid",
+                        helper: "clone",
+                        scroll: false,
+                        zIndex: 100,
+                        appendTo: 'body',
+                        containment: 'window',
+                        start: function () {
+
+                            $(this).removeClass("active")
+                            $(this).addClass("inactive")
+                        },
+                        stop: function () {
+                            $(this).removeClass("inactive")
+                            $(this).addClass("active")
+                        }
+                    });
+
+                }
+
+
+            });
+
+            $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
+        }
 
         $scope.changeFilter = function () {
 
@@ -885,13 +888,18 @@
             } else if (activeTabId == 'nav-staff-tab') {
                 $('#calendar3').fullCalendar('gotoDate', date);
             }
+
+            setTimeout(function () {
+                $scope.applyFilter();
+            }, 500);
         }
 
         $scope.applyFilter = function () {
-
+            
             if ($scope.MasterForm && $scope.MasterForm != '') {
 
                 if ($scope.MasterForm == '208494') {
+                    debugger;
                     if ($scope.searchText) {
                         $scope.filteredlabelList = $scope.labelList.filter(function (item) {
                             //return item.Pump_Type.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase()) || item.Pump_Number.toLowerCase().substring(0, 3).includes($scope.searchText.toLowerCase());
@@ -900,6 +908,9 @@
                     } else {
                         $scope.filteredlabelList = $scope.labelList; // If searchText is empty, show all strings
                     }
+                    setTimeout(function () {
+                        $scope.ConfigDraggable();
+                    }, 500);
                 }
 
                 if ($scope.MasterForm == '208484') {
@@ -911,9 +922,14 @@
                     } else {
                         $scope.filteredlabelList = $scope.labelList; // If searchText is empty, show all strings
                     }
+                    setTimeout(function () {
+                        $scope.ConfigDraggable();
+                    }, 500);
                 }
-
+                $rootScope.safeApply();
             }
+
+            
         };
 
     }).filter('chunk', function () {

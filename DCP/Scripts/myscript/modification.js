@@ -104,7 +104,7 @@ function IsJsonString(str) {
 function removeColumns(formid, columns) {
     removeActionButtion(formid);
 
-    var removeColumnsFormid = [2240, 2242, 2267, 208491, 208495, 208501];
+    var removeColumnsFormid = [2240, 2242, 2267, 208491, 208495, 208501, 208500];
     var removeColumnName = ['Edit'];
     var excludeColumAllTable = ['Move Row'];
     columns = columns.filter(x => !excludeColumAllTable.find(y => x.field == y))
@@ -610,8 +610,16 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
 
     if (formid == 208491) {
-
+        debugger;
+        
         $("label[for=Tabulator_Contract_Quotation]").append(`<a id="btnAddItem_tabulator_Tabulator_Contract_Quotation" class="btn btn-primary pull-right mr-5 ms-2" onclick="angular.element(this).scope().insertRecordsIntoOneManyCustomForItem()" data-bs-toggle="modal" data-bs-target="#tblItemMasterModal">+ ${scope.translation.Item}</a>`);
+
+        var label = document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes;
+
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[0] = label[0];
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[1] = label[1];
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[2] = label[3];
+        document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes[3] = label[2];
 
         let addRecordEle = $('#btnAddRecord_tabulator_Tabulator_Contract_Quotation');
         addRecordEle.text(`+ ${scope.translation.from_template}`);
@@ -624,7 +632,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             $("#ContractStatusSelector").append(`<option value="Submitted">${scope.translation.Submitted}</option>`);
             $("#ContractStatusSelector").append(`<option value="Approved">${scope.translation.Approved}</option>`);
             $("#ContractStatusSelector").append(`<option value="Completed">${scope.translation.Completed}</option>`);
-            $("#ContractStatusSelector").append(`<option value="Cancelled">${scope.translation.Completed}</option>`);
+            $("#ContractStatusSelector").append(`<option value="Cancelled">${scope.translation.Cancelled}</option>`);
 
             setTimeout(function () {
                 if (document.getElementById("Contract_Status").value == "Draft") {
@@ -1760,7 +1768,6 @@ function UpdateTicketStatus(ticketId, status) {
 
 function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
 
-   
     if (formid == 208506) {
 
         var data = getAccessibilityData();
@@ -1780,8 +1787,6 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
         columns = columns.filter(x => x.field != 'editRow');
 
     }
-
-
 
     if (tabularId == "formGeneratorTabulatorPipeDetails_Tabulator") {
 
@@ -1875,7 +1880,7 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
             }
         });
 
-        var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Type', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
+        var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
         var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate', 'Item_Unit_Rate'];
 
         editinputcolumns.forEach(col => {
@@ -1936,10 +1941,58 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
         }
 
         columns[index] = col;
+        
+        var removeColumnName = ['editRow'];
+        columns = columns.filter(x => !removeColumnName.find(y => x.field && x.field == y));
 
     }
-
+    
 
     return columns;
 
+}
+
+function FormRecordsCustomCellFormatter($scope,formid, columns) {
+    debugger;
+    if (columns.find(x => x.field == "Status")) {
+
+        var index = columns.findIndex(x => x.field == "Status");
+        var col = columns[index];
+        col.formatter = function (cell, formatter) {
+            if (cell.getData().Status == null || cell.getData().Status == "") {
+                return "";
+            } else {
+                let trnslt = $scope.translation[cell.getData().Status];
+
+                if (trnslt == undefined || trnslt == null || trnslt == "") {
+                    return cell.getData().Status;
+                } else {
+                    return trnslt;
+                }
+
+            }
+        };
+        columns[index] = col;
+    }
+
+    if (columns.find(x => x.field == "Contract_Status")) {
+
+        var index = columns.findIndex(x => x.field == "Contract_Status");
+        var col = columns[index];
+        col.formatter = function (cell, formatter) {
+            if (cell.getData().Contract_Status == null || cell.getData().Contract_Status == "") {
+                return "";
+            } else {
+                let trnslt = $scope.translation[cell.getData().Contract_Status];
+
+                if (trnslt == undefined || trnslt == null || trnslt == "") {
+                    return cell.getData().Contract_Status;
+                } else {
+                    return trnslt;
+                }
+
+            }
+        };
+        columns[index] = col;
+    }
 }
