@@ -144,6 +144,12 @@
   <data name="Contact Person" xml:space="preserve">
     <value>聯絡人</value>
   </data>
+  <data name="Contact Person Name" xml:space="preserve">
+    <value>聯絡人名稱</value>
+  </data>
+  <data name="Contact Phone Number" xml:space="preserve">
+    <value>聯絡人電話</value>
+  </data>
   <data name="Contract" xml:space="preserve">
     <value>合同</value>
   </data>
@@ -336,6 +342,9 @@
   <data name="Sales Person" xml:space="preserve">
     <value>銷售員</value>
   </data>
+  <data name="Sales Phone Number" xml:space="preserve">
+    <value>銷售人員電話</value>
+  </data>
   <data name="selected template is already added in the contract" xml:space="preserve">
     <value>所選模板已新增至合約中</value>
   </data>
@@ -388,13 +397,13 @@
     <value>總數</value>
   </data>
   <data name="Trailer In" xml:space="preserve">
-    <value>拖車入口</value>
+    <value>入車時間</value>
   </data>
   <data name="Trailer Master" xml:space="preserve">
     <value>拖車</value>
   </data>
   <data name="Trailer Out" xml:space="preserve">
-    <value>預告片出去</value>
+    <value>拖車時間</value>
   </data>
   <data name="User ID" xml:space="preserve">
     <value>用戶 ID</value>
