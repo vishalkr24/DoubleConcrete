@@ -203,3 +203,17 @@ img.scaled {
         float: left !important;
     }
 }
+
+.shift-40 {
+    margin-left: 40px;
+}
+.card {
+    border-radius: 0px;
+}
+
+    @media screen and (max-width:767px) {
+
+        .shift-40 {
+            margin-left: 0px;
+        }
+    }
