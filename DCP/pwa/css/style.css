@@ -829,3 +829,18 @@ p.light-dark-text {
     position: relative;
         margin-bottom: 30px;
 }
+
+td.mdb.ng-binding {
+    width: 50%;
+}
+.shift-40 {
+    margin-left: 40px;
+}
+@media screen and (max-width:767px) {
+    td .mdb.ng-binding {
+        width: 40%;
+    }
+    .shift-40 {
+        margin-left: 0px;
+    }
+}

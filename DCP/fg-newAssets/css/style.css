@@ -3720,9 +3720,21 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
     margin: 1rem;
 }
 @media screen and (max-width:767px){
-    .xs-half {
+    /*.xs-half {
         width: 50%;
         float: left;
+    }*/
+    div#tabs {
+        padding: 0px;
+    }
+    .xs-half:last-child {
+        width: 65%;
+        padding: 0px;
+    }
+
+    .xs-half:first-child {
+        width: 35%;
+        padding-right: 0px;
     }
     .mar-1 {
         margin: 0rem;
