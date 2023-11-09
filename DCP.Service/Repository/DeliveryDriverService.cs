@@ -40,6 +40,7 @@ namespace DCP.Service.Repository
 										'Delivery' as 'Header',
 										od.Rate_by,
 										od.Delivery_Status,
+										od.Return_Status,
 										null as 'DaysAgo',
 										(select Transection_type,convert(varchar, Transection_date, 31) as Transection_date,Status from Pipe_transection_log_1975 where Transection_type = 'Delivery' and Ticket_Id=od.Ticket_Id  FOR JSON AUTO ) as  DeliveryStatus
 										from Ticket_Order_Details_1941 od
@@ -49,6 +50,7 @@ namespace DCP.Service.Repository
                                         Ticket.Site_Contact_person,cont.Site_Name,od.Pipe_return_date,od.Pipe_delivery_date,
 										'Return' as 'Header',
 										od.Rate_by,
+										od.Delivery_Status,
 										od.Return_Status,
 										case when (od.Rate_by = 'Day') 
 											then

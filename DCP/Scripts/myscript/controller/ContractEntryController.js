@@ -1138,7 +1138,9 @@
                 if ($scope.operatorPermit != undefined) {
                     if (!DataService.isEmpty(result.operatorDetails)) {
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
+                            debugger;
                             $scope.currentOperatorDetails = result.operatorDetails;
+                            
                         }
 
                     }
@@ -1408,7 +1410,7 @@
                         resizeIFrameToFitContent(iframes[i]);
                     }
 
-                }, 3000);
+                }, 1500);
 
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
@@ -1575,7 +1577,9 @@
 
                 //        
                 if (result.operatorDetails != null) {
+                    debugger;
                     $scope.operatorPrimaryDetails = result.operatorDetails;
+                    
                 }
 
 
@@ -1889,7 +1893,7 @@
                         resizeIFrameToFitContent(iframes[i]);
                     }
 
-                }, 3000);
+                }, 1500);
 
 
             }, function (err) {
@@ -2080,7 +2084,7 @@
                 t = clearInterval(t);
                 $("div[loaderAttribute=IND_loading]").removeClass("active");
                 $rootScope.$emit("HideLoading");
-            }, 3000);
+            }, 1500);
 
         } else {
             $("#ticket-no-area").hide();
@@ -2945,7 +2949,7 @@
                         resizeIFrameToFitContent(iframes[i]);
                     }
 
-                }, 3000);
+                }, 1500);
 
 
             }, function (err) {
@@ -3044,7 +3048,7 @@
                 t = clearInterval(t);
                 $("div[loaderAttribute=IND_loading]").removeClass("active");
                 $rootScope.$emit("HideLoading");
-            }, 3000);
+            }, 1500);
 
         } else {
             $("#ticket-no-area").hide();
@@ -3372,7 +3376,7 @@
                     resizeIFrameToFitContent(iframes[i]);
                 }
 
-            }, 3000);
+            }, 1500);
 
 
         }, function (err) {
@@ -3988,10 +3992,11 @@
                 $scope.ReturnItem.filter(x => parseInt(x.Remaining) > 0).forEach(x => {
                     sum += parseInt(x.Remaining)
                 });
+                
                 remainingQtyWarning = sum + " " + $scope.translation.Quantity_are_still_remaining_to_be_delivered_for_this_ticket_order;
             }
-
-            if (confirm(remainingQtyWarning + " \n\n" + $scope.translation.Are_you_sure_you_want_to_complete_this_return)) {
+            
+            if (confirm( $scope.translation.Are_you_sure_you_want_to_complete_this_return)) {
                 adminService.postAsync('DeliveryDriver/ClientEndorseAllReturn/', { TicketId: $stateParams.Id }).then(function (response) {
                     if (response.data.Status) {
                         notifierService.notifyMessage('success', 'Success', 'All Returns Endorsed');
@@ -4232,7 +4237,7 @@
                     }
                 },
                 {
-                    title: $scope.translation.Updated_At, field: 'updated_by'
+                    title: $scope.translation.Updated_By, field: 'updated_by'
                 },
                 {
                     title: $scope.translation.Created_At, field: 'created_at', formatter: function (cell, formatter) {

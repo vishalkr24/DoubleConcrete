@@ -283,10 +283,10 @@
                                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-remarks-tab" data-bs-toggle="pill" data-bs-target="#pills-remarks" type="button" role="tab" aria-controls="pills-remarks" aria-selected="false">{{translation.Remarks__Photo}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">{{translation.Operator}}</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">{{translation.Operator__Pipefixer}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">{{translation.Operator_report}}</button>
+                                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">{{translation.Work_report}}</button>
                                     </li>
                                     <li class="nav-item" role="presentation">
                                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-claim-form-tab" data-bs-toggle="pill" data-bs-target="#pills-claim-form" type="button" role="tab" aria-controls="pills-claim-form" aria-selected="false">{{translation.Claim_form}}</button>
@@ -594,9 +594,9 @@
                                                             <address class="m-t-5 m-b-5 ng-binding">
                                                                 <strong class="text-inverse">{{translation.Part_time_pipe_fixer_name}}</strong>
                                                                 <br><div class="col-sm-12">
-                                                                    <div class="input-group">
-
-                                                                        {{operatorPrimaryDetails.PartTimeFixerName}}
+                                                                    <div>
+                                                                        <div ng-repeat="item in operatorPrimaryDetails.PartTimeFixerNameList">{{item}}</div>
+                                                                        
                                                                     </div>
                                                                 </div>
                                                             </address>

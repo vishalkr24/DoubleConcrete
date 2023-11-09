@@ -142,16 +142,24 @@ namespace DCP.Service.Repository
 
                             ,STUFF((SELECT ', ' + R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
                              FROM dbo.SplitString(f.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
-
                             , STUFF((SELECT ', ' + prt.Part_time_remarks FROM Ticket_part_time_1944 AS prt FOR XML PATH('') ) ,1,1,'') 'PartTimeRemarks'
 
                             from Ticket_Order_Details_1941 f
                             join UsersMaster_1938 usr on usr.Id = f.Operator_Name
                             join Ticket_Master_1926 tckt on tckt.Id = f.Ticket_Id
+                            left join Operator_1943 opr on opr.Ticket_Id = f.Ticket_Id
                             left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Ticket_Id
                             where f.Ticket_Id = {id}";
 
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+
+            sqlString = $@"select R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' as 'Data' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
+                             FROM dbo.SplitString((select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id = {id}), ','))";
+
+            var operatorPartTimeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+            List<string> partTimeName = new List<string>();
+            operatorPartTimeDetails.ForEach(x => partTimeName.Add(x["Data"]?.ToString()));
+            operatorDetails.Add("PartTimeFixerNameList", partTimeName);
 
 
 

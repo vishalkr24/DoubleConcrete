@@ -341,7 +341,7 @@
     </li>-->
 
                     <li class="nav-item hide-for-sales" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">{{translation.Operator}}</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-tab" data-bs-toggle="pill" data-bs-target="#pills-operator" type="button" role="tab" aria-controls="pills-operator" aria-selected="false">{{translation.Operator__Pipefixer}}</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-client-endorse-tab" data-bs-toggle="pill" data-bs-target="#pills-client-endorse" type="button" role="tab" aria-controls="pills-client-endorse" aria-selected="false">{{translation.Client_Endorse}}</button>
@@ -350,7 +350,7 @@
                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-part-time-tab" data-bs-toggle="pill" data-bs-target="#pills-part-time" type="button" role="tab" aria-controls="pills-part-time" aria-selected="false">{{translation.Part_time}}</button>
                     </li>
                     <li class="nav-item hide-for-sales" role="presentation">
-                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">{{translation.Operator_report}}</button>
+                        <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-operator-report-tab" data-bs-toggle="pill" data-bs-target="#pills-operator-report" type="button" role="tab" aria-controls="pills-operator-report" aria-selected="false">{{translation.Work_report}}</button>
                     </li>
                     <li class="nav-item hide-for-sales" role="presentation">
                         <button class="nav-link" ng-class="{'disabled':!isEdit}" id="pills-trailer-tab" data-bs-toggle="pill" data-bs-target="#pills-trailer" type="button" role="tab" aria-controls="pills-trailer" aria-selected="false">{{translation.Trailer}}</button>
@@ -566,8 +566,23 @@
                             <!--<iframe id="frame-pills-part-time" style="width: 100%; min-height: 500px" onload="resizeIFrameToFitContent(this)" src="{{partTimeUrl}}"></iframe>-->
                         </div>
                         <div class="tab-pane hide fade" id="pills-operator-report" role="tabpanel" aria-labelledby="pills-operator-report-tab">
+                            <div class="card-body">
 
-                            <iframe id="frame-pills-operator-report" style="width:100%" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group borderSet col-sm-3">
+                                            <div class="col-sm-12" style="margin-left: 40px;">
+                                                <label style="display: block;text-align: left!important" class="pull-left">{{translation.Stone_Quantity}}</label>
+                                                <input name="" id="" placeholder="" disabled readonly type="text" class="inputClass form-control" value="{{clientEndorseDetails.Stone_Quantity}}" maxlength="255" minlength="1">
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <iframe id="frame-pills-operator-report" style="width: 100%; top: -10px; position: relative;" onload="resizeIFrameToFitContent(this)" src="{{operatorReportUrl}}"></iframe>
                         </div>
                         <div class="tab-pane hide fade" id="pills-trailer" role="tabpanel" aria-labelledby="pills-trailer-tab">
                             <br />

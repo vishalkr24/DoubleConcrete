@@ -1411,10 +1411,9 @@ namespace DCP.Service.Repository
                             , tckt.Start_Time 'TimeStart', tckt.End_Time 'TimeEnd'
                             , tckt.Operation_Start_Time 'OperationStart', tckt.Operation_End_Time 'OperationEnd'
                             , f.Number_of_part_time 'NumberOfPartTime', ce.Stone_Quantity 'StoneQuantity'
-
+                            
                             ,STUFF((SELECT ', ' + R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
                              FROM dbo.SplitString(f.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ) ,1,1,'') 'PartTimeFixerName'
-
                             , STUFF((SELECT ', ' + prt.Part_time_remarks FROM Ticket_part_time_1944 AS prt FOR XML PATH('') ) ,1,1,'') 'PartTimeRemarks'
 
                             from Ticket_Order_Details_1941 f
@@ -1426,14 +1425,17 @@ namespace DCP.Service.Repository
 
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
+            sqlString = $@"select R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' as 'Data' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
+                             FROM dbo.SplitString((select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id = {id}), ','))";
 
+            var operatorPartTimeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+            List<string> partTimeName = new List<string>();
+            operatorPartTimeDetails.ForEach(x => partTimeName.Add(x["Data"]?.ToString()));
+            operatorDetails.Add("PartTimeFixerNameList", partTimeName);
 
             sqlString = $@"select * from Operator_1943 where Ticket_Id={id}";
 
             var operatorFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
-
-
-
 
 
             sqlString = $@"select f.*, ce.Stone_Quantity from [Ticket_Operator_Report_1947] f left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Ticket_Id where f.Ticket_Id={id}";
