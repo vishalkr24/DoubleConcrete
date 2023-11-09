@@ -1,4 +1,6 @@
 {
+  "Operator__Pipefixer": "機手/駁喉工",
+  "Work_report": "工作報告",
   "from_template": "從模版",
   "Submitted": "待確認",
   "Approved": "已確認",
@@ -520,6 +522,11 @@
   "Contact_Person": "聯絡人",
   "Add_Contact_Person": "添加聯繫人",
   "Site_Location": "地盤位置",
+  "Machine_Location": "泵機位置",
+  "Outstanding_delivery": "送貨進行中",
+  "Delivery_Completed": "送貨完成",
+  "Outstanding_return": "收貨進行中",
+  "Return_Completed": "收貨完成",
   "Positions": "職位",
   "Tel": "電話號碼",
   "Terms_Conditions": "條款及細則",
@@ -683,5 +690,6 @@
   "Item_templates": "產品模版",
   "Terms_and_condition_template": "條款模版",
   "Receipt": "收據",
-  "Claim_Date": "提交日期"
+  "Claim_Date": "提交日期",
+  "Duplicate_Staff": "重覆揀選"
 }

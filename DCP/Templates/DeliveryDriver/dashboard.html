@@ -79,7 +79,7 @@
 
                                                         <tr>
                                                             <td class="mdb">{{translation.Status}}</td>
-                                                            <td>{{translation[m.Status]}}</td>
+                                                            <td>{{(m.Delivery_Status=='Pending')? translation.Outstanding_delivery: translation.Delivery_Completed}}</td>
                                                         </tr>
                                                         <!--<tr>
                                                             <td class="mdb">{{translation.Claim_status}}</td>
@@ -109,14 +109,6 @@
                                                             </td>
 
                                                         </tr>
-
-
-
-
-
-
-
-
 
                                                     </tbody>
                                                 </table>
@@ -153,7 +145,7 @@
 
                                                         <tr>
                                                             <td class="mdb">{{translation.Status}}</td>
-                                                            <td>{{translation[m.Status]}}</td>
+                                                            <td>{{(m.Return_Status=='Pending')? translation.Outstanding_return: translation.Return_Completed}}</td>
                                                         </tr>
                                                         <!--<tr>
                                                             <td class="mdb">{{translation.Claim_status}}</td>

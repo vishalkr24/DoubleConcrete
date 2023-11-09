@@ -64,7 +64,8 @@
             <div class="col-md-12">
                 <label class="operator-label">{{translation.Part_time_pipe_fixer_name}}</label>
                 <div class="operator-detail">
-                    <span>{{currentOperatorDetails.PartTimeFixerName}}</span>
+                    <div ng-repeat="item in currentOperatorDetails.PartTimeFixerNameList">{{item}}</div>
+                    
                 </div>
             </div>
             <div class="col-md-12">
