@@ -609,12 +609,11 @@
                 })
             }
 
-
         }
 
         $scope.Disptach = function () {
 
-            if (!confirm('Are you sure dispatch this?')) {
+            if (!confirm($scope.translation.are_you_sure_you_want_to_dispatch)) {
 
                 return;
             }
