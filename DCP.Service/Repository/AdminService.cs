@@ -1417,7 +1417,7 @@ namespace DCP.Service.Repository
                             , STUFF((SELECT ', ' + prt.Part_time_remarks FROM Ticket_part_time_1944 AS prt FOR XML PATH('') ) ,1,1,'') 'PartTimeRemarks'
 
                             from Ticket_Order_Details_1941 f
-                            join UsersMaster_1938 usr on usr.Id = f.Operator_Name
+                            left join UsersMaster_1938 usr on usr.Id = f.Operator_Name
                             join Ticket_Master_1926 tckt on tckt.Id = f.Ticket_Id
                             left join Operator_1943 opr on opr.Ticket_Id = f.Ticket_Id
                             left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Ticket_Id
