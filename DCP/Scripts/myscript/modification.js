@@ -296,13 +296,15 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
 
     if (formid == 208512) {
-             
+        debugger;
         var value = $("#Status").val();
-        if (value == "" || value == null) {
+        if (value == "" || value == null || value == "null" || value == undefined) {
             $("#Status").val("In request");
         }
 
-        $("#Status").prop("disabled", true);
+        setTimeout(function () {
+            $("#Status").prop("disabled", true);
+        }, 500);
 
         $("#Stone_Qty_Readonly").prop("disabled", true);
 
