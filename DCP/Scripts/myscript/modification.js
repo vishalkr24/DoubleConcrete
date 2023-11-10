@@ -302,9 +302,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             $("#Status").val("In request");
         }
 
-        setTimeout(function () {
-            $("#Status").prop("disabled", true);
-        }, 500);
+        //setTimeout(function () {
+        //    $("#Status").prop("disabled", true);
+        //}, 500);
 
         $("#Stone_Qty_Readonly").prop("disabled", true);
 
@@ -1466,11 +1466,11 @@ function EditDataModify(formid, tempEditData, isEdit) {
             $('#Text_password').attr('disabled', true).val('');
         }
         debugger;
-        var Sales_Person = tempEditData['Sales_Person_Id'];
+        var Sales_Person = tempEditData['Sales_Person'];
         console.log(tempEditData);
         var SalesPersonList = [];
             ReferenceDropDown.GetAllSalesPerson().then(function (response) {
-
+                debugger;
                 var result = response.Data;
                 SalesPersonList = result;
                 $('#Sales_Person').empty();

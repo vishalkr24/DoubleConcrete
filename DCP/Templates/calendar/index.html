@@ -549,14 +549,14 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label>Site name</label>
+                                <label>{{translation.Site_name}}</label>
                                 <div class="fw-bold fs-5">{{Sitename}}</div>
                             </div>
                         </div>
 
                         <div class="col-md-12" ng-if="dragType=='operator'">
                             <div class="form-group">
-                                <label>Existing Operator</label>
+                                <label>{{translation.existing}} {{translation.Operator}}</label>
                                 <div class="fw-bold fs-5">
                                     <label class="badge" id="existing_operator_badge_{{subItem.id}}" ng-repeat="subItem in existingOperatorsList" style="background: rgb(149, 186, 222); margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
                                 </div>
@@ -565,7 +565,7 @@
 
                         <div class="col-md-12" ng-if="dragType=='operator'">
                             <div class="form-group">
-                                <label>Operator</label>
+                                <label>{{translation.Operator}}</label>
                                 <div class="fw-bold fs-5">
                                     <label class="badge badge-placeholder" id="new_operator_badge_{{subItem.id}}" ng-repeat="subItem in pendingOperatorsList" style="margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
                                 </div>
@@ -575,7 +575,7 @@
 
                         <div class="col-md-12" ng-if="dragType=='pump-machine'">
                             <div class="form-group">
-                                <label>Pump Machine</label>
+                                <label>{{translation.Pump_machine}}</label>
                                 <div class="fw-bold fs-5">{{dragText}}</div>
                             </div>
                         </div>
@@ -584,7 +584,7 @@
 
                         <div class="col-md-12" ng-if="dragType=='trailer'">
                             <div class="form-group">
-                                <label>Existing Trailer</label>
+                                <label>{{translation.existing}} {{translation.Trailer}}</label>
                                 <div class="fw-bold fs-5">
                                     <label class="badge" id="existing_trailer_badge_{{subItem.id}}" ng-repeat="subItem in existingTrailersList" style="background: rgb(0, 128, 0); margin-left: 0.5rem; color: black; ">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
                                 </div>
@@ -593,7 +593,7 @@
 
                         <div class="col-md-12" ng-if="dragType=='trailer'">
                             <div class="form-group">
-                                <label>Trailer</label>
+                                <label>{{translation.Trailer}}</label>
                                 <div class="fw-bold fs-5">
                                     <label class="badge badge-placeholder" id="new_trailer_badge_{{subItem.id}}" ng-repeat="subItem in pendingTrailersList" style="margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
                                 </div>
@@ -618,7 +618,7 @@
 
                         <div class="col-md-12" ng-if="dragType=='workres'">
                             <div class="form-group">
-                                <label>Existing Workers</label>
+                                <label>{{translation.existing}} {{translation.Worker}}</label>
                                 <div class="fw-bold fs-5">
                                     <!--{{existingWorkers}}-->
                                     <label class="badge" id="existing_worker_badge_{{subItem.id}}" ng-repeat="subItem in existingWorkersList" style="background: rgb(232, 143, 33); margin-left: 0.5rem; color:black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 1, subItem.ticket, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
@@ -628,7 +628,7 @@
 
                         <div class="col-md-12" ng-if="dragType=='workres'">
                             <div class="form-group">
-                                <label>Workers</label>
+                                <label>{{translation.Worker}}</label>
                                 <div class="fw-bold fs-5">
                                     <!--{{dragText}}-->
                                     <label class="badge badge-placeholder" id="new_worker_badge_{{subItem.id}}" ng-repeat="subItem in pendingWorkersList" style="border: 1px dashed rgb(232, 143, 33); margin-left: 0.5rem; color: black;">{{subItem.name}} <span ng-click="removeWorker(subItem.id, 2, subItem.ticket, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>
@@ -640,7 +640,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" ng-click="ChangeMaster()">Close</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" ng-click="ChangeMaster()">{{translation.Close}}</button>
                     <button type="button" class="btn btn-primary" ng-click="Disptach()">{{translation.Dispatch}}</button>
                 </div>
             </div>
