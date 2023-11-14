@@ -4204,6 +4204,7 @@
 
 
     FormGeneratorApp.controller('CustomContractMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+
         $scope.WorkHistoryMaster = function () {
             var columns = [
                 {
@@ -4351,7 +4352,6 @@
         };
 
         $scope.WorkHistoryMaster();
-
 
         $scope.deleteRecords = function () {
             var rows = $scope.tabulator2.getSelectedData();

@@ -659,7 +659,7 @@
                             </a>
                         </li>
 
-                        
+
                         <li>
                             <form id="LogoutForm" method="post" action="/Account/Logout">
                                 <a class="dropdown-item" href="javascript:void(0);" oncontextmenu="return false;" onclick="document.getElementById('LogoutForm').submit();">
@@ -708,7 +708,7 @@
                 }
         </style>
         <aside class="sidebar-wrapper" data-simplebar="true">
-            
+
             <ul id="menu" class="hide">
                 @if (currentRole.Contains("Operator") || currentRole.Contains("Pipefixer"))
                 {
@@ -769,18 +769,18 @@
                 }
 
                 @*@if (currentRole.Contains("Pipefixer"))
-                {
-                    <li class="" id="PartTimeDasboard">
-                        <a href="/#/PartTimeDasboard">
-                            <div class="parent-icon">
-                                <i class="bi bi-pie-chart"></i>
-                            </div>
+                    {
+                        <li class="" id="PartTimeDasboard">
+                            <a href="/#/PartTimeDasboard">
+                                <div class="parent-icon">
+                                    <i class="bi bi-pie-chart"></i>
+                                </div>
 
-                            <div class="menu-title">Part time @Resource.Dashboard</div>
-                        </a>
+                                <div class="menu-title">Part time @Resource.Dashboard</div>
+                            </a>
 
-                    </li>
-                }*@
+                        </li>
+                    }*@
                 @if (currentRole.Contains("Trailer driver"))
                 {
                     <li class="" id="TraileryDriverDasboard">
@@ -862,17 +862,17 @@
                     </li>
                 }
                 @*else if (currentRole.Contains("Part-time"))
-                {
-                    <li id="PartTimeTicketMaster">
-                        <a ui-sref="PartTimeTicketMaster()">
-                            <div class="parent-icon">
-                                <i class="bi bi-file-earmark-break-fill"></i>
-                            </div>
-                            <div class="menu-title">@Resource.Ticket_Master</div>
-                        </a>
+                    {
+                        <li id="PartTimeTicketMaster">
+                            <a ui-sref="PartTimeTicketMaster()">
+                                <div class="parent-icon">
+                                    <i class="bi bi-file-earmark-break-fill"></i>
+                                </div>
+                                <div class="menu-title">@Resource.Ticket_Master</div>
+                            </a>
 
-                    </li>
-                }*@
+                        </li>
+                    }*@
                 else
                 {
                     <li id="TicketMaster">
@@ -887,40 +887,40 @@
                 }
 
                 @*<li id="OPWorkHistory">
-                    <a ui-sref="OperatorWorkHistory()">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">@Resource.Work_History</div>
-                    </a>
-                </li>
+                        <a ui-sref="OperatorWorkHistory()">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Work_History</div>
+                        </a>
+                    </li>
 
-                <li id="PTWorkHistory">
-                    <a ui-sref="PartTimeWorkHistory()">
-                        <div class="parent-icon">
-                            <i class="bi bi-file-earmark-break-fill"></i>
-                        </div>
-                        <div class="menu-title">@Resource.Part_time @Resource.Work_History</div>
-                    </a>
-                </li>*@
+                    <li id="PTWorkHistory">
+                        <a ui-sref="PartTimeWorkHistory()">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Part_time @Resource.Work_History</div>
+                        </a>
+                    </li>*@
                 @*
-        <li id="DDWorkHistory">
-            <a href="/Home/Index#/form/records/208536">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Delivery @Resource.Work_History</div>
-            </a>
-        </li>
+                    <li id="DDWorkHistory">
+                        <a href="/Home/Index#/form/records/208536">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Delivery @Resource.Work_History</div>
+                        </a>
+                    </li>
 
-        <li id="SPWorkHistory">
-            <a href="/Home/Index#/form/records/208533">
-                <div class="parent-icon">
-                    <i class="bi bi-file-earmark-break-fill"></i>
-                </div>
-                <div class="menu-title">Sales @Resource.Work_History</div>
-            </a>
-        </li>*@
+                    <li id="SPWorkHistory">
+                        <a href="/Home/Index#/form/records/208533">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">Sales @Resource.Work_History</div>
+                        </a>
+                    </li>*@
 
 
                 <li id="Calendar">
@@ -1036,7 +1036,7 @@
                     </li>
                 }
 
-                
+
 
                 <li class="" id="ItemMaster">
                     <a href="javascript:;" class="has-arrow" aria-expanded="false">

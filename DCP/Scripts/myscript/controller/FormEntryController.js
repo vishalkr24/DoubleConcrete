@@ -2,6 +2,11 @@
     'use strict';
     FormGeneratorApp.controller('FormEntryController', function ($scope, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
         $scope.AlertArray = [];
+
+        $scope.BindContractEntryTermsConditions = function () {
+            tinymce.get("Terms_Condition").setContent($scope.formDataInfo.Terms_Condition);
+        }
+
         function showFooter(type) {
             if (!DataService.isEmpty(type.column_calculation))
                 return type.column_calculation;
@@ -2217,7 +2222,7 @@
                 if ($scope.formDataList.length >= 1) {
                     tempDataForEdit = $scope.formDataList[0];
                     angular.forEach(tempDataForEdit, function (item, key) {
-                       
+                        
                         var controlExists = _.findWhere($scope.formFieldsAll, { "name": key });
                         if (!DataService.isEmpty(controlExists)) {
                             //console.log('controlExists 19301');
@@ -2317,7 +2322,10 @@
                                     $("#" + key + "_pad").signature('draw', item);
                             }
                             else if (controlExists.type == "tinyMCE-content") {
-                                tinymce.get("" + key).setContent(item);
+                                try {
+                                    tinymce.get("" + key).setContent(item);
+                                } catch (ex) {}
+                                
                             }
                             else if (controlExists.type == "table") {
                                 if (!DataService.isEmpty(item)) {
