@@ -65,7 +65,7 @@ $(document).on("click", "#button_machine_location_primary", function () {
         success: function (data) {
             console.log(data);
             if (data.trailerMasterDetails == null || data.trailerMasterDetails == "") {
-                alert("Trailer driver has not updated machine location yet.");
+                alert(angular.element(document.getElementsByClassName("ng-binding")[0]).scope().translation.Trailer_driver_has_not_updated_machine_location_yet);
                 return;
             }
             var longitude = data.trailerMasterDetails.Longitude;

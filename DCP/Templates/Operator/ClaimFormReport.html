@@ -68,7 +68,7 @@
 
             <div class="mt-4" style="margin-left:8px; border: 1px solid lightgrey; border-radius:6px; padding:16px; padding-top: 32px;" ng-repeat="item in ClaimList track by $index">
                 <div style="width:100%; padding-bottom:4px;">
-                    <h4>Claim {{$index+1}} <span class="claim-status">{{item.Claim_Status}} | {{item.English_Name}}</span></h4>
+                    <h4>Claim {{$index+1}} <span class="claim-status">{{translation[item.Claim_Status]}} | {{item.English_Name}}</span></h4>
                     
                     <span class="remove-btn" ng-if="item.isRemovable" ng-click="removeRow($index)">x</span>
                 </div>

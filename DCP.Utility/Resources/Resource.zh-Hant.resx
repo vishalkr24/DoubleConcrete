@@ -151,16 +151,16 @@
     <value>聯絡人電話</value>
   </data>
   <data name="Contract" xml:space="preserve">
-    <value>合同</value>
+    <value>報價單</value>
   </data>
   <data name="CONTRACT DETAILS" xml:space="preserve">
-    <value>合約詳情</value>
+    <value>報價單詳情</value>
   </data>
   <data name="Contract Master" xml:space="preserve">
-    <value>合同列表</value>
+    <value>報價單列表</value>
   </data>
   <data name="CONTRACT QUOTATION" xml:space="preserve">
-    <value>合約報價</value>
+    <value>報價單報價</value>
   </data>
   <data name="Credit Memo" xml:space="preserve">
     <value>貸項憑證</value>
@@ -346,7 +346,7 @@
     <value>銷售人員電話</value>
   </data>
   <data name="selected template is already added in the contract" xml:space="preserve">
-    <value>所選模板已新增至合約中</value>
+    <value>所選模板已新增至報價單中</value>
   </data>
   <data name="Sign In" xml:space="preserve">
     <value>登入</value>
