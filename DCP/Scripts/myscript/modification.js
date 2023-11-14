@@ -90,7 +90,7 @@ $(document).on("click", "#button_machine_location_primary", function () {
         }
     })
 
-})              
+})
 
 function IsJsonString(str) {
     try {
@@ -208,7 +208,7 @@ function onChangeOperator(textbox) {
             $("#Operator_Name").val(textbox.oldvalue);
         }
     }
-    
+
 }
 
 //function onChangePipeFixer(textbox) {
@@ -263,8 +263,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     if (formid == 208495) {
 
         setTimeout(function () {
-        var latitude = $("#Latitude").val();
-        var longitude = $("#Longitude").val();
+            var latitude = $("#Latitude").val();
+            var longitude = $("#Longitude").val();
             if (latitude != '' && longitude != '') {
 
 
@@ -292,7 +292,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         }, 2000)
 
     }
-    
+
 
 
     if (formid == 208512) {
@@ -359,29 +359,29 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         }
         else {
-           // $("#Status").hide();
+            // $("#Status").hide();
 
             $('#Staff_Id').attr("readonly", true);
             $('#Staff_Id').attr("disabled", true);
 
-          
+
             $("[id=Status]").hide();
             $("[for=Status]").hide();
 
             $("[id=Role_Id]").hide();
             $("[for=Role_Id]").hide();
-            $("[data-id=Role_Id]").hide(); 
-            $(".border-Role_Id").hide(); 
+            $("[data-id=Role_Id]").hide();
+            $(".border-Role_Id").hide();
             $('#Role_Id').next(".select2-container").hide();
-            
+
 
 
             $("[id=ID_Number]").hide();
             $("[for=ID_Number]").hide();
-            
+
 
         }
-       
+
 
     }
 
@@ -612,8 +612,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
 
     if (formid == 208491) {
-        debugger;
         
+
         $("label[for=Tabulator_Contract_Quotation]").append(`<a id="btnAddItem_tabulator_Tabulator_Contract_Quotation" class="btn btn-primary pull-right mr-5 ms-2" onclick="angular.element(this).scope().insertRecordsIntoOneManyCustomForItem()" data-bs-toggle="modal" data-bs-target="#tblItemMasterModal">+ ${scope.translation.Item}</a>`);
 
         var label = document.querySelectorAll("label[for=Tabulator_Contract_Quotation]")[0].childNodes;
@@ -681,6 +681,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         newTabContent2.classList.add("tab-pane", "fade");
         newTabContent2.id = "pills-home-1-5";
 
+        var templateTab = document.getElementById("pills-home-tab-1-4");
+        $(templateTab).click(function () {
+            angular.element($("#Terms_Condition")).scope().BindContractEntryTermsConditions();
+        });
+
 
         var clone_term_el = $(term_el).clone();
         clone_term_el.find("div[id^=mceu_]").remove();
@@ -707,7 +712,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             s.text = code;
             document.body.appendChild(s);
         }
-            
+
         $('div[id^=mceu_]').show();
 
         $('#button_Select_Contact_Person').attr("type", "button");
@@ -719,20 +724,22 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         //window["tabulators"]['formGeneratorTabulatorTabulator_Contract_Quotation'].groupBy = "Work_Item_Group";
         var SalesPersonList = [];
         if (!isEdit) {
-            ReferenceDropDown.GetAllSalesPerson().then(function (response) {
+            setTimeout(function () {
+                ReferenceDropDown.GetAllSalesPerson().then(function (response) {
 
-                var result = response.Data;
-                SalesPersonList = result;
-                $('#Sales_Person').empty();
-                $('#Sales_Person').append('<option value="">Select Sales Person</option>');
-                result.forEach(x => {
-                    $('#Sales_Person').append(`<option value="${x.Id}">${x.English_Name}</option>`);
+                    var result = response.Data;
+                    SalesPersonList = result;
+                    $('#Sales_Person').empty();
+                    $('#Sales_Person').append('<option value="">Select Sales Person</option>');
+                    result.forEach(x => {
+                        $('#Sales_Person').append(`<option value="${x.Id}">${x.English_Name}</option>`);
+                    });
+
+                }, function (err) {
+
                 });
-
-            }, function (err) {
-
-            });
-
+            }, 500);
+            
             $('#Sales_Person').change(function () {
 
                 var id = $(this).val();
@@ -746,9 +753,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
                 }
             });
         }
-        
 
-      
+
+
 
 
 
@@ -1140,7 +1147,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
     }
 
     if (formid == 208513) {
-                
+
         //var a = window.location.href.split('/')
         //var value = a[a.length - 1];
 
@@ -1394,7 +1401,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
     //if (ticketOtherformlist.find(x => x == formid)) {
     //    window.location.reload();
     //}
-            
+
     if (formid == 208506) {
         if (!isEdit) {
             ticketId = $("#Ticket_Id").val();
@@ -1420,7 +1427,7 @@ function AfterSubmitSuccess(formid, isEdit, response, $state) {
                 $state.go("orderDetailsEdit", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else if (formid == 208508 || formid == 208512 || formid == 208517 || formid == 208530 || formid == 208518 || formid == 208513 || formid == 208519) {
-                        
+
                 $state.go("editFormEntryData", { formId: formid, formGroupKey: response.formGroupKey, Id: response.Id, popup: "1" });
             }
             else {
@@ -1465,12 +1472,13 @@ function EditDataModify(formid, tempEditData, isEdit) {
         } else {
             $('#Text_password').attr('disabled', true).val('');
         }
-        debugger;
+        
         var Sales_Person = tempEditData['Sales_Person'];
         console.log(tempEditData);
         var SalesPersonList = [];
+        setTimeout(function () {
             ReferenceDropDown.GetAllSalesPerson().then(function (response) {
-                debugger;
+                
                 var result = response.Data;
                 SalesPersonList = result;
                 $('#Sales_Person').empty();
@@ -1481,26 +1489,28 @@ function EditDataModify(formid, tempEditData, isEdit) {
                     } else {
                         $('#Sales_Person').append(`<option value="${x.Id}">${x.English_Name}</option>`);
                     }
-                    
+
                 });
 
             }, function (err) {
 
             });
-
-            $('#Sales_Person').change(function () {
-
-                var id = $(this).val();
-
-                if (id && id != '') {
-
-                    var salesPerson = SalesPersonList.find(x => x.Id == id);
-                    $('#Sales_Phone_Number').val(salesPerson.Mobile_No);
-                } else {
-                    $('#Sales_Phone_Number').val('');
-                }
-            });
+        }, 500);
         
+
+        $('#Sales_Person').change(function () {
+
+            var id = $(this).val();
+
+            if (id && id != '') {
+
+                var salesPerson = SalesPersonList.find(x => x.Id == id);
+                $('#Sales_Phone_Number').val(salesPerson.Mobile_No);
+            } else {
+                $('#Sales_Phone_Number').val('');
+            }
+        });
+
     }
 
 
@@ -1509,7 +1519,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
         var Pump_number = tempEditData['Pump_number'];
         var Operator_Name = tempEditData['Operator_Name'];
         var Part_time_pipe_fixer_name = tempEditData['Part_time_pipe_fixer_name'];
-                
+
         var Ticket_Id = tempEditData['Ticket_Id_Id'];
         var Pump_category_contract = tempEditData['Pump_category_contract'];
 
@@ -1621,7 +1631,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
     if (formid == 208495) {
 
-                
+
         var id = tempEditData['Customer_Company_Id'];
         var contract_no = tempEditData['Contract_No_Id'];
         /* angular.element(document.getElementById('Contract_No')).scope().BindContracts(id);*/
@@ -1654,7 +1664,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
 
     }
-    
+
 }
 
 $(document).ready(function () {
@@ -1768,7 +1778,7 @@ function UpdateTicketStatus(ticketId, status) {
     return data;
 }
 
-function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
+function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
 
     if (formid == 208506) {
 
@@ -1798,7 +1808,7 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
 
 
         if (columns.find(x => x.field == "Pipe_Rate_By")) {
-            
+
             var index = columns.findIndex(x => x.field == "Pipe_Rate_By");
             var col = columns[index];
             col.formatter = function (cell, formatter) {
@@ -1928,7 +1938,7 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
                             raw_options.push(x.getData());
                         }
                     }
-                    
+
                 });
 
                 raw_options.forEach(x => {
@@ -1943,18 +1953,18 @@ function OnetoManyTabulatorHeader($scope,formid, columns, tabularId) {
         }
 
         columns[index] = col;
-        
+
         var removeColumnName = ['editRow'];
         columns = columns.filter(x => !removeColumnName.find(y => x.field && x.field == y));
 
     }
-    
+
 
     return columns;
 
 }
 
-function FormRecordsCustomCellFormatter($scope,formid, columns) {
+function FormRecordsCustomCellFormatter($scope, formid, columns) {
     debugger;
     if (columns.find(x => x.field == "Status")) {
 
