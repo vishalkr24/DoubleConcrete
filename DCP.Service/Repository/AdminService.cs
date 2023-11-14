@@ -1443,11 +1443,11 @@ namespace DCP.Service.Repository
             var ticketOperatorReportDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select f.formGroupKey, f.formID, f.Id, f.Longitude, f.Latitude, f.Trailer_Start_Point 'TrailerStartPoint', f.Trailer_End_Point 'TrailerEndPoint', f.Trailer_Park_Address 'TrailerParkAddress', f.Status 'Status', trailer.Trailer_Name 'Trailer', um.Mobile_No 'DriverPhone', ord.Trailer_remark 'TrailerRemarks'
+            sqlString = $@"select f.formGroupKey, f.formID, f.Id, f.Longitude, f.Latitude, f.Trailer_Start_Point 'TrailerStartPoint', f.Trailer_End_Point 'TrailerEndPoint', f.Trailer_Park_Address 'TrailerParkAddress', f.Status 'Status', trail.Trailer_Name 'Trailer', um.Mobile_No 'DriverPhone', ord.Trailer_remark 'TrailerRemarks'
                             from [Trailer_Master_1948] f
                             join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
-                            left join Trailer_1967 trailer on trailer.Id = f.Trailer_Id
                             join UsersMaster_1938 um on um.Id = ord.Trailer_driver
+							left join Trailer_1967 trail on trail.Id = ord.Trailer_Id
                             where f.Ticket_Id = {id}";
 
             var trailerMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
@@ -1507,17 +1507,30 @@ namespace DCP.Service.Repository
             var ticketPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"select f.Gais_refill_date 'GasRefillDate', f.Gais_request_date 'GasRequestDate', f.Oil_Quantity 'OilQuantity', f.Oil_car_number 'OilCarNumber', f.Meter_reading 'MeterReading', f.Status 'Status' 
-                            from [Ticket_Gas_refill_1953] f
-                            where Ticket_Id={id} 
-                            order by created_at desc";
+            sqlString = $@"select case when (f.Gais_refill_date is null) then 'N/A' else f.Gais_refill_date end as 'GasRefillDate', convert(varchar, tor.Request_date, 23) as 'GasRequestDate', f.Oil_Quantity 'OilQuantity', f.Oil_car_number 'OilCarNumber', f.Meter_reading 'MeterReading', case when (f.Status is null) then 'In request' else f.Status end as 'Status'
+                            from Ticket_Operator_Report_1947 tor
+                            left join [Ticket_Gas_refill_1953] f on tor.Ticket_Id = f.Ticket_Id
+                            where tor.Ticket_Id={id}
+                            order by f.created_at desc";
 
             var gasRefillFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
 
-            sqlString = $@"select *from [Ticket_repair_1954] where Ticket_Id={id} order by created_at desc";
+            sqlString = $@"select convert(varchar, tor.Request_date, 23) as 'Report_Date', case when (f.Status is null) then 'In request' else f.Status end as 'Status'
+                            from Ticket_Operator_Report_1947 tor
+                            left join [Ticket_repair_1954] f on tor.Ticket_Id = f.Ticket_Id
+                            where tor.Ticket_Id={id}
+                            order by f.created_at desc";
+            var repairFormMasterDetails = new Dictionary<string, object>();
+            try
+            {
+                repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault() as Dictionary<string, object>;
+            }
+            catch (Exception ex)
+            {
 
-            var repairFormMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
+            }
+            
 
             sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id}";
 
