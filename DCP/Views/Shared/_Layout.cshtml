@@ -155,13 +155,16 @@
             border: 1px solid #caafafee;
         }
 
-        iframe{
+        iframe {
             min-height: 400px;
         }
     </style>
 
     <!--plugins-->
     <script src="~/fg-assets/js/jquery.min.js"></script>
+
+    
+    @*<script src="~/Scripts/JsPdf/jspdf-autotable.min.js"></script>*@
     @*<script src="~/Content/assets/js/jquery.min.js"></script>*@
 
 </head>
@@ -1114,6 +1117,7 @@
     <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
 
 
+
     <script src="~/Content/assets/plugins/simplebar/js/simplebar.min.js"></script>
     <script src="~/Content/assets/plugins/metismenu/js/metisMenu.min.js"></script>
     <script src="~/Content/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
@@ -1172,6 +1176,12 @@
     <script src="~/Scripts/myscript/services/services.js?token=@token"></script>
     <script src="~/Scripts/myscript/directives/directives.js?token=@token"></script>
 
+
+    @*<script src="~/Scripts/JsPdf/jspdf.min.js"></script>*@
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.20/jspdf.plugin.autotable.min.js"></script>
+
+
     <script src="~/fg-assets/js/app.js"></script>
     <script src="~/fg-assets/js/jquery.cookie.min.js"></script>
     <script src="~/fg-assets/js/jquery-ui.js"></script>
@@ -1189,7 +1199,6 @@
     <script src="~/fg-assets/jquery-ui-signature/js/jquery.signature.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js"></script>
-
 
     <script>
         (function () {

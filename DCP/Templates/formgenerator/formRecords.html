@@ -13,7 +13,7 @@
 <script src="fg-assets/js/moment.js"></script>
 
 <style>
-/*    nav[aria-label="breadcrumb"] {
+    /*    nav[aria-label="breadcrumb"] {
         position: absolute;
         top: -40px;
     }*/
@@ -124,7 +124,7 @@
 <div class="page-header">
     <div class="row align-items-end">
         <div class="col-sm mb-2 mb-sm-0">
-           <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
                 <div class="breadcrumb-title pe-3"> <h5 class="page-header-title ms-2">{{translation[formDetailsDataInfo.title.replaceAll(' ', '_')]}}</h5></div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
@@ -149,9 +149,8 @@
                 <div class="content">
                     <div class="breadcrumbUi d-flex flex-wrap">
                         <span class="hidden" id="menuDescription"></span>-->
-
-                        <!--<div class="card-body">-->
-                        <!--<div class="col-lg-3 col-md-12 text-md-center text-xl-start mb-2 mb-lg-0">
+            <!--<div class="card-body">-->
+            <!--<div class="col-lg-3 col-md-12 text-md-center text-xl-start mb-2 mb-lg-0">
                             <a ui-sref="Home()"
                                class="text-muted custom-br">{{formDetailsDataInfo.applicationTitle}}></a>
                             <span class="custom-br">{{formDetailsDataInfo.title}}</span>
@@ -231,20 +230,19 @@
 
                                     <a data-action="entry" class="btn btn-primary mb-2 mb-lg-0"
                                        ng-click="saveFormEntryData()"
-                                       ng-show="formDetailsDataInfo.currentFormType==1"
-                                       >
+                                       ng-show="formDetailsDataInfo.currentFormType==1">
                                         <i class="fa fa-plus"> </i>
                                         <span class="action-name">{{translation.Entry}}</span>
                                     </a>
 
                                     <a class="btn btn-primary mb-2 mb-lg-0" ng-click="uploaddownloadPopup()">
                                         <i class="fa fa-download"></i><span class="action-name">
-                                            {{translation.Upload_Download}}
+                                            {{translation.Download}}
                                         </span>
                                     </a>
                                     <script id="uploaddownload.html"
                                             type="text/ng-template">
-                                        <div class="wrap" ng-controller="CommonCustomDialogController">
+                                        <div class="wrap p-0" ng-controller="CommonCustomDialogController">
                                             <div class="col-md-12">
                                                 <a ng-click="exportAll(1)" class="btn btn-primary m-1">
                                                     <i class="fa fa-download">
@@ -259,10 +257,10 @@
                                                     <i class="fa fa-download">
                                                     </i> <span class="action-name">{{translation.CSV}}</span>
                                                 </a>
-                                                <a ng-click="exportAll(4)" class="btn btn-primary m-1">
+                                                <!--<a ng-click="exportAll(4)" class="btn btn-primary m-1">
                                                     <i class="fa fa-download">
                                                     </i> <span class="action-name">{{translation.PDF}}</span>
-                                                </a>
+                                                </a>-->
                                                 <a ng-click="exportAll(6)" ng-show="formDetailsDataInfo.currentFormType!=1" class="btn btn-primary m-1">
                                                     <i class="fa fa-download">
                                                     </i> <span class="action-name">{{translation.Download_all_records_XLSX}}</span>
@@ -274,13 +272,13 @@
                                             </div>
                                         </div>
                                     </script>
-                                    <a ng-click="saveTabulatorLayout('form-records'+formDetailsDataInfo,true)"
+                                    <!--<a ng-click="saveTabulatorLayout('form-records'+formDetailsDataInfo,true)"
                                        class="btn btn-primary mb-2 mb-lg-0"
                                        data-toggle="tooltip"
                                        title="Save Layout">
                                         <i class="fa fa-bookmark"></i>
                                         <span class="action-name">{{translation.Save_Layout}}</span>
-                                    </a>
+                                    </a>-->
 
                                     <a data-action="delete" ng-click="deleteRecords()"
                                        class="btn btn-danger text-white mb-2 mb-lg-0"
@@ -376,7 +374,7 @@
                                                 {{translation.Clear_Filter}}
                                             </button>
                                         </div>
-                                        
+
                                     </form>
                                 </div>
                             </div>

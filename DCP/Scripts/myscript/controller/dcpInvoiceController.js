@@ -164,6 +164,13 @@
         $scope.InvoiceData = [];
         $scope.InvoiceNo = "";
 
+        $scope.ExportToExcell = function () {
+            debugger;
+            var date = new Date();
+            var fileName = "InvoiceMaster_" + moment(date).format("DD_MM_YYYY")
+            $scope.tabulator.download("xlsx", fileName + ".xlsx", { sheetName: "Invoice Master Records" });
+        }
+
         $scope.UpdateCustomers = true;
 
         $scope.showModalForEditInvoice = function (id, type, quotation, ticket) {
@@ -445,15 +452,20 @@
                     title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
                         return `<button onclick="angular.element(this).scope().showModalForEditInvoice(${cell.getData().InvoiceId})" class="btn btn-primary" style="color:white; padding: 8px 10px;">Edit</button>
                                 <input type="checkbox" class="btn btn-primary" onclick="angular.element(this).scope().UpdateContractItem(${cell.getData().InvoiceId})" id="Item_${cell.getData().InvoiceId}"/>`
-                    }
+                    }, download: false
                 },
                 { title: $scope.translation.Customer_Name, field: 'Customer_Name' },
                 { title: $scope.translation.Contract + ' #', field: 'Contract_Ref' },
                 { title: $scope.translation.Site_name, field: 'Site_Name' },
                 {
-                    title: $scope.translation.Ticket + ' ' + $scope.translation.Date, field: 'TicketDate', formatter: function (cell, formatter) {
+                    title: $scope.translation.Ticket + ' ' + $scope.translation.Date, field: 'TicketDate',
+                    formatter: function (cell, formatter) {
                         return (cell.getData().TicketDate != null) ? moment(cell.getData().TicketDate).format("YYYY-MM-DD") : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? moment(value).format("YYYY-MM-DD") : "--";
                     }
+
                 },
                 {
                     title: $scope.translation.Ticket + ' #', field: 'Ticket_No', formatter: function (cell, formatter) {
@@ -471,17 +483,17 @@
                 { title: $scope.translation.Item_Description, field: 'Item_description' },
                 {
                     title: $scope.translation.PRICE, field: 'Item_Price', formatter: function (cell, formatter) {
-                        return `<div style="text-align:right">${cell.getData().Item_Price.toFixed(2) }</div>`;
+                        return `<div style="text-align:right">${cell.getData().Item_Price.toFixed(2)}</div>`;
                     }
                 },
                 {
                     title: $scope.translation.DISCOUNT, field: 'Discount', formatter: function (cell, formatter) {
-                        return `<div style="text-align:right">${cell.getData().Discount.toFixed(2) }</div>`;
+                        return `<div style="text-align:right">${cell.getData().Discount.toFixed(2)}</div>`;
                     }
                 },
                 {
                     title: $scope.translation.Total, field: 'Total', formatter: function (cell, formatter) {
-                        return `<div style="text-align:right">${cell.getData().Total.toFixed(2) }</div>`;
+                        return `<div style="text-align:right">${cell.getData().Total.toFixed(2)}</div>`;
                     }
                 },
                 {
@@ -497,14 +509,22 @@
                     tooltips: function (cell) {
                         return cell.getValue();
                     },
-                    groupBy: groupBy,
-                    groupStartOpen: function (value, count, data, group) {
-                        if (group.getSubGroups().length > 0) {
-                            return group.getSubGroups()[0].getRows()[0].getData().Customer_Id == getParameterByName("Customer_Id");
-                        } else {
-                            return false;
-                        }
+                    downloadConfig: {
+                        columnHeaders: true, //do not include column headers in downloaded table
+                        columnGroups: false, //do not include column groups in column headers for downloaded table
+                        rowGroups: false, //do not include row groups in downloaded table
+                        dataTree: true, //do not include data tree in downloaded table
                     },
+                    downloadRowRange: "active",
+                    groupBy: groupBy,
+                    //groupStartOpen: function (value, count, data, group) {
+                    //    if (group.getSubGroups().length > 0) {
+                    //        return group.getSubGroups()[0].getRows()[0].getData().Customer_Id == getParameterByName("Customer_Id");
+                    //    } else {
+                    //        return false;
+                    //    }
+                    //},
+                    groupStartOpen: true,
                     groupHeader: [
                         function (value, count, data, group) {
 

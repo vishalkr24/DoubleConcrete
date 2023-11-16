@@ -1114,7 +1114,7 @@
         $scope.uploaddownloadPopup = function () {
             var title = "";
 
-            title = "Upload/Download"
+            title = $scope.translation.Download
             $scope.currentFormType = 0;
 
             var dialog = $ngBootbox.customDialog({
