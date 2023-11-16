@@ -227,6 +227,35 @@ namespace DCP.Service.Repository
 
         }
 
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllContractMasterList()
+        {
+            try
+            {
+
+
+                string strSql = $@"select f.Id, f.formGroupKey, client.Customer_Name, f.Contract_Ref, f.Site_Name, f.Contract_Start_Date, f.Contract_End_Date, user_m.English_Name as 'Sales_Person', f.Contract_Status, f.created_at, f.created_by, user_m_2.English_Name as 'updated_by'  from Contract_1922 f
+                                    join Client_Master_1924 client on client.Id = f.Customer_Company
+                                    left join UsersMaster_1938 user_m on user_m.Id = f.Sales_Person
+                                    left join UsersMaster_1938 user_m_2 on user_m_2.Id = f.Updated_User_Id
+                                    order by f.created_at desc";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+                }
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
+
         public async Task<AddUpdateDelete> GetUserByEmail(string email)
         {
             try

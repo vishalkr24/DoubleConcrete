@@ -66,5 +66,6 @@ namespace DCP.Service.IRepository
         Task<IDictionary<string, object>> GetContractBySitePersonId(int id);
 
         Task<IDictionary<string, object>> GetClientByContactPersonId(int id);
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllContractMasterList();
     }
 }
