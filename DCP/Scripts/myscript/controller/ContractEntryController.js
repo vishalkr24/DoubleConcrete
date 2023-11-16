@@ -4205,10 +4205,16 @@
 
     FormGeneratorApp.controller('CustomContractMasterController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $stateParams, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
 
+        $scope.init = function () {
+            $scope.filterFieldsList = [];
+            $scope.filterBy = {};
+            $scope.WorkHistoryMaster();
+        }
+
         $scope.WorkHistoryMaster = function () {
             var columns = [
                 {
-                    title: $scope.translation.Edit, field: "", formatter: function (cell, formatter) {
+                    title: $scope.translation.Edit, field: "Edit", formatter: function (cell, formatter) {
                         return `<a href="#/contract/edit/208491/${cell.getData().formGroupKey}/${cell.getData().Id}" class="btn btn-primary" style="color:white; padding-top:2px;"><i class="bi bi-info-circle"></i></a>`
                     }
                 },
@@ -4251,6 +4257,9 @@
                     }
                 },
             ];
+            
+            var removeColumns = ['Edit', 'created_at', 'updated_at', 'updated_by'];
+            $scope.filterFieldsList = columns.filter(x => !removeColumns.find(y => y == x.field));
 
             $timeout(function () {
                 var options = {
@@ -4318,9 +4327,49 @@
                     ajaxProgressiveLoadScrollMargin: 75,
                     ajaxRequesting: function (url, params) {
 
+
                         var called = true;
-                        if (params.sorters.length == 0) {
-                            params.sorters.push({ field: "created_at", dir: "desc" });
+                        if ($scope.filterBy.filterByValue) {
+                            params.filter = {};
+                            params.filter.field = $scope.filterBy.fieldByRecord;
+                            params.filter.type = $scope.filterBy.filterByType;
+                            params.filter.value = $scope.filterBy.filterByValue;
+                        }
+                        else {
+                            params.filter = {};
+                            if ($scope.filterBy.filterByType == 'Blank') {
+                                params.filter.field = $scope.filterBy.fieldByRecord;
+                                params.filter.type = $scope.filterBy.filterByType;
+                                params.filter.value = '';
+
+                            }
+                            if ($scope.filterBy.filterByType == 'NotBlank') {
+                                params.filter.field = $scope.filterBy.fieldByRecord;
+                                params.filter.type = $scope.filterBy.filterByType;
+                                params.filter.value = '';
+
+                            }
+                        }
+
+
+
+
+
+                        var temp = _.filter(params.filters, function (fltr) {
+                            var exists = _.findWhere($scope.formAllDatafields, { name: fltr.field });
+                            if (!DataService.isEmpty(exists)) {
+                                //if (exists.type == "checkbox-group") {
+                                //    fltr.value = fltr.value == "Yes" ? "true" : "false";
+                                //}
+                            }
+                            return typeof fltr.value == "object"
+                        });
+                        if (params.sorters?.length == 0) {
+                            params.sorters.push({ field: "created_at", dir: "asc" });
+                        }
+                        if (!DataService.isEmpty(temp)) {
+                            if (typeof temp[0].value == "object")
+                                called = false;
                         }
                         if (called)
                             $('#form-records').block({ message: '<h4>Getting Form Records...</h4>' });
@@ -4351,7 +4400,7 @@
             $('.form-builder-loader').hide();
         };
 
-        $scope.WorkHistoryMaster();
+       
 
         $scope.deleteRecords = function () {
             var rows = $scope.tabulator2.getSelectedData();
@@ -4388,6 +4437,131 @@
             });
 
         }
+
+        $scope.uploaddownloadPopup = function () {
+            var title = "";
+
+            title = "Upload/Download"
+            $scope.currentFormType = 0;
+
+            var dialog = $ngBootbox.customDialog({
+                templateUrl: 'uploaddownload.html',
+                title: title,
+                scope: $scope,
+                size: "large"
+                //  buttons: $scope.customDialogButtons 
+            });
+        };
+
+        $scope.exportAll = function (type) {
+            var data = "";
+
+            var fileNameDownload = "Contract Master";
+            fileNameDownload = fileNameDownload.split(" ").join("");
+            var dataformatFile = moment(new Date());
+            fileNameDownload = fileNameDownload + "_" + dataformatFile.format("DD_MM_YYYY") + "_" + dataformatFile.format("HH:MM:SS");
+            switch (type) {
+                case 1:
+                    $scope.tabulator2.download("json", fileNameDownload + ".json");
+                    break;
+                case 2:
+                    $scope.tabulator2.download("xlsx", fileNameDownload + ".xlsx", { sheetName: "sheet1" });
+                    break;
+                case 3:
+                    //tabulator.download(fileFormatter, "test.txt");
+                    $scope.tabulator2.download("csv", fileNameDownload + ".csv", { delimiter: ",", bom: true });
+                    break;
+                case 4:
+                    $scope.tabulator2.download("pdf", fileNameDownload + ".pdf", {
+                        orientation: "portrait", //set page orientation to portrait
+                        title: "Contract Master" //add title to report
+                        , bom: true
+                        //autoTable: { //advanced table styling
+                        //    styles: {
+                        //        fillColor: [100, 255, 255]
+                        //    },
+                        //    columnStyles: {
+                        //        id: { fillColor: 255 }
+                        //    },
+                        //    margin: { top: 60 },
+                        //},
+                        //documentProcessing: function (doc) {
+                        //    //carry out an action on the doc object
+                        //}
+                    });
+                    break;
+                case 5:
+                    data = 1;
+                    if ($scope.selectedDeletedRecordList.length == 1) {
+                        var temp = $scope.selectedDeletedRecordList[0];
+                        var path = mainService.getCurrentEndPointUrl() + "/downloadExcel?formId=" + (!DataService.isEmpty(temp.formId) ? temp.formId : temp.formID) + "&formgroupkey='" + (!DataService.isEmpty(temp.formgroupkey) ? temp.formgroupkey : temp.formGroupKey) + "'&id=" + temp.Id + "&uid=" + $scope.userDetail.uid + "";
+
+                        var filename = $scope.formDetailsDataInfo.xlsFile;
+                        if (!DataService.isEmpty(filename)) {
+                            downloadFileFunc(filename, path);
+                        } else {
+                            notifierService.notifyMessage('error', 'Download Excel', 'Excel File doesnot exists!');
+                        }
+
+                    } else {
+                        notifierService.notifyMessage('error', 'Download Excel', 'Select atleast one record only');
+                    }
+                    break;
+                case 6:
+                    var path = BASE_URL + "Admin/ExportContractMasterList/";
+                    downloadFileFunc("", path);
+                    break;
+                case 7:
+                    var temp = {};
+                    temp.formId = $scope.currentFormId;
+                    var path = mainService.getCurrentEndPointUrl() + "/downloadFiles/" + (!DataService.isEmpty(temp.formId) ? temp.formId : temp.formID) + "/5";
+                    downloadFileFunc("", path);
+                    break;
+                default:
+                    data = "";
+                    break;
+            }
+        };
+
+        function downloadFileFunc(file, path) {
+            window.location.href = path;
+        };
+        $scope.showAdvancedSearch = function () {
+            $scope.isShowAdvanceSearch = !$scope.isShowAdvanceSearch;
+        };
+
+        $scope.onGroupByChange = function (data) {
+            debugger;
+            if (!DataService.isEmpty(data.groupByRecord)) {
+                $scope.tabulator2.setGroupBy(data.groupByRecord);
+            }
+            else
+                $scope.tabulator2.setGroupBy(null);
+        };
+
+        $scope.onFilterFieldByChange = function () {
+
+            $scope.searchByFilter($scope.filterBy.filterByValue);
+
+        };
+
+        $scope.searchByFilter = function (nval) {
+            $scope.WorkHistoryMaster();
+        };
+
+        $scope.$watch('filterBy.filterByValue', function (nval, oval) {
+
+            if (oval !== nval) {
+                $scope.searchByFilter(nval);
+            }
+        });
+
+        $scope.clearFilter = function () {
+            $scope.filterBy = {};
+            $scope.tabulator2.setGroupBy(null);
+            $window.location.reload();
+        };
+        $scope.init();
     });
 
 

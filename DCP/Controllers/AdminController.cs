@@ -301,6 +301,27 @@ namespace DCP.Controllers
             return Json(new { data = locationList, last_page });
         }
 
+        [HttpGet]
+        public async Task<ActionResult> ExportContractMasterList()
+        {
+            var model = (await adminService.GetAllContractMasterList()).Data;
+            DataTable resultDataTable = DictionaryToDataTable.ToDictionary(model);
+
+            using (var workbook = new XLWorkbook())
+            {
+                var worksheet = workbook.Worksheets.Add(resultDataTable, "Contract Master");
+                worksheet.Style.Alignment.WrapText = true;
+                worksheet.Columns("A", "V").AdjustToContents();
+
+                using (MemoryStream stream = new MemoryStream())
+                {
+                    workbook.SaveAs(stream);
+                    return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", $"ContractMaster_{DateTime.Now.ToString("ddMMyyyyHHmmssfff")}.xlsx");
+                }
+            }
+        }
+
+
         [HttpPost]
         public async Task<ActionResult> DeleteContractMasterItems(string Ids)
         {
