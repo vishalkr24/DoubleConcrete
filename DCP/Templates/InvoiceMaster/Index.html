@@ -1,6 +1,7 @@
 ﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
 <link href="../../pwa/css/style.css" rel="stylesheet" />
 <script src="../../pwa/js/main.js"></script>
+<script type="text/javascript" src="https://oss.sheetjs.com/sheetjs/xlsx.full.min.js"></script>
 
 <style>
     .p-4 select {
@@ -214,7 +215,7 @@
                                 <span class="action-name">New PDF</span>
                             </a>-->
 
-                            <a data-action="entry" class="btn btn-default mb-2 mb-lg-0">
+                            <a data-action="entry" ng-click="ExportToExcell()" class="btn btn-default mb-2 mb-lg-0">
                                 <span class="action-name">Excel</span>
                             </a>
 

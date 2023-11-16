@@ -364,6 +364,8 @@
     <Content Include="fg-newAssets\Loader.png" />
     <Content Include="Rotativa\help-wkhtmltoimage.txt" />
     <Content Include="Rotativa\help-wkhtmltopdf.txt" />
+    <Content Include="Scripts\JsPdf\jspdf-autotable.min.js" />
+    <Content Include="Scripts\JsPdf\jspdf.min.js" />
     <Content Include="Scripts\myscript\controller\dcpReportsController.js" />
     <Content Include="Scripts\myscript\controller\dcpInvoiceController.js" />
     <Content Include="Scripts\myscript\controller\dcpCalendarController.js" />
