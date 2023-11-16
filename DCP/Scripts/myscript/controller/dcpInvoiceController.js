@@ -164,7 +164,7 @@
         $scope.InvoiceData = [];
         $scope.InvoiceNo = "";
 
-        $scope.ExportToExcell = function () {
+        $scope.ExportToExcel = function () {
             debugger;
             var date = new Date();
             var fileName = "InvoiceMaster_" + moment(date).format("DD_MM_YYYY")

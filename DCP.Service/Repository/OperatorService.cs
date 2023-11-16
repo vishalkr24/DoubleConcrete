@@ -652,6 +652,29 @@ namespace DCP.Service.Repository
         {
             try
             {
+
+                Dictionary<string, string> filters = new Dictionary<string, string>() {
+                    { "Ticket_No","f.Ticket_No"},
+                    { "Status","f.Status"},
+                    { "Customer_Name","client.Customer_Name"},
+                    { "Contract_Ref","cont.Contract_Ref"},
+                    { "Start_Date","f.Start_Date"},
+                    { "Site_Name","f.Site_Name"},
+                    { "Site_Address","f.Site_Address"},
+                    { "Purchase_Order_Number","f.Purchase_Order_Number"},
+                    { "Site_Contact_Person","f.Site_Contact_Person"},
+                    { "Site_Contact_Phone","f.Site_Contact_Phone"},
+                    { "Site_Contact_Email","f.Site_Contact_Email"},
+                    { "Site_Contact_Fax","f.Site_Contact_Fax"},
+                    { "Cement_Mortar_Alternate","f.Cement_Mortar_Alternate"},
+                    { "Towing","f.Towing"},
+                    { "Whole_Day","f.Whole_Day"},
+                    { "Include_Oil","f.Include_Oil"},
+                    { "Start_Time","f.Start_Time"},
+                    { "End_Time","f.End_Time"},
+                    { "created_at","f.created_at"},
+                };
+
                 string column = "", dir = "";
                 if (data.sorters != null && data.sorters.Count() > 0)
                 {
@@ -668,35 +691,47 @@ namespace DCP.Service.Repository
 
                 if (data.filter != null)
                 {
-                    if (!string.IsNullOrEmpty(data.filter.value))
+                    if (filters.Any(x => x.Key == data.filter.field) && !string.IsNullOrEmpty(data.filter.value))
                     {
-                        if (data.filter.type == "like")
+                        if (data.filter.field == "created_at" || data.filter.field == "updated_at" || data.filter.field == "Start_Date")
                         {
-                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                            string filter = await sqlFunction.GetDateFilter(data.filter);
+                            applyFilter.Add(filter);
                         }
                         else
                         {
-                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
+                            if (data.filter.type == "like")
+                            {
+                                applyFilter.Add(filters[data.filter.field] + " " + data.filter.type + " '%" + data.filter.value + "%'");
+                            }
+                            else
+                            {
+                                applyFilter.Add(filters[data.filter.field] + " " + data.filter.type + " '" + data.filter.value + "'");
+                            }
                         }
+
                     }
                 }
-
 
                 if (data.filters != null && data.filters.Count() > 0)
                 {
                     foreach (var item in data.filters)
                     {
-                        if (!string.IsNullOrEmpty(item.value))
+                        if (filters.Any(x => x.Key == item.field) && !string.IsNullOrEmpty(item.value))
                         {
-                            if (item.field == "created_at" || item.field == "updated_at")
+                            if (item.field == "created_at" || item.field == "updated_at" || item.field == "Start_Date")
                             {
-
+                                string filter = await sqlFunction.GetDateFilter(item);
+                                applyFilter.Add(filter);
                             }
                             else
                             {
-                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                var filter = filters[item.field];
+
+                                filter = filter + " like N'%" + item.value + "%'";
                                 applyFilter.Add(filter);
                             }
+                            
                         }
                     }
                 }
@@ -710,13 +745,13 @@ namespace DCP.Service.Repository
                 UserIdentity user = new UserIdentity();
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                      select cont.Contract_Ref, client.Customer_Name, ticket.* from Ticket_Master_1926 ticket
-                                    join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                      select cont.Contract_Ref, client.Customer_Name, f.* from Ticket_Master_1926 f
+                                    join Contract_1922 cont on cont.Id = f.Contract_No
                                     join Client_Master_1924 client on client.Id = cont.Customer_Company
-                                    join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
-                                    where ord.Operator_Name = '{user.GetUserId()}' OR EXISTS (SELECT 1
+                                    join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
+                                    where (ord.Operator_Name = '{user.GetUserId()}' OR EXISTS (SELECT 1
                                         FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',') AS part_time
-                                        WHERE CAST(part_time.Item AS INTEGER) IN ({user.GetUserId()})) 
+                                        WHERE CAST(part_time.Item AS INTEGER) IN ({user.GetUserId()})) )
                                     {(!string.IsNullOrEmpty(applyFilterQuery) ? " and " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
@@ -724,6 +759,36 @@ namespace DCP.Service.Repository
                 var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
 
                 return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false, Message = ex.Message };
+            }
+
+        }
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetOperatorTicketMaster()
+        {
+            try
+            {
+                UserIdentity user = new UserIdentity();
+
+                string strSql = $@"select cont.Contract_Ref, client.Customer_Name, ticket.* from Ticket_Master_1926 ticket
+                                    join Contract_1922 cont on cont.Id = ticket.Contract_No
+                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
+                                    where ord.Operator_Name = '{user.GetUserId()}' OR EXISTS (SELECT 1
+                                        FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',') AS part_time
+                                        WHERE CAST(part_time.Item AS INTEGER) IN ({user.GetUserId()})) ";
+
+                var listresult = await sqlFunction.ExecuteSqlQuery(strSql);
+                if (listresult.Count() > 0)
+                {
+                    return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Data = listresult };
+                }
+
+                return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = false };
 
             }
             catch (Exception ex)

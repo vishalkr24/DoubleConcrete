@@ -5,6 +5,13 @@
 
         $scope.CustomerList = [];
 
+        $scope.ExportToExcel = function () {
+            debugger;
+            var date = new Date();
+            var fileName = "ClaimTransactionReport_" + moment(date).format("DD_MM_YYYY")
+            $scope.tabulator.download("xlsx", fileName + ".xlsx", { sheetName: "Claim Transaction Report" });
+        }
+
         $scope.UpdateClaimStatus = function (action, Id) {
             if (!confirm($scope.translation.Are_you_sure_to + " " + ((action == 1) ? $scope.translation.Approve : $scope.translation.Reject) + " " + $scope.translation.this_claim)) {
                 return;
@@ -30,7 +37,7 @@
                         } else {
                             return "";
                         }
-                    }
+                    }, download: false
                 },
                 { title: $scope.translation.Staff + ' ' + $scope.translation.Name, field: 'English_Name', headerFilter: "input" },
                 { title: $scope.translation.Staff + ' ID', field: 'Staff_Id', headerFilter: "input" },
@@ -44,6 +51,9 @@
                 {
                     title: $scope.translation.Claim_Date, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? moment(value).format("YYYY-MM-DD") : "--";
                     }
                 },
                 {
@@ -53,16 +63,21 @@
                 {
                     title: $scope.translation.Receipt, field: 'Amount_recipt', formatter: function (cell, formatter) {
                         return (cell.getData().Amount_recipt != null && cell.getData().Amount_recipt != "") ? `<a class="btn btn-primary" style="color:white;" href="${cell.getData().Amount_recipt.replace("~", "..")}" download>Download</a>` : 'No receipt'
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return value.replace("~", "");
                     }
                 },
                 {
                     title: $scope.translation.Submit + ' ' + $scope.translation.Date, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? moment(value).format("YYYY-MM-DD") : "--";
                     }
                 },
                 {
                     title: $scope.translation.Status, field: 'Claim_status', headerFilter: "input", formatter: function (cell, formatter) {
-                        debugger;
                         if (cell.getData().Claim_status == null || cell.getData().Claim_status == "") {
                             return "";
                         } else {
@@ -70,6 +85,19 @@
 
                             if (trnslt == undefined || trnslt == null || trnslt == "") {
                                 return cell.getData().Claim_status;
+                            } else {
+                                return trnslt;
+                            }
+                        }
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        if (value == null || value == "") {
+                            return "";
+                        } else {
+                            let trnslt = $scope.translation[value];
+
+                            if (trnslt == undefined || trnslt == null || trnslt == "") {
+                                return value;
                             } else {
                                 return trnslt;
                             }
@@ -171,7 +199,7 @@
                     paginationSize: $scope.paginationSizeFormRecords,
 
                 };
-                var tabulator = initTabulator('form-records', options);
+                $scope.tabulator = initTabulator('form-records', options);
 
             }, 150);
             $('.form-builder-loader').hide();
@@ -182,6 +210,13 @@
     FormGeneratorApp.controller('GasRefillTransactionController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.CustomerList = [];
+
+        $scope.ExportToExcel = function () {
+            debugger;
+            var date = new Date();
+            var fileName = "GasRefillTransactionReport_" + moment(date).format("DD_MM_YYYY")
+            $scope.tabulator.download("xlsx", fileName + ".xlsx", { sheetName: "Gas Refill Transaction Report" });
+        }
 
         $scope.ClaimTransaction = function () {
             var columns = [
@@ -198,6 +233,9 @@
                 {
                     title: $scope.translation.Gas_Refill + ' ' + $scope.translation.Date, field: 'Gais_refill_date', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Gais_refill_date != null) ? moment(cell.getData().Gais_refill_date).format("YYYY-MM-DD") : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? moment(value).format("YYYY-MM-DD") : "--";
                     }
                 },
 
@@ -220,11 +258,27 @@
                                 return trnslt;
                             }
                         }
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        if (value == null || value == "") {
+                            return "";
+                        } else {
+                            let trnslt = $scope.translation[value];
+
+                            if (trnslt == undefined || trnslt == null || trnslt == "") {
+                                return value;
+                            } else {
+                                return trnslt;
+                            }
+                        }
                     }
                 },
                 {
                     title: $scope.translation.Ticket + ' #', field: 'Ticket_No', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Ticket_No != null) ? cell.getData().Ticket_No : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? value : "--";
                     }
                 },
             ];
@@ -322,7 +376,7 @@
                     paginationSize: $scope.paginationSizeFormRecords,
 
                 };
-                var tabulator = initTabulator('form-records', options);
+                $scope.tabulator = initTabulator('form-records', options);
 
             }, 150);
             $('.form-builder-loader').hide();
@@ -366,26 +420,42 @@
 
         }
 
+        $scope.ExportToExcel = function () {
+            debugger;
+            var date = new Date();
+            var fileName = "RepairTransactionReport_" + moment(date).format("DD_MM_YYYY")
+            $scope.tabulator.download("xlsx", fileName + ".xlsx", { sheetName: "Repair Transaction Report" });
+        }
+
         $scope.ClaimTransaction = function () {
             var columns = [
                 {
                     title: $scope.translation.Action, field: '', formatter: function (cell, formatter) {
                         return `<button class="btn btn-primary" onclick="angular.element(this).scope().ViewRepairRecord(${cell.getData().Id})">${$scope.translation.View}</button>`;
-                    }
+                    }, download: false
                 },
                 {
                     title: $scope.translation.Pump_category, field: 'Pump_Type', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Pump_Type != null) ? cell.getData().Pump_Type : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? value : "--";
                     }
                 },
                 {
                     title: $scope.translation.Pump_number, field: 'Pump_Number', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().Pump_Number != null) ? cell.getData().Pump_Number : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? value : "--";
                     }
                 },
                 {
                     title: $scope.translation.Report_Date, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return (cell.getData().created_at != null) ? moment(cell.getData().created_at).format("YYYY-MM-DD") : "--";
+                    },
+                    accessorDownload: function (value, data, type, params, column) {
+                        return (value != null) ? moment(value).format("YYYY-MM-DD") : "--";
                     }
                 },
                 {
@@ -509,7 +579,7 @@
                     paginationSize: $scope.paginationSizeFormRecords,
 
                 };
-                var tabulator = initTabulator('form-records', options);
+                $scope.tabulator = initTabulator('form-records', options);
 
             }, 150);
             $('.form-builder-loader').hide();

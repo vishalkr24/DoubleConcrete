@@ -15,7 +15,17 @@
             'Duplicate': '#df4a67'
         }
 
-
+        if ($("#txtCurrentRole").val() == "Sales person") {
+            $("#CalendarMasterForm #MasterSelectorCol").hide();
+            $("#CalendarMasterForm #MasterSelectorButtonCol").hide();
+            $("#CalendarMasterForm #MasterDispatchButton").hide();
+            $("#CalendarMasterForm #MasterSelectorCheckCol").hide();
+        } else {
+            $("#CalendarMasterForm #MasterSelectorCol").show();
+            $("#CalendarMasterForm #MasterSelectorButtonCol").show();
+            $("#CalendarMasterForm #MasterDispatchButton").show();
+            $("#CalendarMasterForm #MasterSelectorCheckCol").show();
+        }
 
         var myModal;
         setTimeout(function () {
