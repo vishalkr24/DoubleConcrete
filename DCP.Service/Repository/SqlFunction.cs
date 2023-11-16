@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using DCP.Service.IRepository;
+using FormGeneratorDTOs.DTOs;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -98,8 +99,100 @@ namespace DCP.Service.Repository
         }
 
 
+        public async Task<string> GetDateFilter(FilterDTO filtr, string prefix = "f")
+        {
+            string customWhere = "";
+            //if (filtr.field.ToString() == "created_at" || filtr.field.ToString() == "updated_at")
+            if (filtr.field.ToString() == "created_at" || filtr.field.ToString() == "updated_at" || filtr.field.ToString() == "Start_Date" || filtr.field.ToString() == "Contract_Start_Date" || filtr.field.ToString() == "Contract_End_Date")
+            {
+                if (filtr.value.Length == 7)
+                {
 
-        
+                    customWhere = " month(" + prefix + ".[" + filtr.field + "]) = month('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') and year(" + prefix + ".[" + filtr.field + "]) = year('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') ";
+
+                }
+                else if (filtr.value.Length == 4)
+                {
+                    customWhere = " year(" + prefix + ".[" + filtr.field + "]) = year('" + "01-01-" + filtr.value + "') ";
+
+                }
+                else if (filtr.value.Length == 5)
+                {
+                    //customWhere = " day([" + filtr.field + "]) = day('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') and month([" + filtr.field + "]) = month('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') ";
+
+                    var Fvalue = filtr.value.Split('-')[0];
+                    if (Fvalue != "0")
+                    {
+                        customWhere = " year(" + prefix + ".[" + filtr.field + "]) = year('" + "01-01-" + Fvalue + "') ";
+                    }
+
+
+                }
+                else if (filtr.value.Length == 6) //changes due to 2022- changes
+                {
+                    var Fvalue = filtr.value.Split('-')[1];
+                    if (Fvalue != "0")
+                    {
+                        customWhere = " day(" + prefix + ".[" + filtr.field + "]) = day('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') and month(" + prefix + ".[" + filtr.field + "]) = month('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') ";
+                    }
+                    else
+                    {
+                        customWhere = " year(" + prefix + ".[" + filtr.field + "]) = year('" + "01-01-" + filtr.value.Split('-')[0] + "') ";
+                    }
+
+
+
+                }
+
+                else if (filtr.value.Length == 8)
+                {
+                    var Year = filtr.value.Split('-')[0];
+                    var month = filtr.value.Split('-')[1];
+                    if (Year != "" && month != "")
+                    {
+                        var filterValue = Year + "-" + month;
+                        customWhere = " month(" + prefix + ".[" + filtr.field + "]) = month('" + Convert.ToDateTime(filterValue).ToString("MM-dd-yyyy") + "') and year(" + prefix + ".[" + filtr.field + "]) = year('" + Convert.ToDateTime(filterValue).ToString("MM-dd-yyyy") + "') ";
+                    }
+
+
+                }
+
+
+                else if (filtr.value.Length == 9)
+                {
+                    var Year = filtr.value.Split('-')[0];
+                    var month = filtr.value.Split('-')[1];
+                    var Day = filtr.value.Split('-')[2];
+                    if (Year != "" && month != "" && Day != "")
+                    {
+
+                        if (Day != "00" && Day.Length == 2)
+                        {
+                            var filterValue = Year + "-" + month + "-" + Day;
+                            customWhere = " day(" + prefix + ".[" + filtr.field + "]) = day('" + Convert.ToDateTime(filterValue).ToString("MM-dd-yyyy") + "') and month(" + prefix + ".[" + filtr.field + "]) = month('" + Convert.ToDateTime(filterValue).ToString("MM-dd-yyyy") + "') and year(" + prefix + ".[" + filtr.field + "]) = year('" + Convert.ToDateTime(filterValue).ToString("MM-dd-yyyy") + "') ";
+
+                        }
+                        else
+                        {
+                            var filterValue = Year + "-" + month;
+                            customWhere = " month(" + prefix + ".[" + filtr.field + "]) = month('" + Convert.ToDateTime(filterValue).ToString("MM-dd-yyyy") + "') and year(" + prefix + ".[" + filtr.field + "]) = year('" + Convert.ToDateTime(filterValue).ToString("MM-dd-yyyy") + "') ";
+
+
+                        }
+                    }
+
+
+                }
+                else if (filtr.value.Length == 10)
+                {
+                    customWhere = " day(" + prefix + ".[" + filtr.field + "]) = day('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') and month(" + prefix + ".[" + filtr.field + "]) = month('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') and year(" + prefix + ".[" + filtr.field + "]) = year('" + Convert.ToDateTime(filtr.value).ToString("MM-dd-yyyy") + "') ";
+
+                }
+            }
+
+            return customWhere;
+        }
+
 
 
         public async Task<int> ExecuteSqlScaller(string sqlQuery)

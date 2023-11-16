@@ -1002,6 +1002,8 @@ FormGeneratorApp.controller('TrailerDriverDashboardController', function ($scope
 FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
     $rootScope.$emit("ShowLoading");
 
+    
+
     $scope.showTicketTabs = function () {
         $("#ticket-tabulator-area").hide();
         $("#ticket-tab-area").show();
@@ -1178,7 +1180,12 @@ FormGeneratorApp.controller('SalesPersonDashboardController', function ($scope, 
         adminService.postAsync('SalesPersion/GetAllContractsList/', {}).then(function (res) {
             
             $scope.ContractList = res.data;
-            
+            setTimeout(function () {
+                $("#ContractSelector").select2({
+                    width: "80%",
+                    dropdownParent: $('#SelectContractModal')
+                });
+            }, 500);
         }, function (err) {
             
         });

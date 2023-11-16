@@ -1,14 +1,17 @@
-﻿using DCP.DTO.Common;
+﻿using ClosedXML.Excel;
+using DCP.DTO.Common;
 using DCP.DTO.Contract;
 using DCP.DTO.DeliveryDriver;
 using DCP.DTO.Invoice;
 using DCP.DTO.Operator;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
+using DCP.Utility.Common;
 using FormGeneratorDTOs.DTOs;
 using Rotativa;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -60,6 +63,25 @@ namespace DCP.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<ActionResult> ExportOperatorTicketMasterList()
+        {
+            var model = (await OperatorService.GetOperatorTicketMaster()).Data;
+            DataTable resultDataTable = DictionaryToDataTable.ToDictionary(model);
+
+            using (var workbook = new XLWorkbook())
+            {
+                var worksheet = workbook.Worksheets.Add(resultDataTable, "Contract Master");
+                worksheet.Style.Alignment.WrapText = true;
+                worksheet.Columns("A", "V").AdjustToContents();
+
+                using (MemoryStream stream = new MemoryStream())
+                {
+                    workbook.SaveAs(stream);
+                    return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", $"ContractMaster_{DateTime.Now.ToString("ddMMyyyyHHmmssfff")}.xlsx");
+                }
+            }
+        }
 
 
         [HttpPost]

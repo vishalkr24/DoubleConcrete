@@ -147,6 +147,18 @@ namespace DCP.Service.Repository
         {
             try
             {
+                Dictionary<string, string> filters = new Dictionary<string, string>() {
+                    { "Contract_Status","f.Contract_Status"},
+                    { "Customer_Name","client.Customer_Name"},
+                    { "Contract_Ref","f.Contract_Ref"},
+                    { "Site_Name","f.Site_Name"},
+                    { "Contract_Start_Date","f.Contract_Start_Date"},
+                    { "Contract_End_Date","f.Contract_End_Date"},
+                    { "Sales_Person","user_m.English_Name"},
+                    { "created_at","f.created_at"},
+                    { "updated_at","f.updated_at"},
+                    { "updated_by","user_m_2.English_Name"},
+                };
 
                 string column = "", dir = "";
                 if (data.sorters != null && data.sorters.Count() > 0)
@@ -160,39 +172,52 @@ namespace DCP.Service.Repository
                     dir = "asc";
                 }
 
-
-
                 List<string> applyFilter = new List<string>();
 
                 if (data.filter != null)
                 {
-                    if (!string.IsNullOrEmpty(data.filter.value))
-                        if (data.filter.type == "like")
+                    if (filters.Any(x => x.Key == data.filter.field) && !string.IsNullOrEmpty(data.filter.value))
+                    {
+                        if (data.filter.field == "created_at" || data.filter.field == "updated_at" || data.filter.field == "Contract_Start_Date" || data.filter.field == "Contract_End_Date")
                         {
-                            applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
+                            string filter = await sqlFunction.GetDateFilter(data.filter);
+                            applyFilter.Add(filter);
                         }
                         else
-                            applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
-                }
+                        {
+                            if (data.filter.type == "like")
+                            {
+                                applyFilter.Add(filters[data.filter.field] + " " + data.filter.type + " '%" + data.filter.value + "%'");
+                            }
+                            else
+                            {
+                                applyFilter.Add(filters[data.filter.field] + " " + data.filter.type + " '" + data.filter.value + "'");
+                            }
+                        }
 
+                    }
+                }
 
                 if (data.filters != null && data.filters.Count() > 0)
                 {
                     foreach (var item in data.filters)
                     {
-                        if (!string.IsNullOrEmpty(item.value))
+                        if (filters.Any(x => x.Key == item.field) && !string.IsNullOrEmpty(item.value))
                         {
-                            if (item.field == "created_at" || item.field == "updated_at")
+                            if (item.field == "created_at" || item.field == "updated_at" || item.field == "Contract_Start_Date" || item.field == "Contract_End_Date")
                             {
-
+                                string filter = await sqlFunction.GetDateFilter(item);
+                                applyFilter.Add(filter);
                             }
                             else
                             {
-                                string filter = "f.[" + item.field + "] like N'%" + item.value + "%'";
+                                var filter = filters[item.field];
+
+                                filter = filter + " like N'%" + item.value + "%'";
                                 applyFilter.Add(filter);
                             }
-                        }
 
+                        }
                     }
                 }
 
@@ -232,9 +257,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-
-
-                string strSql = $@"select f.Id, f.formGroupKey, client.Customer_Name, f.Contract_Ref, f.Site_Name, f.Contract_Start_Date, f.Contract_End_Date, user_m.English_Name as 'Sales_Person', f.Contract_Status, f.created_at, f.created_by, user_m_2.English_Name as 'updated_by'  from Contract_1922 f
+                string strSql = $@"select client.Customer_Name, f.Contract_Ref, f.Site_Name, f.Contract_Start_Date, f.Contract_End_Date, user_m.English_Name as 'Sales_Person', f.Contract_Status, f.created_at, user_m_2.English_Name as 'updated_by'  from Contract_1922 f
                                     join Client_Master_1924 client on client.Id = f.Customer_Company
                                     left join UsersMaster_1938 user_m on user_m.Id = f.Sales_Person
                                     left join UsersMaster_1938 user_m_2 on user_m_2.Id = f.Updated_User_Id

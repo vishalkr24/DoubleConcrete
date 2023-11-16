@@ -386,21 +386,21 @@
     <div class="card-body p-3">
         <div class="row">
             <div class="col-md-12">
-                <form class="row gy-2 gx-3 align-items-center">
-                    <div class="col-auto">
+                <form class="row gy-2 gx-3 align-items-center" id="CalendarMasterForm">
+                    <div class="col-auto" id="MasterSelectorCol">
                         <select name="ddlForm" class="form-control form-select" ng-model="MasterForm" ng-change="ChangeMaster()">
                             <option value="">{{translation.Select}}</option>
                             <option value="208494">{{translation.Pump_Master}}</option>
                             <option value="208484">{{translation.Staff}}</option>
                         </select>
                     </div>
-                    <div class="col-auto">
+                    <div class="col-auto" id="MasterSelectorButtonCol">
                         <div class="input-group">
                             <input type="text" class="form-control" placeholder="Search" ng-model="searchText" aria-label="Search" aria-describedby="button-addon2">
                             <button class="btn btn-outline-primary" type="button" ng-click="applyFilter()" id="button-addon2">{{translation.Search}}</button>
                         </div>
                     </div>
-                    <div class="col-auto">
+                    <div class="col-auto"id="MasterSelectorCheckCol">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" checked ng-click="ChangeMaster()" id="autoSizingCheck">
                             <label class="form-check-label" for="autoSizingCheck">
@@ -416,7 +416,7 @@
                         </div>
                     </div>
 
-                    <div class="col-auto" style="margin-left:auto;">
+                    <div class="col-auto" style="margin-left:auto;" id="MasterDispatchButton">
                         <button class="btn btn-primary float-end" ng-click="DispatchAll()" type="button" id="button-addon4">{{translation.Dispatch_All}}</button>
                     </div>
                 </form>
