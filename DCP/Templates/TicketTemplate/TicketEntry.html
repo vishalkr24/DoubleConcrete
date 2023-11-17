@@ -193,25 +193,24 @@
     .operator-label {
         color: #0075BC;
         padding-bottom: 6px;
-        font-size: 16px;
+        
     }
 
     .header-label {
         color: #0075BC;
         padding-bottom: 3px;
-        font-size: 16px;
     }
 
     .operator-detail {
         color: #2b2b2b;
         padding-bottom: 20px;
-        font-size: 15px;
+        
         font-weight: 500;
     }
 
     .header-detail {
         color: #2b2b2b;
-        font-size: 17px;
+        
         font-weight: 500;
     }
 
@@ -270,7 +269,7 @@
     
     <div class="card-body">
         <div class="row">
-            <div class="col-lg-12" style="margin:1rem; margin-top:0.5rem; margin-bottom:1.2rem;" ng-controller="TicketEntryCtrl" ng-if="isEdit">
+            <div class="col-lg-12" style=" margin-top:0.5rem; margin-bottom:1.2rem;" ng-controller="TicketEntryCtrl" ng-if="isEdit">
                 <div class="row">
                     <div class="col-lg-2">
                         <label class="header-label">{{translation.Start_Date}}</label>
@@ -296,7 +295,7 @@
                             <span id="lblOperatorName">{{headerDetails.SiteName}}</span>
                         </div>
                     </div>
-                    <div class="col-lg-1">
+                    <div class="col-lg-2">
                         <label class="header-label">{{translation.Status}}</label>
                         <div class="header-detail">
                             <select id="TicketStatusSelector" class="form-control" onchange="angular.element(this).scope().UpdateTicketStatus()">
@@ -310,7 +309,7 @@
                             <!--<span id="lblOperatorName">{{headerDetails.Status}}</span>-->
                         </div>
                     </div>
-                    <div class="col-lg-3">
+                    <div class="col-lg-2">
                         <label class="header-label"></label>
                         <div class="header-detail" style="text-align:right; padding-right:20px;">
                             <button type="submit" id="button_site_location_primary" name="button_save" value="Submit" class="btn btn-primary"><i class="fadeIn animated bx bx-map"></i></button>
