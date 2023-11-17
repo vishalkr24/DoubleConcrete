@@ -36,7 +36,8 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> updateContractref(string contractRef, int id);
         Task<AddUpdateDelete> updateTicketNo(string ticketno, int id);
         Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id);
-        Task<IDictionary<string, object>> getHeaderData(int TicketId);
+        Task<IDictionary<string, object>> GetContractPhoto(int id); 
+         Task<IDictionary<string, object>> getHeaderData(int TicketId);
         Task<IDictionary<string, object>> GetContractMaterials(string ContractId, bool filterByContactPerson = false);
         Task<AddUpdateDelete> AddItemsmasterTemplate(AddItemMasterTotemplateModel data);
         Task<AddUpdateDelete> updateClientref(string Customer_No, int id);

@@ -4,6 +4,48 @@
     'use strict';
     FormGeneratorApp.controller('ContractEntryController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $scope.openRemarksForm = function () {
+
+            $scope.entryPageCustom(208546, false, null, "Photo/PDF", "&cname=Contract_Id&value=" + $stateParams.Id);
+
+        }
+
+        $scope.entryPageCustom = function (formId, isEdit, formGroupKey, fieldName, extraParam = '') {
+            var params = windowParams();
+
+            var newWindow = {};
+            var baseUrl = mainService.getBaseUrl();
+
+            newWindow = window.open(baseUrl + "#/form/saveEntry/" + formId + '?popup=2' + extraParam, 'example', params, true);
+
+            newWindow.focus();
+            var timer = setInterval(function () {
+                if (newWindow.closed) {
+                    clearInterval(timer);
+                    $scope.BindPhotoPdf($stateParams.Id);
+                    $rootScope.$emit("HideLoading");
+                }
+
+            }, 500);
+        };
+        
+        $scope.BindPhotoPdf = function (id) {
+            $scope.CanAddRemarks = false;
+            $scope.PhotoList = null;
+
+            adminService.postAsync('Admin/GetContractPhoto/' + id, {}).then(function (response) {
+                var result = response.data;
+                result.ContractPhotoMasterDetails.forEach(x => {
+                    x.created_at = moment(x.created_at).format("DD/MM/YYYY (hh:mm a)");
+                })
+                $scope.PhotoList = result.ContractPhotoMasterDetails;
+            }, function (err) {
+                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+                $rootScope.$emit("HideLoading");
+            })
+
+        }
+
         $scope.CopyCurrentContract = function () {
             $scope.ContractId = $stateParams.Id;
 
@@ -523,11 +565,11 @@
                         cell.getData().IsSelected = !cell.getData().IsSelected;
                     },
                 },
-                { title: $scope.translation.ITEM_NUMBER, field: 'Item_number' },
-                { title: $scope.translation.ITEM_DESCRIPTION, field: 'Item_description' },
-                { title: $scope.translation.Month + ' ' + $scope.translation.PRICE, field: 'Item_Month_Rate' },
-                { title: $scope.translation.Day + ' ' + $scope.translation.PRICE, field: 'Item_Day_Rate' },
-                { title: $scope.translation.Item_Type, field: 'Item_Type_English' }
+                { title: $scope.translation.ITEM_NUMBER, field: 'Item_number', headerFilter: "input" },
+                { title: $scope.translation.ITEM_DESCRIPTION, field: 'Item_description', headerFilter: "input" },
+                { title: $scope.translation.Month + ' ' + $scope.translation.PRICE, field: 'Item_Month_Rate', headerFilter: "input" },
+                { title: $scope.translation.Day + ' ' + $scope.translation.PRICE, field: 'Item_Day_Rate', headerFilter: "input" },
+                { title: $scope.translation.Item_Type, field: 'Item_Type_English', headerFilter: "input" }
             ];
 
             $timeout(function () {
@@ -691,6 +733,8 @@
             tblContactPersonModal.hide();
 
         }
+
+        $scope.BindPhotoPdf($stateParams.Id);
 
     });
 

@@ -118,6 +118,13 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> GetContractPhoto(int id)
+        {
+
+            var result = await adminService.GetContractPhoto(id);
+            return Json(result);
+        }
 
         [HttpPost]
         public async Task<ActionResult> GetContractHeaderData(int id)

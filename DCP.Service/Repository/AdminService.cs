@@ -340,6 +340,8 @@ namespace DCP.Service.Repository
                 int newContractId = 0;
                 string sqlQuery = $@"select * from Contract_1922 where Id = '{ContractId}'";
                 var currentContract = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                
+                currentContract[0]["Site_Name"] = currentContract[0]["Site_Name"] + " (Copy)";
 
                 Form_DataTable dataTable = new Form_DataTable();
                 dataTable.action = (int)FormAction.Save;
@@ -386,7 +388,7 @@ namespace DCP.Service.Repository
                         {
                             if (!excludeColumns.Any(x => x == key))
                             {
-                                if ((key == "Template_Id") && template.Keys.Any(x => x == key + "_Id"))
+                                if ((key == "Template_Id") || (key == "Item_Type") && template.Keys.Any(x => x == key + "_Id"))
                                 {
                                     temp[key] = template[key + "_Id"];
                                 }
@@ -1604,6 +1606,15 @@ namespace DCP.Service.Repository
             var clientEndorseFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
             return new { clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
+        }
+
+        public async Task<IDictionary<string, object>> GetContractPhoto(int id)
+        {
+            string sqlString = $@"SELECT f.*, user_m.English_Name FROM Contract_Photo_Pdf_1982 f join UsersMaster_1938 user_m on user_m.User_Name = f.Created_User_Id where Contract_Id = {id} order by Id desc";
+
+            var ContractPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+            return new { ContractPhotoMasterDetails }.ToDictionary();
         }
 
         public async Task<IDictionary<string, object>> getHeaderData(int TicketId)

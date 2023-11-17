@@ -20,7 +20,7 @@
         <table class="table table-bordered" id="tableTicketDetails">
             <thead class="bg-light">
                 <tr>
-                    <th>{{Action}}</th>
+                    <th ng-if="UpdatePermit">{{Action}}</th>
                     <th>{{translation.Ticket}} #</th>
                     <th>{{translation.Site_name}}</th>
                     <th>{{translation.Site_Location}}</th>
@@ -37,8 +37,8 @@
                 </tr>
                 <tr ng-repeat="item in TicketDetailsList">
                     
-                    <td ng-if="item.rowDispatch"><button class="btn btn-primary" ng-click="DispatchAll(item.Id)">{{translation.Dispatch}}</button></td>
-                    <td ng-if="!item.rowDispatch"><button class="btn btn-primary" disabled>{{translation.Dispatch}}</button></td>
+                    <td ng-if="item.rowDispatch && UpdatePermit"><button class="btn btn-primary" ng-click="DispatchAll(item.Id)">{{translation.Dispatch}}</button></td>
+                    <td ng-if="!item.rowDispatch && UpdatePermit"><button class="btn btn-primary" disabled>{{translation.Dispatch}}</button></td>
                     <td> {{item.Ticket_No}}</td>
                     <td> {{item.Site_Name}}</td>
                     <td>{{item.Site_Address}}</td>
