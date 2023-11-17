@@ -1,6 +1,6 @@
 ﻿(function () {
     'use strict';
-    FormGeneratorApp.controller('FormEntryController', function ($scope, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
+    FormGeneratorApp.controller('FormEntryController', function ($scope, $sce, $compile, $rootScope, CookiesPersistenceService, $http, $state, $location, $window, $ngBootbox, $timeout, mainService, notifierService, $stateParams, DataService, translationService) {
         $scope.AlertArray = [];
 
         $scope.BindContractEntryTermsConditions = function () {
@@ -2092,14 +2092,14 @@
                                                     type: "GET",
                                                     async: false,
                                                     success: function (role) {
-                                                        NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope, role);
+                                                        NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope, role, $compile);
                                                     },
                                                     error: function () {
-                                                        NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope);
+                                                        NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope, null, $compile);
                                                     }
                                                 })
                                             } else {
-                                                NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope);
+                                                NewformEntryfunctionality($scope.currentFormId, $scope.isEdit, $scope, null, $compile);
                                             }
 
                                         }, 150);
@@ -5531,6 +5531,21 @@
                     groupOpen = true;
                     var removeColumnName = ['Contract_Id', 'Description_2', 'Price', 'Item_Photo', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
                     finalArray = finalArray.filter(x => !removeColumnName.find(y => x.field && x.field == y));
+                    debugger;
+                    var tempArray = [];
+                    tempArray.push(finalArray[7])
+                    tempArray.push(finalArray[8])
+
+                    for (var i = 7, j = 0; i < finalArray.length; i++) {
+                        if (i >= finalArray.length - 2) {
+                            finalArray[i] = tempArray[j];
+                            j++;
+                        } else {
+                            finalArray[i] = finalArray[i + 2]
+                        }
+                        
+                    }
+                    
                 }
 
                 tempTabulatorList[tabularId] = new initTabulator(tabularId, {
@@ -6935,7 +6950,7 @@
             var generatedFormDataLink = GetGeneratedFormDataUrl($scope.currentFormId, $scope.isEdit);
 
             dataParam = formGenerateDataAfterCall($scope.currentFormId, dataParam);
-
+            
             mainService.manageGeneratedFormData(generatedFormDataLink, dataParam)
                 .then(function (response) {
                     if (response.data != null && angular.isDefined(response.data)) {

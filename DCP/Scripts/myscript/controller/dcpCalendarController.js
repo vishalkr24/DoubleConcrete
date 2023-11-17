@@ -4,6 +4,54 @@
     'use strict';
     FormGeneratorApp.controller('dcpCalendarController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $.ajax({
+            url: "/Accessibility/GetAccessibilityData",
+            method: "POST",
+            async: false,
+            success: function (data) {
+                if (data.result.Status) {
+                    console.log(data.result.Data)
+                    $scope.permissions = data.result.Data;
+                    if ($scope.permissions != null) {
+                        if ($scope.permissions.length > 0) {
+                            var calendarPermit = $scope.permissions.find(x => x.Page_Id == "27");
+                            if (calendarPermit != null) {
+                                if (calendarPermit.Permissions.includes("Add")) {
+                                    $scope.AddPermit = true;
+                                } else {
+                                    $scope.AddPermit = false;
+                                }
+
+                                if (calendarPermit.Permissions.includes("Update")) {
+                                    $scope.UpdatePermit = true;
+                                } else {
+                                    $scope.UpdatePermit = false;
+                                }
+
+                                if (calendarPermit.Permissions.includes("Delete")) {
+                                    $scope.DeletePermit = true;
+                                } else {
+                                    $scope.DeletePermit = false;
+                                }
+
+                                if (calendarPermit.Permissions.includes("Read")) {
+                                    $scope.ReadPermit = true;
+                                } else {
+                                    $scope.ReadPermit = false;
+                                }
+
+                            } else {
+                                window.location.href = "/Home/Index#/home";
+                            }
+                        }
+                    }
+                }
+            },
+            error: function (ex) {
+
+            }
+        })
+
         $scope.TicketDetailsList = [];
         $scope.labelList = [];
 
@@ -14,17 +62,21 @@
             'Trailer': 'green',
             'Duplicate': '#df4a67'
         }
-
-        if ($("#txtCurrentRole").val() == "Sales person") {
+       
+        if ($scope.AddPermit == false) {
             $("#CalendarMasterForm #MasterSelectorCol").hide();
             $("#CalendarMasterForm #MasterSelectorButtonCol").hide();
-            $("#CalendarMasterForm #MasterDispatchButton").hide();
             $("#CalendarMasterForm #MasterSelectorCheckCol").hide();
         } else {
             $("#CalendarMasterForm #MasterSelectorCol").show();
             $("#CalendarMasterForm #MasterSelectorButtonCol").show();
-            $("#CalendarMasterForm #MasterDispatchButton").show();
             $("#CalendarMasterForm #MasterSelectorCheckCol").show();
+        }
+
+        if ($scope.UpdatePermit == false) {
+            $("#CalendarMasterForm #MasterDispatchButton").hide();
+        } else {
+            $("#CalendarMasterForm #MasterDispatchButton").show();
         }
 
         var myModal;
@@ -401,7 +453,15 @@
             $('#' + calendarId).fullCalendar(calendarOptions);
         }
 
+        
+
+        // Actions require udpate permission
         $scope.CreateDispatchLog = function (TicketId, Type, TypeId, PreviousId, displayText) {
+            if (!$scope.UpdatePermit) {
+                alert("No Permit");
+                return;
+            }
+
             var removeAfterDrop = (document.getElementById("autoSizingCheck").checked) ? "Yes" : "No"
 
             adminService.postAsync('Admin/CreateDispatchLog', { Ticket_Id: TicketId, Dispatch_Type: Type, Type_Id: TypeId, Previous_Id: PreviousId, Dispatch_Status: "Pending", Display_Name: displayText, Remove_After_drag: removeAfterDrop, Dispatch_Date: $scope.DispatchAllDate }).then(function (response) {
@@ -420,6 +480,10 @@
         }
 
         $scope.DispatchAll = function (ticketId = null) {
+            if (!$scope.UpdatePermit) {
+                alert("No Permit");
+                return;
+            }
 
             if (confirm($scope.translation.are_you_sure_you_want_to_dispatch + " " + ((ticketId == null) ? ($scope.translation.selected_date + "?") : ($scope.translation.this_row + "") ))) {
                 if (ticketId == null) {
@@ -450,6 +514,10 @@
         }
 
         $scope.dispatchItem = function (ticketNo, id, type) {
+            if (!$scope.UpdatePermit) {
+                alert("No Permit");
+                return;
+            }
 
             var ticket = $scope.TicketDetailsList.find(x => x.Ticket_No == ticketNo);
             $scope.dragType = type;
@@ -538,8 +606,52 @@
             //$scope.Disptach();
         }
 
+        $scope.Disptach = function () {
+
+            if (!$scope.UpdatePermit) {
+                alert("No Permit");
+                return;
+            }
+
+
+            if (!confirm($scope.translation.are_you_sure_you_want_to_dispatch)) {
+
+                return;
+            }
+
+            var data = { type: $scope.dragType, id: $scope.droppedId, ticket: $scope.ticket };
+
+            adminService.postAsync('Admin/updateDispatch', data).then(function (response) {
+
+                var result = response.data;
+                $scope.ChangeMaster();
+                if (result.Status) {
+
+                    $("#calendar1").fullCalendar('refetchEvents');
+
+                    $scope.myModal.hide();
+
+                    notifierService.notifyMessage('success', 'Dispatch', result.Message);
+
+                } else {
+                    notifierService.notifyMessage('error', 'failed', result.Message);
+                }
+
+            });
+
+        }
+
+
+        // actions require delete permission
         $scope.removeWorker = function (Item_Id, type, ticket, master) { // type 1 for existing worker, 2 for new worker
             // master : 1 for operator, 2 for worker, 3 for trailer
+
+            if (!$scope.DeletePermit) {
+                alert("No Permit");
+                return;
+            }
+
+
             if (!confirm($scope.translation.You_are_about_to_remove_this + " " + ((type == 1) ? $scope.translation.existing : $scope.translation.temporary) + " " + ((master == 1) ? "Operator" : (master == 2) ? "Worker" : "Trailer"))) {
                 return;
             }
@@ -621,34 +733,7 @@
 
         }
 
-        $scope.Disptach = function () {
-
-            if (!confirm($scope.translation.are_you_sure_you_want_to_dispatch)) {
-
-                return;
-            }
-
-            var data = { type: $scope.dragType, id: $scope.droppedId, ticket: $scope.ticket };
-
-            adminService.postAsync('Admin/updateDispatch', data).then(function (response) {
-
-                var result = response.data;
-                $scope.ChangeMaster();
-                if (result.Status) {
-
-                    $("#calendar1").fullCalendar('refetchEvents');
-
-                    $scope.myModal.hide();
-
-                    notifierService.notifyMessage('success', 'Dispatch', result.Message);
-
-                } else {
-                    notifierService.notifyMessage('error', 'failed', result.Message);
-                }
-
-            });
-
-        }
+        
 
 
         function perMachineView(start, end, timezone, callback) {

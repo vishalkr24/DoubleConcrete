@@ -362,6 +362,7 @@
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
     <Content Include="fg-assets\tinymce\langs\zh_TW.js" />
     <Content Include="fg-newAssets\Loader.png" />
+    <Content Include="fg-newAssets\pdf-icon.png" />
     <Content Include="Rotativa\help-wkhtmltoimage.txt" />
     <Content Include="Rotativa\help-wkhtmltopdf.txt" />
     <Content Include="Scripts\JsPdf\jspdf-autotable.min.js" />
@@ -3140,6 +3141,7 @@
     <Content Include="Templates\contract\itemsList.html" />
     <Content Include="Templates\contract\itemtemplates_entry.html" />
     <Content Include="Templates\contract\Contract_Master.html" />
+    <Content Include="Templates\contract\Contract_Photo_Pdf.html" />
     <Content Include="Templates\contract\Ticket_remarks_and_photo.html" />
     <Content Include="Templates\contract\Quotation_templdate_list.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseReturnLogDetailsTemplate.html" />

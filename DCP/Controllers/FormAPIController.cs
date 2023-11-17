@@ -284,9 +284,59 @@ namespace DCP.Controllers
                         }
                     }
                 }
+
                 if (data.action == (int)FormAction.Update)
                 {
                     var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    string sqlQuery = $@"select Contract_Ref from Contract_1922 where Id <> '{data.Id}' and Contract_Ref = '{postDataPairList.FirstOrDefault(x => x.name == "Contract_Ref").value}'";
+
+                    var ContractCheckResult = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                    if (ContractCheckResult.Count > 0)
+                    {
+                        sqlQuery = $@"declare @contract int
+                                        set @contract = cast(substring((select Contract_Ref from Contract_1922 where Id = '{data.Id}'), 3, 6) as int);
+                                        declare @maxCount int
+                                        set @maxCount = @contract + 20
+                                        declare @initialCount int
+                                        set @initialCount = case when @contract < 21 then 1 else @contract-20 end;
+                                        WITH NumberSequence AS (
+                                            SELECT @initialCount AS Number
+                                            UNION ALL
+                                            SELECT Number + 1
+                                            FROM NumberSequence
+                                            WHERE Number < @maxCount
+                                        ),
+                                        cte2 as (
+                                        SELECT Number, 'CR' + REPLACE(STR(Number, 5), SPACE(1), '0') as 'Cols', (select Contract_Ref from Contract_1922 where Id = '{data.Id}') as 'Contract'
+                                        FROM NumberSequence)
+                                        select cte2.Cols, Number, Contract from cte2
+                                        left join Contract_1922 f on cte2.Cols = f.Contract_Ref 
+                                        where Id is null
+                                        order by cols desc
+                                        ";
+
+                        var AvailableContracts = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                        int index = 0;
+
+                        string possibleContract = "No suggestions found.";
+
+                        for (int i = 0; i < AvailableContracts.Count; i++)
+                        {
+                            var x = AvailableContracts[i];
+                            string numericCols = new string(x["Cols"].ToString().Where(char.IsDigit).ToArray());
+                            string numericContract = new string(x["Contract"].ToString().Where(char.IsDigit).ToArray());
+                            if (Convert.ToInt32(numericCols) < Convert.ToInt32(numericContract))
+                            {
+                                possibleContract = AvailableContracts[i-1]["Cols"]?.ToString() + ", "  + AvailableContracts[i]["Cols"]?.ToString();
+                                break;
+                            }
+                        };
+
+                        return Json(new AddUpdateDelete() { Status = false, Message = "Contract No. already exists. Suggestions: " + possibleContract });
+                    }
 
                     UserIdentity user = new UserIdentity();
 

@@ -227,7 +227,7 @@ function onChangeOperator(textbox) {
 //    document.getElementById("Part_time_pipe_fixer_name").oldvalue = $(textbox).val();
 //}
 
-function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
+function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, compile = null) {
 
     var langId = "1";
     if (localStorage.getItem("globalLang") != null) {
@@ -422,6 +422,14 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
             $("#Machine_Id").val(getParameterByName("value"));
         }
     }
+
+    if (formid == 208546) {
+        if (window.location.href.includes("cname=Contract_Id")) {
+            $("#Contract_Id").val(getParameterByName("value"));
+            $("#Contract_Id").prop("disabled", false);
+        }
+    }
+
 
     if (formid == 208495) {
 
@@ -652,8 +660,13 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         }
 
         var term_el = $('.border-Terms_Condition')[0];
-        $('#Contract_Ref').attr("readonly", true);
-        $('#Contract_Ref').attr("disabled", true);
+        if (!isEdit) {
+            $('#Contract_Ref').attr("readonly", true);
+            $('#Contract_Ref').attr("disabled", true);
+        }
+        
+
+       
 
 
         //Basic info
@@ -661,10 +674,17 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         var element = $('ul#pills-tab1 li')[2];
         let new_element = element.cloneNode(true);
         let new_element2 = element.cloneNode(true);
+        let new_element3 = element.cloneNode(true);
         $(new_element).find("a").attr("id", "pills-home-tab-1-4");
         $(new_element).find("a").attr("data-bs-target", "#pills-home-1-4");
         $(new_element).find("a").html(getStringFromMultiligualText("Terms & Condition|條款及細則", langId));
         $('ul#pills-tab1').append(new_element);
+
+        // photo / pdf upload section rendering
+        $(new_element3).find("a").attr("id", "pills-home-tab-1-6");
+        $(new_element3).find("a").attr("data-bs-target", "#pills-home-1-6");
+        $(new_element3).find("a").html(`${scope.translation.Photo} / PDF`);
+        $('ul#pills-tab1').append(new_element3);
 
 
         $(new_element2).find("a").attr("id", "pills-home-tab-1-5");
@@ -680,6 +700,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
         const newTabContent2 = document.createElement("div");
         newTabContent2.classList.add("tab-pane", "fade");
         newTabContent2.id = "pills-home-1-5";
+
+        const newTabContent3 = document.createElement("div");
+        newTabContent3.classList.add("tab-pane", "fade");
+        newTabContent3.id = "pills-home-1-6";
 
         var templateTab = document.getElementById("pills-home-tab-1-4");
         $(templateTab).click(function () {
@@ -698,8 +722,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null) {
 
         $('#pills-tabContent').append(newTabContent);
         $('#pills-tabContent').append(newTabContent2);
+        $('#pills-tabContent').append(newTabContent3);
         $("#" + newTabContent.id).append(`<div class="form-group"><button type="button" data-bs-target="#tblTermsConditionModal" data-bs-toggle="modal" onclick="angular.element(this).scope().showTermsTemplist()" class="btn btn-outline-primary">Select from template</button></div>`);
         $("#" + newTabContent.id).append(clone_term_el);
+        $("#" + newTabContent3.id).append(compile(`<div style="width: 100%"><ng-include src="'Templates/contract/Contract_Photo_Pdf.html?v=6'"></ng-include></div>`)(scope));
 
 
         var s = document.createElement('script');
@@ -1313,7 +1339,7 @@ function makeReadOnly() {
 
 }
 
-var ticketOtherformlist = [208506, 208508, 208509, 208517, 208510, 208511, 208512, 208513, 208514, 208518, 208519, 208495];
+var ticketOtherformlist = [208506, 208508, 208509, 208517, 208510, 208511, 208512, 208513, 208514, 208518, 208519, 208495, 208546];
 function newListModify(formid, newList, isEdit) {
 
     if (ticketOtherformlist.find(x => x == formid)) {
@@ -1842,7 +1868,6 @@ function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
     }
 
     if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
-
 
         columns.unshift({
             title: '<input type="checkbox" class="select-all-row" aria-label="select all rows" />',
