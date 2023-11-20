@@ -89,11 +89,11 @@
         });
 
         if ($scope.AddPermit == false) {
-            $("#CalendarMasterForm #MasterSelectorCol").hide();
+            //$("#CalendarMasterForm #MasterSelectorCol").hide();
             $("#CalendarMasterForm #MasterSelectorButtonCol").hide();
             $("#CalendarMasterForm #MasterSelectorCheckCol").hide();
         } else {
-            $("#CalendarMasterForm #MasterSelectorCol").show();
+            //$("#CalendarMasterForm #MasterSelectorCol").show();
             $("#CalendarMasterForm #MasterSelectorButtonCol").show();
             $("#CalendarMasterForm #MasterSelectorCheckCol").show();
         }
@@ -219,7 +219,7 @@
                             var classlist = ["pump-machine", "operator", "workres", "trailer"];
                             classlist.forEach(x => {
                                 $("table#tableTicketDetails td.drop-" + x).droppable({
-                                    accept: (x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff", // Specify the draggable elements that are allowed to be dropped here
+                                    accept: ($scope.AddPermit) ? ((x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff") : "no-element", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
                                         $rootScope.$emit("ShowLoading");
