@@ -18,6 +18,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetUserByPhone(string phone);
         Task<AddUpdateDelete> AddItemsInContract(ContractItemTemplModel data);
         Task<AddUpdateDelete> UpdateQuotationTemplate(string QuoteId, string Id, string group);
+        Task<AddUpdateDelete> UpdateMachineStatus(int MachineId, string Status);
         Task<AddUpdateDelete> AddItemsInContractFromItemMaster(ContractItemsMasterModel data);
         #endregion
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetItemMaster(GenerateDynamicFormData data);

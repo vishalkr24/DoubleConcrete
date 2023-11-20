@@ -62,7 +62,32 @@
             'Trailer': 'green',
             'Duplicate': '#df4a67'
         }
-       
+
+        $scope.updateMachineStatus = function (ele) {
+            var id = ele.attributes["select-machine-id"].nodeValue;
+            var status = ele.value;
+            
+            adminService.postAsync("Admin/UpdateMachineStatus", { MachineId: id, Status: status }).then(function (response) {
+
+                if (response.data.Status) {
+                    notifierService.notifyMessage("success", "Success", response.data.Message)
+                    $scope.ChangeMaster();
+                    $scope.bindSiteCalendar();
+                }
+
+            })
+        }
+
+        $(document).on("mouseenter", ".draggable-pump-machine", function (ev) {
+            var machineId = this.attributes["data-id"].nodeValue;
+            $("span[data-id=machine_span_" + machineId + "]").show();
+        });
+
+        $(document).on("mouseleave", ".draggable-pump-machine", function (ev) {
+            var machineId = this.attributes["data-id"].nodeValue;
+            $("span[data-id=machine_span_" + machineId + "]").hide();
+        });
+
         if ($scope.AddPermit == false) {
             $("#CalendarMasterForm #MasterSelectorCol").hide();
             $("#CalendarMasterForm #MasterSelectorButtonCol").hide();
@@ -907,6 +932,8 @@
                 }
             }
         }
+
+        
 
         $scope.ConfigDraggable = function () {
             

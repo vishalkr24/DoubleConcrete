@@ -64,7 +64,12 @@ namespace DCP.Controllers
             return Json(result);
         }
 
-        
+        [HttpPost]
+        public async Task<ActionResult> UpdateMachineStatus(int MachineId, string Status)
+        {
+            var result = await adminService.UpdateMachineStatus(MachineId, Status);
+            return Json(result);
+        }
 
         [HttpPost]
         public async Task<ActionResult> AddContractQuotatationItemsFromItemMaster(ContractItemsMasterModel data)
