@@ -1122,6 +1122,29 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> UpdateMachineStatus(int MachineId, string Status)
+        {
+            try
+            {
+                string sqlQuery = $@"update Machine_master_1925 set Machine_Status = '{Status}' where Id = '{MachineId}'";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
         public async Task<AddUpdateDelete> AddItemsInContractFromItemMaster(ContractItemsMasterModel data)
         {
             try
@@ -1677,7 +1700,7 @@ namespace DCP.Service.Repository
                                 (select top 1 '(' + ticket.Site_Address + ')' from Ticket_Order_Details_1941 ord join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id where ord.Pump_number = machine.Id order by ord.created_at desc) as 'location'
                                 from Machine_master_1925 machine
 								join Pump_type_1927 pump_type on pump_type.Id = machine.Pump_Type
-                                order by machine.Pump_Number";
+                                order by machine.Machine_Status";
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
             return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
         }
