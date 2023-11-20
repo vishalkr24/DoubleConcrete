@@ -647,7 +647,7 @@
                 <div class="dropdown dropdown-user-setting">
                     <a class="dropdown-toggle dropdown-toggle-nocaret" href="#" data-bs-toggle="dropdown">
                         <div class="user-setting d-flex align-items-center gap-3">
-                            <img src='@User.GetClaimValue("Profile_picture")' onerror="this.src = '../Content/assets/images/logo-icon.png'" class="user-img" alt="" />
+                            @*<img src='@User.GetClaimValue("Profile_picture")' onerror="this.src = '../Content/assets/images/logo-icon.png'" class="user-img" alt="" />*@
                             <div class="d-none d-sm-block">
                                 <p class="user-name mb-0">@User.Identity.Name</p>
                                 <small class="mb-0 dropdown-user-designation">@currentRole</small>
@@ -1359,8 +1359,12 @@
                 if (access.Data.find(x => x.Form_Id == "208495")) {
                     $("#TicketMaster").show();
 
-                    if (window.location.href.includes("208495")) {
-                        $("#TicketMaster").addClass("mm-active");
+                    //if (window.location.href.includes("208495")) {
+                    //    $("#TicketMaster").addClass("mm-active");
+                    //}
+
+                    if (window.location.href.includes("/form/records/208484")) {
+                        window.location.href = "/Home/Index#/home";
                     }
                 } else {
                     if (window.location.href.includes("208495")) {

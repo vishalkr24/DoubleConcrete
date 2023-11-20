@@ -7,11 +7,32 @@
 
     Model.Items.ForEach(x =>
     {
-        if (Template_Ids.Find(y => y == x.Template) == null)
+        if (string.IsNullOrEmpty(x.Template?.ToString()))
         {
-            Template_Ids.Add(x.Template);
+            if (Template_Ids.Find(y => y?.ToString() == "-1") == null)
+            {
+                Template_Ids.Add("-1");
+            }
         }
+        else
+        {
+            if (Template_Ids.Find(y => y?.ToString() == x.Template?.ToString()) == null)
+            {
+                Template_Ids.Add(x.Template);
+            }
+        }
+
     });
+
+
+    for (int i = 0; i < Template_Ids.Count; i++)
+    {
+        if (Template_Ids[i] == "-1")
+        {
+            Template_Ids[i] = null;
+        }
+    }
+
 
 }
 
@@ -182,7 +203,7 @@
 
                                             </tr>
                                         }
-                                        
+
                                         <tr>
                                             <td>
                                                 @((string.IsNullOrEmpty(item.Work_item_Group))? "--": item.Work_item_Group)
@@ -222,7 +243,7 @@
                                                 </td>
                                             </tr>
                                         }
-                                        
+
                                     }
 
                                 }

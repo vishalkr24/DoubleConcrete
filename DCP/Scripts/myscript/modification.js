@@ -227,6 +227,10 @@ function onChangeOperator(textbox) {
 //    document.getElementById("Part_time_pipe_fixer_name").oldvalue = $(textbox).val();
 //}
 
+function combineLatLong(lat, long, inputId) {
+    $("#" + inputId).val(lat + ", " + long);
+}
+
 function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, compile = null) {
 
     var langId = "1";
@@ -353,34 +357,55 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         });
     }
     if (formid == 208484) {
-        var UserRole = $("#txtCurrentRole").val();
-        console.log(UserRole, "UserRole");
-        if (UserRole.includes("Admin") == true) {
-
-        }
-        else {
-            // $("#Status").hide();
-
-            $('#Staff_Id').attr("readonly", true);
-            $('#Staff_Id').attr("disabled", true);
 
 
-            $("[id=Status]").hide();
-            $("[for=Status]").hide();
+        let classArray = ["border-English_Name",
+            "border-Chinese_Name",
+            "border-Email_Id",
+            "border-Password_Hash",
+            "border-Mobile_No",
+            "border-Profile_Picture",
+            "border-Address_District",
+            "border-Full_Address",
+            "border-Status",
+            "border-ID_Number",
+            "border-Remarks",
+            "border-Speciality"]
 
-            $("[id=Role_Id]").hide();
-            $("[for=Role_Id]").hide();
-            $("[data-id=Role_Id]").hide();
-            $(".border-Role_Id").hide();
-            $('#Role_Id').next(".select2-container").hide();
+        classArray.forEach(x => {
+            $(document.getElementsByClassName(x)[0]).hide();
+        })
+
+        $("#pills-home-tab-1-2").hide();
+
+
+        //var UserRole = $("#txtCurrentRole").val();
+        //console.log(UserRole, "UserRole");
+        //if (UserRole.includes("Admin") == true) {
+
+        //}
+        //else {
+            
+        //    $('#Staff_Id').attr("readonly", true);
+        //    $('#Staff_Id').attr("disabled", true);
+
+
+        //    $("[id=Status]").hide();
+        //    $("[for=Status]").hide();
+
+        //    $("[id=Role_Id]").hide();
+        //    $("[for=Role_Id]").hide();
+        //    $("[data-id=Role_Id]").hide();
+        //    $(".border-Role_Id").hide();
+        //    $('#Role_Id').next(".select2-container").hide();
 
 
 
-            $("[id=ID_Number]").hide();
-            $("[for=ID_Number]").hide();
+        //    $("[id=ID_Number]").hide();
+        //    $("[for=ID_Number]").hide();
 
 
-        }
+        //}
 
 
     }
@@ -620,7 +645,35 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
 
     if (formid == 208491) {
-        
+
+
+        var elem = $("#Latitude");
+        var elem2 = $("#Longitude");
+        var elem3 = $("#Site_Lat_Long_Comb");
+
+        elem.bind("propertychange change click keyup input paste", function (event) {
+            combineLatLong(this.value, $("#Longitude").val(), "Site_Lat_Long_Comb")
+        });
+
+        elem2.bind("propertychange change click keyup input paste", function (event) {
+            combineLatLong($("#Latitude").val(), this.value, "Site_Lat_Long_Comb")
+        });
+
+        elem3.bind("propertychange change click keyup input paste", function (event) {
+
+            let value = this.value;
+
+            if (value.includes(',')) {
+                let splitValue = value.split(',');
+                $("#Latitude").val(splitValue[0])
+                $("#Longitude").val(splitValue[1])
+            }
+
+        });
+
+        setTimeout(function () {
+            combineLatLong($("#Latitude").val(), $("#Longitude").val(), "Site_Lat_Long_Comb")
+        }, 1000)
 
         $("label[for=Tabulator_Contract_Quotation]").append(`<a id="btnAddItem_tabulator_Tabulator_Contract_Quotation" class="btn btn-primary pull-right mr-5 ms-2" onclick="angular.element(this).scope().insertRecordsIntoOneManyCustomForItem()" data-bs-toggle="modal" data-bs-target="#tblItemMasterModal">+ ${scope.translation.Item}</a>`);
 
@@ -664,9 +717,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             $('#Contract_Ref').attr("readonly", true);
             $('#Contract_Ref').attr("disabled", true);
         }
-        
 
-       
+
+
 
 
         //Basic info
@@ -765,7 +818,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
                 });
             }, 500);
-            
+
             $('#Sales_Person').change(function () {
 
                 var id = $(this).val();
@@ -1166,10 +1219,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
     if (formid == 208484) {
 
-        $("#Role_Id").attr("onchange", "togglSpecialityeRoleBased(this)")
-        console.log(scope);
-        togglSpecialityeRoleBased($("#Role_Id"), scope.formDataInfo.Role_Id_Id);
-        $("#bs-select-1-1").remove();
+        //$("#Role_Id").attr("onchange", "togglSpecialityeRoleBased(this)")
+        //console.log(scope);
+        //togglSpecialityeRoleBased($("#Role_Id"), scope.formDataInfo.Role_Id_Id);
+        //$("#bs-select-1-1").remove();
     }
 
     if (formid == 208513) {
@@ -1498,13 +1551,13 @@ function EditDataModify(formid, tempEditData, isEdit) {
         } else {
             $('#Text_password').attr('disabled', true).val('');
         }
-        
+
         var Sales_Person = tempEditData['Sales_Person'];
         console.log(tempEditData);
         var SalesPersonList = [];
         setTimeout(function () {
             ReferenceDropDown.GetAllSalesPerson().then(function (response) {
-                
+
                 var result = response.Data;
                 SalesPersonList = result;
                 $('#Sales_Person').empty();
@@ -1522,7 +1575,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
             });
         }, 500);
-        
+
 
         $('#Sales_Person').change(function () {
 
