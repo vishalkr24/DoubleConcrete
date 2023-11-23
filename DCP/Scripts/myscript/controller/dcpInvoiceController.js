@@ -474,7 +474,7 @@
                 },
                 { title: $scope.translation.Item_Type, field: 'Item_Type' },
                 {
-                    title: $scope.translation.Quantity, field: 'Quantity', formatter: function (cell, formatter) {
+                    title: $scope.translation.Quantity + " (0.5hr)", field: 'Quantity', formatter: function (cell, formatter) {
                         return `<div style="text-align:right">${cell.getData().Quantity}</div>`;
                     }
                 },

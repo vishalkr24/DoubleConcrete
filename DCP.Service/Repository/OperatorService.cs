@@ -18,6 +18,7 @@ using DCP.DTO.DeliveryDriver;
 using DCP.DTO.Operator;
 using DCP.DTO.Invoice;
 using DCP.Utility.Resources;
+using System.Configuration;
 
 namespace DCP.Service.Repository
 {
@@ -240,7 +241,7 @@ namespace DCP.Service.Repository
             var ticketPhotoMasterDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
 
-            sqlString = $@"elect case when (f.Gais_refill_date is null) then 'N/A' else f.Gais_refill_date end as 'GasRefillDate', convert(varchar, tor.Request_date, 23) as 'GasRequestDate', f.Oil_Quantity 'OilQuantity', f.Oil_car_number 'OilCarNumber', f.Meter_reading 'MeterReading', case when (f.Status is null) then 'In request' else f.Status end as 'Status' 
+            sqlString = $@"select case when (f.Gais_refill_date is null) then 'N/A' else f.Gais_refill_date end as 'GasRefillDate', convert(varchar, tor.Request_date, 23) as 'GasRequestDate', f.Oil_Quantity 'OilQuantity', f.Oil_car_number 'OilCarNumber', f.Meter_reading 'MeterReading', case when (f.Status is null) then 'In request' else f.Status end as 'Status' 
                             from Ticket_Operator_Report_1947 tor
                             left join [Ticket_Gas_refill_1953] f on tor.Ticket_Id = f.Ticket_Id
                             where tor.Ticket_Id={id}
@@ -330,7 +331,7 @@ namespace DCP.Service.Repository
                                     left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Ticket_Id
 									where f.Id = {Id}";
                 }
-                
+
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
@@ -468,7 +469,7 @@ namespace DCP.Service.Repository
             }
         }
 
-        
+
 
 
 
@@ -581,13 +582,14 @@ namespace DCP.Service.Repository
 
                 if (data.filter != null)
                 {
-                    if (!string.IsNullOrEmpty(data.filter.value)) { 
+                    if (!string.IsNullOrEmpty(data.filter.value))
+                    {
                         if (data.filter.type == "like")
                         {
                             applyFilter.Add("f.[" + data.filter.field + "]  " + data.filter.type + " '%" + data.filter.value + "%'");
                         }
                         else
-                        { 
+                        {
                             applyFilter.Add("f.[" + data.filter.field + "] " + data.filter.type + " '" + data.filter.value + "'");
                         }
                     }
@@ -611,7 +613,7 @@ namespace DCP.Service.Repository
                             }
                         }
                     }
-                } 
+                }
 
                 string applyFilterQuery = string.Join(" and ", applyFilter);
                 applyFilterQuery = applyFilterQuery.TrimEnd("and ".ToCharArray());
@@ -731,7 +733,7 @@ namespace DCP.Service.Repository
                                 filter = filter + " like N'%" + item.value + "%'";
                                 applyFilter.Add(filter);
                             }
-                            
+
                         }
                     }
                 }
@@ -827,7 +829,7 @@ namespace DCP.Service.Repository
                     string sqlQuery = $@"update Ticket_Master_1926 set Status = 'Completed', Operator_start_recorded = 'Y', Operation_Start_Time = '{dataRaw.OperationStart}', Operator_end_recorded = 'Y', Operation_End_Time = '{dataRaw.OperationEnd}' where Id = {data.TicketId}";
 
                     var result4 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
-                    
+
                     string sqlString = $@"select Id from Ticket_part_time_1944 where Ticket_Id={data.TicketId} and Created_User_Id={user.GetUserId()}";
 
                     var pt = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
@@ -836,7 +838,7 @@ namespace DCP.Service.Repository
                         int Id = int.Parse(pt["Id"].ToString());
                         sqlQuery = $@"update  Ticket_part_time_1944 set Part_time_start='{dataRaw.PartTimeStart}', Part_time_end='{dataRaw.PartTimeEnd}' where Id={Id}";
                         var result5 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                        
+
                     }
 
                     else
@@ -859,11 +861,18 @@ namespace DCP.Service.Repository
                     List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
                     sqlQuery = $@"declare @ItemTypes varchar(max)
-										declare @tempStartTime varchar(100) set @tempStartTime = '{dataRaw.PartTimeStart}'
-										declare @tempEndTime varchar(100) set @tempEndTime = '{dataRaw.PartTimeEnd}'
-										declare @tempOPStartTime varchar(100) set @tempOPStartTime = '{dataRaw.OperationStart}'
-										declare @tempOPEndTime varchar(100) set @tempOPEndTime = '{dataRaw.OperationEnd}'
-                                        set @ItemTypes = (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = {data.TicketId}) ));
+										declare @Ticket_Id varchar(100) set @Ticket_Id = {data.TicketId}
+										
+                                        set @ItemTypes = (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = @Ticket_Id) ));
+										
+										set @ItemTypes = 
+										(select case when (@ItemTypes = '天秤泵')
+										 then 
+											 (select amu.Item_number from Contract_Quotation_1931 amu where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = @Ticket_Id) )
+										 else
+											 (select SUBSTRING(Item_Type, 0, 4) from Item_type_master_1956 where Id = (select Item_type from Contract_Quotation_1931 where Id = (select Pump_category_contract from Ticket_Order_Details_1941 where Ticket_Id = @Ticket_Id) ))
+										 end
+										)
 										
                                         ; with formdata as (
                                         select
@@ -1015,116 +1024,13 @@ namespace DCP.Service.Repository
 										else 
 											case when (it.Item_type_EN = 'Pipe-fixer Overtime' or it.Item_Type_EN = 'Operator Overtime')
 											then
-												-- item is pipe fixer over time
-												case when (cont.Start_Time is not null and cont.Start_Time <> '')
-												then
-													-- start time has some value
-													case when (DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast(cont.Start_Time as time)) >= 30 and DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast (cont.Start_Time as time)) <= 59 )
-													then
-														-- part time has done 1 unit start overtime
-														case when (cont.End_Time is not null and cont.End_Time <> '')
-														then
-															-- end time has some value
-															case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
-															then
-																-- part time has also done 1 unit end overtime
-																2 -- 1(unit for start time overtime) + 1(unit for end time overtime)
-															else 
-																case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
-																then
-																	-- part time has done 2 unit end overtime
-																	3 -- 1(unit for start time overtime) + 2(unit for end time overtime)
-																else
-																	-- part time has not not any end overtime
-																	1 -- 1(unit for start time overtime)
-																end
-															end
-														else
-															-- end time do not have any value return only start overtime
-															1
-														end
-													else 
-														case when (DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast(cont.Start_Time as time)) >= 60 )
-														then
-															-- part time has done 2 unit start overtime
-															case when (cont.End_Time is not null and cont.End_Time <> '')
-															then
-																-- end time has some value
-																case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
-																then
-																	-- part time has also done 1 unit end overtime
-																	3 -- 2(unit for start time overtime) + 1(unit for end time overtime)
-																else 
-																	case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
-																	then
-																		-- part time has done 2 unit end overtime
-																		4 -- 2(unit for start time overtime) + 2(unit for end time overtime)
-																	else
-																		-- part time has not not any end overtime
-																		2 -- 1(unit for start time overtime)
-																	end
-																end
-															else
-																-- end time do not have any value return only start overtime
-																2
-															end
-														else
-															-- part time has done no start overtime
-															case when (cont.End_Time is not null and cont.End_Time <> '')
-															then
-																-- end time has some value
-																case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
-																then
-																	-- part time has also done 1 unit end overtime
-																	1 -- 0(unit for start time overtime) + 1(unit for end time overtime)
-																else 
-																	case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
-																	then
-																		-- part time has done 2 unit end overtime
-																		2 -- 0(unit for start time overtime) + 2(unit for end time overtime)
-																	else
-																		-- part time has not not any end overtime
-																		0 -- 0(unit for start time overtime)
-																	end
-																end
-															else
-																-- end time do not have any value return only start overtime
-																0
-															end
-														end
-													end
-												else
-													-- start time does not have any value so calculate end time overtime
-													case when (cont.End_Time is not null and cont.End_Time <> '')
-													then
-														-- end time has some value
-														case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 30 and DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) <= 59 )
-														then
-															-- part time has also done 1 unit end overtime
-															1 -- 0(unit for start time overtime) + 1(unit for end time overtime)
-														else 
-															case when (DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) >= 60 )
-															then
-																-- part time has done 2 unit end overtime
-																2 -- 0(unit for start time overtime) + 2(unit for end time overtime)
-															else
-																-- part time has not not any end overtime
-																0 -- 0(unit for start time overtime)
-															end
-														end
-													else
-														-- end time do not have any value return only start overtime
-														0
-													end
-												end
+												null
 											else
 												1
 											end
 										end as Quantity
 										, ord.Pipe_delivery_date
                                         , quote.Item_Description
-										, DATEDIFF(minute, cast(cont.End_Time as time), cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPEndTime else @tempEndTime end) as time)) as 'end timeing'
-										, DATEDIFF(minute, cast ((case when (it.Item_Type_EN = 'Operator Overtime') then @tempOPStartTime else @tempStartTime end) as time), cast(cont.Start_Time as time)) as 'start timeing'
 										, ord.Pipe_return_date
 										, quote.Item_Day_Rate
 										, quote.Item_Month_Rate
@@ -1134,44 +1040,340 @@ namespace DCP.Service.Repository
 										, quote.Id as OrderItem_Id,  ticket.Id as Ticket_no
 										, cont.Start_Time
 										, cont.End_Time
+										
 										from Ticket_Master_1926 ticket
 										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
 										join Contract_1922 cont on cont.Id = ticket.Contract_No
 										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
 										join Item_type_master_1956 it on it.Id = quote.Item_type
-										where ticket.Id = {data.TicketId} and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or quote.Item_number = 'PFOVT') and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime')
+										where ticket.Id = @Ticket_Id and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or quote.Item_number = 'PFOVT') and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime')
 										)
-										select * from formdata 
+										select f.* from formdata f
 										where 
 										(
-											Item_Type_EN <> 'Pump machine'
-											or (Item_Type_EN = 'Pump machine' and Is_Pump_Machine = 'YES' and Need_Pump_Machine = 'Yes')
+											f.Item_Type_EN <> 'Pump machine'
+											or (f.Item_Type_EN = 'Pump machine' and f.Is_Pump_Machine = 'YES' and f.Need_Pump_Machine = 'Yes')
 										)
-										and
-										(
-											Item_Type_EN <> 'Operator Overtime'
-											or (Item_Type_EN = 'Operator Overtime' and ((@tempOPStartTime != '' and @tempOPStartTime != 'null' and Start_Time != @tempOPStartTime and @tempOPStartTime < Start_Time) or (@tempOPEndTime != '' and @tempOPEndTime != 'null' and End_Time != @tempOPEndTime and @tempOPEndTime > End_Time)))
-										)
-										and
-										(
-											Item_Type_EN <> 'Pipe-fixer Overtime'
-											or (Item_Type_EN = 'Pipe-fixer Overtime' and ((@tempStartTime != '' and @tempStartTime != 'null' and Start_Time != @tempStartTime and @tempStartTime < Start_Time) or (@tempEndTime != '' and @tempEndTime != 'null' and End_Time != @tempEndTime and @tempEndTime > End_Time)))
-										)";
+										Union all
+										select * from formdata where Item_number = 'PFOVT' or Item_Type_EN = 'Operator Overtime'";
 
                     var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
+                    string ContractStartTime = result2[0]["Start_Time"]?.ToString();
+                    string ContractEndTime = result2[0]["End_Time"]?.ToString();
+
+                    double regularOperatorOvertimeHours = 0;
+                    double regularPipeFixerOvertimeHours = 0;
+
+                    double AdditionalOperatorOvertimeHours = 0;
+                    double AdditionalPipeFixerOvertimeHours = 0;
+
+                    double tempMinutes = 0.00;
+
+
+                    // start OverTime Hours
+                    // calculation of Regular Operator Overtime Hours
+                    if (!string.IsNullOrEmpty(dataRaw.OperationStart))
+                    {
+                        string tempOperationStart = null;
+                        if (DateTime.Compare(Convert.ToDateTime(dataRaw.OperationStart), Convert.ToDateTime("06:00")) < 0)
+                        {
+                            // Operation start has some part of additional Overtime hours
+                            AdditionalOperatorOvertimeHours = (DateTime.ParseExact("06:00", "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalHours;
+                            tempOperationStart = "06:00";
+                        }
+
+                        if (!string.IsNullOrEmpty(tempOperationStart))
+                        {
+                            // addional hours from start has been deducted and hours for regular are calculated from 06:00 to contract start time
+                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalMinutes;
+                            regularOperatorOvertimeHours =
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+                        else
+                        {
+                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalMinutes;
+                            regularOperatorOvertimeHours =
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+                    }
+                    else
+                    {
+                        regularOperatorOvertimeHours = 0;
+                    }
+
+
+                    // calculation of Regular Operator Overtime Hours
+                    if (!string.IsNullOrEmpty(dataRaw.OperationEnd))
+                    {
+                        string tempOperationEnd = null;
+                        if ((DateTime.Compare(DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null), DateTime.ParseExact("00:00", "HH:mm", null)) > 0 && DateTime.Compare(DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null), DateTime.ParseExact("06:00", "HH:mm", null)) < 0) || DateTime.Compare(DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null), DateTime.ParseExact("00:00", "HH:mm", null)) == 0)
+                        {
+                            // Operation start has some part of additional Overtime hours
+                            AdditionalOperatorOvertimeHours += (DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null) - DateTime.ParseExact("00:00", "HH:mm", null)).TotalHours;
+                            tempOperationEnd = "23:59";
+                        }
+
+                        if (!string.IsNullOrEmpty(tempOperationEnd))
+                        {
+                            tempMinutes = (DateTime.ParseExact(tempOperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalMinutes;
+                            regularOperatorOvertimeHours +=
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(tempOperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+                        else
+                        {
+                            tempMinutes = (DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalMinutes;
+                            regularOperatorOvertimeHours +=
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+
+                    }
+                    else
+                    {
+                        regularOperatorOvertimeHours += 0;
+                    }
+
+
+                    // start OverTime Hours
+                    // calculation of Part time Overtime Hours
+                    if (!string.IsNullOrEmpty(dataRaw.PartTimeStart))
+                    {
+                        string tempOperationStart = null;
+                        if (DateTime.Compare(Convert.ToDateTime(dataRaw.PartTimeStart), Convert.ToDateTime("06:00")) < 0)
+                        {
+                            // Operation start has some part of additional Overtime hours
+                            AdditionalPipeFixerOvertimeHours = (DateTime.ParseExact("06:00", "HH:mm", null) - DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)).TotalHours;
+                            tempOperationStart = "06:00";
+                        }
+
+                        if (!string.IsNullOrEmpty(tempOperationStart))
+                        {
+                            // addional hours from start has been deducted and hours for regular are calculated from 06:00 to contract start time
+                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalMinutes;
+                            regularPipeFixerOvertimeHours =
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+                        else
+                        {
+                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)).TotalMinutes;
+                            regularPipeFixerOvertimeHours =
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+                    }
+                    else
+                    {
+                        regularPipeFixerOvertimeHours = 0;
+                    }
+
+
+                    // calculation of Pipe fixer Overtime Hours
+                    if (!string.IsNullOrEmpty(dataRaw.PartTimeEnd))
+                    {
+                        string tempOperationEnd = null;
+                        if ((DateTime.Compare(DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null), DateTime.ParseExact("00:00", "HH:mm", null)) > 0 && DateTime.Compare(DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null), DateTime.ParseExact("06:00", "HH:mm", null)) < 0) || DateTime.Compare(DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null), DateTime.ParseExact("00:00", "HH:mm", null)) == 0)
+                        {
+                            // Operation start has some part of additional Overtime hours
+                            AdditionalPipeFixerOvertimeHours += (DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null) - DateTime.ParseExact("00:00", "HH:mm", null)).TotalHours;
+                            tempOperationEnd = "23:59";
+                        }
+
+                        if (!string.IsNullOrEmpty(tempOperationEnd))
+                        {
+                            tempMinutes = (DateTime.ParseExact(tempOperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalMinutes;
+                            regularPipeFixerOvertimeHours +=
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(tempOperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+                        else
+                        {
+                            tempMinutes = (DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalMinutes;
+                            regularPipeFixerOvertimeHours +=
+                                (tempMinutes >= 30 && tempMinutes < 60)
+                                ? 0.5
+                                : (tempMinutes >= 60)
+                                  ? (DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalHours
+                                  : 0;
+                        }
+
+                    }
+                    else
+                    {
+                        regularPipeFixerOvertimeHours += 0;
+                    }
+
+                    if (regularOperatorOvertimeHours % 0.5 != 0)
+                    {
+                        regularOperatorOvertimeHours = Convert.ToDouble(regularOperatorOvertimeHours.ToString("F1"));
+
+                        var tempHours = regularOperatorOvertimeHours * 10;
+                        
+                        if (tempHours%10 > 5)
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                            tempHours = tempHours + 0.5;
+                        }
+                        else if (tempHours % 10 < 5 && tempHours % 10 > 0) 
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                        }
+                        else
+                        {
+                            tempHours = tempHours / 10;
+                        }
+
+                        regularOperatorOvertimeHours = tempHours;
+                    }
+
+                    if (regularPipeFixerOvertimeHours % 0.5 != 0)
+                    {
+                        regularPipeFixerOvertimeHours = Convert.ToDouble(regularPipeFixerOvertimeHours.ToString("F1"));
+
+                        var tempHours = regularPipeFixerOvertimeHours * 10;
+
+                        if (tempHours % 10 > 5)
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                            tempHours = tempHours + 0.5;
+                        }
+                        else if (tempHours % 10 < 5 && tempHours % 10 > 0)
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                        }
+                        else
+                        {
+                            tempHours = tempHours / 10;
+                        }
+
+                        regularPipeFixerOvertimeHours = tempHours;
+                    }
+
+                    if (AdditionalOperatorOvertimeHours % 0.5 != 0)
+                    {
+                        AdditionalOperatorOvertimeHours = Convert.ToDouble(AdditionalOperatorOvertimeHours.ToString("F1"));
+
+                        var tempHours = AdditionalOperatorOvertimeHours * 10;
+
+                        if (tempHours % 10 > 5)
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                            tempHours = tempHours + 0.5;
+                        }
+                        else if (tempHours % 10 < 5 && tempHours % 10 > 0)
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                        }
+                        else
+                        {
+                            tempHours = tempHours / 10;
+                        }
+
+                        AdditionalOperatorOvertimeHours = tempHours;
+                    }
+
+                    if (AdditionalPipeFixerOvertimeHours % 0.5 != 0)
+                    {
+                        AdditionalPipeFixerOvertimeHours = Convert.ToDouble(AdditionalPipeFixerOvertimeHours.ToString("F1"));
+
+                        var tempHours = AdditionalPipeFixerOvertimeHours * 10;
+
+                        if (tempHours % 10 > 5)
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                            tempHours = tempHours + 0.5;
+                        }
+                        else if (tempHours % 10 < 5 && tempHours % 10 > 0)
+                        {
+                            tempHours -= tempHours % 10;
+                            tempHours = tempHours / 10;
+                        }
+                        else
+                        {
+                            tempHours = tempHours / 10;
+                        }
+
+                        AdditionalPipeFixerOvertimeHours = tempHours;
+                    }
+                    
+
+                    double OPOvertimeQty = regularOperatorOvertimeHours * 2;
+                    double AdditionalOPOvertimeQty = AdditionalOperatorOvertimeHours * 2;
+
+                    double PFOvertimeQty = regularPipeFixerOvertimeHours * 2;
+                    double AdditionalPFOvertimeQty = AdditionalPipeFixerOvertimeHours * 2;
+
+                    int OPOvertimeCounter = 1;
+                    int PFOvertimeCounter = 1;
                     for (int i = 0; i < result2.Count; i++)
                     {
-                        invoiceList.Add(new InvoiceMaster()
+                        string Quantity = result2[i]["Quantity"]?.ToString();
+                        
+                        string Description = result2[i]["Item_Description"]?.ToString();
+
+                        if ((result2[i]["Item_Type_EN"]?.ToString() == "Operator Overtime" || result2[i]["Item_Type_EN"]?.ToString() == "Pipe-fixer Overtime"))
                         {
-                            Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
-                            Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
-                            Invoice_Item_Type = "Ticket",
-                            Invoice_Item_Description = result2[i]["Item_Description"]?.ToString(),
-                            Item = result2[i]["OrderItem_Id"]?.ToString(),
-                            Status = "System",
-                            Ticket = result2[i]["Ticket_no"]?.ToString()
-                        });
+                            if (result2[i]["Item_Type_EN"]?.ToString() == "Operator Overtime")
+                            {
+                                Quantity = (OPOvertimeCounter == 1) ? OPOvertimeQty.ToString() : AdditionalOPOvertimeQty.ToString();
+                                Description = ((OPOvertimeCounter == 1) ? "" : "(Add.) ") + Description;
+                                OPOvertimeCounter++;
+                            }
+
+                            if (result2[i]["Item_Type_EN"]?.ToString() == "Pipe-fixer Overtime")
+                            {
+                                Quantity = (PFOvertimeCounter == 1) ? PFOvertimeQty.ToString() : AdditionalPFOvertimeQty.ToString();
+                                Description = ((PFOvertimeCounter == 1) ? "" : "(Add.) ") + Description;
+                                PFOvertimeCounter++;
+                            }
+                        }
+
+                        if (Convert.ToInt32(Quantity) > 0)
+                        {
+                            invoiceList.Add(new InvoiceMaster()
+                            {
+                                Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
+                                Invoice_Item_Quantity = Quantity,
+                                Invoice_Item_Type = "Ticket",
+                                Invoice_Item_Description = Description,
+                                Item = result2[i]["OrderItem_Id"]?.ToString(),
+                                Status = "System",
+                                Ticket = result2[i]["Ticket_no"]?.ToString()
+                            });
+                        }
+                        
                     }
 
                     List<string> requestList = new List<string>();

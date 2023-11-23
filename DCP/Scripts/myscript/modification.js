@@ -358,7 +358,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
     }
     if (formid == 208484) {
 
-
+        
         let classArray = ["border-English_Name",
             "border-Chinese_Name",
             "border-Email_Id",
@@ -376,8 +376,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             $(document.getElementsByClassName(x)[0]).hide();
         })
 
-        $("#pills-home-tab-1-2").hide();
-
+        $("#pills-tab1").hide();
+        
 
         //var UserRole = $("#txtCurrentRole").val();
         //console.log(UserRole, "UserRole");
