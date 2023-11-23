@@ -310,7 +310,7 @@
             window["listOfOutput"] = [];
             $scope.keypressIdle = 1500;
             $scope.formFieldsParam = {};
-           // bootbox.hideAll();
+            // bootbox.hideAll();
             $scope.formFields = [];
             $scope.formDataList = {};
             $scope.subscription = {};
@@ -486,7 +486,7 @@
             return invalid;
         };
         function updateFormData() {
-            
+
             var obj = {};
             updatetable = $("#lblFormName").val().trim().replace('_EDIT', '');
             //For main Form Controls
@@ -770,7 +770,7 @@
                             }
                         });
 
-                    
+
                     console.log($scope.AlertArray)
                     setTimeout(function () {
                         var alertmsg = "";
@@ -786,7 +786,7 @@
                         if (alertmsg.length > 3) {
                             alert("Following fields are required: " + alertmsg);
                         }
-                        
+
 
                     }, 100);
 
@@ -1032,6 +1032,9 @@
         function loadFormHtml() {
             var formGroupKey = $stateParams.formGroupKey;
             var formId = $stateParams.formId;
+            if (formId == 208484) {
+                $("#tabs").hide();
+            }
             $scope.rowId = $stateParams.Id;
             $rootScope.$emit("ShowLoading");
             $timeout(function () {
@@ -1108,10 +1111,10 @@
 
                     }
 
-
-
                 }
             }, 450);
+
+
         };
 
         function makeIncrementedAutoId(autoIdParam, item) {
@@ -1149,7 +1152,7 @@
 
         $scope.manageOneToManyReferrenceFunction = function (submitData, dataParam) {
             var param = {};
-           
+
 
             param.isOneToManyType = false;
             param.isOneToManyFormType = $scope.isOneToManyFormType;
@@ -1260,7 +1263,7 @@
                     //$scope.mainOneToManyReferrenceFunction(param);
                 }
                 else {
-                   
+
                     if (param.OneToManyFormReferrenceList.length == 0) {
                         var temp = dataParam;
                         var temp = {};
@@ -1277,7 +1280,7 @@
                 }
             }
             else {
-               
+
                 if ($scope.saveTabulatorViewNew != true) {
                     if (!DataService.isEmpty(dataParam.listTemp)) {
                         var listTemp = JSON.parse(dataParam.listTemp);
@@ -1818,11 +1821,11 @@
             $rootScope.$emit("ShowLoading");
             mainService.manageForm("ManageForm", param)
                 .then(function (response) {
-                   
-                    
+
+
                     if (response.data != null && angular.isDefined(response.data)) {
-                        
-                        if (response.config.data.formId == '208484') {  
+
+                        if (response.config.data.formId == '208484') {
                             if (response.data.Status == false) {
                                 $rootScope.$emit("HideLoading");
                                 notifierService.notifySweetAlertMessageForRole('warning', 'Invalied request', "Invalied request !", 'topic');
@@ -1830,11 +1833,11 @@
                                 setTimeout(function () {
                                     window.location.href = '/Account/Login';
                                 }, 2000);
-                                
+
                             }
                         }
 
-                        
+
 
                         var frmDataCheck = response.data;
                         //console.log(frmDataCheck[0].fields, "frmDataCheck");
@@ -2197,7 +2200,6 @@
                         }, 400);
 
                     }
-                    
 
                 }, function (err) {
                     $rootScope.$emit("HideLoading");
@@ -2222,7 +2224,7 @@
                 if ($scope.formDataList.length >= 1) {
                     tempDataForEdit = $scope.formDataList[0];
                     angular.forEach(tempDataForEdit, function (item, key) {
-                        
+
                         var controlExists = _.findWhere($scope.formFieldsAll, { "name": key });
                         if (!DataService.isEmpty(controlExists)) {
                             //console.log('controlExists 19301');
@@ -2324,8 +2326,8 @@
                             else if (controlExists.type == "tinyMCE-content") {
                                 try {
                                     tinymce.get("" + key).setContent(item);
-                                } catch (ex) {}
-                                
+                                } catch (ex) { }
+
                             }
                             else if (controlExists.type == "table") {
                                 if (!DataService.isEmpty(item)) {
@@ -2353,7 +2355,7 @@
                                     else {
                                         customdate = '';
                                     }
-                                    
+
                                     //var binddate = new Date(item);
                                     //customdate = moment(binddate).format("YYYY-MM-DD");
                                 }
@@ -2504,7 +2506,9 @@
                         }
                     });
                 }
-
+            if ($scope.importFormSettings.formId == 208484) {
+                $("#tabs").show();
+            }
             //if (!isCheckBoxGroup) {
             //    $("#customFormNew :input:checkbox").each(function () {
             //        $(this).prop("checked", false);
@@ -3326,7 +3330,7 @@
 
             mainService.manageForm("ManageForm", param1)
                 .then(function (response) {
-                   
+
                     if (response.data != null && angular.isDefined(response.data)) {
                         //  console.log('data  is'); console.log(response.data[0]);
                         if (response.data.length > 0) {
@@ -4255,7 +4259,7 @@
         }
 
         function controlBinder(item, type) {
-           
+
             $timeout(function () {
 
                 switch (type) {
@@ -4570,7 +4574,7 @@
         };
 
         $scope.insertRecordsIntoOneMany = function (formId, fieldName) {
-           
+
             var temp = {};
             temp.formId = formId;
             temp.fieldName = fieldName;
@@ -5522,7 +5526,7 @@
                 }
             });
 
-            finalArray = OnetoManyTabulatorHeader($scope,$scope.currentFormId, finalArray, tabularId);
+            finalArray = OnetoManyTabulatorHeader($scope, $scope.currentFormId, finalArray, tabularId);
 
             // $timeout(function () {
             if ($("#" + tabularId).length) {
@@ -5543,9 +5547,9 @@
                         } else {
                             finalArray[i] = finalArray[i + 2]
                         }
-                        
+
                     }
-                    
+
                 }
 
                 tempTabulatorList[tabularId] = new initTabulator(tabularId, {
@@ -5563,11 +5567,11 @@
                             } else {
                                 return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
                             }
-                            
+
                         } else {
                             return value + "<span style='color:#d00; margin-left:10px;'>(" + count + " item)</span>";
                         }
-                        
+
                     },
                     selectable: (tabularId != "formGeneratorTabulatorTabulator_Contract_Quotation") ? true : false,
                     movableRows: true,
@@ -5575,7 +5579,7 @@
                     columns: finalArray,
                     groupStartOpen: groupOpen,
                     cellEdited: function (cell) {
-                        
+
                         //This callback is called any time a cell is edited
                         var input = []; var json = {}; var columnName = cell.getColumn().getField();
                         json[columnName] = (columnName === "status" ? formStatus.indexOf(cell.getValue()) : cell.getValue());
@@ -5987,7 +5991,7 @@
 
 
         $scope.updateRowWiseOneToMany = function (param, type) {
-           
+
             if (type == 5 || type == 7) {
                 param.action = type;
                 if (!DataService.isEmpty(param.formGroupKey))
@@ -6207,7 +6211,7 @@
         };
 
         $scope.onEntryFormSubmit = function (formFields) {
-           
+
             if (!DataService.isEmpty(selectedRecordOneToMany) && selectedRecordOneToMany.length > 0) {
                 $scope.listOfReferrenceFields = [];
                 angular.forEach($scope.formFields, function (pageData, key) {
@@ -6394,7 +6398,7 @@
         }
 
         function modifyFormData() {
-           
+
             var isCapchaVerified = window["capcha"];
             if (!DataService.isEmpty(isCapchaVerified))
                 if (!isCapchaVerified) {
@@ -6609,7 +6613,7 @@
 
 
 
-               
+
                 if ($scope.currentFormId == "208512" && $scope.isEdit) {
                     if (newList.find(x => x.name == "Operator_Report_Gas_Refill").value == "No" && newList.find(x => x.name == "Operator_Report_Urine_Refill").value == "No" && newList.find(x => x.name == "Operator_Report_Waste_Oil").value == "No" && newList.find(x => x.name == "Operator_Report_Lubricant").value == "No") {
                         if (!confirm($scope.translation.You_replied_all_resources_request_as_No_Are_you_sure + "?")) {
@@ -6624,11 +6628,11 @@
 
                 param.formfieldDataListTemp = JSON.stringify(newList);
 
-               
+
                 if (!DataService.isEmpty(localStorage.getItem("insertReferrence"))) {
                     var temp1 = {};
                     temp1 = JSON.parse(localStorage.getItem("insertReferrence"));
-                   
+
                     if (!DataService.isEmpty(temp1.formGroupKey)) {
                         if (temp1.formId == $scope.importFormSettings.formId) {
                             param.MasterFormId = temp1.MasterFormID;
@@ -6802,7 +6806,7 @@
                         //$rootScope.$emit("HideLoading");
                     }
                     else {
-                       
+
                         var tempForm = JSON.parse(param.formfieldDataListTemp);
                         var list = _.filter(listAllFields, function (item) { return !DataService.isEmpty(item.Referral_Forms) });
                         if (list.length > 0) {
@@ -6826,7 +6830,7 @@
                                     }
                                 }
                             });
-                            
+
 
 
                             param.formfieldDataListTemp = JSON.stringify(tempForm);
@@ -6939,7 +6943,7 @@
         };
 
         function GeneratedFormData(dataParam) {
-            
+
 
             $rootScope.$emit("ShowLoading");
             if (dataParam.created_at || dataParam.updated_at) {
@@ -6950,7 +6954,7 @@
             var generatedFormDataLink = GetGeneratedFormDataUrl($scope.currentFormId, $scope.isEdit);
 
             dataParam = formGenerateDataAfterCall($scope.currentFormId, dataParam);
-            
+
             mainService.manageGeneratedFormData(generatedFormDataLink, dataParam)
                 .then(function (response) {
                     if (response.data != null && angular.isDefined(response.data)) {
@@ -7660,7 +7664,7 @@
                 $rootScope.$emit("ShowLoading");
                 mainService.manageForm("ManageForm", param)
                     .then(function (response) {
-                        var data = response.data[0];                        
+                        var data = response.data[0];
                         var linkMode = data.informationFormLinkMode;
                         if (angular.isDefined(linkMode)) {
                             if (linkMode == '0') {

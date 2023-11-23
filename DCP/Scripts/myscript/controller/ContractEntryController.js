@@ -734,7 +734,10 @@
 
         }
 
-        $scope.BindPhotoPdf($stateParams.Id);
+        if ($stateParams.Id != undefined && $stateParams.Id != null && $stateParams.Id != "null") {
+            $scope.BindPhotoPdf($stateParams.Id);
+        }
+        
 
     });
 
