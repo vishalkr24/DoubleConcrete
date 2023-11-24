@@ -177,6 +177,9 @@
   <data name="DAY RATE" xml:space="preserve">
     <value>DAY RATE</value>
   </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
   <data name="DESCRIPTION" xml:space="preserve">
     <value>DESCRIPTION</value>
   </data>
@@ -338,6 +341,9 @@
   </data>
   <data name="Repair Transaction" xml:space="preserve">
     <value>Repair Transaction</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Return</value>
   </data>
   <data name="Sales Person" xml:space="preserve">
     <value>Sales Person</value>

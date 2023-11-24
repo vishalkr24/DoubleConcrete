@@ -224,78 +224,156 @@ namespace DCP.Service.Repository
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
-                // Add Items to Invoice Master
-          //      if (!string.IsNullOrEmpty(LogData[0]["LogIds"]?.ToString()))
-          //      {
-          //          string logIds = LogData[0]["LogIds"]?.ToString();
-          //          List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
+                // Add Pipe Delivery item in Invoice
 
-          //          sqlQuery = $@"select 
-									 //   case when (it.Item_Type_EN = 'Pipe Rental')
-										//		    then
-										//			    case when ord.Rate_by_2 = 'Month' 
-										//			    then 
-										//				    pipe.Month_rate
-										//			    else 
-										//				    case when (ord.Pipe_delivery_date <> 'Invalid date' and ord.Pipe_delivery_date is not null and ord.Pipe_return_date <> 'Invalid date' and ord.Pipe_return_date is not null)
-										//				    then 
-										//					    pipe.Day_rate * (select datediff(Day, ord.Pipe_delivery_date, ord.Pipe_return_date))
-										//				    else
-										//					    0
-										//				    end
-										//			    end
-										//		    else
-										//			    0
-										//		    end
-          //                              as 'Item_Price'
-										//, it.Id 'ItemDeliveredTypeId'
-          //                              , it.Item_Type_EN
-										//, ticket.Contract_No
-										//, ord.Pipe_delivery_date
-										//, ord.Pipe_return_date
-										//, f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
-										//join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_no
-          //                              join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_no
-										//join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
-										//join (select * from Item_type_master_1956 where Item_Type_EN = 'Pipe Rental') it on it.Id = pipe.Item_category
-										//join Contract_1922 cont on cont.Id = ticket.Contract_No
-          //                              where LogId in ({logIds})";
+                List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
 
-          //          var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                sqlQuery = $@"declare @Ticket_Id varchar(100) set @Ticket_Id = {TicketId}
+										
+                                        ; with formdata as (
+                                        select
+                                        it.Item_Type_EN,
 
-          //          for (int i = 0; i < result2.Count; i++)
-          //          {
-          //              invoiceList.Add(new InvoiceMaster()
-          //              {
-          //                  Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
-          //                  Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
-          //                  Invoice_Item_Type = "Ticket",
-          //                  Item = result2[i]["OrderItem_Id"]?.ToString(),
-          //                  Status = "System",
-          //                  Ticket = result2[i]["Ticket_no"]?.ToString()
-          //              });
-          //          }
+										case when (it.Item_Type_EN = 'Pipe Delivery')
+										then
+											quote.Item_Day_Rate
+										else 
+											0
+										end as 'Item_Price'
 
-          //          if (invoiceList.Count > 0)
-          //          {
-          //              List<string> requestList = new List<string>();
-          //              List<string> formGroupKeyListTemp = new List<string>();
+										,it.Id 'ItemDeliveredTypeId'
 
-          //              invoiceList.ForEach(template =>
-          //              {
-          //                  requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
-          //                  formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
-          //              });
+										,ticket.Contract_No
+										, 
+										1 as Quantity
+										, ord.Pipe_delivery_date
+                                        , quote.Item_Description
+										, ord.Pipe_return_date
+										, quote.Item_Day_Rate
+										, quote.Item_Month_Rate
+										, quote.Item_number
+										, quote.Is_Pump_Machine
+										, case when (Is_Pump_Machine = 'Yes') then ord.Need_Pump_Machine else null end as 'Need_Pump_Machine'
+										, quote.Id as OrderItem_Id,  ticket.Id as Ticket_no
+										, cont.Start_Time
+										, cont.End_Time
+										
+										from Ticket_Master_1926 ticket
+										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
+										join Contract_1922 cont on cont.Id = ticket.Contract_No
+										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
+										join Item_type_master_1956 it on it.Id = quote.Item_type
+										where ticket.Id = @Ticket_Id and it.Item_Type_EN in ('Pipe Delivery')
+										)
+										select f.* from formdata f";
 
-          //              Form_DataTable request = new Form_DataTable();
-          //              request.action = (int)FormAction.Save;
-          //              request.formId = (int)FormSetting.InvoiceMaster;
-          //              request.formfieldDataListTempList = requestList.ToArray();
-          //              request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
-          //              var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
-          //          }
+                var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
-          //      }
+                for (int i = 0; i < result2.Count; i++)
+                {
+                    invoiceList.Add(new InvoiceMaster()
+                    {
+                        Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
+                        Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
+                        Invoice_Item_Type = "Ticket",
+                        Item = result2[i]["OrderItem_Id"]?.ToString(),
+                        Invoice_Item_Description = Resource.Delivery,
+                        Status = "System",
+                        Ticket = result2[i]["Ticket_no"]?.ToString()
+                    });
+                }
+
+
+                if (invoiceList.Count > 0)
+                {
+                    List<string> requestList = new List<string>();
+                    List<string> formGroupKeyListTemp = new List<string>();
+
+                    invoiceList.ForEach(template =>
+                    {
+                        requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                        formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                    });
+
+                    Form_DataTable request = new Form_DataTable();
+                    request.action = (int)FormAction.Save;
+                    request.formId = (int)FormSetting.InvoiceMaster;
+                    request.formfieldDataListTempList = requestList.ToArray();
+                    request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                    var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+                }
+
+                //      if (!string.IsNullOrEmpty(LogData[0]["LogIds"]?.ToString()))
+                //      {
+                //          string logIds = LogData[0]["LogIds"]?.ToString();
+                //          List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
+
+                //          sqlQuery = $@"select 
+                //   case when (it.Item_Type_EN = 'Pipe Rental')
+                //		    then
+                //			    case when ord.Rate_by_2 = 'Month' 
+                //			    then 
+                //				    pipe.Month_rate
+                //			    else 
+                //				    case when (ord.Pipe_delivery_date <> 'Invalid date' and ord.Pipe_delivery_date is not null and ord.Pipe_return_date <> 'Invalid date' and ord.Pipe_return_date is not null)
+                //				    then 
+                //					    pipe.Day_rate * (select datediff(Day, ord.Pipe_delivery_date, ord.Pipe_return_date))
+                //				    else
+                //					    0
+                //				    end
+                //			    end
+                //		    else
+                //			    0
+                //		    end
+                //                              as 'Item_Price'
+                //, it.Id 'ItemDeliveredTypeId'
+                //                              , it.Item_Type_EN
+                //, ticket.Contract_No
+                //, ord.Pipe_delivery_date
+                //, ord.Pipe_return_date
+                //, f.OrderItem_Id, f.Ticket_no, f.Quantity from Pipe_delivery_1974 f
+                //join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_no
+                //                              join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_no
+                //join Pipe_details_1942 pipe on pipe.Id = f.OrderItem_Id
+                //join (select * from Item_type_master_1956 where Item_Type_EN = 'Pipe Rental') it on it.Id = pipe.Item_category
+                //join Contract_1922 cont on cont.Id = ticket.Contract_No
+                //                              where LogId in ({logIds})";
+
+                //          var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                //          for (int i = 0; i < result2.Count; i++)
+                //          {
+                //              invoiceList.Add(new InvoiceMaster()
+                //              {
+                //                  Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
+                //                  Invoice_Item_Quantity = result2[i]["Quantity"]?.ToString(),
+                //                  Invoice_Item_Type = "Ticket",
+                //                  Item = result2[i]["OrderItem_Id"]?.ToString(),
+                //                  Status = "System",
+                //                  Ticket = result2[i]["Ticket_no"]?.ToString()
+                //              });
+                //          }
+
+                //          if (invoiceList.Count > 0)
+                //          {
+                //              List<string> requestList = new List<string>();
+                //              List<string> formGroupKeyListTemp = new List<string>();
+
+                //              invoiceList.ForEach(template =>
+                //              {
+                //                  requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                //                  formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                //              });
+
+                //              Form_DataTable request = new Form_DataTable();
+                //              request.action = (int)FormAction.Save;
+                //              request.formId = (int)FormSetting.InvoiceMaster;
+                //              request.formfieldDataListTempList = requestList.ToArray();
+                //              request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                //              var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+                //          }
+
+                //      }
 
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
             }
@@ -325,6 +403,83 @@ namespace DCP.Service.Repository
                                      update Pipe_transection_log_1975 set Status = 'Signed', System_Status = 'System' where Status = 'Unsigned' and Ticket_Id = {TicketId} and Transection_type = 'Return'";
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+                // Add Pipe Delivery item in Invoice
+                List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();
+
+                sqlQuery = $@"declare @Ticket_Id varchar(100) set @Ticket_Id = {TicketId}
+										
+                                        ; with formdata as (
+                                        select
+                                        it.Item_Type_EN,
+
+										case when (it.Item_Type_EN = 'Pipe Delivery')
+										then
+											quote.Item_Day_Rate
+										else 
+											0
+										end as 'Item_Price'
+
+										,it.Id 'ItemDeliveredTypeId'
+
+										,ticket.Contract_No
+										, 
+										1 as Quantity
+										, ord.Pipe_delivery_date
+                                        , quote.Item_Description
+										, ord.Pipe_return_date
+										, quote.Item_Day_Rate
+										, quote.Item_Month_Rate
+										, quote.Item_number
+										, quote.Is_Pump_Machine
+										, case when (Is_Pump_Machine = 'Yes') then ord.Need_Pump_Machine else null end as 'Need_Pump_Machine'
+										, quote.Id as OrderItem_Id,  ticket.Id as Ticket_no
+										, cont.Start_Time
+										, cont.End_Time
+										
+										from Ticket_Master_1926 ticket
+										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
+										join Contract_1922 cont on cont.Id = ticket.Contract_No
+										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
+										join Item_type_master_1956 it on it.Id = quote.Item_type
+										where ticket.Id = @Ticket_Id and it.Item_Type_EN in ('Pipe Delivery')
+										)
+										select f.* from formdata f";
+
+                var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                for (int i = 0; i < result2.Count; i++)
+                {
+                    invoiceList.Add(new InvoiceMaster()
+                    {
+                        Invoice_Item_Price = result2[0]["Item_Price"]?.ToString(),
+                        Invoice_Item_Quantity = result2[0]["Quantity"]?.ToString(),
+                        Invoice_Item_Type = "Ticket",
+                        Item = result2[0]["OrderItem_Id"]?.ToString(),
+                        Invoice_Item_Description = Resource.Return,
+                        Status = "System",
+                        Ticket = result2[0]["Ticket_no"]?.ToString()
+                    });
+                }
+
+                if (invoiceList.Count > 0)
+                {
+                    List<string> requestList = new List<string>();
+                    List<string> formGroupKeyListTemp = new List<string>();
+
+                    invoiceList.ForEach(template =>
+                    {
+                        requestList.Add(CustomMethods.ConvertDicToNameValuePair(template.ToDictionary()));
+                        formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                    });
+
+                    Form_DataTable request = new Form_DataTable();
+                    request.action = (int)FormAction.Save;
+                    request.formId = (int)FormSetting.InvoiceMaster;
+                    request.formfieldDataListTempList = requestList.ToArray();
+                    request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                    var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+                }
 
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
             }
