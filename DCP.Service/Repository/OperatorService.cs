@@ -1069,13 +1069,13 @@ namespace DCP.Service.Repository
                     double AdditionalPipeFixerOvertimeHours = 0;
 
                     double tempMinutes = 0.00;
-
-
+                    
                     // start OverTime Hours
                     // calculation of Regular Operator Overtime Hours
                     if (!string.IsNullOrEmpty(dataRaw.OperationStart))
                     {
                         string tempOperationStart = null;
+                        // calculation of addional overtime
                         if (DateTime.Compare(Convert.ToDateTime(dataRaw.OperationStart), Convert.ToDateTime("06:00")) < 0)
                         {
                             // Operation start has some part of additional Overtime hours
@@ -1083,27 +1083,40 @@ namespace DCP.Service.Repository
                             tempOperationStart = "06:00";
                         }
 
-                        if (!string.IsNullOrEmpty(tempOperationStart))
+
+                        if (
+                            DateTime.Compare(DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null), DateTime.ParseExact(ContractStartTime, "HH:mm", null)) >= 0 ||
+                            (DateTime.Compare(DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null), DateTime.ParseExact(ContractStartTime, "HH:mm", null)) < 0 && DateTime.Compare(DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null), DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)) < 0)
+                            )
                         {
-                            // addional hours from start has been deducted and hours for regular are calculated from 06:00 to contract start time
-                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalMinutes;
-                            regularOperatorOvertimeHours =
-                                (tempMinutes >= 30 && tempMinutes < 60)
-                                ? 0.5
-                                : (tempMinutes >= 60)
-                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalHours
-                                  : 0;
+                            // Calculation of Regular Overtime
+                            if (!string.IsNullOrEmpty(tempOperationStart))
+                            {
+                                // addional hours from start has been deducted and hours for regular are calculated from 06:00 to contract start time
+                                tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalMinutes;
+                                regularOperatorOvertimeHours =
+                                    (tempMinutes >= 30 && tempMinutes < 60)
+                                    ? 0.5
+                                    : (tempMinutes >= 60)
+                                      ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalHours
+                                      : 0;
+                            }
+                            else
+                            {
+                                tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalMinutes;
+                                regularOperatorOvertimeHours =
+                                    (tempMinutes >= 30 && tempMinutes < 60)
+                                    ? 0.5
+                                    : (tempMinutes >= 60)
+                                      ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalHours
+                                      : 0;
+                            }
                         }
                         else
                         {
-                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalMinutes;
-                            regularOperatorOvertimeHours =
-                                (tempMinutes >= 30 && tempMinutes < 60)
-                                ? 0.5
-                                : (tempMinutes >= 60)
-                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalHours
-                                  : 0;
+                            // regular overtime does not exist
                         }
+                        
                     }
                     else
                     {
@@ -1162,26 +1175,35 @@ namespace DCP.Service.Repository
                             tempOperationStart = "06:00";
                         }
 
-                        if (!string.IsNullOrEmpty(tempOperationStart))
+                        if (DateTime.Compare(DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null), DateTime.ParseExact(ContractStartTime, "HH:mm", null)) >= 0 ||
+                            (DateTime.Compare(DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null), DateTime.ParseExact(ContractStartTime, "HH:mm", null)) < 0 && DateTime.Compare(DateTime.ParseExact(dataRaw.PartTimeEnd, "HH:mm", null), DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)) < 0)
+                           )
                         {
-                            // addional hours from start has been deducted and hours for regular are calculated from 06:00 to contract start time
-                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalMinutes;
-                            regularPipeFixerOvertimeHours =
-                                (tempMinutes >= 30 && tempMinutes < 60)
-                                ? 0.5
-                                : (tempMinutes >= 60)
-                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalHours
-                                  : 0;
+                            if (!string.IsNullOrEmpty(tempOperationStart))
+                            {
+                                // addional hours from start has been deducted and hours for regular are calculated from 06:00 to contract start time
+                                tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalMinutes;
+                                regularPipeFixerOvertimeHours =
+                                    (tempMinutes >= 30 && tempMinutes < 60)
+                                    ? 0.5
+                                    : (tempMinutes >= 60)
+                                      ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(tempOperationStart, "HH:mm", null)).TotalHours
+                                      : 0;
+                            }
+                            else
+                            {
+                                tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)).TotalMinutes;
+                                regularPipeFixerOvertimeHours =
+                                    (tempMinutes >= 30 && tempMinutes < 60)
+                                    ? 0.5
+                                    : (tempMinutes >= 60)
+                                      ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)).TotalHours
+                                      : 0;
+                            }
                         }
                         else
                         {
-                            tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)).TotalMinutes;
-                            regularPipeFixerOvertimeHours =
-                                (tempMinutes >= 30 && tempMinutes < 60)
-                                ? 0.5
-                                : (tempMinutes >= 60)
-                                  ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.PartTimeStart, "HH:mm", null)).TotalHours
-                                  : 0;
+                            // part time regular overtime does not exist
                         }
                     }
                     else
@@ -1228,6 +1250,7 @@ namespace DCP.Service.Repository
                         regularPipeFixerOvertimeHours += 0;
                     }
 
+                    #region 0.5 round off
                     if (regularOperatorOvertimeHours % 0.5 != 0)
                     {
                         regularOperatorOvertimeHours = Convert.ToDouble(regularOperatorOvertimeHours.ToString("F1"));
@@ -1327,7 +1350,7 @@ namespace DCP.Service.Repository
 
                         AdditionalPipeFixerOvertimeHours = tempHours;
                     }
-                    
+                    #endregion
 
                     double OPOvertimeQty = regularOperatorOvertimeHours * 2;
                     double AdditionalOPOvertimeQty = AdditionalOperatorOvertimeHours * 2;
@@ -1391,7 +1414,6 @@ namespace DCP.Service.Repository
                     request.formfieldDataListTempList = requestList.ToArray();
                     request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
                     var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
-
 
                     return new AddUpdateDelete() { Status = true, Message = Resource.Submitted_successfully };
                 }

@@ -29,7 +29,7 @@ namespace DCP.Utility.Resources {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        public Resource() {
+        internal Resource() {
         }
         
         /// <summary>
@@ -142,7 +142,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///    Looks up a localized string similar to Contact Person Name.
+        ///   Looks up a localized string similar to Contact Person Name.
         /// </summary>
         public static string Contact_Person_Name {
             get {
@@ -151,7 +151,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///    Looks up a localized string similar to Contact Phone Number.
+        ///   Looks up a localized string similar to Contact Phone Number.
         /// </summary>
         public static string Contact_Phone_Number {
             get {
@@ -237,6 +237,15 @@ namespace DCP.Utility.Resources {
         public static string DAY_RATE {
             get {
                 return ResourceManager.GetString("DAY RATE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delivery.
+        /// </summary>
+        public static string Delivery {
+            get {
+                return ResourceManager.GetString("Delivery", resourceCulture);
             }
         }
         
@@ -727,6 +736,15 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Return.
+        /// </summary>
+        public static string Return {
+            get {
+                return ResourceManager.GetString("Return", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sales Person.
         /// </summary>
         public static string Sales_Person {
@@ -736,7 +754,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///    Looks up a localized string similar to Sales Phone Number.
+        ///   Looks up a localized string similar to Sales Phone Number.
         /// </summary>
         public static string Sales_Phone_Number {
             get {
@@ -745,7 +763,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///    Looks up a localized string similar to selected template is already added in the contract.
+        ///   Looks up a localized string similar to selected template is already added in the contract.
         /// </summary>
         public static string selected_template_is_already_added_in_the_contract {
             get {
