@@ -216,4 +216,10 @@ img.scaled {
         .shift-40 {
             margin-left: 0px;
         }
+        form#CalendarMasterForm div#MasterSelectorCol {
+            width: 100%;
+        }
+        form#CalendarMasterForm {
+            display: block;
+        }
     }
