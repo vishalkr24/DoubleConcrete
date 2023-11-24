@@ -2908,9 +2908,9 @@ footer.bg-primary ul.d-flex > li > a:hover, .input-group .input-group-append foo
         margin-bottom: 15px;
     }
     form#customFormNew div#ContactEntryControllerScope button {
-        width: 100%;
-        float: left;
-        margin-right: 0px !important;
+        width: auto;
+        float: left !important;
+        margin-right: 10px !important;
         margin-bottom: 7px;
         margin-top: 7px;
     }
