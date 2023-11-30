@@ -50,6 +50,9 @@
     <Reference Include="AngleSharp, Version=1.0.4.0, Culture=neutral, PublicKeyToken=e83494dcdc6d31ea, processorArchitecture=MSIL">
       <HintPath>..\packages\AngleSharp.1.0.4\lib\net472\AngleSharp.dll</HintPath>
     </Reference>
+    <Reference Include="Aspose.Cells, Version=23.11.0.0, Culture=neutral, PublicKeyToken=716fcc553a201e56, processorArchitecture=MSIL">
+      <HintPath>..\packages\Aspose.Cells.23.11.0\lib\net40\Aspose.Cells.dll</HintPath>
+    </Reference>
     <Reference Include="AutoMapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
       <HintPath>..\packages\AutoMapper.10.0.0\lib\net461\AutoMapper.dll</HintPath>
     </Reference>
@@ -306,6 +309,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccessibilityController.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\SuperadminController.cs" />
     <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\InvoiceController.cs" />
     <Compile Include="Controllers\AdminController.cs" />
@@ -367,6 +371,7 @@
     <Content Include="Rotativa\help-wkhtmltopdf.txt" />
     <Content Include="Scripts\JsPdf\jspdf-autotable.min.js" />
     <Content Include="Scripts\JsPdf\jspdf.min.js" />
+    <Content Include="Scripts\myscript\controller\dcpSuperadminController.js" />
     <Content Include="Scripts\myscript\controller\dcpReportsController.js" />
     <Content Include="Scripts\myscript\controller\dcpInvoiceController.js" />
     <Content Include="Scripts\myscript\controller\dcpCalendarController.js" />
@@ -3148,6 +3153,7 @@
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryLogDetailsTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
+    <Content Include="Templates\Superadmin\Index.html" />
     <Content Include="Templates\InvoiceMaster\InvoicePdfMaster.html" />
     <Content Include="Templates\InvoiceMaster\NewInvoice.html" />
     <Content Include="Templates\ItemMaster\Item_Master.html" />
@@ -3271,6 +3277,12 @@
     <Content Include="Views\Admin\ContractPdf.cshtml" />
     <Content Include="Views\Admin\ContractBasicInfoPdf.cshtml" />
     <Content Include="Views\Admin\ContractTermsConditionPdf.cshtml" />
+    <Content Include="Views\Superadmin\About.cshtml" />
+    <Content Include="Views\Superadmin\Contact.cshtml" />
+    <Content Include="Views\Superadmin\EditIndex.cshtml" />
+    <Content Include="Views\Superadmin\Index.cshtml" />
+    <Content Include="Views\Shared\_LayoutSuperadmin.cshtml" />
+    <Content Include="Views\Account\SuperadminLogin.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -3281,6 +3293,7 @@
     <Folder Include="fg-newAssets\icons\" />
     <Folder Include="Invoice\" />
     <Folder Include="Logs\" />
+    <Folder Include="MasterUploadData\AllMasterUpload\" />
     <Folder Include="Reports\" />
     <Folder Include="uploadImages\" />
     <Folder Include="Views\Accessibility\" />

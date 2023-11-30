@@ -4,6 +4,10 @@
     'use strict';
     FormGeneratorApp.controller('dcpCalendarController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
+        $scope.onMachineDrag = function (elem) {
+            $(elem.children[1]).hide();
+        }
+
         $.ajax({
             url: "/Accessibility/GetAccessibilityData",
             method: "POST",

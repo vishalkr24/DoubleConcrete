@@ -1,0 +1,150 @@
+﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
+<link href="../../pwa/css/style.css" rel="stylesheet" />
+<script src="../../pwa/js/main.js"></script>
+<script type="text/javascript" src="https://oss.sheetjs.com/sheetjs/xlsx.full.min.js"></script>
+
+<style>
+    .p-4 select {
+        min-width: 250px;
+    }
+
+    .btn-primary {
+        padding: 8px 24px;
+    }
+
+    .btn-danger {
+        padding: 8px 24px;
+    }
+
+    .btn.btn-default {
+        background-color: white !important;
+        background: white !important;
+        padding: 8px 24px !important;
+        width: unset !important;
+        box-shadow: none !important;
+        border: 1px solid #BCB3CC !important;
+        color: #BCB3CC !important;
+    }
+
+        .btn.btn-default:hover {
+            background-color: #BCB3CC !important;
+            background: #BCB3CC !important;
+            color: white !important;
+        }
+
+    #EditInvoiceModal .modal-body label {
+    }
+
+    #EditInvoiceModal .modal-body span {
+        display: block;
+        width: 100%;
+        font-weight: 600;
+        padding-top: 0px;
+        padding-bottom: 12px;
+    }
+
+    #EditInvoiceModal2 .modal-body label {
+    }
+
+    #EditInvoiceModal2 .modal-body span {
+        display: block;
+        width: 100%;
+        font-weight: 600;
+        padding-top: 0px;
+        padding-bottom: 12px;
+    }
+
+    .custom-check {
+        position: relative;
+        left: 6px;
+        top: 4px;
+    }
+</style>
+
+<div class="p-4" style="background: white; border-radius: 6px; box-shadow: 0px 4px 4px #8080804a;">
+    <div class="row">
+        <div class="col-md-12">
+
+
+            <div class="table-controls-legend form-inline pageActions action-btns w-100">
+                <div class="tabulator-section w-100">
+                    <div class="row mb-3">
+                        <div class="col-xl-4 mb-2 mb-lg-0">
+                            <div class="heading" style="float:unset">
+                                <h1 id="Master-Label">Import Data</h1>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-8 text-lg-end text-md-start">
+
+                            <!--<a data-action="entry" ng-click="ExportToExcel()" class="btn btn-default mb-2 mb-lg-0">
+                                <span class="action-name">Excel</span>
+                            </a>
+
+                            <a data-action="entry" ui-sref="dcpnewinvoice()" class="btn btn-primary mb-2 mb-lg-0">
+                                <span class="action-name">{{translation.Add}} {{translation.New}}</span>
+                            </a>-->
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <hr class="w-100" />
+
+            <div id="ticket-tabulator-area">
+                <div class="w-100 pt-2">
+                    <div class="row">
+                        
+                        <div class="col-md-auto">
+                            <label>Upload Excel File</label>
+                            <input class="form-control" name="ExcelSelector" type="file" accept=".xlsx" />
+                        </div>
+                        
+                        <div class="col-md-auto">
+                            <br />
+                            <button class="btn btn-primary" ng-click="UploadData()">{{translation.Submit}}</button>
+                        </div>
+
+
+                    </div>
+                </div>
+                <!--<div class="tabulator-section">
+
+
+
+                    <div id="page-tabs"
+                         class="ui-tabs ui-corner-all ui-widget ui-widget-content"
+                         ng-if="tabList.length>0">
+                        <ul class="ui-tabs-nav ui-corner-all ui-helper-reset ui-helper-clearfix ui-widget-header">
+                            <li tabindex="-1"
+                                class="ui-tabs-tab ui-corner-top ui-state-default ui-tab"
+                                id="tab-{{$index}}"
+                                ng-repeat="l in tabList track by $index"
+                                ng-click="selectedTabFilter(l,$index)">
+                                <a data-target="#{{l.value}}"
+                                   tabindex="-1"
+                                   class="ui-tabs-anchor">{{l.label}}</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4">
+                        <input type="checkbox" id="selectAllInput" onclick="angular.element(this).scope().manageSelectAll()" style="display:none;" /> <label class="btn btn-primary" for="selectAllInput" id="selectAllLabel">{{translation.Select_All}}</label>
+                    </div>
+                    <div class="form-builder-loader text-center">
+                        <div class="loader">
+                            <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                            <div>
+                                {{translation.Loading_Form_Tabulator}}...
+                            </div>
+                        </div>
+                    </div>
+                    <div id="form-records" style="width:100%;"></div>
+
+                </div>-->
+            </div>
+            
+        </div>
+    </div>
+</div>

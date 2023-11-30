@@ -559,7 +559,7 @@ namespace DCP.Service.Repository
                                 Id = template["Id"]?.ToString(),
                                 Item_Number = template["Item_Number"]?.ToString(),
                                 Item_Description = template["Item_Description"]?.ToString(),
-                                Work_item_Group = template["Work_Item_Group"]?.ToString(),
+                                Work_item_Group = "",
                                 Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
                                 Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
                                 Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
@@ -1103,7 +1103,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"update Contract_Quotation_1931 set Template_Id = '{Id}', Work_item_Group = N'{group}' where Id = {QuoteId}";
+                string sqlQuery = $@"update Contract_Quotation_1931 set Template_Id = '{Id}' where Id = {QuoteId}";
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                 if (result > 0)
@@ -1250,7 +1250,7 @@ namespace DCP.Service.Repository
                                            ,N'{x["Item_Standard"]?.ToString()}'
                                            ,N'{x["Item_Remarks"]?.ToString()}'
                                            ,N'{x["Is_Pump_Machine"]?.ToString()}'
-                                           ,N'{x["Item_Type_English"]?.ToString()}'
+                                           ,N'{x["Item_type"]?.ToString()}'
                                            ,'-1'
                                            ,'')
 
@@ -1317,7 +1317,7 @@ namespace DCP.Service.Repository
                     temp.Add("Item_Number", template["Item_number"]);
                     temp.Add("Item_Description", template["Item_description"]);
 
-                    temp.Add("Work_Item_Group", template["Item_type"]);
+                    //temp.Add("Work_Item_Group", template["Item_type"]);
                     if (template.ContainsKey("Item_type_Id"))
                     {
                         temp.Add("Item_Type", template["Item_type_Id"]);

@@ -1,0 +1,134 @@
+﻿@model DCP.Models.Authenticate
+@{
+    var baseUrl = System.Web.Configuration.WebConfigurationManager.AppSettings["baseURL"].ToString();
+    ViewBag.Title = "Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base href="@baseUrl" />
+    <!-- Required Meta Tags Always Come First -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Title -->
+    <title>DCP @Resource.Login</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="assets/images/logo-icon.png" type="image/png">
+    <link rel="icon" href="~/Content/assets/images/logo-icon.png" type="image/png">
+    <!-- Bootstrap CSS -->
+    <link href="~/Content/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/assets/css/bootstrap-extended.css" rel="stylesheet">
+    <link href="~/Content/assets/css/style.css" rel="stylesheet">
+    <link href="~/Content/assets/css/icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+
+</head>
+
+<body class="pace-done">
+
+    <div class="wrapper">
+
+        <main class="authentication-content">
+
+            <div class="container-fluid">
+                <div class="authentication-card">
+                    <div class="card shadow rounded-0 overflow-hidden">
+                        <div class="row g-0">
+                            <div class="col-lg-12">
+                                <img class="me-2" src="~/Content/assets/images/error/logo-landscape.png" alt="" style="padding:18px 51px 11px 36px; width:100%">
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="card-body p-4 p-sm-5">
+
+                                    @using (Html.BeginForm("SuperadminLogin", "Account", FormMethod.Post, new { @class = "js-validate needs-validation form-body", @novalidate = "novalidate", @id = "myForm" }))
+                                    {
+
+                                        <div class="col-lg-12">
+                                            <h4 class="card-title" style="text-align:left; padding-bottom:15px;">@Resource.Sign_In</h4>
+                                        </div>
+                                        <div class="text-danger">
+                                            @Html.ValidationSummary()
+                                        </div>
+                                        @Html.AntiForgeryToken()
+
+                                        <div class="row g-3">
+                                            <div class="col-12">
+
+                                                <label for="inputEmailAddress" class="form-label">@Resource.User_ID</label>
+                                                <div class="ms-auto position-relative">
+                                                    <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-envelope-fill"></i></div>
+                                                    @Html.TextBoxFor(m => m.Email, htmlAttributes: new Dictionary<string, object>() { { "placeholder", "User Id" }, { "aria-label", "email@address.com" }, { "required", "required" }, { "class", "form-control" }, { "type", "email" }, { "id", "signinSrEmail" }, { "tabindex", "1" } })
+
+                                                <span class="invalid-feedback text-danger field-validation-valid">@Resource.Please_enter_a_valid_email_address.</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label for="inputChoosePassword" class="form-label">@Resource.Enter_Password</label>
+                                                <div class="input-group input-group-merge" data-hs-validation-validate-class>
+
+                                                    @Html.TextBoxFor(m => m.Password, htmlAttributes: new Dictionary<string, object>() { { "placeholder", "6+ characters required" },
+                                                          { "aria-label", "email@address.com"},{ "required","required"},{ "minlength","6"},{ "class","js-toggle-password form-control"},{ "type","password"},{ "id","signupSrPassword"},{ "data-hs-toggle-password-options",@"{
+                                                           ""target"": ""#changePassTarget"",
+                                                           ""defaultClass"": ""bi-eye-slash"",
+                                                           ""showClass"": ""bi-eye"",
+                                                           ""classChangeTarget"": ""#changePassIcon""
+                                                         }"} })
+
+                                                    <a id="changePassTarget" class="input-group-append input-group-text" href="javascript:;">
+                                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                                    </a>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked="">
+                                                    <label class="form-check-label" for="flexSwitchCheckChecked">@Resource.Remember_Me</label>
+                                                </div>
+                                            </div>
+                                            @*<div class="col-6 text-end">
+                                                <a class="form-label-link mb-0" href="@Url.Action("ForgotPassword","Account")">@Resource.Forgot_Password?</a>
+                                            </div>*@
+                                            <div class="col-12">
+                                                <div class="d-grid">
+                                                    <button type="submit" class="btn btn-primary radius-30">@Resource.Sign_In</button>
+                                                </div>
+                                            </div>
+                                            @*<div class="col-12">
+                                                <p class="mb-0">Don't have an account yet? <a href="authentication-signup.html">Sign up here</a></p>
+                                            </div>*@
+                                        </div>
+
+                                    }
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>;
+        </main>
+
+
+
+        <!-- ========== END MAIN CONTENT ========== -->
+        <!-- JS Implementing Plugins -->
+        <!-- JS Plugins Init. -->
+    </div>
+    <script src="~/Content/assets/js/jquery.min.js"></script>
+</body>
+
+</html>

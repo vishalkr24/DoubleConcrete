@@ -477,7 +477,7 @@
         <div class="row mt-2">
             <div class="col-md-12">
                 <div id="lablelist">
-                    <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':(item.Machine_Status == 'Normal')?item.colorCode: 'rgb(159 159 159)'}" ng-repeat="item in filteredlabelList">
+                    <label ondrag="angular.element(this).scope().onMachineDrag(this)" class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208494'" data-id="{{item.Id}}" ng-style="{'background-color':(item.Machine_Status == 'Normal')?item.colorCode: 'rgb(159 159 159)'}" ng-repeat="item in filteredlabelList">
                         <span data-id="machine_text_span_{{item.Id}}">{{item.Pump_Number}} {{item.location}}</span>
                         <span data-id="machine_span_{{item.Id}}" style="display:none;">
                             <select class="machine-status-selector" onchange="angular.element(this).scope().updateMachineStatus(this)" select-machine-id="{{item.Id}}">

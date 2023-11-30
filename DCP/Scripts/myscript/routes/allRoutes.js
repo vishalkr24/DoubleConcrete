@@ -2689,7 +2689,20 @@
                     parent: 'home'
                 }
             })
-
+            .state('SuperadminImportData', {
+                url: '/dcp/ImportMasterData/ImportAllData',
+                onEnter: function ($window) { $window.document.title = "Import Master Data"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Superadmin/Index.html?token=' + uuid,
+                        controller: 'dcpSuperadminController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
 
 
 

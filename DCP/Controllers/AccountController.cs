@@ -45,6 +45,67 @@ namespace DCP.Controllers
 
         [AllowAnonymous]
         [HttpGet]
+        public async Task<ActionResult> SuperadminLogin()
+        {
+            UserIdentity user = new UserIdentity();
+            if (User.Identity.IsAuthenticated)
+            {
+                if (user.GetUserType() == "Super")
+                {
+                    return RedirectToAction("Index", "Superadmin");
+                }
+            }
+            
+            return View();
+        }
+
+        [AllowAnonymous]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> SuperadminLogin(Authenticate model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View();
+            }
+
+            bool loginresult = false;
+
+            if (model.Email == "Superadmin@augursinnovation.com" && model.Password == "123456")
+            {
+                loginresult = true;
+            }
+
+            if (loginresult)
+            {
+                var claims = new ClaimsIdentity(new[] {
+                                                    new Claim(ClaimTypes.NameIdentifier,"Superadmin123456"),
+                                                    new Claim(ClaimTypes.Name,"Superadmin123456"),
+                                                    new Claim(ClaimTypes.Email, "Superadmin@augursinnovation.com"),
+                                                    new Claim(ClaimTypes.Sid, "-1"),
+                                                    new Claim("PROFILE_PIC", ""),
+                                                    new Claim("English_Name", ""),
+                                                    new Claim("Chinese_Name", ""),
+                                                    new Claim("UserType", "Super"),
+                                                    new Claim(ClaimTypes.Role, "Superadmin"),
+                                                    //new Claim("formGroupKey",user["formGroupKey"]?.ToString()??""),
+                                                    }, CookieAuthenticationDefaults.AuthenticationType);
+
+
+                HttpContext.GetOwinContext().Authentication.SignIn(new AuthenticationProperties { IsPersistent = true }, claims);
+
+                return Redirect("/Superadmin/Index#/");
+            }
+            else
+            {
+                ModelState.AddModelError("", "Invalid Credentials");
+            }
+
+            return View(model);
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
         public async Task<ActionResult> GetCurrentRole()
         {
             if (User.Identity.IsAuthenticated)
@@ -80,6 +141,7 @@ namespace DCP.Controllers
                                                     new Claim("PROFILE_PIC",userPic),
                                                     new Claim("English_Name",user["English_Name"].ToString()),
                                                     new Claim("Chinese_Name",user["Chinese_Name"].ToString()),
+                                                    new Claim("UserType", "General"),
                                                     //new Claim("formGroupKey",user["formGroupKey"]?.ToString()??""),
                                                     }, CookieAuthenticationDefaults.AuthenticationType);
 

@@ -5379,9 +5379,9 @@
             $rootScope.$emit("ShowLoading");
             var ticketid = $('#Ticket_Id').val();
             var columns = [
-                {
-                    title: 'Work Item Group', field: 'Work_item_Group'
-                },
+                //{
+                //    title: 'Work Item Group', field: 'Work_item_Group'
+                //},
                 { title: 'Item Number', field: 'Item_number' },
                 { title: 'Item Description', field: 'Item_description' },
                 { title: 'Description 2', field: 'Description_2' },
