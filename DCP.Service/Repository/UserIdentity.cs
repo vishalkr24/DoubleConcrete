@@ -29,6 +29,14 @@ namespace DCP.Service.Repository
             return Convert.ToInt32(Id);
         }
 
+        public string GetUserType()
+        {
+            var identity = (System.Security.Claims.ClaimsIdentity)HttpContext.Current.User.Identity;
+            IEnumerable<System.Security.Claims.Claim> claims = identity.Claims;
+            string UID = claims.Where(x => x.Type == "UserType").FirstOrDefault().Value;
+            return UID;
+        }
+
         public string GetRole()
         {
             var identity = (System.Security.Claims.ClaimsIdentity)HttpContext.Current.User.Identity;

@@ -16,8 +16,7 @@ using System.Threading.Tasks;
 
 namespace DCP.Controllers
 {
-    //[MyAuthorize(Roles = "ADMIN")]
-    [Authorize]
+    [MyAuthorize]
     public class HomeController : BaseController
     {
         private readonly IAdminService adminService;

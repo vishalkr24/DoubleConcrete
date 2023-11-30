@@ -1998,7 +1998,7 @@ function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
         });
 
 
-        var index = columns.findIndex(x => x.field == "Work_Item_Group");
+        var index = columns.findIndex(x => x.field == "Template_Id");
         var col = columns[index];
         col.formatter = function (cell, formatter) {
             debugger;
@@ -2025,7 +2025,7 @@ function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
 
                 return `<select class="form-control" onchange="angular.element(this).scope().UpdateQuotationItemTemplate('${cell.getData().Id}', this)">${temp_options}</select>`;
             } else {
-                return cell.getData().Work_Item_Group
+                return cell.getData().Template_Id
             }
 
         }
