@@ -26,7 +26,10 @@ namespace DCP.Utility.Common
         ClaimForm  = 208517,
         InvoicePDFMaster = 208544,
         InvoicePDFItemMaster = 208545,
-        MachineMaster = 208494
+        MachineMaster = 208494,
+        ItemTypeMaster = 208521,
+        ItemMaster = 208520,
+
     }
 
     public enum FormAction

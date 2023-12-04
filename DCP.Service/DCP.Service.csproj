@@ -208,6 +208,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IRepository\ISuperadminService.cs" />
     <Compile Include="IRepository\IWhatsappService.cs" />
     <Compile Include="IRepository\IReportsService.cs" />
     <Compile Include="IRepository\IInvoiceService.cs" />
@@ -225,6 +226,7 @@
     <Compile Include="IRepository\ISqlFunction.cs" />
     <Compile Include="IRepository\IUserIdentity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\SuperadminService.cs" />
     <Compile Include="Repository\WhatsappService.cs" />
     <Compile Include="Repository\ReportsService.cs" />
     <Compile Include="Repository\InvoiceService.cs" />

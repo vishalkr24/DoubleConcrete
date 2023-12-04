@@ -1,0 +1,539 @@
+﻿using Dapper;
+using FormGeneratorDTOs.DTOs;
+using DCP.DTO.Common;
+using DCP.Service.IRepository;
+using DCP.Utility.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Mvc;
+using DCP.DTO.Contract;
+using System.Reflection;
+using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
+using DCP.DTO.Calendar;
+using static Microsoft.IO.RecyclableMemoryStreamManager;
+using DCP.DTO.Whatsapp;
+using DCP.Utility.Resources;
+using System.Data;
+using System.Reactive.Subjects;
+using System.Data.SqlTypes;
+using System.Security.Policy;
+using System.Windows.Forms;
+
+namespace DCP.Service.Repository
+{
+    public class SuperadminService : ISuperadminService
+    {
+        private readonly ISqlFunction sqlFunction;
+        private readonly IFormAPIRepository formAPIRepository;
+        private readonly IWhatsappService whatsappService;
+        private readonly IAdminService adminService;
+
+        public SuperadminService(ISqlFunction sqlFunction, IFormAPIRepository formAPIRepository, IWhatsappService whatsappService, IAdminService adminService)
+        {
+            this.sqlFunction = sqlFunction;
+            this.formAPIRepository = formAPIRepository;
+            this.whatsappService = whatsappService;
+            this.adminService = adminService;
+        }
+
+
+        public async Task<IDictionary<string, object>> UploadAllMasterData(List<DataTable> Sheets)
+        {
+            #region Sheet 1: Item Type Master
+            {
+                string sqlString = $@"select * from Item_type_master_1956";
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                DataTable Sheet1 = Sheets[0];
+                List<ItemType_MasterDataModel> publishList = new List<ItemType_MasterDataModel>();
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                Sheet1 = Sheet1.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(f => f is DBNull))
+                    .CopyToDataTable();
+
+                foreach (DataRow dr in Sheet1.Rows)
+                {
+                    if (data.Find(x => x["Item_Type"]?.ToString() == dr["Item Type"]?.ToString() && x["Item_Type_EN"]?.ToString() == dr["Item Type EN"]?.ToString()) is null)
+                    {
+                        publishList.Add(new ItemType_MasterDataModel()
+                        {
+                            Item_Type = dr["Item Type"]?.ToString(),
+                            Item_Type_EN = dr["Item Type EN"]?.ToString()
+                        });
+                    }
+                }
+
+                publishList.ForEach(x =>
+                {
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(x.ToDictionary()));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.ItemTypeMaster;
+                request.IsMaxOneRecordPerUser = false;
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult2 = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+            }
+            #endregion
+
+            #region Sheet 2: Item Master
+            {
+                string sqlString = $@"select * from Item_master_1955";
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                sqlString = $@"select * from Item_type_master_1956";
+                var data2 = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                DataTable Sheet1 = Sheets[1];
+                List<Item_MasterDataModel> publishList = new List<Item_MasterDataModel>();
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                Sheet1 = Sheet1.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(f => f is DBNull))
+                    .CopyToDataTable();
+
+                foreach (DataRow dr in Sheet1.Rows)
+                {
+                    if (data.Find(x => x["Item_number"]?.ToString() == dr["Item number"]?.ToString()) == null)
+                    {
+                        string itemTypeId = null;
+                        if (data2.FirstOrDefault(x => x["Item_Type"]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString()) != null)
+                        {
+                            itemTypeId = data2.FirstOrDefault(x => x["Item_Type"]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString())["Id"]?.ToString();
+                        }
+
+                        publishList.Add(new Item_MasterDataModel()
+                        {
+                            Is_Pump_Machine = dr["Pump machine?"]?.ToString(),
+                            Item_Brand = dr["Brand"]?.ToString(),
+                            Item_Day_Rate = dr["Item Day Rate"]?.ToString(),
+                            Item_Month_Rate = dr["Item Monthly Rate"]?.ToString(),
+                            Item_description = dr["Item description"]?.ToString(),
+                            Item_number = dr["Item number"]?.ToString(),
+                            Item_Remarks = dr["Remarks"]?.ToString(),
+                            Item_Size = dr["Size"]?.ToString(),
+                            Item_Standard = dr["Standard"]?.ToString(),
+                            Item_type = itemTypeId,
+                            Item_Type_English = itemTypeId,
+                            Item_Unit = dr["Item Unit"]?.ToString(),
+                            Item_Unit_Rate = dr["Item Unit Rate"]?.ToString()
+                        });
+                    }
+                }
+
+                publishList.ForEach(x =>
+                {
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(x.ToDictionary()));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.ItemMaster;
+                request.IsMaxOneRecordPerUser = false;
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult2 = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+            }
+            #endregion
+
+            #region Sheet 3: Client Master
+            {
+                string sqlString = $@"select * from ClientMaster_MasterDataModel";
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                DataTable Sheet1 = Sheets[2];
+                List<ClientMaster_MasterDataModel> publishList = new List<ClientMaster_MasterDataModel>();
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                Sheet1 = Sheet1.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(f => f is DBNull))
+                    .CopyToDataTable();
+
+                foreach (DataRow dr in Sheet1.Rows)
+                {
+                    if (data.Find(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString()) == null)
+                    {
+                        publishList.Add(new ClientMaster_MasterDataModel()
+                        {
+                            Customer_Name = dr["Customer name"]?.ToString(),
+                            Customer_No = dr["Customer number"]?.ToString(),
+                            Email = dr["Email"]?.ToString(),
+                            Remarks = dr["Remarks"]?.ToString()
+                        });
+                    }
+                }
+
+                publishList.ForEach(x =>
+                {
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(x.ToDictionary()));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.ClientMasterForm;
+                request.IsMaxOneRecordPerUser = false;
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult2 = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+            }
+            #endregion
+
+            #region Sheet 4: Template Master
+            {
+                string sqlString = $@"select * from Quotation_Item_templates_1932";
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                DataTable Sheet1 = Sheets[3];
+                List<TemplateMaster_MasterDataModel> publishList = new List<TemplateMaster_MasterDataModel>();
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                Sheet1 = Sheet1.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(f => f is DBNull))
+                    .CopyToDataTable();
+
+                foreach (DataRow dr in Sheet1.Rows)
+                {
+                    if (data.Find(x => x["Template_Name"]?.ToString() == dr["Template name"]?.ToString()) == null)
+                    {
+                        publishList.Add(new TemplateMaster_MasterDataModel()
+                        {
+                            Template_Name = dr["Template name"]?.ToString(),
+                            Template_Description = dr["Template description"]?.ToString()
+                        });
+                    }
+                }
+
+                publishList.ForEach(x =>
+                {
+                    requestList.Add(CustomMethods.ConvertDicToNameValuePair(x.ToDictionary()));
+                    formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
+                });
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.ClientMasterForm;
+                request.IsMaxOneRecordPerUser = false;
+                request.formfieldDataListTempList = requestList.ToArray();
+                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                var formResult2 = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+            }
+            #endregion
+
+            List<ContractMaster_MasterDataModel> ContractpublishList = new List<ContractMaster_MasterDataModel>();
+            #region Sheet 5: Contract Master
+            {
+                string sqlString = $@"select * from Quotation_Item_templates_1932";
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                sqlString = $@"select * from Client_Master_1924";
+                var data2 = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                DataTable Sheet1 = Sheets[4];
+                List<ContractMaster_MasterDataModel> publishList = new List<ContractMaster_MasterDataModel>();
+                List<string> requestList = new List<string>();
+                List<string> formGroupKeyListTemp = new List<string>();
+
+                Sheet1 = Sheet1.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(f => f is DBNull))
+                    .CopyToDataTable();
+
+                foreach (DataRow dr in Sheet1.Rows)
+                {
+                    string ClientId = null;
+                    if (data2.FirstOrDefault(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString()) != null)
+                    {
+                        ClientId = data2.FirstOrDefault(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString())["Id"]?.ToString();
+                    }
+
+                    publishList.Add(new ContractMaster_MasterDataModel()
+                    {
+                        Sequence_No = dr["Sequence Number"]?.ToString(),
+                        Customer_Company = ClientId,
+                        Site_Name = dr["Site name"]?.ToString(),
+                        Site_Address = dr["Site location"]?.ToString(),
+                        Contract_End_Date = dr["Contract end date\r\n"]?.ToString(),
+                        Contract_Start_Date = dr["Contract start date"]?.ToString(),
+                        Contract_Status = "Draft",
+                        Discount = dr["Discount"]?.ToString(),
+                        End_Time = dr["End time"]?.ToString(),
+                        Include_Oil = dr["Include oil"]?.ToString(),
+                        Operation_End_Time = dr["Operation end time"]?.ToString(),
+                        Operation_Start_Time = dr["Operation start time"]?.ToString(),
+                        Password_Option = dr["Need Password?"]?.ToString(),
+                        Payment_Term = dr["Payment term"]?.ToString(),
+                        Remarks = dr["Remarks"]?.ToString(),
+                        Site_Contact_Email = dr["Contact person email"]?.ToString(),
+                        Site_Contact_Fax = dr["Contact person fax"]?.ToString(),
+                        Site_Contact_Person = dr["Contact phone number"]?.ToString(),
+                        Site_Contact_Phone = dr["Customer contact person name"]?.ToString(),
+                        Start_Time = dr["Start time"]?.ToString(),
+                        Terms_Condition = dr["Terms and Condition"]?.ToString(),
+                        Text_password = dr["Password"]?.ToString(),
+                        Trailer_In_Time = dr["Trailer in time"]?.ToString(),
+                        Trailer_Out_Time = dr["Trailer out time"]?.ToString(),
+                        Whole_Day = dr["Whole day"]?.ToString()
+                    });
+                }
+
+                string FinalQuery = $@"declare @outputs varchar(max)
+                                        set @outputs = ''
+                                        ";
+
+                publishList.ForEach(x =>
+                {
+                    FinalQuery = $@"INSERT INTO [dbo].[Contract_1922]                                       ([formGroupKey]                                       ,[formID]                                      ,[userID]                                       ,[Current_Status]                                       ,[cycle]                                       ,[MasterFormID]                                       ,[MasterFormRow]                                       ,[formRecordOrder]                                       ,[formRecordStatus]                                       ,[ApprovalStatus]                                       ,[Customer_Company]                                       ,[Customer_Code]                                       ,[created_at]                                      ,[updated_at]                                       ,[created_by]                                       ,[updated_by]                                       ,[MarkerMap_1686133678732]                                       ,[Password]                                       ,[Towing]                                       ,[Discount]                                       ,[Remarks]                                       ,[map_1686749189527]                                       ,[tabulator_Contract_Quotation]                                       ,[Contact_Person_Fax]                                       ,[Site_Latitude]                                       ,[Site_Longitude]                                       ,[Terms_Condition]                                       ,[Contract_Ref]                                       ,[Customer_Contact_Person_Name]                                       ,[Contact_Phone_Number]                                       ,[Contact_Person_Email]                                       ,[Contract_Start_Date]                                       ,[Contract_End_Date]                                       ,[Start_Time]                                       ,[End_Time]                                       ,[Operation_Start_Time]                                       ,[Operation_End_Time]                                       ,[Trailer_In_Time]                                       ,[Trailer_Out_Time]                                       ,[Payment_Term]                                       ,[Sales_Person]                                       ,[Sales_Phone_Number]                                       ,[Site_Name]                                       ,[Site_Address]                                       ,[Site_Contact_Person]                                       ,[Site_Contact_Phone]                                       ,[Site_Contact_Email]                                       ,[Site_Contact_Fax]                                       ,[Text_password]                                       ,[Cement_Mortar_Alternate]                                       ,[Whole_Day]                                       ,[Include_Oil]                                       ,[Latitude]                                       ,[Longitude]                                       ,[Password_Option]                                       ,[tabulator_SiteContactPerson]                                       ,[Contract_Status]                                       ,[Pdf_Path]                                       ,[Updated_User_Id]                                       ,[Site_Lat_Long_Comb])
+                                 VALUES
+                                       ('{Guid.NewGuid().ToString()}'                                       ,'208491'                                      ,'0'                                       ,'0'                                       ,'0'                                       ,'0'                                      ,'0'                                       ,'0'                                       ,'0'                                       ,null                                       ,'{x.Customer_Company}'                                       ,''                                       ,getDate()                                       ,getDate()                                       ,null                                       ,null                                       ,''
+                                       ,null
+                                       ,'0'
+                                       ,'{x.Discount}'
+                                       ,'{x.Remarks}'
+                                       ,null
+                                       ,null
+                                       ,'{x.Site_Contact_Fax}'
+                                       ,''
+                                       ,''
+                                       ,'{x.Terms_Condition}'
+                                       ,''
+                                       ,''
+                                       ,''
+                                       ,''
+                                       ,'{x.Contract_Start_Date}'
+                                       ,'{x.Contract_End_Date}'
+                                       ,'{x.Start_Time}'
+                                       ,'{x.End_Time}'
+                                       ,'{x.Operation_Start_Time}'
+                                       ,'{x.Operation_End_Time}'
+                                       ,'{x.Trailer_In_Time}'
+                                       ,'{x.Trailer_Out_Time}'
+                                       ,'{x.Payment_Term}'
+                                       ,''
+                                       ,''
+                                       ,'{x.Site_Name}'
+                                       ,'{x.Site_Address}'
+                                       ,'{x.Site_Contact_Person}'
+                                       ,'{x.Site_Contact_Phone}'
+                                       ,'{x.Site_Contact_Email}'
+                                       ,'{x.Site_Contact_Fax}'
+                                       ,'{x.Text_password}'
+                                       ,''
+                                       ,'{x.Whole_Day}'
+                                       ,'{x.Include_Oil}'
+                                       ,''
+                                       ,''
+                                       ,'{x.Password_Option}'
+                                       ,null
+                                       ,'{x.Contract_Status}'
+                                       ,''
+                                       ,null
+                                       ,null
+
+                                        set @outputs += ',' + cast(SCOPE_IDENTITY() as varchar);
+
+                                       ";
+                });
+
+                FinalQuery = $@"
+
+                                select substring(@outputs, 2, len(@outputs)) as Ids
+                                ";
+
+                var result = await sqlFunction.ExecuteSqlQuery(FinalQuery);
+
+                if (!string.IsNullOrEmpty(result[0]["Ids"]?.ToString()))
+                {
+                    if (result[0]["Ids"].ToString().Contains(","))
+                    {
+                        string orderId = result[0]["Ids"]?.ToString();
+                        string orderno = "CR" + orderId.ToString().PadLeft(5, '0');
+                        var updateOrderNoResult = await updateContractref(orderno, orderId);
+
+                        publishList.FirstOrDefault().Contract_Ref = orderno;
+                    }
+                    else
+                    {
+                        for (int i = 0; i < result.Count; i++)
+                        {
+                            string orderId = result[0]["Ids"]?.ToString();
+                            string orderno = "CR" + orderId.ToString().PadLeft(5, '0');
+                            var updateOrderNoResult = await updateContractref(orderno, orderId);
+
+                            publishList[i].Contract_Ref = orderno;
+
+                        }
+                    }
+                }
+
+                ContractpublishList = publishList;
+
+            }
+            #endregion
+
+            #region Sheet 6: Quotation Master
+            {
+                string sqlString = $@"select * from Item_master_1955";
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                sqlString = $@"select * from Contract_1922";
+                var data2 = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                DataTable Sheet1 = Sheets[4];
+                
+                Sheet1 = Sheet1.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(f => f is DBNull))
+                    .CopyToDataTable();
+
+                foreach (DataRow dr in Sheet1.Rows)
+                {
+                    string ContractId = null;
+                    if (dr["Contract"].ToString().Any(x => !char.IsLetter(x)))
+                    {
+                        try
+                        {
+
+                        }
+                        catch (Exception ex)
+                        {
+
+                        }
+                    }
+                    else
+                    {
+
+                    }
+
+                    if (data2.FirstOrDefault(x => x[""]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString()) != null)
+                    {
+                        ContractId = data2.FirstOrDefault(x => x["Item_Type"]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString())["Id"]?.ToString();
+                    }
+
+                    //var result = adminService.AddItemsInContractFromItemMaster(new ContractItemsMasterModel()
+                    //{
+                    //    ContractId = dr["Customer name"]?.ToString(),
+                    //    Ids = ""
+                    //});
+                }
+
+                
+            }
+            #endregion
+
+            return null;
+        }
+
+        public async Task<AddUpdateDelete> updateContractref(string contractRef, string id)
+        {
+            try
+            {
+                string sqlQuery = $@"update Contract_1922 set Contract_Ref='{contractRef}' where Id='{id}'";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
+        private class ItemType_MasterDataModel
+        {
+            public string Item_Type { get; set; }
+            public string Item_Type_EN { get; set; }
+        }
+
+        private class Item_MasterDataModel
+        {
+            public string Item_number { get; set; }
+            public string Item_description { get; set; }
+            public string Time_from { get; set; }
+            public string Time_to { get; set; }
+            public string Item_type { get; set; }
+            public string Item_Unit { get; set; }
+            public string Item_Day_Rate { get; set; }
+            public string Item_Month_Rate { get; set; }
+            public string Item_Unit_Rate { get; set; }
+            public string Item_Size { get; set; }
+            public string Item_Brand { get; set; }
+            public string Item_Standard { get; set; }
+            public string Item_Remarks { get; set; }
+            public string Is_Pump_Machine { get; set; }
+            public string Item_Type_English { get; set; }
+        }
+
+        private class ClientMaster_MasterDataModel
+        {
+            public string Customer_Name { get; set; }
+            public string Customer_No { get; set; }
+            public string Email { get; set; }
+            public string Remarks { get; set; }
+        }
+
+        private class TemplateMaster_MasterDataModel
+        {
+            public string Template_Name { get; set; }
+            public string Template_Description { get; set; }
+        }
+
+        private class ContractMaster_MasterDataModel
+        {
+            public string Sequence_No { get; set; }
+            public string Contract_Ref { get; set; }
+            public string Customer_Company { get; set; }
+            public string Site_Name { get; set; }
+            public string Site_Address { get; set; }
+            public string Site_Contact_Person { get; set; }
+            public string Site_Contact_Phone { get; set; }
+            public string Site_Contact_Email { get; set; }
+            public string Site_Contact_Fax { get; set; }
+            public string Contract_Start_Date { get; set; }
+            public string Contract_End_Date { get; set; }
+            public string Start_Time { get; set; }
+            public string End_Time { get; set; }
+            public string Operation_Start_Time { get; set; }
+            public string Operation_End_Time { get; set; }
+            public string Trailer_In_Time { get; set; }
+            public string Trailer_Out_Time { get; set; }
+            public string Payment_Term { get; set; }
+            public string Contract_Status { get; set; } = "Draft";
+            public string Password_Option { get; set; }
+            public string Text_password { get; set; }
+            public string Whole_Day { get; set; }
+            public string Include_Oil { get; set; }
+            public string Discount { get; set; }
+            public string Terms_Condition { get; set; }
+            public string Remarks { get; set; }
+
+        }
+    }
+
+
+}
