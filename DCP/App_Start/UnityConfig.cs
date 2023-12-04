@@ -55,6 +55,7 @@ namespace DCP
             container.RegisterType<ISqlFunction, SqlFunction>();           
             container.RegisterType<IUserIdentity, UserIdentity>();           
             container.RegisterType<IAdminService, AdminService>();
+            container.RegisterType<ISuperadminService, SuperadminService>();
             container.RegisterType<IOperatorService, OperatorService>();
             container.RegisterType<ISalespersonService, SalesPersonService>(); 
             container.RegisterType<ICustomerService, CustomerService>(); 
