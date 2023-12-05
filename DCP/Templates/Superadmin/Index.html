@@ -96,12 +96,12 @@
             <div id="ticket-tabulator-area">
                 <div class="w-100 pt-2">
                     <div class="row">
-                        
+
                         <div class="col-md-auto">
                             <label>Upload Excel File</label>
                             <input class="form-control" name="ExcelSelector" type="file" accept=".xlsx" />
                         </div>
-                        
+
                         <div class="col-md-auto">
                             <br />
                             <button class="btn btn-primary" ng-click="UploadData()">{{translation.Submit}}</button>
@@ -143,8 +143,39 @@
                     <div id="form-records" style="width:100%;"></div>
 
                 </div>-->
+                <div class="tabulator-section">
+
+
+
+                    <div id="page-tabs"
+                         class="ui-tabs ui-corner-all ui-widget ui-widget-content"
+                         ng-if="tabList.length>0">
+                        <ul class="ui-tabs-nav ui-corner-all ui-helper-reset ui-helper-clearfix ui-widget-header">
+                            <li tabindex="-1"
+                                class="ui-tabs-tab ui-corner-top ui-state-default ui-tab"
+                                id="tab-{{$index}}"
+                                ng-repeat="l in tabList track by $index"
+                                ng-click="selectedTabFilter(l,$index)">
+                                <a data-target="#{{l.value}}"
+                                   tabindex="-1"
+                                   class="ui-tabs-anchor">{{l.label}}</a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="form-builder-loader text-center">
+                        <div class="loader">
+                            <i class="fa fa-spinner fa-pulse fa-fw"> </i>
+                            <div>
+                                {{translation.Loading_Form_Tabulator}}...
+                            </div>
+                        </div>
+                    </div>
+                    <div id="form-records" style="width:100%;"></div>
+
+                </div>
             </div>
-            
+
         </div>
     </div>
 </div>
