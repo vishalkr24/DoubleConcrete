@@ -24,6 +24,7 @@ using iTextSharp.text.pdf;
 using iTextSharp.text;
 using Aspose.Cells;
 using DocumentFormat.OpenXml.EMMA;
+using DCP.DTO.Superadmin;
 
 namespace DCP.Controllers
 {
@@ -52,6 +53,24 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
+        public async Task<ActionResult> GetAllMigrationHistory(GenerateDynamicFormData data)
+        {
+            var locationListData = await superadminService.GetAllMigrationHistory(data);
+            var locationList = locationListData.Data;
+            double last_page = 0;
+            if (locationList != null && locationList.Count() > 0)
+            {
+                var singData = locationList.FirstOrDefault();
+                var total_records = Convert.ToInt32(singData.Where(x => x.Key == "total_records").FirstOrDefault().Value);
+                var size = Convert.ToInt32(singData.Where(x => x.Key == "size").FirstOrDefault().Value);
+                double paging = (double)total_records / size;
+                last_page = Math.Floor(paging) + 1;
+            }
+
+            return Json(new { data = locationList, last_page });
+        }
+
+        [HttpPost]
         public async Task<ActionResult> UploadExcelData()
         {
             try
@@ -63,9 +82,7 @@ namespace DCP.Controllers
 
                 file.SaveAs(Server.MapPath(filepath));
 
-                string dataDir = filepath;
-
-                FileStream fstream = new FileStream(Server.MapPath(dataDir), FileMode.Open);
+                FileStream fstream = new FileStream(Server.MapPath(filepath), FileMode.Open);
 
                 Workbook workbook = new Workbook(fstream);
 
@@ -73,21 +90,34 @@ namespace DCP.Controllers
 
                 foreach (var worksheet in workbook.Worksheets)
                 {
-                    DataTable dataTable = worksheet.Cells.ExportDataTable(0, 0, worksheet.Cells.Rows.Count, worksheet.Cells.Columns.Count, true);
-                    Sheets.Add(dataTable);
+                    if (worksheet.Name != "Directions to use")
+                    {
+                        DataTable dataTable = worksheet.Cells.ExportDataTable(0, 0, worksheet.Cells.Rows.Count, worksheet.Cells.Columns.Count, true);
+                        Sheets.Add(dataTable);
+                    }
                 }
 
-                var result = await superadminService.UploadAllMasterData(Sheets);
+                var AddResult = await superadminService.AddMigrationHistory(new MigrationHistoryDTO()
+                {
+                    Excel_Path = "~" + filepath,
+                    Is_Rolled_Back = "No",
+                    Migration_Response = "",
+                    SavePointName = "",
+                });
+
+                var result = await superadminService.UploadAllMasterData(Sheets, AddResult.Data);
 
                 fstream.Close();
+                return Json(result);
             }
             catch (Exception ex)
             {
-
+                return Json(new AddUpdateDelete()
+                {
+                    Status = false,
+                    Message = "Something went wrong"
+                });
             }
-            
-            //var result = await OperatorService.SaveClaimForm(model);
-            return Json("");
         }
     }
 }

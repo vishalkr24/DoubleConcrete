@@ -51,6 +51,7 @@
     <Compile Include="Common\AppSettings.cs" />
     <Compile Include="Common\CustomMethods.cs" />
     <Compile Include="Common\DateTimeHelper.cs" />
+    <Compile Include="Common\RenameDictionaryKey.cs" />
     <Compile Include="Common\DictionaryToClass.cs" />
     <Compile Include="Common\DictionaryToDataTable.cs" />
     <Compile Include="Common\EmailNotification.cs" />
