@@ -685,7 +685,7 @@ namespace DCP.Service.Repository
                                            ,[Item_Unit_Rate]
                                            ,[Item_Size]
                                            ,[Item_Brand]
-                                           ,[Item_Standard]
+                                           ,[Item_Standard]  
                                            ,[Item_Remarks]
                                            ,[Is_Pump_Machine]
                                            ,[Item_Type_English]
