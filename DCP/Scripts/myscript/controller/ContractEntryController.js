@@ -453,14 +453,16 @@
                 return;
             }
 
-            let id = "";
+            var idArray = [];
 
             selectedData.forEach(x => {
-                id += "," + x["Id"];
+                idArray.push({
+                    Id: x["Id"],
+                    Template: "-1"
+                })
             });
-            id = id.substring(1, id.length);
-
-            var data = { Ids: id, ContractId: $scope.rowId };
+            
+            var data = { Ids: idArray, ContractId: $scope.rowId };
             $rootScope.$emit("ShowLoading");
             adminService.postAsync("Admin/AddContractQuotatationItemsFromItemMaster", data).then(function (response) {
                 $rootScope.$emit("HideLoading");
