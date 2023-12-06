@@ -1251,7 +1251,7 @@ namespace DCP.Service.Repository
                                            ,N'{x["Item_Remarks"]?.ToString()}'
                                            ,N'{x["Is_Pump_Machine"]?.ToString()}'
                                            ,N'{x["Item_type"]?.ToString()}'
-                                           ,'-1'
+                                           ,'{data.Ids.FirstOrDefault(y=> y.Id == x["Id"]?.ToString()).Template}'
                                            ,'')
 
 ";

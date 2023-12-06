@@ -88,7 +88,7 @@ namespace DCP.Service.Repository
                 List<ItemType_MasterDataModel> publishList = new List<ItemType_MasterDataModel>();
                 List<string> requestList = new List<string>();
                 List<string> formGroupKeyListTemp = new List<string>();
-                
+
                 if (Sheet1.Rows.Count > 0)
                 {
                     Sheet1 = Sheet1.Rows
@@ -98,13 +98,16 @@ namespace DCP.Service.Repository
 
                     foreach (DataRow dr in Sheet1.Rows)
                     {
-                        if (data.Find(x => x["Item_Type"]?.ToString() == dr["Item Type"]?.ToString() && x["Item_Type_EN"]?.ToString() == dr["Item Type EN"]?.ToString()) is null)
+                        if (!string.IsNullOrEmpty(dr["Item Type"]?.ToString()))
                         {
-                            publishList.Add(new ItemType_MasterDataModel()
+                            if (data.Find(x => x["Item_Type"]?.ToString() == dr["Item Type"]?.ToString() && x["Item_Type_EN"]?.ToString() == dr["Item Type EN"]?.ToString()) is null)
                             {
-                                Item_Type = dr["Item Type"]?.ToString(),
-                                Item_Type_EN = dr["Item Type EN"]?.ToString()
-                            });
+                                publishList.Add(new ItemType_MasterDataModel()
+                                {
+                                    Item_Type = dr["Item Type"]?.ToString(),
+                                    Item_Type_EN = dr["Item Type EN"]?.ToString()
+                                });
+                            }
                         }
                     }
 
@@ -143,8 +146,8 @@ namespace DCP.Service.Repository
                 {
                     Response += "Sheet 1: Item Type Master\nNo Entries Found\n\n";
                 }
-                
-                
+
+
             }
             catch (Exception ex)
             {
@@ -165,7 +168,7 @@ namespace DCP.Service.Repository
                 List<Item_MasterDataModel> publishList = new List<Item_MasterDataModel>();
                 List<string> requestList = new List<string>();
                 List<string> formGroupKeyListTemp = new List<string>();
-                
+
                 if (Sheet1.Rows.Count > 0)
                 {
                     Sheet1 = Sheet1.Rows
@@ -175,31 +178,35 @@ namespace DCP.Service.Repository
 
                     foreach (DataRow dr in Sheet1.Rows)
                     {
-                        if (data.Find(x => x["Item_number"]?.ToString() == dr["Item number"]?.ToString()) == null)
+                        if (!string.IsNullOrEmpty(dr["Item number"]?.ToString()) && !string.IsNullOrEmpty(dr["Item type"]?.ToString()))
                         {
-                            string itemTypeId = null;
-                            if (data2.FirstOrDefault(x => x["Item_Type"]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString()) != null)
+                            if (data.Find(x => x["Item_number"]?.ToString() == dr["Item number"]?.ToString()) == null)
                             {
-                                itemTypeId = data2.FirstOrDefault(x => x["Item_Type"]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString())["Id"]?.ToString();
-                            }
+                                string itemTypeId = null;
+                                if (data2.FirstOrDefault(x => x["Item_Type"]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString()) != null)
+                                {
+                                    itemTypeId = data2.FirstOrDefault(x => x["Item_Type"]?.ToString() == dr["Item type"]?.ToString() || x["Item_Type_EN"]?.ToString() == dr["Item type"]?.ToString())["Id"]?.ToString();
+                                }
 
-                            publishList.Add(new Item_MasterDataModel()
-                            {
-                                Is_Pump_Machine = dr["Pump machine?"]?.ToString(),
-                                Item_Brand = dr["Brand"]?.ToString(),
-                                Item_Day_Rate = dr["Item Day Rate"]?.ToString(),
-                                Item_Month_Rate = dr["Item Monthly Rate"]?.ToString(),
-                                Item_description = dr["Item description"]?.ToString(),
-                                Item_number = dr["Item number"]?.ToString(),
-                                Item_Remarks = dr["Remarks"]?.ToString(),
-                                Item_Size = dr["Size"]?.ToString(),
-                                Item_Standard = dr["Standard"]?.ToString(),
-                                Item_type = itemTypeId,
-                                Item_Type_English = itemTypeId,
-                                Item_Unit = dr["Item Unit"]?.ToString(),
-                                Item_Unit_Rate = dr["Item Unit Rate"]?.ToString()
-                            });
+                                publishList.Add(new Item_MasterDataModel()
+                                {
+                                    Is_Pump_Machine = dr["Pump machine?"]?.ToString(),
+                                    Item_Brand = dr["Brand"]?.ToString(),
+                                    Item_Day_Rate = dr["Item Day Rate"]?.ToString(),
+                                    Item_Month_Rate = dr["Item Monthly Rate"]?.ToString(),
+                                    Item_description = dr["Item description"]?.ToString(),
+                                    Item_number = dr["Item number"]?.ToString(),
+                                    Item_Remarks = dr["Remarks"]?.ToString(),
+                                    Item_Size = dr["Size"]?.ToString(),
+                                    Item_Standard = dr["Standard"]?.ToString(),
+                                    Item_type = itemTypeId,
+                                    Item_Type_English = itemTypeId,
+                                    Item_Unit = dr["Item Unit"]?.ToString(),
+                                    Item_Unit_Rate = dr["Item Unit Rate"]?.ToString()
+                                });
+                            }
                         }
+
                     }
 
                     if (publishList.Count > 0)
@@ -238,7 +245,7 @@ namespace DCP.Service.Repository
                     Response += "Sheet 2: Item Master\nNo Entries Found\n\n";
                 }
 
-                
+
             }
             catch (Exception ex)
             {
@@ -266,15 +273,18 @@ namespace DCP.Service.Repository
 
                     foreach (DataRow dr in Sheet1.Rows)
                     {
-                        if (data.Find(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString()) == null)
+                        if (!string.IsNullOrEmpty(dr["Customer name"]?.ToString()))
                         {
-                            publishList.Add(new ClientMaster_MasterDataModel()
+                            if (data.Find(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString()) == null)
                             {
-                                Customer_Name = dr["Customer name"]?.ToString(),
-                                Customer_No = dr["Customer number"]?.ToString(),
-                                Email = dr["Email"]?.ToString(),
-                                Remarks = dr["Remarks"]?.ToString()
-                            });
+                                publishList.Add(new ClientMaster_MasterDataModel()
+                                {
+                                    Customer_Name = dr["Customer name"]?.ToString(),
+                                    Customer_No = dr["Customer number"]?.ToString(),
+                                    Email = dr["Email"]?.ToString(),
+                                    Remarks = dr["Remarks"]?.ToString()
+                                });
+                            }
                         }
                     }
 
@@ -340,13 +350,16 @@ namespace DCP.Service.Repository
                     .CopyToDataTable();
                     foreach (DataRow dr in Sheet1.Rows)
                     {
-                        if (data.Find(x => x["Template_Name"]?.ToString() == dr["Template name"]?.ToString()) == null)
+                        if (!string.IsNullOrEmpty(dr["Template name"]?.ToString()))
                         {
-                            publishList.Add(new TemplateMaster_MasterDataModel()
+                            if (data.Find(x => x["Template_Name"]?.ToString() == dr["Template name"]?.ToString()) == null)
                             {
-                                Template_Name = dr["Template name"]?.ToString(),
-                                Template_Description = dr["Template description"]?.ToString()
-                            });
+                                publishList.Add(new TemplateMaster_MasterDataModel()
+                                {
+                                    Template_Name = dr["Template name"]?.ToString(),
+                                    Template_Description = dr["Template description"]?.ToString()
+                                });
+                            }
                         }
                     }
                     if (publishList.Count > 0)
@@ -385,7 +398,7 @@ namespace DCP.Service.Repository
                     Response += "Sheet 4: Template Master\nNo Entries Found\n\n";
                 }
 
-                
+
 
             }
             catch (Exception ex)
@@ -417,44 +430,46 @@ namespace DCP.Service.Repository
 
                     foreach (DataRow dr in Sheet1.Rows)
                     {
-                        if (!string.IsNullOrEmpty(dr["Sequence Number"]?.ToString()))
+                        if (!string.IsNullOrEmpty(dr["Customer name"]?.ToString()) && !string.IsNullOrEmpty(dr["Site name"]?.ToString()) && !string.IsNullOrEmpty(dr["Start time"]?.ToString()) && !string.IsNullOrEmpty(dr["End time"]?.ToString()))
                         {
-                            string ClientId = null;
-                            if (data2.FirstOrDefault(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString()) != null)
+                            if (!string.IsNullOrEmpty(dr["Sequence Number"]?.ToString()))
                             {
-                                ClientId = data2.FirstOrDefault(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString())["Id"]?.ToString();
+                                string ClientId = null;
+                                if (data2.FirstOrDefault(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString()) != null)
+                                {
+                                    ClientId = data2.FirstOrDefault(x => x["Customer_Name"]?.ToString() == dr["Customer name"]?.ToString())["Id"]?.ToString();
+                                }
+
+                                publishList.Add(new ContractMaster_MasterDataModel()
+                                {
+                                    Sequence_No = dr["Sequence Number"]?.ToString(),
+                                    Customer_Company = ClientId,
+                                    Site_Name = dr["Site name"]?.ToString(),
+                                    Site_Address = dr["Site location"]?.ToString(),
+                                    Contract_End_Date = dr["Contract end date"]?.ToString(),
+                                    Contract_Start_Date = dr["Contract start date"]?.ToString(),
+                                    Contract_Status = "Draft",
+                                    Discount = dr["Discount"]?.ToString(),
+                                    End_Time = dr["End time"]?.ToString(),
+                                    Include_Oil = dr["Include oil"]?.ToString(),
+                                    Operation_End_Time = dr["Operation end time"]?.ToString(),
+                                    Operation_Start_Time = dr["Operation start time"]?.ToString(),
+                                    Password_Option = dr["Need Password?"]?.ToString(),
+                                    Payment_Term = dr["Payment term"]?.ToString(),
+                                    Remarks = dr["Remarks"]?.ToString(),
+                                    Site_Contact_Email = dr["Contact person email"]?.ToString(),
+                                    Site_Contact_Fax = dr["Contact person fax"]?.ToString(),
+                                    Site_Contact_Person = dr["Contact phone number"]?.ToString(),
+                                    Site_Contact_Phone = dr["Customer contact person name"]?.ToString(),
+                                    Start_Time = dr["Start time"]?.ToString(),
+                                    Terms_Condition = dr["Terms and Condition"]?.ToString(),
+                                    Text_password = dr["Password"]?.ToString(),
+                                    Trailer_In_Time = dr["Trailer in time"]?.ToString(),
+                                    Trailer_Out_Time = dr["Trailer out time"]?.ToString(),
+                                    Whole_Day = dr["Whole day"]?.ToString()
+                                });
                             }
-
-                            publishList.Add(new ContractMaster_MasterDataModel()
-                            {
-                                Sequence_No = dr["Sequence Number"]?.ToString(),
-                                Customer_Company = ClientId,
-                                Site_Name = dr["Site name"]?.ToString(),
-                                Site_Address = dr["Site location"]?.ToString(),
-                                Contract_End_Date = dr["Contract end date"]?.ToString(),
-                                Contract_Start_Date = dr["Contract start date"]?.ToString(),
-                                Contract_Status = "Draft",
-                                Discount = dr["Discount"]?.ToString(),
-                                End_Time = dr["End time"]?.ToString(),
-                                Include_Oil = dr["Include oil"]?.ToString(),
-                                Operation_End_Time = dr["Operation end time"]?.ToString(),
-                                Operation_Start_Time = dr["Operation start time"]?.ToString(),
-                                Password_Option = dr["Need Password?"]?.ToString(),
-                                Payment_Term = dr["Payment term"]?.ToString(),
-                                Remarks = dr["Remarks"]?.ToString(),
-                                Site_Contact_Email = dr["Contact person email"]?.ToString(),
-                                Site_Contact_Fax = dr["Contact person fax"]?.ToString(),
-                                Site_Contact_Person = dr["Contact phone number"]?.ToString(),
-                                Site_Contact_Phone = dr["Customer contact person name"]?.ToString(),
-                                Start_Time = dr["Start time"]?.ToString(),
-                                Terms_Condition = dr["Terms and Condition"]?.ToString(),
-                                Text_password = dr["Password"]?.ToString(),
-                                Trailer_In_Time = dr["Trailer in time"]?.ToString(),
-                                Trailer_Out_Time = dr["Trailer out time"]?.ToString(),
-                                Whole_Day = dr["Whole day"]?.ToString()
-                            });
                         }
-
                     }
 
                     if (publishList.Count > 0)
@@ -563,7 +578,7 @@ namespace DCP.Service.Repository
                 }
 
 
-                
+
 
             }
             catch (Exception ex)
@@ -581,7 +596,12 @@ namespace DCP.Service.Repository
                 sqlString = $@"select * from Contract_1922";
                 var data2 = await sqlFunction.ExecuteSqlQuery(sqlString);
 
+                sqlString = $@"select * from Quotation_Item_templates_1932";
+                var data3 = await sqlFunction.ExecuteSqlQuery(sqlString);
+
                 DataTable Sheet1 = Sheets[5];
+
+                string sqlQuery = $@"";
 
                 if (Sheet1.Rows.Count > 0)
                 {
@@ -590,83 +610,142 @@ namespace DCP.Service.Repository
                     .Where(row => !row.ItemArray.All(f => f is DBNull))
                     .CopyToDataTable();
 
-                    Dictionary<string, string> CombinedData = new Dictionary<string, string>();
+                    Dictionary<string, List<IdTemplateModel>> CombinedData = new Dictionary<string, List<IdTemplateModel>>();
+
+                    int continueCounter = 0;
 
                     foreach (DataRow dr in Sheet1.Rows)
                     {
-                        if (!CombinedData.ContainsKey(dr["Contract"]?.ToString()))
+                        if (!string.IsNullOrEmpty(dr["Contract"]?.ToString()) && !string.IsNullOrEmpty(dr["Item number"]?.ToString()))
                         {
-                            // have to add new key with Contract
-                            if (data.Any(x => x["Item_number"]?.ToString() == dr["Item number"]?.ToString()))
+                            string ContractId = null;
+                            if (dr["Contract"].ToString().Any(x => !char.IsLetter(x)))
                             {
-                                CombinedData.Add(dr["Contract"]?.ToString(), data.FirstOrDefault(x => x["Item_number"]?.ToString() == dr["Item number"]?.ToString())["Id"]?.ToString());
-                            }
-                        }
-                        else
-                        {
-                            // contract key already exist need to append the Id
-                            if (data.Any(x => x["Item_number"]?.ToString() == dr["Item number"]?.ToString()))
-                            {
-                                CombinedData[dr["Contract"]?.ToString()] += "," + data.FirstOrDefault(x => x["Item_number"]?.ToString() == dr["Item number"]?.ToString())["Id"]?.ToString();
-                            }
-                        }
-
-                    }
-
-                    var FinalCombinedData = new Dictionary<string, string>();
-
-                    foreach (var dr in CombinedData.Keys)
-                    {
-                        string ContractId = null;
-                        if (dr.Any(x => !char.IsLetter(x)))
-                        {
-                            try
-                            {
-                                if (ContractpublishList.Any(x => x.Sequence_No == dr))
+                                try
                                 {
-                                    var temp = ContractpublishList.FirstOrDefault(x => x.Sequence_No == dr).Contract_Ref;
-                                    ContractId = data2.FirstOrDefault(x => x["Contract_Ref"]?.ToString() == temp)["Id"]?.ToString();
+                                    if (ContractpublishList.Any(x => x.Sequence_No == dr["Contract"]?.ToString()))
+                                    {
+                                        var temp = ContractpublishList.FirstOrDefault(x => x.Sequence_No == dr["Contract"].ToString()).Contract_Ref;
+                                        ContractId = data2.FirstOrDefault(x => x["Contract_Ref"]?.ToString() == temp)["Id"]?.ToString();
+                                    }
+                                    else
+                                    {
+                                        continue;
+                                        continueCounter++;
+                                    }
                                 }
-                                else
+                                catch (Exception ex)
                                 {
-                                    //continue;
+
                                 }
                             }
-                            catch (Exception ex)
+                            else
                             {
-
+                                // expect to have contract no. in contract column
+                                ContractId = (
+                                    (data2.Any(x => x["Contract_Ref"]?.ToString() == dr["Contract"]?.ToString()))
+                                    ? data2.FirstOrDefault(x => x["Contract_Ref"]?.ToString() == dr["Contract"]?.ToString())["Id"]?.ToString()
+                                    : null
+                                );
                             }
-                        }
-                        else
-                        {
-                            // expect to have contract no. in contract column
-                            ContractId = data2.FirstOrDefault(x => x["Contract_Ref"]?.ToString() == dr)["Id"]?.ToString();
+
+                            if (string.IsNullOrEmpty(ContractId))
+                            {
+                                continue;
+                                continueCounter++;
+                            }
+
+                            sqlQuery += $@"INSERT INTO [dbo].[Contract_Quotation_1931]
+                                           ([formGroupKey]
+                                           ,[formID]
+                                           ,[userID]
+                                           ,[Current_Status]
+                                           ,[cycle]
+                                           ,[MasterFormID]
+                                           ,[MasterFormRow]
+                                           ,[formRecordOrder]
+                                           ,[formRecordStatus]
+                                           ,[ApprovalStatus]
+                                           ,[Work_item_Group]
+                                           ,[Item_number]
+                                           ,[Item_Description]
+                                           ,[Item_type]
+                                           ,[Price]
+                                           ,[Discount]
+                                           ,[created_at]
+                                           ,[updated_at]
+                                           ,[created_by]
+                                           ,[updated_by]
+                                           ,[Contract_Id]
+                                           ,[Description_2]
+                                           ,[Item_Photo]
+                                           ,[Item_Unit]
+                                           ,[Item_Day_Rate]
+                                           ,[Item_Month_Rate]
+                                           ,[Item_Unit_Rate]
+                                           ,[Item_Size]
+                                           ,[Item_Brand]
+                                           ,[Item_Standard]
+                                           ,[Item_Remarks]
+                                           ,[Is_Pump_Machine]
+                                           ,[Item_Type_English]
+                                           ,[Template_Id]
+                                           ,[Pdf_Path])
+                                     VALUES
+                                           ('{Guid.NewGuid().ToString()}'
+                                           ,208520
+                                           ,30314
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,0
+                                           ,null
+                                           ,''
+                                           ,N'{dr["Item number"]?.ToString()}'
+                                           ,N'{dr["Item description"]?.ToString()}'
+                                           ,N'{dr["Item type"]?.ToString()}'
+                                           ,0
+                                           ,0
+                                           ,'{DateTime.Now.ToString("yyyy-MM-dd")}'
+                                           ,'{DateTime.Now.ToString("yyyy-MM-dd")}'
+                                           ,null
+                                           ,null
+                                           ,{ContractId}
+                                           ,''
+                                           ,''
+                                           ,''
+                                           ,N'{dr["Item Day Rate"]?.ToString()}'
+                                           ,N'{dr["Item Month Rate"]?.ToString()}'
+                                           ,N'{dr["Item Unit Rate"]?.ToString()}'
+                                           ,N'{dr["Size"]?.ToString()}'
+                                           ,N'{dr["Brand"]?.ToString()}'
+                                           ,N'{dr["Standard"]?.ToString()}'
+                                           ,N'{dr["Remarks"]?.ToString()}'
+                                           ,N'{dr["Pump machine?"]?.ToString()}'
+                                           ,N'{dr["Item type"]?.ToString()}'
+                                           ,'{(
+                                                (data3.Any(x => x["Template_Name"]?.ToString() == dr["Template name"]?.ToString()))
+                                                ? data3.FirstOrDefault(x => x["Template_Name"]?.ToString() == dr["Template name"]?.ToString())["Id"]?.ToString()
+                                                : "-1"
+                                            )}'
+                                           ,'')
+
+";
                         }
 
-                        FinalCombinedData.Add(ContractId, CombinedData[dr]);
-
-                        //CombinedData.RenameKey(dr, ContractId);
                     }
 
-                    List<string> keyList = new List<string>(FinalCombinedData.Keys);
-                    List<string> ValueList = new List<string>(FinalCombinedData.Values);
+                    var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
-                    for (int i = 0; i < FinalCombinedData.Count; i++)
-                    {
-                        var result = await adminService.AddItemsInContractFromItemMaster(new ContractItemsMasterModel()
-                        {
-                            ContractId = Convert.ToInt32(keyList[i]),
-                            Ids = ValueList[i]
-                        });
-                    }
-
-                    if (FinalCombinedData.Count == 0)
+                    if (result == 0)
                     {
                         Response += "Sheet 6: Contract Quotation Master\nNo Entries Inserted\n\n";
                     }
                     else
                     {
-                        Response += "Sheet 6: Contract Quotation Master\n" + FinalCombinedData.Count + " Contract quotation items inserted/updated.\n\n";
+                        Response += "Sheet 6: Contract Quotation Master\n" + result + " quotation items inserted/updated.\n\n";
                     }
                 }
                 else
@@ -674,12 +753,206 @@ namespace DCP.Service.Repository
                     Response += "Sheet 6: Contract Quotation Master\nNo Entries Found\n\n";
                 }
 
-                
+
 
             }
             catch (Exception ex)
             {
                 Response += "Sheet 6: Contract Quotation Master\nError: " + ex.Message.ToString().Replace("'", "''") + "\n\n";
+            }
+            #endregion
+            List<IdTemplateModel> InsertedUserIds = new List<IdTemplateModel>();
+            List<string> ResultUserIds = new List<string>();
+
+            #region Sheet 7: Staff Master
+            try
+            {
+                string sqlString = $@"select * from UsersMaster_1938";
+                var data = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                sqlString = $@"select * from RoleMaster_1940";
+                var data2 = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                DataTable Sheet1 = Sheets[6];
+
+
+                string sqlQuery = $@"declare @outputs varchar(max)
+                                        set @outputs = ''
+
+";
+
+                if (Sheet1.Rows.Count > 0)
+                {
+                    Sheet1 = Sheet1.Rows
+                    .Cast<DataRow>()
+                    .Where(row => !row.ItemArray.All(f => f is DBNull))
+                    .CopyToDataTable();
+
+                    Dictionary<string, List<IdTemplateModel>> CombinedData = new Dictionary<string, List<IdTemplateModel>>();
+
+                    int continueCounter = 0;
+
+                    foreach (DataRow dr in Sheet1.Rows)
+                    {
+                        if (!string.IsNullOrEmpty(dr["User Id"]?.ToString()) && !string.IsNullOrEmpty(dr["User role"]?.ToString()) && !string.IsNullOrEmpty(dr["Email"]?.ToString()) && !string.IsNullOrEmpty(dr["Password"]?.ToString()))
+                        {
+                            if (!data.Any(x => x["User_Name"]?.ToString() == dr["User ID"]?.ToString()))
+                            {
+                                string password = "";
+                                try
+                                {
+                                    password = Aes256CbcEncrypter.Encrypt(dr["Password"]?.ToString());
+                                }
+                                catch (Exception ex)
+                                {
+                                    password = Aes256CbcEncrypter.Encrypt("123456");
+                                }
+
+                                string RoleId = "";
+                                if (dr["User role"].ToString().Contains(","))
+                                {
+                                    var roleSplit = dr["User role"].ToString().Split(',');
+                                    foreach (var role in roleSplit)
+                                    {
+                                        if (data2.Any(x => x["Role_Name"]?.ToString() == role))
+                                        {
+                                            RoleId += "," + data2.FirstOrDefault(x => x["Role_Name"]?.ToString() == role)["Id"]?.ToString();
+                                        }
+                                    }
+                                    RoleId = RoleId.Substring(1, RoleId.Length);
+                                }
+                                else
+                                {
+                                    if (data2.Any(x => x["Role_Name"]?.ToString() == dr["User role"].ToString()))
+                                    {
+                                        RoleId += data2.FirstOrDefault(x => x["Role_Name"]?.ToString() == dr["User role"].ToString())["Id"]?.ToString();
+                                    }
+                                }
+
+                                string fgk = Guid.NewGuid().ToString();
+
+                                InsertedUserIds.Add(new IdTemplateModel()
+                                {
+                                    Id = dr["User Id"]?.ToString(),
+                                    Template = fgk
+                                });
+
+                                sqlQuery += $@"INSERT INTO [dbo].[UsersMaster_1938]
+                                               ([formGroupKey]
+                                               ,[formID]
+                                               ,[userID]
+                                               ,[Current_Status]
+                                               ,[cycle]
+                                               ,[MasterFormID]
+                                               ,[MasterFormRow]
+                                               ,[formRecordOrder]
+                                               ,[formRecordStatus]
+                                               ,[ApprovalStatus]
+                                               ,[created_at]
+                                               ,[updated_at]
+                                               ,[created_by]
+                                               ,[updated_by]
+                                               ,[Password]
+                                               ,[Status]
+                                               ,[Profile_picture]
+                                               ,[User_Name]
+                                               ,[First_Name]
+                                               ,[Last_Name]
+                                               ,[Email_Id]
+                                               ,[Mobile_No]
+                                               ,[Role_Id]
+                                               ,[Password_Hash]
+                                               ,[Staff_Id]
+                                               ,[English_Name]
+                                               ,[Chinese_Name]
+                                               ,[Speciality]
+                                               ,[ID_Number]
+                                               ,[Full_Address]
+                                               ,[Address_District]
+                                               ,[tabulator_1688466787257]
+                                               ,[User_Certificates]
+                                               ,[Remarks]
+                                               ,[Insert_Date]
+                                               ,[Last_Modified_Date])
+                                         VALUES
+                                               ('{fgk}'
+                                               ,208484
+                                               ,'30314'
+                                               ,'0'
+                                               ,'0'
+                                               ,'0'
+                                               ,'0'
+                                               ,'0'
+                                               ,'0'
+                                               ,null
+                                               ,getDate()
+                                               ,getDate()
+                                               ,null
+                                               ,null
+                                               ,null
+                                               ,N'Active'
+                                               ,null
+                                               ,N'{dr["User ID"]?.ToString()}'
+                                               ,null
+                                               ,null
+                                               ,N'{dr["Email"]?.ToString()}'
+                                               ,N'{dr["Phone"]?.ToString()}'
+                                               ,N'{RoleId}'
+                                               ,N'{password}'
+                                               ,N'{dr["Staff Id"]?.ToString()}'
+                                               ,N'{dr["Name Full"]?.ToString()}'
+                                               ,N'{dr["Name Abbr"]?.ToString()}'
+                                               ,''
+                                               ,N'{dr["ID number"]?.ToString()}'
+                                               ,N'{dr["Full Address"]?.ToString()}'
+                                               ,N'{dr["District"]?.ToString()}'
+                                               ,null
+                                               ,null
+                                               ,N'{dr["Remarks"]?.ToString()}'
+                                               ,null
+                                               ,null)
+
+                                               set @outputs += ',' + cast(SCOPE_IDENTITY() as varchar);
+
+                                    ";
+                            }
+                        }
+                    }
+
+                    sqlQuery += $@"
+                                select substring(@outputs, 2, len(@outputs)) as Ids
+";
+
+                    var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                    if (string.IsNullOrEmpty(result[0]["Ids"]?.ToString()))
+                    {
+                        if (result[0]["Ids"].ToString().Contains(","))
+                        {
+                            ResultUserIds = result[0]["Ids"].ToString().Split(',').ToList();
+                        }
+                    }
+
+                    if (result.Count == 0)
+                    {
+                        Response += "Sheet 7: Staff Master\nNo Entries Inserted\n\n";
+                    }
+                    else
+                    {
+                        Response += "Sheet 7: Staff Master\n" + result.Count + " items inserted/updated.\n\n";
+                    }
+                }
+                else
+                {
+                    Response += "Sheet 7: Staff Master\nNo Entries Found\n\n";
+                }
+
+
+
+            }
+            catch (Exception ex)
+            {
+                Response += "Sheet 7: Staff Master\nError: " + ex.Message.ToString().Replace("'", "''") + "\n\n";
             }
             #endregion
 

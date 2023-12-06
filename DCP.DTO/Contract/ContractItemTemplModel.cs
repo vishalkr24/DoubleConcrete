@@ -14,8 +14,14 @@ namespace DCP.DTO.Contract
 
     public class ContractItemsMasterModel
     {
-        public string Ids { get; set; }
+        public List<IdTemplateModel> Ids { get; set; }
         public int ContractId { get; set; }
+    }
+
+    public class IdTemplateModel
+    {
+        public string Id { get; set; }
+        public string Template { get; set; } = "-1";
     }
 
 

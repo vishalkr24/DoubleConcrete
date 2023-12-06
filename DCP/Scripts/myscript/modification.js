@@ -372,11 +372,15 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             "border-Remarks",
             "border-Speciality"]
 
-        classArray.forEach(x => {
-            $(document.getElementsByClassName(x)[0]).hide();
-        })
-
-        $("#pills-tab1").hide();
+        
+        var UserRole = $("#txtCurrentRole").val();
+        if (!UserRole.includes("Admin")) {
+            $("#pills-tab1").hide();
+            classArray.forEach(x => {
+                $(document.getElementsByClassName(x)[0]).hide();
+            })
+        }
+        
         
 
         //var UserRole = $("#txtCurrentRole").val();

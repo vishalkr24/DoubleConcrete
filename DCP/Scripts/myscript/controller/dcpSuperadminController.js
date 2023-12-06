@@ -51,24 +51,24 @@
 
         $scope.Master = function () {
             var columns = [
-                {
-                    title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
-                        return `<a target="_blank" href="" class="btn btn-primary" style="color:white;">Execute Again</a>`
-                    }
-                },
+                //{
+                //    title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
+                //        return `<a target="_blank" href="" class="btn btn-primary" style="color:white;">Execute Again</a>`
+                //    }
+                //},
                 {
                     title: $scope.translation.Created_At, field: 'created_at', headerFilter: "input", formatter: function (cell, formatter) {
                         return moment(cell.getData().created_at).format("YYYY-MM-DD HH:mm:ss");
                     }
                 },
-                { title: "Is Rolled Back?", field: 'Is_Rolled_Back', headerFilter: "input" },
+                /*{ title: "Is Rolled Back?", field: 'Is_Rolled_Back', headerFilter: "input" },*/
                 { title: "Migration Response", field: 'Migration_Response', headerFilter: "input" },
-                {
-                    title: "Response Time", field: 'Response_Time', headerFilter: "input", formatter: function (cell, formatter) {
-                        return moment(cell.getData().Response_Time).format("YYYY-MM-DD HH:mm:ss");
-                    } },
+                //{
+                //    title: "Response Time", field: 'Response_Time', headerFilter: "input", formatter: function (cell, formatter) {
+                //        return moment(cell.getData().Response_Time).format("YYYY-MM-DD HH:mm:ss");
+                //    } },
                 
-                { title: "SQL SavePoint", field: 'Transaction_SavePoint', headerFilter: "input" },
+                //{ title: "SQL SavePoint", field: 'Transaction_SavePoint', headerFilter: "input" },
                 
                 {
                     title: $scope.translation.Data, field: "Excel_Path", formatter: function (cell, formatter) {
