@@ -358,7 +358,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
     }
     if (formid == 208484) {
 
-        
+
         let classArray = ["border-English_Name",
             "border-Chinese_Name",
             "border-Email_Id",
@@ -372,7 +372,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             "border-Remarks",
             "border-Speciality"]
 
-        
+
         var UserRole = $("#txtCurrentRole").val();
         if (!UserRole.includes("Admin")) {
             $("#pills-tab1").hide();
@@ -380,8 +380,8 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
                 $(document.getElementsByClassName(x)[0]).hide();
             })
         }
-        
-        
+
+
 
         //var UserRole = $("#txtCurrentRole").val();
         //console.log(UserRole, "UserRole");
@@ -389,7 +389,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
         //}
         //else {
-            
+
         //    $('#Staff_Id').attr("readonly", true);
         //    $('#Staff_Id').attr("disabled", true);
 
@@ -1925,54 +1925,62 @@ function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
     }
 
     if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
-
-        columns.unshift({
-            title: '<input type="checkbox" class="select-all-row" aria-label="select all rows" />',
-            field: 'IsSelected',
-            formatter: function (cell, formatterParams, onRendered) {
-                return '<input type="checkbox" class="select-row" aria-label="select this row" />';
-            },
-            width: 100,
-            headerSort: false,
-            headerFilter: false,
-            cssClass: 'text-center',
-            frozen: true,
-            tooltips: false,
-            resizable: false,
-            cellClick: function (e, cell) {
-                var element = cell.getElement();
-                var chkbox = element.querySelector('.select-row');
-                if (cell.getData().IsSelected) {
-                    cell.getRow().deselect();
-                    document.querySelector('.select-all-row').checked = false;
-                } else {
-                    cell.getRow().select();
-                    if (cell.getColumn().getTable().getSelectedRows().length === cell.getColumn().getTable().getDataCount()) {
-                        document.querySelector('.select-all-row').checked = true;
+        
+        columns.unshift(
+            {
+                title: '<input type="checkbox" class="select-all-row" aria-label="select all rows" />',
+                field: 'IsSelected',
+                formatter: function (cell, formatterParams, onRendered) {
+                    return '<input type="checkbox" class="select-row" aria-label="select this row" />';
+                },
+                width: 100,
+                headerSort: false,
+                headerFilter: false,
+                cssClass: 'text-center',
+                frozen: true,
+                tooltips: false,
+                resizable: false,
+                cellClick: function (e, cell) {
+                    var element = cell.getElement();
+                    var chkbox = element.querySelector('.select-row');
+                    if (cell.getData().IsSelected) {
+                        cell.getRow().deselect();
+                        document.querySelector('.select-all-row').checked = false;
+                    } else {
+                        cell.getRow().select();
+                        if (cell.getColumn().getTable().getSelectedRows().length === cell.getColumn().getTable().getDataCount()) {
+                            document.querySelector('.select-all-row').checked = true;
+                        }
                     }
-                }
-                chkbox.checked = !cell.getData().IsSelected;
-                cell.getData().IsSelected = !cell.getData().IsSelected;
+                    chkbox.checked = !cell.getData().IsSelected;
+                    cell.getData().IsSelected = !cell.getData().IsSelected;
 
-                var a = "";
-                cell.getColumn().getTable().getSelectedRows().forEach(x => a += "," + x.getData().Id);
-                localStorage.setItem("ContractPrintableQuotation", JSON.stringify(a.substring(1, a.length)));
-            },
-            headerClick: function (e, column) {
-                if (column.getTable().getSelectedRows().length !== column.getTable().getDataCount()) {
-                    document.querySelectorAll('.select-row,.select-all-row').forEach(cb => cb.checked = true);
-                    column.getTable().selectRow();
-                } else {
-                    document.querySelectorAll('.select-row,.select-all-row').forEach(cb => cb.checked = false);
-                    column.getTable().deselectRow();
-                }
-                column.getCells().forEach(cell => cell.getData().IsSelected = !cell.getData().IsSelected);
+                    var a = [];
+                    cell.getColumn().getTable().getSelectedRows().forEach(x => a.push({
+                        Id: x.getData().Id,
+                        Item_Number: (parseInt(x.getPosition(true)) + 1)
+                    }));
+                    localStorage.setItem("ContractPrintableQuotation", JSON.stringify(a));
+                },
+                headerClick: function (e, column) {
+                    if (column.getTable().getSelectedRows().length !== column.getTable().getDataCount()) {
+                        document.querySelectorAll('.select-row,.select-all-row').forEach(cb => cb.checked = true);
+                        column.getTable().selectRow();
+                    } else {
+                        document.querySelectorAll('.select-row,.select-all-row').forEach(cb => cb.checked = false);
+                        column.getTable().deselectRow();
+                    }
+                    column.getCells().forEach(cell => cell.getData().IsSelected = !cell.getData().IsSelected);
 
-                var a = "";
-                column.getTable().getSelectedRows().forEach(x => a += "," + x.getData().Id);
-                localStorage.setItem("ContractPrintableQuotation", JSON.stringify(a.substring(1, a.length)));
-            }
-        });
+                    var a = [];
+                    column.getTable().getSelectedRows().forEach(x => a.push({
+                        Id: x.getData().Id,
+                        Item_Number: (parseInt(x.getPosition(true)) + 1)
+                    }));
+                    localStorage.setItem("ContractPrintableQuotation", JSON.stringify(a));
+
+                }
+            });
 
         var editinputcolumns = ['Item_Number', 'Item_Description', 'Is_Pump_Machine', 'Description_2', 'Item_Photo', 'Item_Unit', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
         var editnumbercolumns = ['Price', 'Discount', 'Discount', 'Item_Day_Rate', 'Item_Month_Rate', 'Item_Unit_Rate'];

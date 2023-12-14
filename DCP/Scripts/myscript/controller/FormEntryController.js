@@ -5576,6 +5576,15 @@
                     selectable: (tabularId != "formGeneratorTabulatorTabulator_Contract_Quotation") ? true : false,
                     movableRows: true,
                     responsiveLayout: false,
+                    rowMoved: function (row) {
+                        var a = [];
+                        row.getTable().getSelectedRows().forEach(x => a.push({
+                            Id: x.getData().Id,
+                            Item_Number: (parseInt(x.getPosition(true)) + 1)
+                        }));
+                        console.log(a);
+                        localStorage.setItem("ContractPrintableQuotation", JSON.stringify(a));
+                    },
                     columns: finalArray,
                     groupStartOpen: groupOpen,
                     cellEdited: function (cell) {

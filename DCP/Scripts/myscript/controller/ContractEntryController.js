@@ -4455,7 +4455,7 @@
                 { title: $scope.translation.Site_name, field: 'Site_Name', headerFilter: "input" },
                 {
                     title: $scope.translation.Contract + " " + $scope.translation.Start_Date, field: 'Contract_Start_Date', formatter: function (cell, formatter) {
-                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                        return moment(cell.getData().Contract_Start_Date).format("YYYY-MM-DD");
                     },
                     accessorDownload: function (value, data, type, params, column) {
                         return moment(value).format("YYYY-MM-DD")
@@ -4463,7 +4463,7 @@
                 },
                 {
                     title: $scope.translation.Contract + " " + $scope.translation.End_Date, field: 'Contract_End_Date', formatter: function (cell, formatter) {
-                        return moment(cell.getData().created_at).format("YYYY-MM-DD");
+                        return moment(cell.getData().Contract_End_Date).format("YYYY-MM-DD");
                     },
                     accessorDownload: function (value, data, type, params, column) {
                         return moment(value).format("YYYY-MM-DD")

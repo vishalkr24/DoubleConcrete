@@ -900,12 +900,12 @@ namespace DCP.Service.Repository
                                                ,N'{RoleId}'
                                                ,N'{password}'
                                                ,N'{dr["Staff Id"]?.ToString()}'
-                                               ,N'{dr["Name Full"]?.ToString()}'
                                                ,N'{dr["Name Abbr"]?.ToString()}'
+                                               ,N'{dr["Name Full"]?.ToString()}'
                                                ,''
                                                ,N'{dr["ID number"]?.ToString()}'
                                                ,N'{dr["Full Address"]?.ToString()}'
-                                               ,N'{dr["District"]?.ToString()}'
+                                               ,null
                                                ,null
                                                ,null
                                                ,N'{dr["Remarks"]?.ToString()}'

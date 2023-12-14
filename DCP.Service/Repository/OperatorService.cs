@@ -154,13 +154,17 @@ namespace DCP.Service.Repository
 
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
-            sqlString = $@"select R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' as 'Data' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
+            if (operatorDetails != null)
+            {
+                sqlString = $@"select R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' as 'Data' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
                              FROM dbo.SplitString((select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id = {id}), ','))";
 
-            var operatorPartTimeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
-            List<string> partTimeName = new List<string>();
-            operatorPartTimeDetails.ForEach(x => partTimeName.Add(x["Data"]?.ToString()));
-            operatorDetails.Add("PartTimeFixerNameList", partTimeName);
+                var operatorPartTimeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+                List<string> partTimeName = new List<string>();
+                operatorPartTimeDetails.ForEach(x => partTimeName.Add(x["Data"]?.ToString()));
+                operatorDetails.Add("PartTimeFixerNameList", partTimeName);
+            }
+
 
 
 
@@ -899,6 +903,14 @@ namespace DCP.Service.Repository
 													0
 												end
 
+										when (it.Item_Type_EN = 'Cancel Order')
+											then
+												case when (opr.Pump_Cancellation != 0)
+												then
+													quote.Item_Day_Rate
+												else
+													0
+												end
 
 										when (it.Item_Type_EN = 'Pipe-fixer Overtime')
 										then
@@ -1040,13 +1052,14 @@ namespace DCP.Service.Repository
 										, quote.Id as OrderItem_Id,  ticket.Id as Ticket_no
 										, cont.Start_Time
 										, cont.End_Time
-										
+										,opr.Pump_Cancellation
 										from Ticket_Master_1926 ticket
 										join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
 										join Contract_1922 cont on cont.Id = ticket.Contract_No
 										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
+										left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = ticket.Id
 										join Item_type_master_1956 it on it.Id = quote.Item_type
-										where ticket.Id = @Ticket_Id and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or quote.Item_number = 'PFOVT') and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime')
+										where ticket.Id = @Ticket_Id and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or quote.Item_number = 'PFOVT') and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime', 'Cancel Order')
 										)
 										select f.* from formdata f
 										where 
@@ -1069,7 +1082,7 @@ namespace DCP.Service.Repository
                     double AdditionalPipeFixerOvertimeHours = 0;
 
                     double tempMinutes = 0.00;
-                    
+
                     // start OverTime Hours
                     // calculation of Regular Operator Overtime Hours
                     if (!string.IsNullOrEmpty(dataRaw.OperationStart))
@@ -1116,7 +1129,7 @@ namespace DCP.Service.Repository
                         {
                             // regular overtime does not exist
                         }
-                        
+
                     }
                     else
                     {
@@ -1256,14 +1269,14 @@ namespace DCP.Service.Repository
                         regularOperatorOvertimeHours = Convert.ToDouble(regularOperatorOvertimeHours.ToString("F1"));
 
                         var tempHours = regularOperatorOvertimeHours * 10;
-                        
-                        if (tempHours%10 > 5)
+
+                        if (tempHours % 10 > 5)
                         {
                             tempHours -= tempHours % 10;
                             tempHours = tempHours / 10;
                             tempHours = tempHours + 0.5;
                         }
-                        else if (tempHours % 10 < 5 && tempHours % 10 > 0) 
+                        else if (tempHours % 10 < 5 && tempHours % 10 > 0)
                         {
                             tempHours -= tempHours % 10;
                             tempHours = tempHours / 10;
@@ -1363,7 +1376,7 @@ namespace DCP.Service.Repository
                     for (int i = 0; i < result2.Count; i++)
                     {
                         string Quantity = result2[i]["Quantity"]?.ToString();
-                        
+
                         string Description = result2[i]["Item_Description"]?.ToString();
 
                         if ((result2[i]["Item_Type_EN"]?.ToString() == "Operator Overtime" || result2[i]["Item_Type_EN"]?.ToString() == "Pipe-fixer Overtime"))
@@ -1383,20 +1396,62 @@ namespace DCP.Service.Repository
                             }
                         }
 
-                        if (Convert.ToInt32(Quantity) > 0)
+                        bool AddEntry = true;
+                        if (result2[i]["Item_Type_EN"]?.ToString() == "Cancel Order")
                         {
-                            invoiceList.Add(new InvoiceMaster()
+                            if (result2[i]["Pump_Cancellation"]?.ToString() == "0")
                             {
-                                Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
-                                Invoice_Item_Quantity = Quantity,
-                                Invoice_Item_Type = "Ticket",
-                                Invoice_Item_Description = Description,
-                                Item = result2[i]["OrderItem_Id"]?.ToString(),
-                                Status = "System",
-                                Ticket = result2[i]["Ticket_no"]?.ToString()
-                            });
+                                AddEntry = false;
+                            }
+                            else if (result2[i]["Pump_Cancellation"]?.ToString() == "1")
+                            {
+                                if (!result2[i]["Item_number"].ToString().Contains("CANCELAF"))
+                                {
+                                    AddEntry = false;
+                                }else if (result2[i]["Item_number"].ToString().Contains("CANCELAF"))
+                                {
+                                    AddEntry = true;
+                                }
+                                else
+                                {
+                                    AddEntry = false;
+                                }
+
+                            }else if (result2[i]["Pump_Cancellation"]?.ToString() == "2")
+                            {
+                                if (!result2[i]["Item_number"].ToString().Contains("CANCELBE"))
+                                {
+                                    AddEntry = false;
+                                }
+                                else if (result2[i]["Item_number"].ToString().Contains("CANCELBE"))
+                                {
+                                    AddEntry = true;
+                                }
+                                else
+                                {
+                                    AddEntry = false;
+                                }
+                            }
                         }
-                        
+
+                        if (AddEntry)
+                        {
+                            if (Convert.ToInt32(Quantity) > 0)
+                            {
+                                invoiceList.Add(new InvoiceMaster()
+                                {
+                                    Invoice_Item_Price = result2[i]["Item_Price"]?.ToString(),
+                                    Invoice_Item_Quantity = Quantity,
+                                    Invoice_Item_Type = "Ticket",
+                                    Invoice_Item_Description = Description,
+                                    Item = result2[i]["OrderItem_Id"]?.ToString(),
+                                    Status = "System",
+                                    Ticket = result2[i]["Ticket_no"]?.ToString()
+                                });
+                            }
+                        }
+
+
                     }
 
                     List<string> requestList = new List<string>();
