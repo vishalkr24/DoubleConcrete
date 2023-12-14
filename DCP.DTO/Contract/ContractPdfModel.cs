@@ -12,7 +12,7 @@ namespace DCP.DTO.Contract
         public List<ContractQuotationItems> Items { get; set; }
         public string ContractTermsAndConditions { get; set; }
     }
-    
+        
     public class ContractBasicInfo
     {
         public string Id { get; set; }
@@ -50,5 +50,6 @@ namespace DCP.DTO.Contract
         public string Item_Day_Rate { get; set; }
         public string Item_Month_Rate { get; set; }
         public string Template { get; set; }
+        public int sequence { get; set; }
     }
 }

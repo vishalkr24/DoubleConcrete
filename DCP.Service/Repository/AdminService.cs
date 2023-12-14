@@ -476,7 +476,7 @@ namespace DCP.Service.Repository
             }
         }
 
-        public async Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId, string QuotationItems = null)
+        public async Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId, List<ContractQuotationItems> QuotationItems = null)
         {
             try
             {
@@ -540,35 +540,33 @@ namespace DCP.Service.Repository
 
                     List<ContractQuotationItems> AllItems = new List<ContractQuotationItems>();
 
-                    if (!string.IsNullOrEmpty(QuotationItems))
+                    if (QuotationItems != null)
                     {
-                        if (QuotationItems.Contains(","))
+                        if (QuotationItems.Count > 0)
                         {
-                            var splitQuotationIds = QuotationItems.Split(',');
-                            Items = Items.Where(x => splitQuotationIds.FirstOrDefault(y => y == x["Id"].ToString()) != null).ToList();
-                        }
-                        else
-                        {
-                            Items = Items.Where(x => x["Id"].ToString() == QuotationItems).ToList();
-                        }
-
-                        Items.ForEach(template =>
-                        {
-                            AllItems.Add(new ContractQuotationItems()
+                            Items.ForEach(template =>
                             {
-                                Id = template["Id"]?.ToString(),
-                                Item_Number = template["Item_Number"]?.ToString(),
-                                Item_Description = template["Item_Description"]?.ToString(),
-                                Work_item_Group = "",
-                                Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
-                                Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
-                                Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
-                                Template = template["Template_Id"]?.ToString()
+                                if (QuotationItems.Any(x=> x.Id == template["Id"]?.ToString()))
+                                {
+                                    AllItems.Add(new ContractQuotationItems()
+                                    {
+                                        sequence = Convert.ToInt32(QuotationItems.FirstOrDefault(x => x.Id == template["Id"]?.ToString()).Item_Number),
+                                        Id = template["Id"]?.ToString(),
+                                        Item_Number = template["Item_Number"]?.ToString(),
+                                        Item_Description = template["Item_Description"]?.ToString(),
+                                        Work_item_Group = "",
+                                        Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
+                                        Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
+                                        Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
+                                        Template = template["Template_Id"]?.ToString()
+                                    });
+                                }
                             });
-                        });
-                        contractPdfModel.Items = AllItems;
+                            AllItems = AllItems.OrderBy(x=> x.sequence).ToList();
+                            contractPdfModel.Items = AllItems;
+                        }
+                                                
                     }
-
 
                 }
 
@@ -1149,7 +1147,16 @@ namespace DCP.Service.Repository
         {
             try
             {
-                var sqlString = $@"select * from Item_master_1955 where Id in ({data.Ids})";
+                string Ids = "";
+
+                data.Ids.ForEach(id =>
+                {
+                    Ids += "," + id.Id;
+                });
+
+                Ids = Ids.Substring(1, Ids.Length-1);
+                
+                var sqlString = $@"select * from Item_master_1955 where Id in ({Ids})";
 
                 var contItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
 
@@ -1502,14 +1509,17 @@ namespace DCP.Service.Repository
 
             var operatorDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
-            sqlString = $@"select R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' as 'Data' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
+            if (operatorDetails != null)
+            {
+                sqlString = $@"select R.English_Name + '(' + district.District_name + ', tel:' + R.Mobile_No + ')' as 'Data' FROM UsersMaster_1938 AS R join District_Master_1966 district on district.Id = R.Address_District WHERE R.Id in (SELECT CAST(Item AS INTEGER)
                              FROM dbo.SplitString((select Part_time_pipe_fixer_name from Ticket_Order_Details_1941 where Ticket_Id = {id}), ','))";
 
-            var operatorPartTimeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
-            List<string> partTimeName = new List<string>();
-            operatorPartTimeDetails.ForEach(x => partTimeName.Add(x["Data"]?.ToString()));
-            operatorDetails.Add("PartTimeFixerNameList", partTimeName);
-
+                var operatorPartTimeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+                List<string> partTimeName = new List<string>();
+                operatorPartTimeDetails.ForEach(x => partTimeName.Add(x["Data"]?.ToString()));
+                operatorDetails.Add("PartTimeFixerNameList", partTimeName);
+            }
+            
             sqlString = $@"select * from Operator_1943 where Ticket_Id={id}";
 
             var operatorFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();

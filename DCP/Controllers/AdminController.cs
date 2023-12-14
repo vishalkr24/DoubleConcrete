@@ -499,7 +499,7 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> ContractPdf(string ContractId, string QuotationItems = null)
+        public async Task<ActionResult> ContractPdf(string ContractId, List<ContractQuotationItems> QuotationItems = null)
         {
             //var result = (await adminService.GetSingleContract(ContractId)).Data as IDictionary<string, object>;
             return Json(new AddUpdateDelete() { Status = true, Data = (await GeneratePDF(ContractId, QuotationItems)).Data });
@@ -520,7 +520,7 @@ namespace DCP.Controllers
             //}
         }
 
-        public async Task<AddUpdateDelete> GeneratePDF(string ContractId, string QuotationItems = null)
+        public async Task<AddUpdateDelete> GeneratePDF(string ContractId, List<ContractQuotationItems> QuotationItems = null)
         {
             try
             {
