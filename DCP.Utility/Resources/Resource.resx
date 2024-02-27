@@ -144,6 +144,12 @@
   <data name="Contact Person" xml:space="preserve">
     <value>Contact Person</value>
   </data>
+  <data name="Contact person email" xml:space="preserve">
+    <value>Contact person email</value>
+  </data>
+  <data name="Contact person fax" xml:space="preserve">
+    <value>Contact person fax</value>
+  </data>
   <data name="Contact Person Name" xml:space="preserve">
     <value>Contact Person Name</value>
   </data>
@@ -156,11 +162,17 @@
   <data name="CONTRACT DETAILS" xml:space="preserve">
     <value>CONTRACT DETAILS</value>
   </data>
+  <data name="Contract end date" xml:space="preserve">
+    <value>Contract end date</value>
+  </data>
   <data name="Contract Master" xml:space="preserve">
     <value>Contract Master</value>
   </data>
   <data name="CONTRACT QUOTATION" xml:space="preserve">
     <value>CONTRACT QUOTATION</value>
+  </data>
+  <data name="Contract start date" xml:space="preserve">
+    <value>Contract start date</value>
   </data>
   <data name="Credit Memo" xml:space="preserve">
     <value>Credit Memo</value>

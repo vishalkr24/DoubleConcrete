@@ -721,5 +721,7 @@
   "Item_templates": "Item templates",
   "Terms_and_condition_template": "Terms and condition template",
   "Receipt": "Receipt",
-  "Claim_Date": "Claim Date"
+  "Claim_Date": "Claim Date",
+  "Pump_category_from_contract": "Pump category from contract",
+  "Actual_pump_category": "Actual pump category"
 }

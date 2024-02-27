@@ -28,7 +28,7 @@
 
             }, 500);
         };
-        
+
         $scope.BindPhotoPdf = function (id) {
             $scope.CanAddRemarks = false;
             $scope.PhotoList = null;
@@ -461,7 +461,7 @@
                     Template: "-1"
                 })
             });
-            
+
             var data = { Ids: idArray, ContractId: $scope.rowId };
             $rootScope.$emit("ShowLoading");
             adminService.postAsync("Admin/AddContractQuotatationItemsFromItemMaster", data).then(function (response) {
@@ -527,21 +527,67 @@
 
         $scope.BindQuotationList = function () {
             $rootScope.$emit("ShowLoading");
-            var data = { action: 32, formid: 208501 };
-            $scope.QuatationList = [];
-            adminService.postAsync('FormAPI/GetFormRecordList', data).then(function (response) {
-                $rootScope.$emit("HideLoading");
-                var result = response.data;
-                if (Array.isArray(result.data)) {
-                    $scope.QuatationList = result.data;
-                } else {
-                    $scope.QuatationList = [];
-                }
 
-            }, function (err) {
-                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
-            });
+            var columns = [
+                {
+                    title: $scope.translation.Action, field: 'IsSelected', formatter: function (cell, formatterParams, onRendered) {
+                        return `<button class="btn btn-outline-primary" ng-click="angular.element(this).scope().BindQuotationItemList(${cell.Id})" data-bs-target="#tblItemModel" data-bs-toggle="modal">${$scope.translation.View}</button>
+                                <button class="btn btn-outline-primary" ng-click="angular.element(this).scope().AddQuotationtemp(${cell.Id})">${$scope.translation.Add}</button>`;
+                    },
+                },
+                { title: $scope.translation.Template_name, field: 'Template_Name' },
+                { title: $scope.translation.Description, field: 'Template_Description' }
+            ];
+
+            $timeout(function () {
+                $scope.ItemMasterTable = new Tabulator('#form-records-item-from-template-master',
+                    {
+                        ajaxURL: BASE_URL + 'FormAPI/GetFormRecordList',
+                        ajaxResponse: function (url, params, response) {
+                            if (response) {
+                                return response.data;
+                            } else {
+                                return [];
+                            }
+                        },
+                        ajaxParams: { action: 32, formid: 208501 },
+                        ajaxConfig: "POST",
+                        ajaxContentType: "json",
+                        height: "500px",
+                        layout: "fitColumns",
+                        placeholder: "No Data Available",
+                        columns: columns,
+                        //pagination: "local",
+                        //paginationSize: 100,
+                        selectable: false,
+                        dataLoaded: function (data) {
+                            //data - all data loaded into the table                        
+                            var count = 0;
+                            if (data.length > 0)
+                                count = data.length;
+                            $('#form-records-item-from-template-master .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                        },
+                        footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                    });
+            }, 150);
+            $('.form-builder-loader').hide();
+            $rootScope.$emit("HideLoading");
+
+            //var data = { action: 32, formid: 208501 };
+            //$scope.QuatationList = [];
+            //adminService.postAsync('FormAPI/GetFormRecordList', data).then(function (response) {
+            //    $rootScope.$emit("HideLoading");
+            //    var result = response.data;
+            //    if (Array.isArray(result.data)) {
+            //        $scope.QuatationList = result.data;
+            //    } else {
+            //        $scope.QuatationList = [];
+            //    }
+
+            //}, function (err) {
+            //    notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
+            //    $rootScope.$emit("HideLoading");
+            //});
         };
 
         $scope.BindItemMasterList = function () {
@@ -739,7 +785,7 @@
         if ($stateParams.Id != undefined && $stateParams.Id != null && $stateParams.Id != "null") {
             $scope.BindPhotoPdf($stateParams.Id);
         }
-        
+
 
     });
 
@@ -769,24 +815,30 @@
         };
 
         $scope.bindTabulator = function (id) {
-            //        
+            
             var columns = [
                 {
-                    title: 'Item_number', field: 'Item_number'
+                    title: $scope.translation.ITEM_NUMBER, field: 'Item_number', headerFilter: "input"
                 },
-                { title: 'Item_description', field: 'Item_description' },
-                { title: 'Pump machine?', field: 'Is_Pump_Machine' },
-                { title: 'Time_from', field: 'Time_from' },
-                { title: 'Time_to', field: 'Time_to' },
-                { title: 'Item_type', field: 'Item_type' },
-                { title: 'Item_type_english', field: 'Item_Type_English' }
+                {
+                    title: $scope.translation.ITEM_DESCRIPTION, field: 'Item_description', headerFilter: "input"
+                },
+                {
+                    title: $scope.translation.Item_Type, field: 'Item_Type_English', headerFilter: "input"
+                },
+                {
+                    title: "Item unit", field: 'Item_Unit', headerFilter: "input"
+                },
+                {
+                    title: "Item day rate", field: 'Item_Day_Rate', headerFilter: "input"
+                },
+                {
+                    title: "Item month rate", field: 'Item_Month_Rate', headerFilter: "input"
+                },
+                {
+                    title: "Item unit rate", field: 'Item_Unit_Rate', headerFilter: "input"
+                }
             ];
-
-            //columns.unshift({
-            //    title: 'Action', field: 'Action', width: "10%", formatter: function (cell, formatter) {
-            //        return `<button class="btn btn-outline-primary"> Add</button>`;
-            //    }
-            //});
 
             $timeout(function () {
                 table = new Tabulator('#form-item_list',
@@ -1189,7 +1241,7 @@
                         if ($scope.operatorPermit.find(x => x.Permissions.includes("Read"))) {
                             debugger;
                             $scope.currentOperatorDetails = result.operatorDetails;
-                            
+
                         }
 
                     }
@@ -1628,7 +1680,7 @@
                 if (result.operatorDetails != null) {
                     debugger;
                     $scope.operatorPrimaryDetails = result.operatorDetails;
-                    
+
                 }
 
 
@@ -2500,7 +2552,7 @@
             $('.form-builder-loader').hide();
         };
 
-        
+
 
         $scope.init = function () {
             $scope.filterFieldsList = [];
@@ -4222,11 +4274,11 @@
                 $scope.ReturnItem.filter(x => parseInt(x.Remaining) > 0).forEach(x => {
                     sum += parseInt(x.Remaining)
                 });
-                
+
                 remainingQtyWarning = sum + " " + $scope.translation.Quantity_are_still_remaining_to_be_delivered_for_this_ticket_order;
             }
-            
-            if (confirm( $scope.translation.Are_you_sure_you_want_to_complete_this_return)) {
+
+            if (confirm($scope.translation.Are_you_sure_you_want_to_complete_this_return)) {
                 adminService.postAsync('DeliveryDriver/ClientEndorseAllReturn/', { TicketId: $stateParams.Id }).then(function (response) {
                     if (response.data.Status) {
                         notifierService.notifyMessage('success', 'Success', 'All Returns Endorsed');
@@ -4497,7 +4549,7 @@
                     }, headerFilter: "input"
                 },
             ];
-            
+
             var removeColumns = ['Edit', 'created_at', 'updated_at', 'updated_by'];
             $scope.filterFieldsList = columns.filter(x => !removeColumns.find(y => y == x.field));
 
@@ -4640,7 +4692,7 @@
             $('.form-builder-loader').hide();
         };
 
-       
+
 
         $scope.deleteRecords = function () {
             var rows = $scope.tabulator2.getSelectedData();
@@ -4670,7 +4722,7 @@
                     notifierService.notifyMessage('error', 'Failed', response.data.Message);
                     $scope.WorkHistoryMaster();
                 }
-               
+
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");

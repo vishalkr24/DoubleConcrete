@@ -229,6 +229,33 @@ function onChangeOperator(textbox) {
 
 function combineLatLong(lat, long, inputId) {
     $("#" + inputId).val(lat + ", " + long);
+    updateMap('MarkerMap_1689057789245', lat, long);
+}
+
+function updateMap(id, latitude, longitude) {
+    if (latitude != '' && longitude != '') {
+
+
+        var mapDivId = document.getElementById(id);
+        var latlng = new google.maps.LatLng(latitude, longitude);
+        var map = new google.maps.Map(mapDivId, {
+            center: latlng,
+            zoom: 12
+        });
+        var marker = new google.maps.Marker({
+            map: map,
+            position: latlng,
+            draggable: true
+        });
+        google.maps.event.addListener(marker, 'dragend', function (evt) {
+            var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
+            document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
+            document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
+            $('#Latitude').trigger('input');
+            $('#Longitude').trigger('input');
+            document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
+        });
+    }
 }
 
 function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, compile = null) {
@@ -262,41 +289,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             addRecordEle.attr("onclick", "angular.element(this).scope().insertRecordsIntoOneManyCustom(208502,'Contact_Template_Items')");
         }
     }
-
-
-    if (formid == 208495) {
-
-        setTimeout(function () {
-            var latitude = $("#Latitude").val();
-            var longitude = $("#Longitude").val();
-            if (latitude != '' && longitude != '') {
-
-
-                var mapDivId = document.getElementById('MarkerMap_1689057789245');
-                var latlng = new google.maps.LatLng(latitude, longitude);
-                var map = new google.maps.Map(mapDivId, {
-                    center: latlng,
-                    zoom: 12
-                });
-                var marker = new google.maps.Marker({
-                    map: map,
-                    position: latlng,
-                    draggable: true
-                });
-                google.maps.event.addListener(marker, 'dragend', function (evt) {
-                    var newcord = evt.latLng.lat().toFixed(3) + ',' + evt.latLng.lng().toFixed(3);
-                    document.getElementById('Latitude').value = evt.latLng.lat().toFixed(5);
-                    document.getElementById('Longitude').value = evt.latLng.lng().toFixed(5);
-                    $('#Latitude').trigger('input');
-                    $('#Longitude').trigger('input');
-                    document.getElementsByName(mapDivId)[0].value = evt.latLng.lat() + ',' + evt.latLng.lng();
-                });
-            }
-
-        }, 2000)
-
-    }
-
 
 
     if (formid == 208512) {
@@ -462,13 +454,38 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
     if (formid == 208495) {
 
+        if (!isEdit) {
+            $("#Customer_Company").select2({
+                width: '100%'
+            });
+
+            setTimeout(function () {
+                $('#Customer_Company').trigger('change');
+            }, 1000);
+        }
+
+        setTimeout(function () {
+
+            var elem = $("#Latitude");
+            var elem2 = $("#Longitude");
+
+            elem.bind("propertychange change click keyup input paste", function (event) {
+                updateMap('MarkerMap_1689057789245', this.value, $("#Longitude").val());
+            });
+
+            elem2.bind("propertychange change click keyup input paste", function (event) {
+                updateMap('MarkerMap_1689057789245', $("#Latitude").val(), this.value);
+            });
+
+        }, 2000)
+
         setTimeout(function () {
             if ($('#Status').val() == "Deleted") {
                 window.location.replace("/Home/Index#/form/records/208495");
             } else {
 
                 if (!isEdit) {
-                    $("#Status").val("Draft");
+                    $("#Status").val("Approved");
                 }
 
             }
@@ -649,7 +666,15 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
 
     if (formid == 208491) {
+        
+        $("#Customer_Company").select2({
+            width: '100%'
+        });
 
+        setTimeout(function () {
+            $('#Customer_Company').trigger('change');
+        }, 1000);
+        
 
         var elem = $("#Latitude");
         var elem2 = $("#Longitude");
@@ -657,10 +682,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
         elem.bind("propertychange change click keyup input paste", function (event) {
             combineLatLong(this.value, $("#Longitude").val(), "Site_Lat_Long_Comb")
+            updateMap('MarkerMap_1689057789245', this.value, $("#Longitude").val());
         });
 
         elem2.bind("propertychange change click keyup input paste", function (event) {
             combineLatLong($("#Latitude").val(), this.value, "Site_Lat_Long_Comb")
+            updateMap('MarkerMap_1689057789245', $("#Latitude").val(), this.value);
         });
 
         elem3.bind("propertychange change click keyup input paste", function (event) {
@@ -671,13 +698,14 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
                 let splitValue = value.split(',');
                 $("#Latitude").val(splitValue[0])
                 $("#Longitude").val(splitValue[1])
+                updateMap('MarkerMap_1686133678732', splitValue[0], splitValue[1]);
             }
 
         });
 
         setTimeout(function () {
             combineLatLong($("#Latitude").val(), $("#Longitude").val(), "Site_Lat_Long_Comb")
-        }, 1000)
+        }, 1000);
 
         $("label[for=Tabulator_Contract_Quotation]").append(`<a id="btnAddItem_tabulator_Tabulator_Contract_Quotation" class="btn btn-primary pull-right mr-5 ms-2" onclick="angular.element(this).scope().insertRecordsIntoOneManyCustomForItem()" data-bs-toggle="modal" data-bs-target="#tblItemMasterModal">+ ${scope.translation.Item}</a>`);
 
@@ -695,14 +723,14 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         addRecordEle.attr("data-bs-target", "#tbltemplateModal");
 
         if ($("#IsEditChecker").val() == 'true') {
-            //$("option[value=Draft]").prop("disabled", true);
+            //$("option[value=Approved]").prop("disabled", true);
             $("#ContractStatusSelector").append(`<option value="Submitted">${scope.translation.Submitted}</option>`);
-            $("#ContractStatusSelector").append(`<option value="Approved">${scope.translation.Approved}</option>`);
+            $("#ContractStatusSelector").append(`<option value="Draft">${scope.translation.Draft}</option>`);
             $("#ContractStatusSelector").append(`<option value="Completed">${scope.translation.Completed}</option>`);
             $("#ContractStatusSelector").append(`<option value="Cancelled">${scope.translation.Cancelled}</option>`);
 
             setTimeout(function () {
-                if (document.getElementById("Contract_Status").value == "Draft") {
+                if (document.getElementById("Contract_Status").value == "Approved") {
                     //document.getElementById("Contract_Status").value = "Wait for Sign";
                 } else {
                     $("#ContractStatusSelector").val(document.getElementById("Contract_Status").value);
@@ -712,7 +740,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             //$("#button_save").prop("disabled", true)
         }
         else {
-            $("#Contract_Status").val("Draft");
+            $("#Contract_Status").val("Approved");
             /*$("#button_submit").prop("disabled", true)*/
         }
 
@@ -722,8 +750,36 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             $('#Contract_Ref').attr("disabled", true);
         }
 
+        $("#Customer_Company").change(function () {
+            var id = $(this).val();
+            if (id && id != '' && id != '0') {
+                $.ajax({
+                    type: "POST",
+                    url: BASE_URL + "FormAPI/GetFormRecordList",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        "action": 32,
+                        "formId": 208493,
+                        "filter": { "field": "f.Id", "type": "=", "value": id }
+                    }),
+                    datatype: "json",
+                    success: function (response) {
+                        if (response.data != null) {
+                            if (response.data.length > 0) {
+                                let addr = response.data[0].Office_Address;
+                                $("#Site_Address").val(addr);
+                            }
+                        }
+                        
+                    },
+                    error: function (err) {
 
+                    }
+                });
 
+            }
+
+        });
 
 
         //Basic info
@@ -1093,6 +1149,27 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
         }
 
+        setTimeout(function () {
+            let value = $('#Pump_category_contract option:selected').val();
+            if (value != '' && value != null && value != undefined && value != "null") {
+                $("input[name=Need_Operator][value=Yes]").prop("checked", true);
+                $("input[name=Need_Operator]").prop("disabled", true)
+                $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
+                $("input[name=Need_Trailer]").prop("disabled", true)
+            }
+        }, 1000);
+
+        $('#Pump_category_contract').on("change", function () {
+            let value = this.value;
+            
+            if (value != '' && value != null && value != undefined && value != "null") {
+                $("input[name=Need_Operator][value=Yes]").prop("checked", true);
+                $("input[name=Need_Operator]").prop("disabled", true)
+                $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
+                $("input[name=Need_Trailer]").prop("disabled", true)
+            }
+
+        });
 
         //bind trailer driver
         $.ajax({

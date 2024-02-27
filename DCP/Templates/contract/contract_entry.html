@@ -16,6 +16,7 @@
             top: 0;
             right: 0;
         }
+
     @media screen and ( max-width:767px) {
         .border-Tabulator_Contract_Quotation label {
             position: relative;
@@ -257,6 +258,11 @@
         }
 </style>
 
+<style>
+    .input-group .input-group-append {
+        display:none;
+    }
+</style>
 
 <div class="page-header">
     <div class="row align-items-end">
@@ -283,7 +289,9 @@
 
 
         </div>
-        <!-- End Col -->
+        
+
+          <!-- End Col -->
         <!-- End Col -->
     </div>
 
@@ -312,6 +320,7 @@
                 <form name="myForm" class="content tab-content" id="customFormNew" autocomplete="off">
 
                     <!--{{myForm.$valid}}-->
+                    
                     <button type="submit" class="fv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
                     <div ng-controller="ContractEntryController" id="ContactEntryControllerScope">
                         <div class="row m-3">
@@ -343,7 +352,7 @@
                                 <label class="header-label">{{translation.Status}}</label>
                                 <div class="header-detail">
                                     <select class="form-control" id="ContractStatusSelector">
-                                        <option value="Draft">{{translation.Draft}}</option>
+                                        <option value="Approved">{{translation.Approved}}</option>
 
                                     </select>
                                 </div>

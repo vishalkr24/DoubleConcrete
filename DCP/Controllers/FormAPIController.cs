@@ -157,6 +157,22 @@ namespace DCP.Controllers
 
             }
 
+            // for item master
+            if (data.formId == 208520 && (data.action == 1 || data.action == 2))
+            {
+                var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
+
+                string sqlString = $@"select * from Item_master_1955 where Item_number like '%{formFieldsDataFrom.FirstOrDefault(x=> x.name == "Item_number").value}%'";
+
+                var checkResult = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                if (checkResult.Count > 0)
+                {
+                    return Json(new AddUpdateDelete() { Status = false, Message = "Item already exist with same item number" });
+                }
+
+            }
+
             var result = (await formAPIRepository.GeneratedFormData(data)).Data;
 
             if ((data.formId == 208518 || data.formId == 208519) && (data.action == 1 || data.action == 2))
@@ -275,7 +291,7 @@ namespace DCP.Controllers
                     int orderId = 0;
                     if (result.res == 1) {
                         orderId = result.Id;
-                        orderno = "CR" + orderId.ToString().PadLeft(5, '0');
+                        orderno = "Q" + DateTime.Now.ToString("yyyyMM") + orderId.ToString().PadLeft(3, '0');
                         var updateOrderNoResult = await adminService.updateContractref(orderno, result.Id);
 
                         if (updateOrderNoResult.Status)
@@ -408,7 +424,7 @@ namespace DCP.Controllers
                     if (result.res == 1)
                     {
                         ClientId = result.Id;
-                        Customer_No = "CL" + ClientId.ToString().PadLeft(5, '0');
+                        Customer_No = ClientId.ToString().PadLeft(5, '0');
                         var updateOrderNoResult = await adminService.updateClientref(Customer_No, result.Id);
 
                         if (updateOrderNoResult.Status)

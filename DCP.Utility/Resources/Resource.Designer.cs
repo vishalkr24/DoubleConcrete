@@ -142,6 +142,24 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Contact person email.
+        /// </summary>
+        public static string Contact_person_email {
+            get {
+                return ResourceManager.GetString("Contact person email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contact person fax.
+        /// </summary>
+        public static string Contact_person_fax {
+            get {
+                return ResourceManager.GetString("Contact person fax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Contact Person Name.
         /// </summary>
         public static string Contact_Person_Name {
@@ -178,6 +196,15 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Contract end date.
+        /// </summary>
+        public static string Contract_end_date {
+            get {
+                return ResourceManager.GetString("Contract end date", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Contract Master.
         /// </summary>
         public static string Contract_Master {
@@ -192,6 +219,15 @@ namespace DCP.Utility.Resources {
         public static string CONTRACT_QUOTATION {
             get {
                 return ResourceManager.GetString("CONTRACT QUOTATION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contract start date.
+        /// </summary>
+        public static string Contract_start_date {
+            get {
+                return ResourceManager.GetString("Contract start date", resourceCulture);
             }
         }
         

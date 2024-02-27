@@ -286,7 +286,7 @@
         }
 
         $scope.DeleteManualRows = function () {
-            //        
+            
             var selectedRows = $scope.tabulator.getSelectedData();
 
             if (selectedRows.length == 0) {
@@ -373,8 +373,9 @@
                         Contract_Id: x.Contract_Id,
                         Original_Item_Id: x.Id,
                         Quantity: x.Quantity,
+                        Discount: parseFloat(x.Discount),
                         Price: x.Item_Price,
-                        Total: parseFloat(x.Quantity) * parseFloat(x.Item_Price),
+                        Total: (parseFloat(x.Quantity) * parseFloat(x.Item_Price)) * ((100-parseFloat(x.Discount))/100) ,
                         Item_Number: x.Item_name,
                         Item_Description: x.Item_description,
                         Ticket_Date: moment(x.TicketDate).format("DD/MM/YY")
@@ -487,8 +488,8 @@
                     }
                 },
                 {
-                    title: $scope.translation.DISCOUNT, field: 'Discount', formatter: function (cell, formatter) {
-                        return `<div style="text-align:right">${cell.getData().Discount.toFixed(2)}</div>`;
+                    title: $scope.translation.DISCOUNT + "%", field: 'Discount', editor: 'number', formatter: function (cell, formatter) {
+                        return `<div style="text-align:right">${parseFloat(cell.getData().Discount).toFixed(2)}</div>`;
                     }
                 },
                 {
@@ -675,6 +676,7 @@
                             drpdOptions += `<option value="${x.Id}">${x.Name}</option>`
                         })
                         $("#customer-selector").append(drpdOptions);
+                        $("#customer-selector").trigger("change");
                         $scope.UpdateCustomers = false;
                     }
 
@@ -686,6 +688,13 @@
 
         $scope.InvoiceMaster();
 
+        $("#customer-selector").select2({
+            width: '100%'
+        });
+
+        setTimeout(function () {
+            $('#customer-selector').trigger('change');
+        }, 1000);
 
     });
 
