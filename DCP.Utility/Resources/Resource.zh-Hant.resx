@@ -144,6 +144,12 @@
   <data name="Contact Person" xml:space="preserve">
     <value>聯絡人</value>
   </data>
+  <data name="Contact person email" xml:space="preserve">
+    <value>聯絡人電郵</value>
+  </data>
+  <data name="Contact person fax" xml:space="preserve">
+    <value>聯絡人傳真</value>
+  </data>
   <data name="Contact Person Name" xml:space="preserve">
     <value>聯絡人名稱</value>
   </data>
@@ -156,11 +162,17 @@
   <data name="CONTRACT DETAILS" xml:space="preserve">
     <value>報價單詳情</value>
   </data>
+  <data name="Contract end date" xml:space="preserve">
+    <value>報價單完結日期</value>
+  </data>
   <data name="Contract Master" xml:space="preserve">
     <value>報價單列表</value>
   </data>
   <data name="CONTRACT QUOTATION" xml:space="preserve">
     <value>報價單報價</value>
+  </data>
+  <data name="Contract start date" xml:space="preserve">
+    <value>報價單起始日期</value>
   </data>
   <data name="Credit Memo" xml:space="preserve">
     <value>貸項憑證</value>
@@ -193,7 +205,7 @@
     <value>電郵地址</value>
   </data>
   <data name="End Time" xml:space="preserve">
-    <value>開始時間</value>
+    <value>地盤收工時間</value>
   </data>
   <data name="Enter Password" xml:space="preserve">
     <value>輸入密碼</value>
@@ -364,7 +376,7 @@
     <value>地盤名稱</value>
   </data>
   <data name="Start Time" xml:space="preserve">
-    <value>開始時間</value>
+    <value>地盤開工時間</value>
   </data>
   <data name="Stone Quantity" xml:space="preserve">
     <value>落石矢量</value>

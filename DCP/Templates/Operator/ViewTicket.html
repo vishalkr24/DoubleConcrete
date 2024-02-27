@@ -340,7 +340,7 @@
 
                                         <div class="tab-pane hide fade" id="pills-client-endorse" role="tabpanel" aria-labelledby="pills-client-endorse-tab">
 
-                                            <div class="card-header py-2" style="width: 100%; max-width:900px; border-bottom: none; padding-left: 3%; ">
+                                            <div class="card-header py-2" style="width: 100%; max-width:1100px; border-bottom: none; padding-left: 3%; ">
 
                                                 <div class="row">
                                                     <div class="col-sm-12">
@@ -379,15 +379,33 @@
                                                             </tr>
                                                         </table>
                                                         <!--<button type="submit" id="button_save" name="button_save" value="Submit" style="background: #27bc00; padding: 7px; margin-right:12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_start_recorded =='N'" onclick="angular.element(this).scope().OperationStart()">{{translation.Start}}</button>
-                                                        <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_end_recorded =='N' && clientEndorseFormDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>-->
+            <button type="submit" id="button_save" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" ng-if="clientEndorseFormDetails.Operator_end_recorded =='N' && clientEndorseFormDetails.Operator_start_recorded =='Y'" onclick="angular.element(this).scope().OperationFnish()">{{translation.Finish}}</button>-->
                                                     </div>
 
                                                 </div>
                                                 <div class="row mb-4">
-                                                    <div class="col-sm-12">
+                                                    <div class="col-sm-3">
                                                         <address class="m-t-5 m-b-5 ng-binding">
                                                             <strong class="text-inverse">{{translation.Pipe_fixer_number}}</strong>
                                                             <br>{{clientEndorseFormDetails.Number_of_part_time}}
+                                                        </address>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <address class="m-t-5 m-b-5 ng-binding">
+                                                            <strong class="text-inverse">{{translation.Pump_category_from_contract}}</strong>
+                                                            <br>{{clientEndorseFormDetails.Item_number}}
+                                                        </address>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <address class="m-t-5 m-b-5 ng-binding">
+                                                            <strong class="text-inverse">{{translation.Actual_pump_category}}</strong>
+                                                            <br>{{clientEndorseFormDetails.Pump_Type}}
+                                                        </address>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <address class="m-t-5 m-b-5 ng-binding">
+                                                            <strong class="text-inverse">{{translation.Pump_number}}</strong>
+                                                            <br>{{clientEndorseFormDetails.Pump_Number}}
                                                         </address>
                                                     </div>
                                                 </div>
@@ -414,7 +432,7 @@
                                                             </tr>
                                                         </table>
                                                         <!--<button type="submit" id="button_Start" name="button_save" value="Submit" ng-if="clientEndorseFormDetails.Part_time_start ==null" style="background: #27bc00; padding: 7px; margin-right: 12px; margin-top: 8px;" class="btn btn-success" onclick="angular.element(this).scope().OperationStartPartTime()">{{translation.Part_time}} {{translation.Start}}</button>
-                                                        <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" ng-if="clientEndorseFormDetails.Part_time_start !=null && clientEndorseFormDetails.Part_time_end ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnishPartTime()">{{translation.Finish}}</button>-->
+            <button type="submit" id="button_End" name="button_save" value="Submit" style="background: #eb152d; padding: 7px; margin-right: 12px; margin-top: 8px;" ng-if="clientEndorseFormDetails.Part_time_start !=null && clientEndorseFormDetails.Part_time_end ==null" class="btn btn-success" onclick="angular.element(this).scope().OperationFnishPartTime()">{{translation.Finish}}</button>-->
                                                     </div>
 
                                                 </div>
@@ -440,6 +458,17 @@
                                                     </div>
                                                 </div>
 
+                                                <div class="row mb-4">
+                                                    <div class="col-sm-6">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_remarks">{{translation.Site_Contact_Person}}</label>
+                                                        <br>{{clientEndorseFormDetails.Site_Contact_Person}}
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_remarks">{{translation.Site_Contact_Person}}(Phone number)</label>
+                                                        <br>{{clientEndorseFormDetails.Site_Contact_Phone}}
+                                                    </div>
+                                                </div>
+
                                                 <div class="row for-new" style="display:none;">
                                                     <div class="col-sm-12">
                                                         <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">{{translation.Client_Signature}}</label>
@@ -450,6 +479,8 @@
                                                     </div>
                                                 </div>
 
+
+
                                                 <div class="row for-update" style="display:none;">
                                                     <div class="col-sm-12">
                                                         <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Client_signature">{{translation.Client_Signature}}</label>
@@ -458,6 +489,8 @@
 
                                                     </div>
                                                 </div>
+
+
 
                                                 <div class="row">
                                                     <div class="row align-items-center g-3">
@@ -596,7 +629,7 @@
                                                                 <br><div class="col-sm-12">
                                                                     <div>
                                                                         <div ng-repeat="item in operatorPrimaryDetails.PartTimeFixerNameList">{{item}}</div>
-                                                                        
+
                                                                     </div>
                                                                 </div>
                                                             </address>
@@ -657,7 +690,7 @@
                                                                 <input name="" id="" placeholder="" disabled readonly type="text" class="inputClass form-control" value="{{clientEndorseDetails.Stone_Quantity}}" maxlength="255" minlength="1">
                                                             </div>
                                                         </div>
-                                                        
+
                                                     </div>
                                                 </div>
 
@@ -709,7 +742,7 @@
                                             <div class="content">
                                                 <div class="row">
                                                     <div class="col-lg-12">
-                                                        
+
                                                         <div ng-include src="'Templates/Operator/ClaimFormReport.html?v=5'"></div>
                                                     </div>
                                                 </div>

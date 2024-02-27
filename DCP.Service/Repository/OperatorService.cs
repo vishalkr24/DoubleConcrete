@@ -130,11 +130,9 @@ namespace DCP.Service.Repository
 
         public async Task<IDictionary<string, object>> GetTicketOtherFormDetails(int id)
         {
-
             string sqlString = $@"select *from Ticket_Order_Details_1941 where Ticket_Id={id}";
 
             var orderDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
-
 
             sqlString = $@"select usr.English_Name 'OperatorName', usr.Mobile_No 'OperatorPhone'
                             , tckt.Start_Time 'TimeStart', tckt.End_Time 'TimeEnd'
@@ -266,11 +264,13 @@ namespace DCP.Service.Repository
 
             var clientEndorseDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
-            sqlString = $@"select ce.Client_remark, ce.Client_Signature, f.Operator_end_recorded, f.Operator_start_recorded, machine.Pump_Number, pt.Pump_Type, user_m.English_Name, f.Operation_End_Time, f.Operation_Start_Time, ord.Number_of_part_time, Format(cast(parttime.Part_time_start as datetime),'HH:mm','en-us') Part_time_start, Format(cast(parttime.Part_time_end as datetime),'HH:mm','en-us') Part_time_end,
+            sqlString = $@"select f.Site_Contact_Phone, f.Site_Contact_Person, quote.Item_number, ce.Client_remark, ce.Client_Signature, f.Operator_end_recorded, f.Operator_start_recorded, machine.Pump_Number, pt.Pump_Type, user_m.English_Name, f.Operation_End_Time, f.Operation_Start_Time, ord.Number_of_part_time, Format(cast(parttime.Part_time_start as datetime),'HH:mm','en-us') Part_time_start, Format(cast(parttime.Part_time_end as datetime),'HH:mm','en-us') Part_time_end,
                             Stuff((select ',' + um.English_Name from UsersMaster_1938 um where um.Id in (select CAST(Item as INTEGER) from dbo.SplitString(ord.Part_time_pipe_fixer_name, ','))  for xml path('')),1,1, '') as 'PipeFixerName'
                             , ce.Stone_Quantity
                             from Ticket_Master_1926 f
                             join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
+                            left join Contract_1922 cont on cont.Id = f.Contract_No
+							left join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id and quote.Id = ord.Pump_category_contract
                             left join Client_Endorse_1965 ce on ce.Ticket_Id = f.Id
                             left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                             left join Pump_type_1927 pt on pt.Id = ord.Pump_category
@@ -424,7 +424,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select Ticket.Operator_start_recorded, Ticket.Operator_end_recorded, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                string sqlQuery = $@"select client.Customer_Name, Ticket.Operator_start_recorded, Ticket.Operator_end_recorded, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
                                     Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref, Tio.Operator_Name, Tio.Part_time_pipe_fixer_name,
                                     Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time ,Tio.Number_of_part_time,
                                     (SELECT STUFF ( (   select ','+ English_Name +'('+ text_1688926847710+')' from UsersMaster_1938  us left join District_Master_1966 Dis on us.Address_District=Dis.Id where us.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ),1,1,'') )as Part_time_pipe_fixer_name 
@@ -432,6 +432,7 @@ namespace DCP.Service.Repository
                                     from Ticket_Master_1926 Ticket
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id 
                                     inner join Ticket_Order_Details_1941 Tio on tio.Ticket_Id=Ticket.Id
+                                    join Client_Master_1924 client on client.Id = Ticket.Customer_Company
                                     where Ticket.Id={Id}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -884,8 +885,13 @@ namespace DCP.Service.Repository
 
 										case when (it.Item_Type_EN = 'Trailer')
 										then
-											quote.Item_Day_Rate
-
+											case when (ord.Trailer_Id is not null and ord.Trailer_Id != '0')
+												then
+													quote.Item_Day_Rate
+												else 
+													0
+												end
+												
 
 										when (it.Item_Type_EN = 'Pipe Fixer')
 											then
@@ -1034,19 +1040,25 @@ namespace DCP.Service.Repository
 										then 
 											ticket.Towing 
 										else 
-											case when (it.Item_type_EN = 'Pipe-fixer Overtime' or it.Item_Type_EN = 'Operator Overtime')
+											case when (it.Item_type_EN = 'Pipe Fixer')
 											then
-												null
+												ord.Number_of_part_time
 											else
-												1
+												case when (it.Item_type_EN = 'Pipe-fixer Overtime' or it.Item_Type_EN = 'Operator Overtime')
+												then
+													null
+												else
+													1
+												end
 											end
 										end as Quantity
+										, quote.Item_number
 										, ord.Pipe_delivery_date
                                         , quote.Item_Description
 										, ord.Pipe_return_date
 										, quote.Item_Day_Rate
 										, quote.Item_Month_Rate
-										, quote.Item_number
+										
 										, quote.Is_Pump_Machine
 										, case when (Is_Pump_Machine = 'Yes') then ord.Need_Pump_Machine else null end as 'Need_Pump_Machine'
 										, quote.Id as OrderItem_Id,  ticket.Id as Ticket_no

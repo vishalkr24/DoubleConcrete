@@ -5533,8 +5533,10 @@
                 var groupOpen = false;
                 if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
                     groupOpen = true;
-                    var removeColumnName = ['Contract_Id', 'Description_2', 'Price', 'Item_Photo', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
+                    var Is_Pump_Element = finalArray.find(x => x.field == 'Is_Pump_Machine');
+                    var removeColumnName = ['Contract_Id', 'Discount', 'Description_2', 'Price', 'Item_Photo', 'Is_Pump_Machine', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
                     finalArray = finalArray.filter(x => !removeColumnName.find(y => x.field && x.field == y));
+                    
                     debugger;
                     var tempArray = [];
                     tempArray.push(finalArray[7])
@@ -5549,8 +5551,10 @@
                         }
 
                     }
-
+                    finalArray.push(Is_Pump_Element);
                 }
+
+                
 
                 tempTabulatorList[tabularId] = new initTabulator(tabularId, {
                     placeholder: "No Data.",
@@ -5588,7 +5592,7 @@
                     columns: finalArray,
                     groupStartOpen: groupOpen,
                     cellEdited: function (cell) {
-
+                        debugger;
                         //This callback is called any time a cell is edited
                         var input = []; var json = {}; var columnName = cell.getColumn().getField();
                         json[columnName] = (columnName === "status" ? formStatus.indexOf(cell.getValue()) : cell.getValue());
@@ -5596,7 +5600,7 @@
                         input['data'] = { 'table': 'application', 'update': json, 'where': { applicationId: cell.getRow().getData().applicationId } };
 
                         //if (input['data'].update[columnName]) { ajax_call(input); }
-                        if (input['data'].update[columnName]) {
+                        if (input['data'].update[columnName] || input['data'].update[columnName] == 0) {
                             //ajax_call(input);
                             var temp = {};
 
@@ -5640,8 +5644,8 @@
                         filter: false, //persist filter sorting
                         columns: false, //persist columns
                     }
-                    ////ajaxFiltering: true,
-                    ////ajaxProgressiveLoad: "scroll",
+                    //ajaxFiltering: true,
+                    //ajaxProgressiveLoad: "scroll",
                     //paginationSize: 50
                 });
                 //

@@ -1210,6 +1210,7 @@ FormGeneratorApp.controller('CommonTicketHeaderController', function ($scope, $s
     debugger;
     if ($stateParams.Id != undefined) {
         adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+            debugger;
             $scope.CommonMasterTicketDetails = response.data.Data[0];
         }, function (err) {
             notifierService.notifyMessage('error', 'failed', 'Some Internal Error');

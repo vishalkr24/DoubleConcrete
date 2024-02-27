@@ -686,7 +686,7 @@
   "Client_endorse_return_log_details": "客戶認可退貨日誌詳細信息",
   "View_Details": "看詳情",
   "Pump_machine_and_number": "泵機號碼",
-  "Pipe_fixer_number": "駁喉工號碼",
+  "Pipe_fixer_number": "駁喉工數量",
   "Pipe_fixer_name": "駁喉工名稱",
   "Claim_Transaction": "索賠記錄",
   "Gas_Refill_Transaction": "入油記錄",
@@ -720,5 +720,7 @@
   "Terms_and_condition_template": "條款模版",
   "Receipt": "收據",
   "Claim_Date": "提交日期",
-  "Duplicate_Staff": "重覆揀選"
+  "Duplicate_Staff": "重覆揀選",
+  "Pump_category_from_contract": "報價單泵機類型",
+  "Actual_pump_category": "實際泵機類型"
 }

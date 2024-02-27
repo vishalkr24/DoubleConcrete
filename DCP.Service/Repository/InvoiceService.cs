@@ -342,7 +342,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 									f.Invoice_Item_Price as 'Item_Price', f.Invoice_Item_Quantity as  Quantity, 
 									case when (pipe.UM is null) then (select temp.Item_Unit from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.UM end as 'UM',
 									
-									case when (pipe.Discount is null) then (select temp.Discount from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Discount end as 'Discount',
+									cont.Discount as 'Discount',
 									 
 									f.created_at, f.updated_at, f.created_by, f.updated_by, pipe.Order_Details_Id
                                     from Invoice_master_1979 f
@@ -357,7 +357,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     union all
                                     select null as 'formGroupKey', f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
-                                    pipe.Id, pipe.Item_number as 'Item_name', f.Invoice_Item_Description as Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', pipe.Discount, f.created_at, f.updated_at, f.created_by, f.updated_by, null as 'Order_Details_Id'
+                                    pipe.Id, pipe.Item_number as 'Item_name', f.Invoice_Item_Description as Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', cont.Discount as 'Discount', f.created_at, f.updated_at, f.created_by, f.updated_by, null as 'Order_Details_Id'
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_type

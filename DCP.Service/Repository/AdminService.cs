@@ -1174,10 +1174,11 @@ namespace DCP.Service.Repository
                     }
                 });
 
-                if (DuplicacyCheck)
-                {
-                    return new AddUpdateDelete() { Status = false, Message = Resource.selected_template_is_already_added_in_the_contract };
-                }
+                // duplicacy check removed as per issue no. 129 point no. 5
+                //if (DuplicacyCheck)
+                //{
+                //    return new AddUpdateDelete() { Status = false, Message = Resource.selected_template_is_already_added_in_the_contract };
+                //}
 
                 //if (contItems.Count > 0)
                 //{

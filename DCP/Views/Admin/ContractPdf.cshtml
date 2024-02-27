@@ -167,13 +167,13 @@
                                         @Resource.ITEM_GROUP
                                     </td>*@
 
-                                    <td width="35%" style="text-align:left">
+                                    <td width="45%" style="text-align:left">
                                         @Resource.DESCRIPTION
                                     </td>
 
-                                    <td width="10%">
+                                    @*<td width="10%">
                                         @Resource.DISCOUNT
-                                    </td>
+                                    </td>*@
 
                                     <td width="15%" style="text-align:right!important">
                                         @Resource.DAY_RATE
@@ -218,11 +218,11 @@
 
                                             </td>
 
-                                            <td class="text-center">@item.Discount</td>
-                                            <td class="text-center" style="text-align:right!important">@item.Item_Day_Rate</td>
-                                            <td class="text-center" style="text-align:right!important">@item.Item_Month_Rate</td>
+                                            @*<td class="text-center">@item.Discount</td>*@
+                                            <td class="text-center" style="text-align:right!important">@((Convert.ToDouble(item.Item_Day_Rate) == 0.0) ? "-": item.Item_Day_Rate)</td>
+                                            <td class="text-center" style="text-align:right!important">@((Convert.ToDouble(item.Item_Month_Rate) == 0.0) ? "-": item.Item_Month_Rate)</td>
                                         </tr>
-                                        if (j == processedData.Count - 1)
+                                        @*if (j == processedData.Count - 1)
                                         {
                                             <tr style="border-top:1px solid black;">
                                                 <td colspan="2" style="text-align:right; padding-right:16px;">
@@ -242,7 +242,7 @@
                                                     HK$@month_rate.ToString("N2")
                                                 </td>
                                             </tr>
-                                        }
+                                        }*@
 
                                     }
 

@@ -157,7 +157,7 @@
                             </div>
                         </td>
                         <td width="33%">
-                            <b>@Resource.Email_Address </b>
+                            <b>@Resource.Contact_person_email </b>
                             <div>
                                 @Model.BasicInfo.Contact_Person_Email
                             </div>
@@ -166,7 +166,7 @@
                     </tr>
                     <tr>
                         <td width="33%">
-                            <b>@Resource.Fax </b>
+                            <b>@Resource.Contact_person_fax </b>
                             <div>
                                 @Model.BasicInfo.Contact_Person_Fax
                             </div>
@@ -192,37 +192,21 @@
                 <table width="100%" class="invoice-header-table">
                     <tr>
                         <td width="33%">
-                            <b>@Resource.Contract @Resource.Start_Time: </b>
+                            <b>@Resource.Contract_start_date: </b>
                             <div>
                                 @Model.BasicInfo.Contract_Start_Date
                             </div>
-                            <br />
-                            <b>@Resource.Contract @Resource.End_Time: </b>
-                            <div>
-                                @Model.BasicInfo.Contract_Start_Date
-                            </div>
+                            
                         </td>
                         <td width="33%">
-                            <b>@Resource.Operation_Start: </b>
+                            <b>@Resource.Contract_end_date: </b>
                             <div>
-                                @Model.BasicInfo.Operation_Start_Time
+                                @Model.BasicInfo.Contract_End_Date
                             </div>
-                            <br />
-                            <b>@Resource.Operation_End: </b>
-                            <div>
-                                @Model.BasicInfo.Operation_End_Time
-                            </div>
+                            
                         </td>
                         <td width="33%">
-                            <b>@Resource.Trailer_In: </b>
-                            <div>
-                                @Model.BasicInfo.Trailer_In_Time
-                            </div>
-                            <br />
-                            <b>@Resource.Trailer_Out: </b>
-                            <div>
-                                @Model.BasicInfo.Trailer_Out_Time
-                            </div>
+                           
                         </td>
                     </tr>
                 </table>
