@@ -8,6 +8,7 @@ using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using DCP.Utility.Common;
 using FormGeneratorDTOs.DTOs;
+using Newtonsoft.Json;
 using Rotativa;
 using System;
 using System.Collections.Generic;
@@ -184,7 +185,8 @@ namespace DCP.Controllers
 
             string footer = "--page-width 80mm --page-height 150mm --dpi 300";
 
-            var InvoiceClientEndorseData = (await OperatorService.GetSingleClientEndorseDetails(Id, IsDeliveryReturn)).Data as IDictionary<string, object>;
+            var InvoiceClientEndorseDataRaw = (await OperatorService.GetSingleClientEndorseDetails(Id, IsDeliveryReturn)).Data as Dictionary<string, List<IDictionary<string, object>>>;
+            var InvoiceClientEndorseData = InvoiceClientEndorseDataRaw["Endorse"].FirstOrDefault();
 
             if (InvoiceClientEndorseData != null)
             {
@@ -202,12 +204,14 @@ namespace DCP.Controllers
                         Pipe_Fixers = InvoiceClientEndorseData["PipeFixerName"]?.ToString(),
                         Pump_Number = InvoiceClientEndorseData["Pump_Number"]?.ToString(),
                         Pump_Type = InvoiceClientEndorseData["Pump_Type"]?.ToString(),
+                        Pump_category_contract = InvoiceClientEndorseData["Pump_category_contract"]?.ToString(),
                         Operator_Name = InvoiceClientEndorseData["English_Name"]?.ToString(),
                         Ticket_No = InvoiceClientEndorseData["Ticket_No"]?.ToString(),
                         Endorse_Type = InvoiceClientEndorseData["Endorse_Type"]?.ToString(),
                         Endorsed_By = InvoiceClientEndorseData["EndorsedBy"]?.ToString(),
                         Stone_Quantity = InvoiceClientEndorseData["Stone_Quantity"]?.ToString(),
-                        Id = InvoiceClientEndorseData["Id"]?.ToString()
+                        Id = InvoiceClientEndorseData["Id"]?.ToString(),
+                        PipeDetails = JsonConvert.DeserializeObject<List<OperatorEndorsePipeDetails>>(JsonConvert.SerializeObject(InvoiceClientEndorseDataRaw["PipeDetails"]))
                     };
 
                     var ClientEndorsePdf = new ViewAsPdf("../Invoice/ClientEndorsePdf", clientModel)

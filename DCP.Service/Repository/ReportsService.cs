@@ -283,8 +283,6 @@ namespace DCP.Service.Repository
                     dir = "desc";
                 }
 
-
-
                 List<string> applyFilter = new List<string>();
 
                 if (data.filter != null)

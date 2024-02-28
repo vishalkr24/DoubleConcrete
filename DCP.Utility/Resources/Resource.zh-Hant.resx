@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Actual pump category" xml:space="preserve">
+    <value>實際泵機類型</value>
+  </data>
   <data name="already pending for dispatch" xml:space="preserve">
     <value>已經等待發送</value>
   </data>
@@ -339,7 +342,13 @@
   <data name="Profile" xml:space="preserve">
     <value>個人資料</value>
   </data>
+  <data name="Pump category from contract" xml:space="preserve">
+    <value>報價單泵機類型</value>
+  </data>
   <data name="Pump machine and number" xml:space="preserve">
+    <value>泵機號碼</value>
+  </data>
+  <data name="Pump Number" xml:space="preserve">
     <value>泵機號碼</value>
   </data>
   <data name="Pump Type Master" xml:space="preserve">

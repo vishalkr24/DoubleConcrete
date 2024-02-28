@@ -419,6 +419,7 @@
         };
 
         $scope.AddQuotationtemp = function (id) {
+            
             var data = { TemplateId: id, ContractId: $scope.rowId };
             $rootScope.$emit("ShowLoading");
             adminService.postAsync("Admin/AddContractQuotatationItems", data).then(function (response) {
@@ -531,8 +532,8 @@
             var columns = [
                 {
                     title: $scope.translation.Action, field: 'IsSelected', formatter: function (cell, formatterParams, onRendered) {
-                        return `<button class="btn btn-outline-primary" ng-click="angular.element(this).scope().BindQuotationItemList(${cell.Id})" data-bs-target="#tblItemModel" data-bs-toggle="modal">${$scope.translation.View}</button>
-                                <button class="btn btn-outline-primary" ng-click="angular.element(this).scope().AddQuotationtemp(${cell.Id})">${$scope.translation.Add}</button>`;
+                        return `<button class="btn btn-outline-primary" onclick="angular.element($('#ContactEntryControllerScope')).scope().BindQuotationItemList(${cell.getData().Id})" data-bs-target="#tblItemModel" data-bs-toggle="modal">${$scope.translation.View}</button>
+                                <button class="btn btn-outline-primary" onclick="angular.element($('#ContactEntryControllerScope')).scope().AddQuotationtemp(${cell.getData().Id})">${$scope.translation.Add}</button>`;
                     },
                 },
                 { title: $scope.translation.Template_name, field: 'Template_Name' },
@@ -589,6 +590,8 @@
             //    $rootScope.$emit("HideLoading");
             //});
         };
+
+        
 
         $scope.BindItemMasterList = function () {
 
@@ -1617,6 +1620,9 @@
 
                 $scope.clientEndorseDetails = result.clientEndorseDetails;
                 $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
+                debugger;   
+                $scope.pipeDetails = result.pipeDetails;
+                $scope.ClientEndorsePipeDetails = result.ClientEndorsePipeDetails;
 
                 if (result.clientEndorseDetails == null) {
                     $("#operator-client-endorse-button").show();
@@ -2075,16 +2081,26 @@
 
             var Signature = signaturePad.toDataURL('image/png');
 
-
-
             var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#CE_Client_remarks").val(), Password: $("#CE_Password").val(), Signature: Signature };
+
+            var pipeDetailsData = [];
+
+            $scope.pipeDetails.forEach(x => {
+                pipeDetailsData.push({
+                    Pipe_Detail_Id: x.Id,
+                    Fixed_Pipe_Quantity: $("#fixed-pipe-quantity_" + x.Id).val(),
+                    Loose_Pipe_Quantity: $("#loose-pipe-quantity_" + x.Id).val()
+                })
+            })
+
             var finalData = {
                 StoneQuantity: $("#CE_Stone_quantity").val(),
                 OperationStart: $("#CE_Operation_Start").val(),
                 OperationEnd: $("#CE_Operation_End").val(),
                 PartTimeStart: $("#CE_PartTime_Start").val(),
                 PartTimeEnd: $("#CE_PartTime_End").val(),
-                endorse: data
+                endorse: data,
+                pipeDetails: pipeDetailsData
             };
 
             adminService.postAsync('Operator/SaveClienEndorse', finalData).then(function (response) {

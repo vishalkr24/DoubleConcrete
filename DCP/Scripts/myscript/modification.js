@@ -228,21 +228,21 @@ function onChangeOperator(textbox) {
 //}
 
 function combineLatLong(lat, long, inputId) {
-    $("#" + inputId).val(lat + ", " + long);
-    updateMap('MarkerMap_1689057789245', lat, long);
+    $("#" + inputId).val(lat + "," + long);
+    updateMap('MarkerMap_1686133678732', lat, long);
 }
 
 function updateMap(id, latitude, longitude) {
     if (latitude != '' && longitude != '') {
 
-
-        var mapDivId = document.getElementById(id);
-        var latlng = new google.maps.LatLng(latitude, longitude);
-        var map = new google.maps.Map(mapDivId, {
+        let mapDivId = document.getElementById(id);
+        let latlng = new google.maps.LatLng(latitude, longitude);
+        let map = new google.maps.Map(mapDivId, {
             center: latlng,
             zoom: 12
         });
-        var marker = new google.maps.Marker({
+
+        let marker = new google.maps.Marker({
             map: map,
             position: latlng,
             draggable: true
@@ -682,12 +682,12 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
         elem.bind("propertychange change click keyup input paste", function (event) {
             combineLatLong(this.value, $("#Longitude").val(), "Site_Lat_Long_Comb")
-            updateMap('MarkerMap_1689057789245', this.value, $("#Longitude").val());
+            /*updateMap('MarkerMap_1686133678732', this.value, $("#Longitude").val());*/
         });
 
         elem2.bind("propertychange change click keyup input paste", function (event) {
             combineLatLong($("#Latitude").val(), this.value, "Site_Lat_Long_Comb")
-            updateMap('MarkerMap_1689057789245', $("#Latitude").val(), this.value);
+            /*updateMap('MarkerMap_1686133678732', $("#Latitude").val(), this.value);*/
         });
 
         elem3.bind("propertychange change click keyup input paste", function (event) {
@@ -865,7 +865,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         if (!isEdit) {
             setTimeout(function () {
                 ReferenceDropDown.GetAllSalesPerson().then(function (response) {
-
+                    
                     var result = response.Data;
                     SalesPersonList = result;
                     $('#Sales_Person').empty();
@@ -1633,12 +1633,12 @@ function EditDataModify(formid, tempEditData, isEdit) {
             $('#Text_password').attr('disabled', true).val('');
         }
 
-        var Sales_Person = tempEditData['Sales_Person'];
+        var Sales_Person = tempEditData['Sales_Person_Id'];
         console.log(tempEditData);
         var SalesPersonList = [];
         setTimeout(function () {
             ReferenceDropDown.GetAllSalesPerson().then(function (response) {
-
+                
                 var result = response.Data;
                 SalesPersonList = result;
                 $('#Sales_Person').empty();

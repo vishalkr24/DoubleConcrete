@@ -125,6 +125,7 @@ namespace DCP.Controllers
             return Json((await formAPIRepository.GetFormRecordList(data)).Data);
         }
 
+
         [HttpPost]
         public async Task<ActionResult> GeneratedFormData(Form_DataTable data)
         {

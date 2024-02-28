@@ -281,7 +281,25 @@ namespace DCP.Service.Repository
 
             var clientEndorseFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
 
-            return new { clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
+            sqlString = $@"select pipe.* from Pipe_details_1942 pipe
+                            join Ticket_Order_Details_1941 ord on ord.Id = pipe.Order_Details_Id
+                            where ord.Ticket_Id = {id}";
+
+            var pipeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+
+            var ClientEndorsePipeDetails = new List<IDictionary<string, object>>();
+
+            if (clientEndorseDetails != null)
+            {
+                sqlString = $@"select endo.*, pipe.Item_name from Client_Endorse_Pipe_Details_Master_1985 endo
+                                join Pipe_details_1942 pipe on pipe.Id = endo.Pipe_Detail_Id
+                                where Client_Endorse_Id = '{clientEndorseDetails["Id"]?.ToString()}'";
+
+                ClientEndorsePipeDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
+            }
+            
+
+            return new { ClientEndorsePipeDetails, pipeDetails, clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
 
         public async Task<AddUpdateDelete> GetSingleClientEndorseDetails(string Id, bool IsDeliveryReturn)
@@ -295,6 +313,7 @@ namespace DCP.Service.Repository
                     sqlQuery = $@"select ord.Number_of_part_time, 
 									f.Stone_Quantity,
 									f.Client_remark,
+									quote.Item_number as 'Pump_category_contract',
                                     ticket.Ticket_No,
                                     um.English_Name,
                                     f.Endorse_Type,
@@ -305,6 +324,8 @@ namespace DCP.Service.Repository
 									from Client_Endorse_1965 f
 									join Ticket_Master_1926 ticket on ticket.Id = f.Ticket_Id
 									join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Ticket_Id
+                                    left join Contract_1922 cont on cont.Id = ticket.Contract_No
+									left join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id and quote.Id = ord.Pump_category_contract
 									left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = f.Ticket_Id
                                     left join UsersMaster_1938 um on um.Id = ord.Operator_Name
 									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
@@ -336,11 +357,22 @@ namespace DCP.Service.Repository
 									where f.Id = {Id}";
                 }
 
-
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                sqlQuery = $@"select endo.*, pipe.Item_name from Client_Endorse_Pipe_Details_Master_1985 endo
+                                join Pipe_details_1942 pipe on pipe.Id = endo.Pipe_Detail_Id
+                                where Client_Endorse_Id = '{Id}'";
+
+                var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                var FinalResult = new Dictionary<string, List<IDictionary<string, object>>>();
+
+                FinalResult.Add("Endorse", result);
+                FinalResult.Add("PipeDetails", result2);
+
                 if (result.Count() > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = FinalResult };
                 }
                 else
                 {
@@ -853,14 +885,60 @@ namespace DCP.Service.Repository
                         sqlQuery = $@"insert into Ticket_part_time_1944 (formGroupKey,formID,userID,Current_Status,cycle,MasterFormRow,formRecordOrder,formRecordStatus,created_at,updated_at,Created_User_Id,Updated_User_Id,Ticket_Id,Part_time_start, Part_time_end) 
                                         values('01722624aa60','208509','30314',0,0,0,0,0,GETDATE(),GETDATE(),{user.GetUserId()},{user.GetUserId()},{data.TicketId},'{dataRaw.PartTimeStart}','{dataRaw.PartTimeEnd}')";
                         var result6 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-
                     }
 
                     sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_password,Client_Signature,Ticket_Id,Endorse_Type,Created_User_Id, Stone_Quantity) 
-                                        values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Password}','{data.Signature}',{data.TicketId}, '{role}', '{user.UserName}', '{dataRaw.StoneQuantity}')";
+                                  output inserted.Id      values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Password}','{data.Signature}',{data.TicketId}, '{role}', '{user.UserName}', '{dataRaw.StoneQuantity}')";
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
+                    sqlQuery = "";
+                    dataRaw.pipeDetails.ForEach(p => {
+
+                        sqlQuery += $@"INSERT INTO [dbo].[Client_Endorse_Pipe_Details_Master_1985]
+                                       ([formGroupKey]
+                                       ,[formID]
+                                       ,[userID]
+                                       ,[Current_Status]
+                                       ,[cycle]
+                                       ,[MasterFormID]
+                                       ,[MasterFormRow]
+                                       ,[formRecordOrder]
+                                       ,[formRecordStatus]
+                                       ,[ApprovalStatus]
+                                       ,[text_1709114949140]
+                                       ,[created_at]
+                                       ,[updated_at]
+                                       ,[created_by]
+                                       ,[updated_by]
+                                       ,[Client_Endorse_Id]
+                                       ,[Pipe_Detail_Id]
+                                       ,[Fixed_Pipe_Quantity]
+                                       ,[Loose_Pipe_Quantity])
+                                 VALUES
+                                       ('{Guid.NewGuid().ToString()}'
+                                       ,'208549'
+                                       ,'0'
+                                       ,null
+                                       ,0
+                                       ,0
+                                       ,0
+                                       ,0
+                                       ,0
+                                       ,null
+                                       ,''
+                                       ,'{DateTime.Now.ToString("yyyy-MM-dd HH:mm")}'
+                                       ,'{DateTime.Now.ToString("yyyy-MM-dd HH:mm")}'
+                                       ,0
+                                       ,0
+                                       ,'{result.FirstOrDefault()["Id"]?.ToString()}'
+                                       ,'{p.Pipe_Detail_Id.ToString()}'
+                                       ,'{p.Fixed_Pipe_Quantity.ToString("N2")}'
+                                       ,'{p.Loose_Pipe_Quantity.ToString("N2")}');
+";
+
+                    });
+                    var result7 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                     // Add Items to Invoice Master
 
                     List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();

@@ -21,6 +21,15 @@ namespace DCP.DTO.Operator
         public int TicketId { get; set; }
     }
 
+    public class OperatorEndorsePipeDetails
+    {
+        public int Client_Endorse_Id { get; set; }
+        public string Item_name { get; set; }
+        public float Fixed_Pipe_Quantity { get; set; }
+        public float Loose_Pipe_Quantity { get; set; }
+        public int Pipe_Detail_Id { get; set; }
+    }
+
     public class OperatorEndorseViewModel
     {
         public string StoneQuantity { get; set; }
@@ -28,6 +37,7 @@ namespace DCP.DTO.Operator
         public string OperationEnd { get; set; }
         public string PartTimeStart { get; set; }
         public string PartTimeEnd { get; set; }
+        public List<OperatorEndorsePipeDetails> pipeDetails { get; set; }
         public OperatorEndorse endorse { get; set; }
     }
 
