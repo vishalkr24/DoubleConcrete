@@ -61,6 +61,15 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Actual pump category.
+        /// </summary>
+        public static string Actual_pump_category {
+            get {
+                return ResourceManager.GetString("Actual pump category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to already pending for dispatch.
         /// </summary>
         public static string already_pending_for_dispatch {
@@ -727,11 +736,29 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pump category from contract.
+        /// </summary>
+        public static string Pump_category_from_contract {
+            get {
+                return ResourceManager.GetString("Pump category from contract", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pump machine and number.
         /// </summary>
         public static string Pump_machine_and_number {
             get {
                 return ResourceManager.GetString("Pump machine and number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pump Number.
+        /// </summary>
+        public static string Pump_Number {
+            get {
+                return ResourceManager.GetString("Pump Number", resourceCulture);
             }
         }
         

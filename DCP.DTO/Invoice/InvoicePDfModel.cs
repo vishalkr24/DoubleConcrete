@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DCP.DTO.Operator;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -67,6 +68,8 @@ namespace DCP.DTO.Invoice
         public string Id { get; set; }
         public string Stone_Quantity { get; set; }
         public string Number_Of_Part_Time { get; set; }
+        public string Pump_category { get; set; }
+        public string Pump_category_contract { get; set; }
         public string Client_Remarks { get; set; }
         public string Client_Signature { get; set; }
         public string Pipe_Fixers { get; set; }
@@ -80,6 +83,7 @@ namespace DCP.DTO.Invoice
         public string Ticket_No { get; set; }
         public string Endorsed_By { get; set; }
         public string Endorse_Type { get; set; }
+        public List<OperatorEndorsePipeDetails> PipeDetails { get; set; }
     }
 
 }

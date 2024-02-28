@@ -5579,8 +5579,26 @@
                     },
                     selectable: (tabularId != "formGeneratorTabulatorTabulator_Contract_Quotation") ? true : false,
                     movableRows: true,
+                    initialSort: [
+                        { column: "formRecordOrder", dir: "asc" }, //sort by this first
+                    ],
                     responsiveLayout: false,
                     rowMoved: function (row) {
+                        if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
+                            var paramList = [];
+                            row.getTable().getRows().forEach(x => {
+                                if (x.getData().Template_Id == row.getData().Template_Id) {
+                                    let rowIndex = x.getPosition();
+                                    paramList.push({
+                                        formRecordOrder: rowIndex,
+                                        Id: x.getData().Id
+                                    });
+                                }
+                                
+                            });
+                            $scope.updateQuotationQueueRecord(paramList);
+                        }
+                        
                         var a = [];
                         row.getTable().getSelectedRows().forEach(x => a.push({
                             Id: x.getData().Id,
@@ -5694,6 +5712,29 @@
             //}, 250);
 
 
+        };
+        $scope.updateQuotationQueueRecord = function (param) {
+            $rootScope.$emit("ShowLoading");
+            debugger;
+            $.ajax({
+                url: "/Admin/UpdateQuotationFormRecordOrder",
+                type: "POST",
+                data: {
+                    data: param
+                },
+                success: function () {
+                    var result = response.data;
+                    debugger;
+                    if (result.Status) {
+
+                    } else {
+                        alert();
+                    }
+                },
+                error: function () {
+                    debugger;
+                }
+            });
         };
         $scope.GetFormRecordListDynamimc = function (param) {
             var newParam = angular.copy(param);

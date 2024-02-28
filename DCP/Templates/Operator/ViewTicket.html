@@ -444,6 +444,73 @@
                                                     </div>
                                                 </div>
 
+                                                <div class="row mb-4 for-new" style="display:none;">
+                                                    <div class="col-sm-12">
+                                                        <table width="100%" class="table-bordered text-center">
+                                                            <thead>
+                                                                <tr>
+                                                                    <td width="40%" style="height: 40px;"></td>
+                                                                    <td width="30%">
+                                                                        散喉
+                                                                    </td>
+                                                                    <td width="30%">
+                                                                        固定喉
+                                                                    </td>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr ng-repeat="item in pipeDetails">
+                                                                    <td>
+                                                                        {{item.Item_name}}
+                                                                    </td>
+                                                                    <td style="height: 40px;">
+                                                                        <input type="number" class="form-control text-center" name="fixed-pipe-quantity" id="fixed-pipe-quantity_{{item.Id}}" style="width: 100%; border: none;" value="0" />
+                                                                    </td>
+                                                                    <td style="height: 40px;">
+                                                                        <input type="number" class="form-control text-center" name="loose-pipe-quantity" id="loose-pipe-quantity_{{item.Id}}" style="width: 100%; border: none;" value="0" />
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-4 for-update" style="display:none;">
+                                                    <div class="col-sm-12">
+                                                        <table width="100%" class="table-bordered text-center">
+                                                            <thead>
+                                                                <tr>
+                                                                    <td width="40%" style="height: 40px;"></td>
+                                                                    <td width="30%">
+                                                                        散喉
+                                                                    </td>
+                                                                    <td width="30%">
+                                                                        固定喉
+                                                                    </td>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr ng-repeat="item in ClientEndorsePipeDetails" ng-if="ClientEndorsePipeDetails != null && ClientEndorsePipeDetails.length > 0">
+                                                                    <td>
+                                                                        {{item.Item_name}}
+                                                                    </td>
+                                                                    <td style="height: 40px;">
+                                                                        <input type="number" class="form-control text-center" style="width: 100%; border: none;" disabled value="{{item.Fixed_Pipe_Quantity}}" />
+                                                                    </td>
+                                                                    <td style="height: 40px;">
+                                                                        <input type="number" class="form-control text-center" style="width: 100%; border: none;" disabled value="{{item.Loose_Pipe_Quantity}}" />
+                                                                    </td>
+                                                                </tr>
+                                                                <tr ng-if="ClientEndorsePipeDetails == null || ClientEndorsePipeDetails.length == 0">
+                                                                    <td style="height:40px;" colspan="3">
+                                                                        No data found
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+
                                                 <div class="row mb-4 for-new">
                                                     <div class="col-sm-12">
                                                         <label style="display: block;text-align: left!important; font-weight:bold;" class="pull-left" for="CE_Password">{{translation.Password}}</label>

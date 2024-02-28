@@ -1036,54 +1036,103 @@ namespace DCP.Service.Repository
 
                 List<string> requestList = new List<string>();
                 List<string> formGroupKeyListTemp = new List<string>();
+                string sqlInsertQueryString = $@"";
+                
                 templatesItems.ForEach(template =>
                 {
+                    sqlInsertQueryString += $@"
+
+                                    insert into Contract_Quotation_1931 ";
+                    string columns = "(";
+                    string values = "(";
                     var excludeColumns = AppSettings.exclude_columns;
+                    string[] excludeColumns2 = {"total_records", "size", "page", "Quotation_Temp_Id" };
                     IDictionary<string, object> temp = new Dictionary<string, object>();
                     foreach (var key in template.Keys)
                     {
-                        if (!excludeColumns.Any(x => x == key))
+                        if (!excludeColumns.Any(x => x == key) && !excludeColumns2.Any(x => x == key))
                         {
                             if ((key == "Item_Type") && template.Keys.Any(x => x == key + "_Id"))
                             {
-                                temp[key] = template[key + "_Id"];
+                                if (columns == "(")
+                                {
+                                    columns += "[" + key + "]";
+                                    values += "N'" + template[key + "_Id"] + "'";
+                                }
+                                else
+                                {
+                                    columns += ",[" + key + "]";
+                                    values += ",N'" + template[key + "_Id"] + "'";
+                                }
+                                
+                                //temp[key] = template[key + "_Id"];
                             }
-                            else
+                            else if (key != "Item_Type_Id")
                             {
-                                temp[key] = template[key];
-                            }
+                                if (columns == "(")
+                                {
+                                    columns += "[" + key + "]";
+                                    values += "N'" + template[key] + "'";
+                                }
+                                else
+                                {
+                                    columns += ",[" + key + "]";
+                                    values += ",N'" + template[key] + "'";
+                                }
 
+                                //temp[key] = template[key];
+                            }
                         }
                     }
-                    temp.Add("Contract_Id", data.ContractId);
-                    temp.Add("Template_Id", data.TemplateId.ToString());
+
+                    columns += ",[Contract_Id]";
+                    values += ",'" + data.ContractId + "'";
+
+                    columns += ",[Template_Id]";
+                    values += ",'" + data.TemplateId.ToString() + "'";
+
+                    columns += ",[formGroupKey]";
+                    values += ",'" + Guid.NewGuid().ToString() + "'";
+
+                    columns += ",[formRecordOrder]";
+                    values += ",(select case when max(formRecordOrder) is null then 0 else cast(max(formRecordOrder) as integer) + 1 end from Contract_Quotation_1931 where Contract_Id = '" + data.ContractId + "')";
+
+                    columns += ")";
+                    values += ")";
+
+                    sqlInsertQueryString += columns + " values" + values;
+
+                    //temp.Add("Contract_Id", data.ContractId);
+                    //temp.Add("Template_Id", data.TemplateId.ToString());
 
                     requestList.Add(CustomMethods.ConvertDicToNameValuePair(temp));
                     formGroupKeyListTemp.Add(Guid.NewGuid().ToString());
                 });
 
 
-                Form_DataTable request = new Form_DataTable();
-                request.action = (int)FormAction.Save;
-                request.formId = (int)FormSetting.ContractQuotationForm;
-                request.MasterFormId = (int)FormSetting.ContractForm;
-                request.IsMaxOneRecordPerUser = false;
-                request.MasterFormRow = data.ContractId.ToString();
-                request.formfieldDataListTempList = requestList.ToArray();
-                request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
-                var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+                //Form_DataTable request = new Form_DataTable();
+                //request.action = (int)FormAction.Save;
+                //request.formId = (int)FormSetting.ContractQuotationForm;
+                //request.MasterFormId = (int)FormSetting.ContractForm;
+                //request.IsMaxOneRecordPerUser = false;
+                //request.MasterFormRow = data.ContractId.ToString();
+                //request.formfieldDataListTempList = requestList.ToArray();
+                //request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
+                //var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
+
+                var formResult = await sqlFunction.ExecuteSqlCommandQuery(sqlInsertQueryString);
 
                 string sqlQuery = $@"update Contract_Quotation_1931 set Item_Type_English = Item_type where Contract_Id={data.ContractId}";
 
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
-                if (formResult.res == 1)
+                if (formResult > 0)
                 {
-                    return new AddUpdateDelete() { Status = true, Message = formResult.Message };
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.SomeInternalError };
                 }
                 else
                 {
-                    return new AddUpdateDelete() { Status = false, Message = formResult.Message };
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
                 }
 
 
@@ -1233,7 +1282,7 @@ namespace DCP.Service.Repository
                                            ,0
                                            ,0
                                            ,0
-                                           ,0
+                                           ,(select case when max(formRecordOrder) is null then 0 else cast(max(formRecordOrder) as integer) + 1 end from Contract_Quotation_1931 where Contract_Id = '{data.ContractId}')
                                            ,0
                                            ,null
                                            ,''
@@ -1285,6 +1334,27 @@ namespace DCP.Service.Repository
                 return new AddUpdateDelete() { Status = false, Message = ex.Message };
             }
 
+        }
+
+        public async Task<AddUpdateDelete> UpdateQuotationFormRecordOrder(List<Form_DataTable> data)
+        {
+            string sqlQuery = "";
+            data.ForEach(x =>
+            {
+                sqlQuery += $@"update Contract_Quotation_1931 set formRecordOrder = '{x.formRecordOrder}' where Id = '{x.Id}';
+";
+            });
+            
+            var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+
+            if (result > 0)
+            {
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+            }
+            else
+            {
+                return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+            }
         }
 
         public async Task<AddUpdateDelete> AddItemsmasterTemplate(AddItemMasterTotemplateModel data)

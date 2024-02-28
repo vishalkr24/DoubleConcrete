@@ -71,6 +71,13 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+
+        [HttpPost]
+        public async Task<ActionResult> UpdateQuotationFormRecordOrder(List<Form_DataTable> data)
+        {
+            return Json((await adminService.UpdateQuotationFormRecordOrder(data)).Data, JsonRequestBehavior.AllowGet);
+        }
+        
         [HttpPost]
         public async Task<ActionResult> AddContractQuotatationItemsFromItemMaster(ContractItemsMasterModel data)
         {
