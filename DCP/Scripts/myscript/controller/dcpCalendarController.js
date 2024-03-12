@@ -226,6 +226,7 @@
                                     accept: ($scope.AddPermit) ? ((x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff") : "no-element", // Specify the draggable elements that are allowed to be dropped here
                                     tolerance: 'pointer',
                                     drop: function (event, ui) {
+                                        debugger;
                                         $rootScope.$emit("ShowLoading");
                                         var createDispatchPrompt = true;
 
@@ -336,7 +337,7 @@
                                             }
 
                                             if (createDispatchPrompt)
-                                                $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, droppedLabel.text());
+                                                $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, $(droppedLabel.children()[0]).text());
                                             else
                                                 alert(dragType + " " + $scope.translation.already_exist);
                                             $rootScope.$emit("HideLoading");

@@ -162,13 +162,14 @@
     FormGeneratorApp.controller('dcpInvoiceController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.InvoiceData = [];
+        $scope.CustomerList = [];
         $scope.InvoiceNo = "";
 
         $scope.ExportToExcel = function () {
             debugger;
             var date = new Date();
             var fileName = "InvoiceMaster_" + moment(date).format("DD_MM_YYYY")
-            $scope.tabulator.download("xlsx", fileName + ".xlsx", { sheetName: "Invoice Master Records" });
+            $scope.newInvoiceTabulator.download("xlsx", fileName + ".xlsx", { sheetName: "Invoice Master Records" });
         }
 
         $scope.UpdateCustomers = true;
@@ -286,8 +287,8 @@
         }
 
         $scope.DeleteManualRows = function () {
-            
-            var selectedRows = $scope.tabulator.getSelectedData();
+            debugger
+            var selectedRows = $scope.newInvoiceTabulator.getSelectedData();
 
             if (selectedRows.length == 0) {
                 alert($scope.translation.Please_select_atleast_one_manually_generated_invoice_item);
@@ -333,7 +334,7 @@
                 return;
             }
 
-            var selectedRows = $scope.tabulator.getSelectedData();
+            var selectedRows = $scope.newInvoiceTabulator.getSelectedData();
             if (selectedRows.length == 0) {
                 alert($scope.translation.please_select_atleast_one_item_for_the_invoice);
                 return;
@@ -375,7 +376,7 @@
                         Quantity: x.Quantity,
                         Discount: parseFloat(x.Discount),
                         Price: x.Item_Price,
-                        Total: (parseFloat(x.Quantity) * parseFloat(x.Item_Price)) * ((100-parseFloat(x.Discount))/100) ,
+                        Total: (parseFloat(x.Quantity) * parseFloat(x.Item_Price)) * ((100 - parseFloat(x.Discount)) / 100),
                         Item_Number: x.Item_name,
                         Item_Description: x.Item_description,
                         Ticket_Date: moment(x.TicketDate).format("DD/MM/YY")
@@ -418,8 +419,8 @@
                 $("#selectAllLabel").text($scope.translation.Deselect_All)
                 $("#selectAllLabel").removeClass("btn-primary")
                 $("#selectAllLabel").addClass("btn-danger")
-                $scope.tabulator.selectRow();
-                $scope.tabulator.getSelectedData().forEach(x => {
+                $scope.newInvoiceTabulator.selectRow();
+                $scope.newInvoiceTabulator.getSelectedData().forEach(x => {
                     $("#Item_" + x.InvoiceId).prop("checked", true)
                 })
                 /*$("input[id^=Inv_Item]").prop("checked", true);*/
@@ -427,10 +428,10 @@
                 $("#selectAllLabel").text($scope.translation.Select_All)
                 $("#selectAllLabel").addClass("btn-primary")
                 $("#selectAllLabel").removeClass("btn-danger")
-                $scope.tabulator.getSelectedData().forEach(x => {
+                $scope.newInvoiceTabulator.getSelectedData().forEach(x => {
                     $("#Item_" + x.InvoiceId).prop("checked", false)
                 })
-                $scope.tabulator.deselectRow();
+                $scope.newInvoiceTabulator.deselectRow();
 
                 /*$("input[id^=Inv_Item]").prop("checked", false);*/
             }
@@ -440,14 +441,14 @@
         $scope.UpdateContractItem = function (Item) {
 
             if ($("#Item_" + Item).is(":checked")) {
-                $scope.tabulator.selectRow($scope.tabulator.getRows().filter(row => row.getData().InvoiceId == Item))
+                $scope.newInvoiceTabulator.selectRow($scope.newInvoiceTabulator.getRows().filter(row => row.getData().InvoiceId == Item))
             } else {
-                $scope.tabulator.deselectRow($scope.tabulator.getRows().filter(row => row.getData().InvoiceId == Item))
+                $scope.newInvoiceTabulator.deselectRow($scope.newInvoiceTabulator.getRows().filter(row => row.getData().InvoiceId == Item))
             }
         }
 
         $scope.InvoiceMaster = function (customer = null, fromDate = null, toDate = null, groupBy = ["Customer_Name", "Contract_Ref"]) {
-            $scope.CustomerList = [];
+
             var columns = [
                 {
                     title: $scope.translation.Action, field: "Action", formatter: function (cell, formatter) {
@@ -504,8 +505,8 @@
                 }
             ];
 
-            $timeout(function () {
-                var options = {
+            setTimeout(function () {
+                let customOptions = {
                     placeholder: "No Data.",
                     tooltips: function (cell) {
                         return cell.getValue();
@@ -632,42 +633,43 @@
                     paginationSize: $scope.paginationSizeFormRecords,
 
                 };
-                $scope.tabulator = initTabulator('form-records', options);
+                $scope.newInvoiceTabulator = initTabulator('form-records', customOptions);
                 setTimeout(function () {
-                    //        
-                    var groups = $scope.tabulator.getGroups();
-                    var subGroups = [];
-                    var rows = [];
-
-                    groups.forEach(x => {
-                        subGroups.push(x.getSubGroups())
-                    })
-
-                    subGroups.forEach(x => {
-                        var temp = [];
-                        x.forEach(y => {
-                            temp.push(y.getRows());
-                        })
-                        rows.push(temp);
-                    })
-
-
-
-                    rows.forEach(x => {
-                        x[0].forEach(y => {
-                            var data = y.getData();
-                            if (!($scope.CustomerList.find(x => x.Id == data.Customer_Id))) {
-
-                                $scope.CustomerList.push({
-                                    Id: data.Customer_Id,
-                                    Name: data.Customer_Name
-                                })
-                            }
-                        })
-
-                    })
-
+                    
                     if ($scope.UpdateCustomers) {
+                        
+                        $scope.CustomerList = [];
+                        var groups = $scope.newInvoiceTabulator.getGroups();
+                        var subGroups = [];
+                        var rows = [];
+
+                        groups.forEach(x => {
+                            subGroups.push(x.getSubGroups())
+                        })
+
+                        subGroups.forEach(x => {
+                            var temp = [];
+                            x.forEach(y => {
+                                temp.push(y.getRows());
+                            })
+                            rows.push(temp);
+                        })
+
+                        for (var i = 0; i < rows.length; i++) {
+                            let x = rows[i];
+                            for (var j = 0; j < x[0].length; j++) {
+                                let y = x[0][j];
+                                let data = y.getData();
+                                if (!($scope.CustomerList.find(x => x.Id == data.Customer_Id))) {
+
+                                    $scope.CustomerList.push({
+                                        Id: data.Customer_Id,
+                                        Name: data.Customer_Name
+                                    })
+                                }
+                            }
+                        }
+                        
                         $("#customer-selector").empty();
                         $("#customer-selector").append(`<option value="-1">Select Customer</option>`);
                         console.log($scope.CustomerList);
@@ -676,10 +678,12 @@
                             drpdOptions += `<option value="${x.Id}">${x.Name}</option>`
                         })
                         $("#customer-selector").append(drpdOptions);
-                        $("#customer-selector").trigger("change");
                         $scope.UpdateCustomers = false;
                     }
 
+                    $("#customer-selector").select2({
+                        width: '100%'
+                    });
 
                 }, 800);
             }, 150);
@@ -687,20 +691,12 @@
         };
 
         $scope.InvoiceMaster();
-
-        $("#customer-selector").select2({
-            width: '100%'
-        });
-
-        setTimeout(function () {
-            $('#customer-selector').trigger('change');
-        }, 1000);
-
     });
 
     FormGeneratorApp.controller('dcpNewInvoiceController', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.SelectedItemList = [];
+
 
         $scope.BindCustomerMaster = function () {
 
@@ -710,10 +706,12 @@
 
                 if (result.Status) {
                     $scope.CustomerList = result.Data;
+                    $("#ddlCustomerSelector").select2({
+                        width: '100%'
+                    });
                 }
 
-            })
-
+            });
         }
 
         $scope.BindContractMaster = function () {
@@ -1012,5 +1010,9 @@
         }
 
         $scope.BindCustomerMaster();
+
+        setTimeout(function () {
+            $('#ddlCustomerSelector').trigger('change');
+        }, 1000);
     });
 }(FormGeneratorApp));
