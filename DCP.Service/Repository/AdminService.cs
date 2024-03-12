@@ -1341,7 +1341,7 @@ namespace DCP.Service.Repository
             string sqlQuery = "";
             data.ForEach(x =>
             {
-                sqlQuery += $@"update Contract_Quotation_1931 set formRecordOrder = '{x.formRecordOrder}' where Id = '{x.Id}';
+                sqlQuery += $@"update Contract_Quotation_1931 set formRecordOrder = '{x.formRecordOrder}', Template_Id = '{x.transactionId}' where Id = '{x.Id}';
 ";
             });
             

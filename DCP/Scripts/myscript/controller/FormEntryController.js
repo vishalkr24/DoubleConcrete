@@ -5585,15 +5585,46 @@
                     responsiveLayout: false,
                     rowMoved: function (row) {
                         if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
+                            
                             var paramList = [];
                             row.getTable().getRows().forEach(x => {
-                                if (x.getData().Template_Id == row.getData().Template_Id) {
-                                    let rowIndex = x.getPosition();
+                                //if (x.getData().Template_Id == row.getData().Template_Id) {
+                                //    let rowIndex = x.getPosition();
+                                //    paramList.push({
+                                //        formRecordOrder: rowIndex,
+                                //        Id: x.getData().Id
+                                //    });
+                                //} else {
+                                    
+
+                                //}
+
+                                debugger;
+                                let rowIndex = x.getPosition();
+                                if (x.getData().Id == row.getData().Id) {
+                                    let group = row.getGroup();
+                                    if (group != null) {
+                                        paramList.push({
+                                            formRecordOrder: rowIndex,
+                                            Id: x.getData().Id,
+                                            transactionId: group.getRows()[0].getData().Template_Id_Id
+                                        });
+                                    } else {
+                                        paramList.push({
+                                            formRecordOrder: rowIndex,
+                                            Id: x.getData().Id,
+                                            transactionId: x.getData().Template_Id_Id
+                                        });
+                                    }
+                                    
+                                } else {
                                     paramList.push({
                                         formRecordOrder: rowIndex,
-                                        Id: x.getData().Id
+                                        Id: x.getData().Id,
+                                        transactionId: x.getData().Template_Id_Id
                                     });
                                 }
+                                
                                 
                             });
                             $scope.updateQuotationQueueRecord(paramList);

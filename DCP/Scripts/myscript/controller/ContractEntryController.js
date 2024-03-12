@@ -951,7 +951,8 @@
 
     });
 
-    FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
+    FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService)
+    {
 
         $scope.CurrentIFrame = "";
         if ($stateParams.Id != undefined) {
@@ -1628,10 +1629,12 @@
                     $("#operator-client-endorse-button").show();
                     $(".for-new").show();
                     $(".for-update").hide();
+                    $scope.isClientEndorseEdit = false;
                 } else {
                     $("#operator-client-endorse-button").hide();
                     $(".for-new").hide();
                     $(".for-update").show();
+                    $scope.isClientEndorseEdit = true;
                 }
 
 
@@ -2068,10 +2071,10 @@
 
         $scope.SaveOperatorClientEndorse = function () {
 
-            if ($("#CE_Password").val() == "") {
-                swal("warning!", $scope.translation.please_enter_password, "warning")
-                return false;
-            }
+            //if ($("#CE_Password").val() == "") {
+            //    swal("warning!", $scope.translation.please_enter_password, "warning")
+            //    return false;
+            //}
 
             if (signaturePad.isEmpty()) {
 
@@ -2083,15 +2086,12 @@
 
             var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#CE_Client_remarks").val(), Password: $("#CE_Password").val(), Signature: Signature };
 
-            var pipeDetailsData = [];
-
-            $scope.pipeDetails.forEach(x => {
-                pipeDetailsData.push({
-                    Pipe_Detail_Id: x.Id,
-                    Fixed_Pipe_Quantity: $("#fixed-pipe-quantity_" + x.Id).val(),
-                    Loose_Pipe_Quantity: $("#loose-pipe-quantity_" + x.Id).val()
-                })
+            $scope.ClientEndorsePipeDetails.forEach(x => {
+                x.Fixed_Pipe_Quantity= $("#fixed-pipe-quantity_" + x.Id).val();
+                x.Loose_Pipe_Quantity= $("#loose-pipe-quantity_" + x.Id).val();
             })
+
+            var pipeDetailsData = $scope.ClientEndorsePipeDetails;
 
             var finalData = {
                 StoneQuantity: $("#CE_Stone_quantity").val(),

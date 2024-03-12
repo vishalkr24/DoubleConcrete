@@ -290,7 +290,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         }
     }
 
-
     if (formid == 208512) {
         debugger;
         var value = $("#Status").val();
@@ -1153,9 +1152,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             let value = $('#Pump_category_contract option:selected').val();
             if (value != '' && value != null && value != undefined && value != "null") {
                 $("input[name=Need_Operator][value=Yes]").prop("checked", true);
-                $("input[name=Need_Operator]").prop("disabled", true)
+                
                 $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
-                $("input[name=Need_Trailer]").prop("disabled", true)
+                
             }
         }, 1000);
 
@@ -1164,9 +1163,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             
             if (value != '' && value != null && value != undefined && value != "null") {
                 $("input[name=Need_Operator][value=Yes]").prop("checked", true);
-                $("input[name=Need_Operator]").prop("disabled", true)
+                
                 $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
-                $("input[name=Need_Trailer]").prop("disabled", true)
+                
             }
 
         });
