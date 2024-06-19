@@ -337,7 +337,7 @@
                                             }
 
                                             if (createDispatchPrompt)
-                                                $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, $(droppedLabel.children()[0]).text());
+                                                $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, ((dragType == 'pump-machine') ? $(droppedLabel.children()[0]).text() : droppedLabel.text()));
                                             else
                                                 alert(dragType + " " + $scope.translation.already_exist);
                                             $rootScope.$emit("HideLoading");
