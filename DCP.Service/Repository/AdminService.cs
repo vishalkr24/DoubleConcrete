@@ -340,7 +340,7 @@ namespace DCP.Service.Repository
                 int newContractId = 0;
                 string sqlQuery = $@"select * from Contract_1922 where Id = '{ContractId}'";
                 var currentContract = await sqlFunction.ExecuteSqlQuery(sqlQuery);
-                
+
                 currentContract[0]["Site_Name"] = currentContract[0]["Site_Name"] + " (Copy)";
 
                 Form_DataTable dataTable = new Form_DataTable();
@@ -454,6 +454,39 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> GetPipeDetailsByOrderDetailsId(string OrderDetailsId)
+        {
+            try
+            {
+                string sqlQuery = $@"declare @OrderDetailsId int = {OrderDetailsId};
+                                    with cte as (select 
+                                    im.Id, 
+                                    im.Item_number,
+                                    0 as Quantity,
+                                    'N' as From_Pipe_Details
+                                    from Item_master_1955 im
+                                    join Item_type_master_1956 item_type on item_type.Id = im.Item_type
+                                    where item_type.Item_type = N'配件 (泵喉租用)' and Item_number not in (select pd.Item_name from Pipe_details_1942 pd where pd.Order_Details_Id = @OrderDetailsId)
+                                    union all
+                                    select pd.Id, pd.Item_name as 'Item_number', pd.Quantity, 'Y' as From_Pipe_Details from Pipe_details_1942 pd where pd.Order_Details_Id = @OrderDetailsId)
+									select * from cte order by Item_number";
+
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.ToList() };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
+
         public async Task<AddUpdateDelete> UpdateContractPdfPath(string ContractId, string path)
         {
             try
@@ -546,7 +579,7 @@ namespace DCP.Service.Repository
                         {
                             Items.ForEach(template =>
                             {
-                                if (QuotationItems.Any(x=> x.Id == template["Id"]?.ToString()))
+                                if (QuotationItems.Any(x => x.Id == template["Id"]?.ToString()))
                                 {
                                     AllItems.Add(new ContractQuotationItems()
                                     {
@@ -562,10 +595,10 @@ namespace DCP.Service.Repository
                                     });
                                 }
                             });
-                            AllItems = AllItems.OrderBy(x=> x.sequence).ToList();
+                            AllItems = AllItems.OrderBy(x => x.sequence).ToList();
                             contractPdfModel.Items = AllItems;
                         }
-                                                
+
                     }
 
                 }
@@ -1037,7 +1070,7 @@ namespace DCP.Service.Repository
                 List<string> requestList = new List<string>();
                 List<string> formGroupKeyListTemp = new List<string>();
                 string sqlInsertQueryString = $@"";
-                
+
                 templatesItems.ForEach(template =>
                 {
                     sqlInsertQueryString += $@"
@@ -1046,7 +1079,7 @@ namespace DCP.Service.Repository
                     string columns = "(";
                     string values = "(";
                     var excludeColumns = AppSettings.exclude_columns;
-                    string[] excludeColumns2 = {"total_records", "size", "page", "Quotation_Temp_Id" };
+                    string[] excludeColumns2 = { "total_records", "size", "page", "Quotation_Temp_Id" };
                     IDictionary<string, object> temp = new Dictionary<string, object>();
                     foreach (var key in template.Keys)
                     {
@@ -1064,7 +1097,7 @@ namespace DCP.Service.Repository
                                     columns += ",[" + key + "]";
                                     values += ",N'" + template[key + "_Id"] + "'";
                                 }
-                                
+
                                 //temp[key] = template[key + "_Id"];
                             }
                             else if (key != "Item_Type_Id")
@@ -1203,8 +1236,8 @@ namespace DCP.Service.Repository
                     Ids += "," + id.Id;
                 });
 
-                Ids = Ids.Substring(1, Ids.Length-1);
-                
+                Ids = Ids.Substring(1, Ids.Length - 1);
+
                 var sqlString = $@"select * from Item_master_1955 where Id in ({Ids})";
 
                 var contItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
@@ -1212,7 +1245,7 @@ namespace DCP.Service.Repository
                 sqlString = $@"select * from Contract_Quotation_1931 where Contract_Id = {data.ContractId}";
 
                 var quoteItems = (await sqlFunction.ExecuteSqlQuery(sqlString)).ToList();
-                
+
                 bool DuplicacyCheck = false;
 
                 quoteItems.ForEach(x =>
@@ -1308,7 +1341,7 @@ namespace DCP.Service.Repository
                                            ,N'{x["Item_Remarks"]?.ToString()}'
                                            ,N'{x["Is_Pump_Machine"]?.ToString()}'
                                            ,N'{x["Item_type"]?.ToString()}'
-                                           ,'{data.Ids.FirstOrDefault(y=> y.Id == x["Id"]?.ToString()).Template}'
+                                           ,'{data.Ids.FirstOrDefault(y => y.Id == x["Id"]?.ToString()).Template}'
                                            ,'')
 
 ";
@@ -1344,7 +1377,7 @@ namespace DCP.Service.Repository
                 sqlQuery += $@"update Contract_Quotation_1931 set formRecordOrder = '{x.formRecordOrder}', Template_Id = '{x.transactionId}' where Id = '{x.Id}';
 ";
             });
-            
+
             var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
 
             if (result > 0)
@@ -1453,6 +1486,80 @@ namespace DCP.Service.Repository
 
         }
 
+        public async Task<AddUpdateDelete> SavePipeDetailsData(List<PipeDetailsViewModel> model, string OrderDetailsId)
+        {
+            try
+            {
+                List<PipeDetailsViewModel> tempList = model.Where(x => Convert.ToInt32(x.Quantity) > 0).ToList();
+
+                if (tempList.Count > 0)
+                {
+                    string query = "";
+
+                    if (tempList.Where(x => x.From_Pipe_Details == "Y").Count() > 0)
+                    {
+                        foreach (var item in tempList.Where(x => x.From_Pipe_Details == "Y"))
+                        {
+                            query += $@"update Pipe_details_1942 set Quantity = '{item.Quantity}' where Id = {item.Id};
+                                    ";
+                        }
+
+                        var updateResult = await sqlFunction.ExecuteSqlCommandQuery(query);
+                    }
+                    
+
+                    if (tempList.Where(x => x.From_Pipe_Details == "N").Count() > 0)
+                    {
+                        query = $@"select * from Item_master_1955 where Id in ({string.Join("," ,tempList.Where(x => x.From_Pipe_Details == "N").Select(d=> d.Id?.ToString()))})";
+
+                        var ItemsList = await sqlFunction.ExecuteSqlQuery(query);
+
+                        ItemsList.ForEach(x =>
+                        {
+                            x.Add("Quantity", tempList.FirstOrDefault(y => y.From_Pipe_Details == "N" && y.Id == x["Id"]?.ToString()).Quantity);
+                            x.Add("Discount", "0");
+                        });
+
+                        query = $@"select formGroupKey from Ticket_Order_Details_1941 where Id = {OrderDetailsId}";
+
+                        var formGroupKeyData = await sqlFunction.ExecuteSqlQuery(query);
+
+                        var addResult = await AddOrderPipeDetails(new AddPipeDetailsModel()
+                        {
+                            formGroupKey = formGroupKeyData.FirstOrDefault()["formGroupKey"]?.ToString(),
+                            Order_Details_Id = Convert.ToInt32(OrderDetailsId),
+                            RequestData = JsonConvert.SerializeObject(ItemsList)
+                        });
+                    }
+                    
+
+                }
+
+                tempList = model.Where(x => Convert.ToInt32(x.Quantity) <= 0).ToList();
+
+                if (tempList.Count > 0)
+                {
+                    string query = "";
+
+                    if(tempList.Where(x => x.From_Pipe_Details == "Y").Count() > 0)
+                    {
+                        query += $@"delete from Pipe_details_1942 where Id in ({string.Join(",", tempList.Where(x => x.From_Pipe_Details == "Y").Select(d=> d.Id?.ToString()))});
+                                    ";
+
+                        var updateResult = await sqlFunction.ExecuteSqlCommandQuery(query);
+                    }
+
+                    
+                }
+
+                return new AddUpdateDelete() { Status = true, Message = "Pipe details updated sucessfully!" };
+
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false };
+            }
+        }
 
         public async Task<AddUpdateDelete> AddOrderPipeDetails(AddPipeDetailsModel data)
         {
@@ -1484,7 +1591,7 @@ namespace DCP.Service.Repository
                     temp.Add("Item_Type_English", template["Item_Type_English"]);
                     temp.Add("Day_rate", template["Item_Day_Rate"]);
                     temp.Add("Month_rate", template["Item_Month_Rate"]);
-                    temp.Add("Quantity", "0");
+                    temp.Add("Quantity", template["Quantity"]);
                     temp.Add("UM", template["Item_Unit"]);
                     temp.Add("Discount", template["Discount"]);
 
@@ -1590,7 +1697,7 @@ namespace DCP.Service.Repository
                 operatorPartTimeDetails.ForEach(x => partTimeName.Add(x["Data"]?.ToString()));
                 operatorDetails.Add("PartTimeFixerNameList", partTimeName);
             }
-            
+
             sqlString = $@"select * from Operator_1943 where Ticket_Id={id}";
 
             var operatorFormDetails = (await sqlFunction.ExecuteSqlQuery(sqlString)).FirstOrDefault();
@@ -1688,7 +1795,7 @@ namespace DCP.Service.Repository
             {
 
             }
-            
+
 
             sqlString = $@"select * from Client_Endorse_1965 where Ticket_Id = {id}";
 
@@ -1745,7 +1852,7 @@ namespace DCP.Service.Repository
                                     , sum(case when pipe_del.Type ='Return' then pipe_del.Quantity else 0 end) 'TotalReturn'
                                     , '0' as 'Balance'
                                     , '0' as 'BilledQuantity'
-                                    from Pipe_details_1942 pipe_det 
+                                    from Pipe_details_1942 pipe_det
                                     join Ticket_Order_Details_1941 ord on ord.Id = pipe_det.Order_Details_Id
                                     join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
                                     join Contract_1922 contract_m on contract_m.Id = ticket.Contract_No
@@ -1828,7 +1935,7 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlString = $@"
-                                      select ticket.*,t_order.Trailer_driver TD_Id,
+                                      select isNull(client.Customer_Name, '') Customer_Name,ticket.*,t_order.Trailer_driver TD_Id,
 case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_time_pipe_fixer_name end Part_time_pipe_fixer_name, t_order.Operator_Name OP_Id, 
  t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,case when (t_order.Pump_number = '' or t_order.Pump_number is null) then null else t_order.Pump_number end as Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
@@ -1858,6 +1965,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
                                     left join District_Master_1966 trailer_d_dist on trailer_d.Address_District=trailer_d_dist.Id
                                     left join Pump_type_1927 p_type on t_order.Pump_category=p_type.Id
                                     left join Machine_master_1925 machine_master on t_order.Pump_number=machine_master.Id
+                                    left join Client_Master_1924 client on client.Id = ticket.Customer_Company
                                     where CONVERT(VARCHAR,  ticket.[Start_Date], 23)='{data.startDate}'";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlString);
 
@@ -2889,12 +2997,12 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
 
         public async Task<AddUpdateDelete> GetPumpCategoryFromContract(int id)
         {
-
             try
             {
-                string sqlString = $@"select distinct contract_q.Id,contract_q.Item_number from Contract_Quotation_1931 contract_q
+                string sqlString = $@"select distinct contract_q.Id,contract_q.Item_number, item_type.Item_Type from Contract_Quotation_1931 contract_q
                                     join Contract_1922 contr on contr.Id=contract_q.Contract_Id
                                     join Ticket_Master_1926 tm on tm.Contract_No=contr.Id
+									join Item_type_master_1956 item_type on item_type.Id = contract_q.Item_type
                                     where tm.Id={id} and contract_q.Is_Pump_Machine='YES'";
 
                 var data = await sqlFunction.ExecuteSqlQuery(sqlString);

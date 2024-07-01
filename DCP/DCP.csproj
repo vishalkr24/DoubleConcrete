@@ -371,6 +371,7 @@
     <Content Include="Rotativa\help-wkhtmltopdf.txt" />
     <Content Include="Scripts\JsPdf\jspdf-autotable.min.js" />
     <Content Include="Scripts\JsPdf\jspdf.min.js" />
+    <Content Include="Scripts\myscript\controller\dcpCustomPipeDetailsController.js" />
     <Content Include="Scripts\myscript\controller\dcpSuperadminController.js" />
     <Content Include="Scripts\myscript\controller\dcpReportsController.js" />
     <Content Include="Scripts\myscript\controller\dcpInvoiceController.js" />
@@ -3174,6 +3175,7 @@
     <Content Include="Templates\Reports\RepairTransactionReport.html" />
     <Content Include="Templates\Reports\GasRefillTransactionReport.html" />
     <Content Include="Templates\Reports\ClaimTransactionReport.html" />
+    <Content Include="Templates\TicketTemplate\custom_pipe_details.html" />
     <Content Include="Templates\TicketTemplate\Ticket_return_details.html" />
     <Content Include="Templates\TicketTemplate\Ticket_delivery_details.html" />
     <Content Include="Templates\TicketTemplate\Ticket_claim_form.html" />
@@ -3283,6 +3285,7 @@
     <Content Include="Views\Superadmin\Index.cshtml" />
     <Content Include="Views\Shared\_LayoutSuperadmin.cshtml" />
     <Content Include="Views\Account\SuperadminLogin.cshtml" />
+    <Content Include="Views\Template\Index2.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

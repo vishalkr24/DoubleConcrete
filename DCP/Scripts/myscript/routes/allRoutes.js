@@ -2563,6 +2563,20 @@
                     parent: 'home'
                 }
             })
+            .state('custom_pipe_details', {
+                url: '/dcp/order-details/pipe-details/:OrderDetailsId',
+                onEnter: function ($window) { $window.document.title = "Pipe details"; },
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/TicketTemplate/custom_pipe_details.html?token=' + uuid,
+                        controller: 'dcpCustomPipeDetailsController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Contract',
+                    parent: 'home'
+                }
+            })
             .state('OperatorWorkHistory', {
                 url: '/Operator/WorkHistory',
                 onEnter: function ($window) { $window.document.title = "Work History"; },

@@ -26,6 +26,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetContractMasterList(GenerateDynamicFormData data);
         Task<AddUpdateDelete> CopyContract(string ContractId);
         Task<AddUpdateDelete> GetSingleContract(string ContractId);
+        Task<AddUpdateDelete> GetPipeDetailsByOrderDetailsId(string OrderDetailsId);
         Task<AddUpdateDelete> UpdateContractPdfPath(string ContractId, string path);
         Task<AddUpdateDelete> GetSingleContractDetailsForPdf(string ContractId, List<ContractQuotationItems> QuotationItems = null);
         Task<AddUpdateDelete> UpdateContractStatus(string ContractId, string Status);
@@ -47,6 +48,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList(int pumpType);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachineList();
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetTicketPipeDetailsList(int id);
+        Task<AddUpdateDelete> SavePipeDetailsData(List<PipeDetailsViewModel> model, string OrderDetailsId);
         Task<AddUpdateDelete> AddOrderPipeDetails(AddPipeDetailsModel data);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetMachinePreperOperatorList(int machineId);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCalendarTicketDetails(CalendarTicketRequestModal data);

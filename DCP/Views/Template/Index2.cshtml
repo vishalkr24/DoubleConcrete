@@ -1,0 +1,275 @@
+﻿@using DCP.Service.Repository
+@{
+    var baseUrl = System.Web.Configuration.WebConfigurationManager.AppSettings["baseURL"].ToString();
+    var webapibaseurl = System.Web.Configuration.WebConfigurationManager.AppSettings["webapibaseurl"].ToString();
+    string token = DateTime.Now.ToString("ddMMyyyyHHmmssffffff");
+
+    UserIdentity userIdentity = new UserIdentity();
+    string currentRole = userIdentity.GetRole();
+
+
+    HttpCookie languageCookie = System.Web.HttpContext.Current.Request.Cookies["Language"];
+    string language = "";
+    if (languageCookie != null)
+    {
+        language = languageCookie.Value;
+    }
+    else
+    {
+        language = "zh-Hant";
+    }
+
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <base href="@baseUrl" />
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" href="~/Content/assets/images/logo-icon.png" type="image/png" />
+    <!--plugins-->
+    <link href="~/Content/assets/plugins/vectormap/jquery-jvectormap-2.0.2.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+    <!-- Bootstrap CSS -->
+    <link href="~/Content/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/bootstrap-extended.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/style.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/assets/Icon/font/bootstrap-icons.css">
+
+    <!-- loader-->
+    <link href="~/Content/assets/css/pace.min.css" rel="stylesheet" />
+
+    <!--Theme Styles-->
+    <link href="~/Content/assets/css/dark-theme.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/light-theme.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/semi-dark.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/header-colors.css" rel="stylesheet" />
+
+
+    <link href="fg-assets/css/waves.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/3.0.0/toaster.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+    <link href="fg-newAssets/css/style.css" rel="stylesheet" />
+    <link href="fg-assets/css/app.css" rel="stylesheet" />
+    <link href="fg-assets/tabulator/css/tabulator_site.min.css" rel="stylesheet" />
+    <link href="Content/myStyle.css" rel="stylesheet" />
+
+    <link href="~/Content/assets/owl/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/owl/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/jquery.nestable.min.css" rel="stylesheet" />
+    <link href="~/Content/NestedListUI/nestable.cleanui.css" rel="stylesheet" />
+    <link href="~/fg-assets/bootstrap-select/bootstrap-select.css" rel="stylesheet" />
+    <link href="~/fg-assets/sweetalert2/sweetalert2.css" rel="stylesheet" />
+    <link href="~/fg-assets/jquery-ui-signature/css/jquery.signature.css" rel="stylesheet" />
+    <link href="~/fg-assets/select2/select2.css" rel="stylesheet" />
+
+    <title>DCP</title>
+
+    <script>
+        var ASSET_URL = "@baseUrl", BASE_URL = "@baseUrl";
+        var API_URL = "@webapibaseurl";
+    </script>
+
+    <script>
+        localStorage.setItem("detail", '{"Id":30314,"firebase_uid":null,"chatId":"jXZMF2dU3Uyz2okULv6shQuu","uid":"kk53yimj","fullName":"AG Ashutosh Shukla","name":"augursuser","email":"formgeneratorclient@gmail.com","emailVerified":"0","emailCheck":"0","isEmailCheck":false,"isQuickSignUp":false,"password":"","newPassword":null,"password_confirmation":null,"confirmPassword":null,"isUpdatePassword":0,"remember_token":null,"userIcon":"user-avatar-with-check-mark.png","phoneNumber":null,"phoneVerified":"No","isPhoneVerified":null,"phoneCheck":"No","isPhoneCheck":false,"role":1,"status":"Active","planID":9,"planSequence":"1,2,5,13","tooltipSequence":null,"FB_id":null,"GPlus_id":null,"created_ip":"","groupId":0,"checkType":null,"title":null,"verificationCode":null,"isVerificationReq":false,"ayCheck":0,"specialAccess":"1","reset_token":null,"reset_valid_till":null,"isUsable":0,"action":0,"created_by":0,"updated_by":0,"created_at":"Jan 20 2021  3:32PM","newcreated_at":null,"updated_at":"Jan 20 2021  3:32PM","newupdated_at":null,"res":1,"Message":"Login Success|登錄成功|登录成功","IsActive":false,"IsDeleted":false,"IsUnique":false,"page":0,"size":0,"total_records":0,"last_page":0,"page_records":0,"filters":null,"sorters":null,"query":null}');
+
+
+
+
+    </script>
+    <style>
+        .form-inline {
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-flow: row wrap;
+            flex-flow: row wrap;
+            -ms-flex-align: center;
+            align-items: center;
+        }
+
+            .form-inline .form-group {
+                display: -ms-flexbox;
+                display: flex;
+                -ms-flex: 0 0 auto;
+                flex: 0 0 auto;
+                -ms-flex-flow: row wrap;
+                flex-flow: row wrap;
+                -ms-flex-align: center;
+                align-items: center;
+                margin-bottom: 0
+            }
+
+        .form-group {
+            padding: 0px 20px !important;
+        }
+
+        .form-inline label {
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-align: center;
+            align-items: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            margin-bottom: 0;
+        }
+
+        .form-inline .form-control {
+            display: inline-block;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .form-group {
+            margin-bottom: 1rem
+        }
+
+        .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+            background: #ffffff;
+            color: #0075BC;
+            border-bottom: 2px solid #0075BC;
+            border-radius: 0;
+            font-weight: bold;
+        }
+
+        .border-MarkerMap_1689057789245 {
+            width: 100%;
+        }
+
+        .input-group-append {
+            background-color: #d9d9d9;
+            border: 1px solid #d3bbbb;
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+
+        .borderSet {
+            width: 100%;
+        }
+
+        .datetimepicker {
+            margin-top: 61px !important;
+            border: 1px solid #caafafee;
+        }
+
+        iframe {
+            min-height: 400px;
+        }
+    </style>
+
+    <!--plugins-->
+    <script src="~/fg-assets/js/jquery.min.js"></script>
+
+</head>
+
+<body style="background:white;" ng-app="FormGeneratorApp" ng-controller="IndexController">
+
+    <input type="hidden" id="txtCurrentUserId" value="@User.Identity.Name" />
+
+    <input type="text" class="hide" id="txtCurrentRole" value="@currentRole" />
+
+
+
+    <toaster-container toaster-options="{'time-out': 3000, 'close-button':true, 'animation-class': 'toast-bottom-right'}"></toaster-container>
+   
+
+    <!--start wrapper-->
+    <div class="content container-fluid" ui-view="content">
+
+    </div>
+    <!--end wrapper-->
+    <!-- Bootstrap bundle JS -->
+    <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
+
+
+
+    <script src="~/Content/assets/plugins/simplebar/js/simplebar.min.js"></script>
+    <script src="~/Content/assets/plugins/metismenu/js/metisMenu.min.js"></script>
+    <script src="~/Content/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+    <script src="~/Content/assets/plugins/vectormap/jquery-jvectormap-2.0.2.min.js"></script>
+    <script src="~/Content/assets/plugins/vectormap/jquery-jvectormap-world-mill-en.js"></script>
+    <script src="~/Content/assets/js/pace.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD0Se9E-JSIw1_QOfwDUuVAmYQSsNfJO98"></script>
+    <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
+    <script src="~/fg-assets/sweetalert2/sweetalert2.js"></script>
+    @*<script src="~/Content/assets/plugins/chartjs/js/Chart.min.js"></script>
+        <script src="~/Content/assets/plugins/chartjs/js/Chart.extension.js"></script>
+        <script src="~/Content/assets/plugins/apexcharts-bundle/js/apexcharts.min.js"></script>*@
+    <!--app-->
+    <script src="https://www.cssscript.com/demo/qr-code-generator-logo-title/easy.qrcode.js"></script>
+    <script src="~/Content/assets/js/app.js"></script>
+    @*<script src="~/Content/assets/js/index.js"></script>*@
+    <!-- START formgenerator plugin -->
+    <script src="~/fg-assets/tabulator/js/tabulator.js"></script>
+    <script src="~/fg-assets/js/waves.js"></script>
+    <script src="~/Content/underscore.js/underscore.min.js"></script>
+    <script src="~/Content/assets/bootbox/bootbox.min.js"></script>
+    <script src="~/Scripts/jquery.blockUI/jquery.blockUI.min.js"></script>
+    <script src="~/Scripts/myscript/globalScript.js"></script>
+    <script src="~/Scripts/myscript/commonFunctions.js?token=@token"></script>
+    <script src="~/Scripts/myscript/modification.js?token=@token"></script>
+    <script src="~/Scripts/scripts.js"></script>
+    <script type="text/javascript" src="~/Content/angular.js/angular.min.js"></script>
+    <script src="~/Content/angular-messages/angular-messages.js"></script>
+    <script src="~/Content/angular-resource/angular-resource.min.js"></script>
+    <script src="~/Content/angular-filter/angular-filter.min.js"></script>
+    <script src="~/Scripts/ngBootbox.min.js"></script>
+    <script src="~/Content/angular-ui-router/angular-ui-router.js"></script>
+    <script src="~/Scripts/ui-bootstrap-tpls.min.js"></script>
+    <script src="~/Content/angular-breadcrumb/angular-breadcrumb.min.js"></script>
+    <script src="~/Content/angular-cookies/angular-cookies.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/3.0.0/toaster.min.js"></script>
+    <script src="~/Scripts/myscript/controller/mainModule.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/allController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/adminController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/FormRecordsController.js?token=@token"></script>
+
+    <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
+
+
+
+    <script src="~/Scripts/myscript/controller/FormEntryController.js?token=@token"></script>
+
+
+
+    <script src="~/Scripts/myscript/controller/ContractEntryController.js?token=@token"></script>
+
+    <script src="~/Scripts/myscript/controller/dcpCalendarController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/dcpInvoiceController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/dcpReportsController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/controller/dcpCustomPipeDetailsController.js?token=@token"></script>
+    <script src="~/Scripts/myscript/routes/allRoutes.js?token=@token"></script>
+    <script src="~/Scripts/myscript/services/services.js?token=@token"></script>
+    <script src="~/Scripts/myscript/directives/directives.js?token=@token"></script>
+
+
+    @*<script src="~/Scripts/JsPdf/jspdf.min.js"></script>*@
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.20/jspdf.plugin.autotable.min.js"></script>
+
+
+    <script src="~/fg-assets/js/app.js"></script>
+    <script src="~/fg-assets/js/jquery.cookie.min.js"></script>
+    <script src="~/fg-assets/js/jquery-ui.js"></script>
+    <script src="~/fg-assets/js/moment.js"></script>
+    <link href="~/fg-assets/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    <script src="~/fg-assets/sweetalert2/sweetalert2.min.js"></script>
+    <!-- END formgenerator plugin -->
+    @*<script src="~/Content/assets/js/demo.js"></script>*@
+    <script src="~/fg-assets/tinymce/tinymce.min.js"></script>
+    <script src="~/Content/assets/owl/owl.carousel.js"></script>
+    <script src="~/Content/NestedListUI/js/jquery.nestable.js"></script>
+    <script src="~/Content/NestedListUI/js/ui-nested-lists.js"></script>
+    <script src="~/fg-assets/select2/select2.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta2/js/bootstrap-select.min.js"></script>
+    <script src="~/fg-assets/jquery-ui-signature/js/jquery.signature.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js"></script>
+
+</body>
+</html>

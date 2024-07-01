@@ -114,7 +114,7 @@
             } else {
                 quotes = JSON.parse(quotes);
             }
-
+            debugger;
             adminService.postAsync('Admin/ContractPdf/', { ContractId: $stateParams.Id, QuotationItems: quotes }).then(function (response) {
 
                 if (response.data.Status) {
@@ -292,6 +292,8 @@
                 console.log(response.data.Data)
                 var data = response.data.Data;
 
+                $("#Materials-1 tbody").empty();
+
                 for (var i = 0; i < data.length; i++) {
                     $("#Materials-1 tbody").append(`<tr>
                                                                     <td>
@@ -331,6 +333,8 @@
             adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true }).then(function (response) {
                 console.log(response.data.Data)
                 var data = response.data.Data;
+
+                $("#Materials-2 tbody").empty();
 
                 for (var i = 0; i < data.length; i++) {
                     $("#Materials-2 tbody").append(`<tr>

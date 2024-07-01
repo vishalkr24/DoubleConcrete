@@ -1,0 +1,87 @@
+﻿<style>
+    .page-padding {
+        padding: 20px;
+    }
+
+    .pd-form-element {
+        border-radius: 4px;
+        border: 1px solid lightgrey;
+        margin-bottom: 16px;
+        max-width: 700px;
+    }
+
+    .item-details {
+        width: calc(100% - 100px);
+        font-weight: 500;
+    }
+
+    .sub-value {
+        border-radius: 6px;
+        padding: 0px 13px;
+        border: 1px solid #bcbcbc;
+        font-size: 40px;
+        line-height: 10px;
+    }
+
+    .orig-value {
+        display: flex;
+        margin: 0px 24px;
+        background: #ebebeb;
+        font-size: 16px;
+        border: 1px solid #bcbcbc;
+        height: 40px;
+        width: 40px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 30px;
+    }
+
+        .orig-value input {
+            outline: none;
+            border: none;
+            width: 30px;
+            height: auto;
+            padding: 0px;
+            text-align: center;
+            background: none;
+        }
+
+    .add-value {
+        border-radius: 6px;
+        padding: 0px 13px;
+        border: 1px solid #bcbcbc;
+        font-size: 24px;
+        line-height: 10px;
+    }
+
+    .pl-0 {
+        padding-left: 0px !important;
+    }
+</style>
+<div class="page-padding pl-0">
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <div class="mb-4">
+                <button class="btn btn-primary" ng-click="SaveChangesPipeDetails()" ng-disabled="!pipeDetailsFlag">Save changes</button>
+            </div>
+
+            <div class="pd-form-element d-flex" ng-repeat="item in pipeDetailData">
+                <div class="item-details page-padding">
+                    {{item.Item_number}}
+                </div>
+                <div style="display:flex; align-items:center; padding-right: 20px;">
+                    <div class="item-quantity d-flex">
+                        <button class="btn sub-value" ng-click="updateQuantity('SUB', item.Id)">-</button>
+                        <div class="orig-value"><input type="text" ng-model="item.Quantity" /></div>
+                        <button class="btn add-value" ng-click="updateQuantity('ADD', item.Id)">+</button>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>

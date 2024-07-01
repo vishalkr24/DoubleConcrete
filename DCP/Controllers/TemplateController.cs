@@ -14,5 +14,10 @@ namespace MOODIES_CARE.Controllers
         {
             return View();
         }
+
+        public ActionResult Index2()
+        {
+            return View();
+        }
     }
 }
