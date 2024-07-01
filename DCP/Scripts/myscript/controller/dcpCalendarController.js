@@ -70,7 +70,7 @@
         $scope.updateMachineStatus = function (ele) {
             var id = ele.attributes["select-machine-id"].nodeValue;
             var status = ele.value;
-            
+
             adminService.postAsync("Admin/UpdateMachineStatus", { MachineId: id, Status: status }).then(function (response) {
 
                 if (response.data.Status) {
@@ -112,6 +112,240 @@
         setTimeout(function () {
             $scope.bindSiteCalendar();
         }, 500);
+
+        $scope.initializeTabulator = function () {
+
+            var columns = [
+                {
+                    title: "", field: "", formatter: function (cell, formatter) {
+                        if ($scope.UpdatePermit && cell.getData().rowDispatch) {
+                            return `<div><button class="btn btn-primary" onclick="angular.element(this).scope().DispatchAll('${cell.getData().Id}')">${$scope.translation.Dispatch}</button></div>`;
+                        } else {
+                            return `<div><button class="btn btn-primary" disabled>${$scope.translation.Dispatch}</button></div>`;
+                        }
+                    }, headerSort: false
+                },
+                {
+                    title: $scope.translation.Ticket + "#", field: 'Ticket_No', formatter: function (cell, formatter) {
+                        return `<div><a style="cursor:pointer;" href="#/ticket/edit/${cell.getData().formID}/${cell.getData().formGroupKey}/${cell.getData().Id}">${cell.getData().Ticket_No}</a></div>`;
+                    }, headerFilter: "input"
+                },
+                {
+                    title: $scope.translation.Customer_Name + ' #', field: 'Customer_Name', formatter: function (cell, formatter) {
+                        return `<div>${cell.getData().Customer_Name}</div>`;
+                    }, headerFilter: "input"
+                },
+                {
+                    title: $scope.translation.Site_name, field: 'Site_Name', formatter: function (cell, formatter) {
+                        return `<div>${cell.getData().Site_Name}</div>`;
+                    }, headerFilter: "input"
+                },
+                {
+                    title: $scope.translation.Site_Location, field: 'Site_Address', formatter: function (cell, formatter) {
+                        return `<div>${cell.getData().Site_Address}</div>`;
+                    }, headerFilter: "input"
+                },
+                {
+                    title: $scope.translation.Pump_category, field: 'Pump_Type', formatter: function (cell, formatter) {
+                        return `<div>${cell.getData().Pump_Type ?? ""}</div>`;
+                    }, headerFilter: "input"
+                },
+                {
+                    title: $scope.translation.Pump_machine, field: 'Pump_Number', formatter: function (cell, formatter) {
+
+                        let finalString = "";
+
+                        if (cell.getData().Pump_Number_Id != null && cell.getData().Pump_Number_Id != '' && cell.getData().Need_Pump_Machine == 'Yes') {
+                            finalString = `<label class="badge" data-toggle="tooltip" title="${cell.getData().Pump_Type}, ${cell.getData().Pump_Prefered_Operator ?? ""}" style="background-color: ${$scope.lableColor.Pump_Machine};">${cell.getData().Pump_Number}</label>`;
+                        }
+
+                        if (cell.getData().PumpPendingDispatch != null && cell.getData().PumpPendingDispatch.length > 0) {
+                            cell.getData().PumpPendingDispatch.forEach(x => {
+                                finalString += `<label class="badge badge-placeholder" onclick="angular.element(this).scope().dispatchItem('${cell.getData().Ticket_No}', '${x.Type_Id}', 'pump-machine')">${x.Display_Name}</label>`;
+                            })
+                        }
+
+                        if ((cell.getData().Pump_Number_Id == null || cell.getData().Pump_Number_Id == '') && cell.getData().Need_Pump_Machine == 'Yes') {
+                            finalString += `<label class="badge" style="background: rgb(190, 222, 255, 0.55); margin-right: 0.5rem;">_ _ _ _</label>`;
+                        }
+
+                        return `<div id="${cell.getData().Id}_pump-machine" data-id="" data-ticket="${cell.getData().Ticket_No}" data-type="pump-machine" class="${((cell.getData().Need_Pump_Machine == "Yes") ? "drop-pump-machine" : "no-pump-machine")}">
+                                    ${finalString}
+                                </div>`;
+                    }, headerFilter: "input"
+                },
+                {
+                    title: $scope.translation.Operator, field: 'OP_Name_En', formatter: function (cell, formatter) {
+
+                        let finalString = "";
+
+                        if (cell.getData().OP_Id && cell.getData().OP_Id != '' && cell.getData().Need_Operator == 'Yes') {
+                            finalString += `<label class="badge" data-toggle="tooltip" title="${cell.getData().Speciality}" style="background-color: ${(cell.getData().Duplicate_Operator.includes(cell.getData().OP_Id)) ? $scope.lableColor.Duplicate : $scope.lableColor.Operator}">
+                                                ${cell.getData().OP_Name_En}-${cell.getData().OP_Name_Chi} (${cell.getData().OP_Dist_Name})
+                                                <span onclick="angular.element(this).scope().removeWorker('${cell.getData().OP_Id}', 1, ${cell.getData().Id}, 1)" class="badge-cross"><i class="bi bi-x-circle"></i></span>
+                                            </label>`;
+                        }
+
+                        if (cell.getData().OperatorPendingDispatch != null && cell.getData().OperatorPendingDispatch.length > 0) {
+                            cell.getData().OperatorPendingDispatch.forEach(x => {
+                                finalString += `<label class="badge badge-placeholder" style="background-color: ${(x.IsDuplicate) ? $scope.lableColor.Duplicate : "unset"}" onclick="angular.element(this).scope().dispatchItem('${cell.getData().Ticket_No}', '${x.Type_Id}', 'operator')">${x.Display_Name}</label>`;
+                            })
+                        }
+
+                        if ((cell.getData().OP_Id == null || cell.getData().OP_Id == '') && cell.getData().Need_Operator == 'Yes') {
+                            finalString += `<label class="badge" style="background: rgb(149, 186, 222, 0.55); margin-left: 0.5rem;">_ _ _ _</label>`;
+                        }
+
+                        return `<div id="${cell.getData().Id}_operator" data-id="" data-ticket="${cell.getData().Ticket_No}" data-type="operator" class="${((cell.getData().Need_Operator == "Yes") ? "drop-operator" : "no-operator")}" style="min-height: 55px;">
+                                    ${finalString}
+                                </div>`;
+                    }, headerFilter: "input", headerFilterFunc: CustomOperatorSearch
+                },
+                {
+                    title: $scope.translation.Worker, field: 'part_time_users_list', formatter: function (cell, formatter) {
+
+                        let finalString = "";
+
+                        if (cell.getData().part_time_users_list != null && cell.getData().part_time_users_list.length > 0) {
+                            for (var i = 0; i < cell.getData().part_time_users_list.length; i++) {
+                                finalString += `<label class="badge me-1" style="background-color: ${(cell.getData().Duplicate_Pipe_Fixer.includes(cell.getData().part_time_users_Id_list[i])) ? $scope.lableColor.Duplicate : $scope.lableColor.Workers}">${cell.getData().part_time_users_list[i]} <span onclick="angular.element(this).scope().removeWorker('${cell.getData().part_time_users_Id_list[i]}', 1, ${cell.getData().Id}, 2)" class="badge-cross"><i class="bi bi-x-circle"></i></span></label>`;
+                            }
+                        }
+
+                        if (cell.getData().WorkersPendingDispatch != null && cell.getData().WorkersPendingDispatch.length > 0) {
+                            cell.getData().WorkersPendingDispatch.forEach(x => {
+                                finalString += `<label class="badge badge-placeholder" style="background-color: ${(x.IsDuplicate) ? $scope.lableColor.Duplicate : "unset"}" onclick="angular.element(this).scope().dispatchItem('${cell.getData().Ticket_No}', '${x.Type_Id}', 'workres')">${x.Display_Name}}</label>`;
+                            });
+                        }
+
+                        if (cell.getData().emptyWorkerLabels != null) {
+                            if (cell.getData().emptyWorkerLabels.length >= 4) {
+                                for (var i = 0; i < cell.getData().emptyWorkerLabels.length; i++) {
+                                    if (i == 0) {
+                                        finalString += `<div ng-repeat="_ in item.emptyWorkerLabels" style="display:flex">`;
+                                    } else if (i % 4 == 0) {
+                                        finalString += `</div>`;
+                                        finalString += `<div ng-repeat="_ in item.emptyWorkerLabels" style="display:flex">`;
+                                    }
+
+                                    finalString += `<label class="badge" style="background: rgb(232, 143, 33, 0.55); margin-top: 0.5rem; margin-right: 0.5rem; flex: 0 0 auto; width: 23%;">_ _ _ _</label>`;
+
+                                    if (i == cell.getData().emptyWorkerLabels.length - 1) {
+                                        finalString += `</div>`;
+                                    }
+                                }
+                            } else {
+                                cell.getData().emptyWorkerLabels.forEach(x => {
+                                    finalString += `<label class="badge" style="background: rgb(232, 143, 33, 0.55); margin-top: 0.5rem; margin-right: 0.5rem;">_ _ _ _</label>`;
+                                });
+                            }
+                        }
+
+                        return `<div id="${cell.getData().Id}_workres" data-id="" data-ticket="${cell.getData().Ticket_No}" data-type="workres" class="drop-workres" data-toggle="tooltip" style="min-height: 55px;">
+                                    ${finalString}
+                                </div>`;
+                    }, headerSort: false, headerFilter: "input", headerFilterFunc: CustomWorkerSearch
+                },
+                {
+                    title: $scope.translation.Trailer, field: 'TD_Name_En', formatter: function (cell, formatter) {
+
+                        let finalString = "";
+
+                        if (cell.getData().TD_Id && cell.getData().TD_Id != '' && cell.getData().Need_Trailer == 'Yes') {
+                            finalString += `<label class="badge" style="background-color: ${(cell.getData().Duplicate_Trailer.includes(cell.getData().TD_Id)) ? $scope.lableColor.Duplicate : $scope.lableColor.Trailer}">
+                                                ${cell.getData().TD_Name_En}}-${cell.getData().TD_Name_Chi} (${cell.getData().TD_Dist_Name})
+                                                <span onclick="angular.element(this).scope().removeWorker('${cell.getData().TD_Id}', 1, '${cell.getData().Id}', 3)" class="badge-cross"><i class="bi bi-x-circle"></i></span>
+                                            </label>`;
+                        }
+
+                        if (cell.getData().TrailerPendingDispatch != null && cell.getData().TrailerPendingDispatch.length > 0) {
+                            cell.getData().TrailerPendingDispatch.forEach(x => {
+                                finalString += `<label class="badge badge-placeholder" style="background-color: ${(x.IsDuplicate) ? $scope.lableColor.Duplicate : "unset"}" onclick="angular.element(this).scope().dispatchItem('${cell.getData().Ticket_No}', '${x.Type_Id}', 'trailer')">${x.Display_Name}</label>`;
+                            })
+                        }
+
+                        if ((cell.getData().TD_Id == null || cell.getData().TD_Id == '') && cell.getData().Need_Trailer == 'Yes') {
+                            finalString += `<label class="badge" style="background: rgb(0, 128, 0, 0.55); margin-left: 0.5rem;">_ _ _ _</label>`;
+                        }
+
+                        return `<div id="${cell.getData().Id}_trailer" data-id="" data-ticket="${cell.getData().Ticket_No}" data-type="trailer" class="${(cell.getData().Need_Trailer == 'Yes') ? 'drop-trailer' : 'no-trailer'}" style="min-height: 55px;">
+                                    ${finalString}
+                                </div>`;
+                    }, headerFilter: "input", headerFilterFunc: CustomTrailerSearch
+                },
+
+            ];
+
+            let customOptions = {
+                placeholder: "No Data.",
+                tooltips: function (cell) {
+                    return cell.getValue();
+                },
+                height: "530px",
+                layout: "fitDataFill",
+                responsiveLayout: false,
+                initialSort: [
+                    { column: "created_at", dir: "desc" }
+                ],
+                persistenceID: "persisrecords",
+                persistenceMode: true,
+                persistentLayout: true,
+                persistence: {
+                    sort: false, //persist column sorting
+                    filter: false, //persist filter sorting
+                    columns: false, //persist columns
+                },
+                selectableRows: false,
+                movableRows: false,
+                columns: columns,
+                footerElement: "<div style='text-align:left' id='no-of-forms'></div>",
+                data: $scope.TicketDetailsList,
+                dataLoaded: function (data) {
+                    //data - all data loaded into the table                        
+                    var count = 0;
+                    if (data.length > 0)
+                        count = data[0].total_records;
+                    //$('#form-records .tabulator-footer #no-of-forms').text("Total: " + count + " Entries");
+                },
+                /// pagination: "local",              
+                ajaxFiltering: false,
+                ajaxSorting: false,
+                ajaxLoader: false,
+
+                paginationSize: $scope.paginationSizeFormRecords,
+
+            };
+            $scope.newInvoiceTabulator = initTabulator('calendar-tabulator', customOptions);
+        }
+
+        function CustomOperatorSearch(headerValue, rowValue, rowData, filterParams) {
+            let OP_Name_En = rowData.OP_Name_En.toLowerCase();
+            let OP_Name_Chi = rowData.OP_Name_Chi.toLowerCase();
+            let OP_Dist_Name = rowData.OP_Dist_Name.toLowerCase();
+            let searchableString = `${OP_Name_En}-${OP_Name_Chi} (${OP_Dist_Name})`;
+            return searchableString.includes(headerValue.toLowerCase());
+        }
+
+        function CustomWorkerSearch(headerValue, rowValue, rowData, filterParams) {
+            debugger;
+            let found = false;
+            rowData.part_time_users_list.forEach(x => {
+                let searchableString = x;
+                if (searchableString.includes(headerValue.toLowerCase())) {
+                    found = true;
+                }
+            });
+
+            return found;
+        }
+
+        function CustomTrailerSearch(headerValue, rowValue, rowData, filterParams) {
+            let TD_Name_En = rowData.TD_Name_En.toLowerCase();
+            let TD_Name_Chi = rowData.TD_Name_Chi.toLowerCase();
+            let TD_Dist_Name = rowData.TD_Dist_Name.toLowerCase();
+            let searchableString = `${TD_Name_En}}-${TD_Name_Chi} (${TD_Dist_Name})`;
+            return searchableString.includes(headerValue.toLowerCase());
+        }
 
         $scope.bindSiteCalendar = function () {
 
@@ -160,7 +394,7 @@
                                     startDate: startDate
                                 },
                                 success: function (response) {
-                                    
+
                                     response.Data.forEach(x => {
                                         if (response.Data.find(y => y.Type_Id == x.Type_Id && y.Id != x.Id) || (result.Data.find(y => y.OP_Id == x.Type_Id || y.TD_Id == x.Type_Id || y.Part_time_pipe_fixer_name.includes(x.Type_Id)))) {
                                             x.IsDuplicate = true;
@@ -174,7 +408,7 @@
                                         result.Data[i].OperatorPendingDispatch = [];
                                         result.Data[i].TrailerPendingDispatch = [];
                                         result.Data[i].WorkersPendingDispatch = [];
-                                        
+
                                         result.Data[i].rowDispatch = false;
                                         for (var j = 0; j < response.Data.length; j++) {
                                             if (parseInt(result.Data[i].Id) == parseInt(response.Data[j].Ticket_Id)) {
@@ -207,188 +441,159 @@
 
                                     $scope.TicketDetailsList = result.Data;
 
+                                    $scope.initializeTabulator();
+
+                                    setTimeout(function () {
+                                        var classlist = ["pump-machine", "operator", "workres", "trailer"];
+                                        classlist.forEach(x => {
+                                            $("div#calendar-tabulator div.drop-" + x).droppable({
+                                                accept: ($scope.AddPermit) ? ((x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff") : "no-element", // Specify the draggable elements that are allowed to be dropped here
+                                                tolerance: 'pointer',
+                                                drop: function (event, ui) {
+                                                    $rootScope.$emit("ShowLoading");
+                                                    var createDispatchPrompt = true;
+
+                                                    const droppedLabel = ui.draggable
+                                                    const targetCell = $(this);
+
+                                                    var ticket = targetCell.data('ticket');
+                                                    $scope.ticket = ticket;
+                                                    var ticketDetails = $scope.TicketDetailsList.find(x => x.Ticket_No == ticket);
+
+                                                    var dragType = targetCell.data('type');
+
+                                                    if (dragType == "workres") {
+                                                        if (ticketDetails.Number_of_part_time != null && ticketDetails.Number_of_part_time != "") {
+                                                            if (parseInt(ticketDetails.Number_of_part_time) <= ticketDetails.part_time_users_list.length) {
+                                                                notifierService.notifyMessage("error", "Limit Reached", "Can't add more than " + ticketDetails.Number_of_part_time + " workers.")
+                                                                createDispatchPrompt = false;
+                                                            }
+                                                        }
+                                                    }
+
+                                                    var dragAlreadyExist = false;
+                                                    if (dragType == "operator" || dragType == "workres") {
+                                                        if (dragType == "operator") {
+                                                            if (ticketDetails.part_time_users_Id_list.length > 0) {
+                                                                if (ticketDetails.part_time_users_Id_list.find(x => x == droppedLabel.data('id')) != null) {
+                                                                    createDispatchPrompt = false;
+                                                                    dragAlreadyExist = true;
+                                                                } else {
+                                                                    if (ticketDetails.WorkersPendingDispatch != null) {
+                                                                        if (ticketDetails.WorkersPendingDispatch.find(x => x.Type_Id == droppedLabel.data('id')) != null) {
+                                                                            createDispatchPrompt = false;
+                                                                            dragAlreadyExist = true;
+                                                                        }
+                                                                    }
+
+                                                                }
+                                                            }
+
+                                                        }
+
+                                                        if (dragType == "workres") {
+                                                            if (ticketDetails.OP_Id == droppedLabel.data('id')) {
+                                                                createDispatchPrompt = false;
+                                                                dragAlreadyExist = true;
+                                                            } else {
+                                                                if (ticketDetails.OperatorPendingDispatch != null) {
+                                                                    if (ticketDetails.OperatorPendingDispatch.find(x => x.Type_Id == droppedLabel.data('id')) != null) {
+                                                                        createDispatchPrompt = false;
+                                                                        dragAlreadyExist = true;
+                                                                    }
+                                                                }
+
+                                                            }
+                                                        }
+                                                    }
+
+
+
+                                                    if (createDispatchPrompt) {
+
+                                                        var previous_data_id = "";
+                                                        if (dragType == "pump-machine") {
+
+                                                            if (ticketDetails.Pump_Number_Id == droppedLabel.data('id')) {
+                                                                createDispatchPrompt = false;
+                                                            } else {
+                                                                previous_data_id = ticketDetails.Pump_Number_Id
+                                                            }
+
+                                                        } else if (dragType == "operator") {
+
+                                                            if (ticketDetails.OP_Id == droppedLabel.data('id')) {
+                                                                createDispatchPrompt = false;
+                                                            } else {
+                                                                previous_data_id = ticketDetails.OP_Id
+                                                            }
+
+                                                        } else if (dragType == "trailer") {
+
+                                                            if (ticketDetails.TD_Id == droppedLabel.data('id')) {
+                                                                createDispatchPrompt = false;
+                                                            } else {
+                                                                previous_data_id = ticketDetails.TD_Id
+                                                            }
+
+                                                        } else if (dragType == "workres") {
+
+                                                            if (ticketDetails.Part_time_pipe_fixer_name != null) {
+                                                                if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
+
+                                                                    var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
+                                                                    if (partTimeSplit.find(x => x == droppedLabel.data('id'))) {
+                                                                        createDispatchPrompt = false;
+                                                                    } else {
+                                                                        previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                                    }
+
+                                                                } else {
+                                                                    if (ticketDetails.Part_time_pipe_fixer_name == droppedLabel.data('id')) {
+                                                                        createDispatchPrompt = false;
+                                                                    } else {
+                                                                        previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+
+                                                        if (createDispatchPrompt)
+                                                            $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, ((dragType == 'pump-machine') ? $(droppedLabel.children()[0]).text() : droppedLabel.text()));
+                                                        else
+                                                            alert(dragType + " " + $scope.translation.already_exist);
+                                                        $rootScope.$emit("HideLoading");
+                                                    } else {
+                                                        if (dragAlreadyExist) {
+                                                            alert(((dragType == 'operator') ? "Staff" : dragType) + " " + $scope.already_exist_in + " " + ((dragType == 'operator') ? "workers" : "operator"));
+                                                            $rootScope.$emit("HideLoading");
+                                                        }
+                                                    }
+
+
+                                                    $rootScope.safeApply();
+                                                    $rootScope.$emit("HideLoading");
+                                                },
+                                            });
+
+                                        });
+
+                                        $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
+
+                                    }, 500)
+
                                 },
                                 error: function (error) {
 
                                 }
                             })
-                            
+
 
                         } else {
                             notifierService.notifyMessage('error', 'failed', result.Message);
                         }
 
-                        setTimeout(function () {
-
-                            var classlist = ["pump-machine", "operator", "workres", "trailer"];
-                            classlist.forEach(x => {
-                                $("table#tableTicketDetails td.drop-" + x).droppable({
-                                    accept: ($scope.AddPermit) ? ((x == "pump-machine") ? ".draggable-pump-machine" : ".draggable-staff") : "no-element", // Specify the draggable elements that are allowed to be dropped here
-                                    tolerance: 'pointer',
-                                    drop: function (event, ui) {
-                                        debugger;
-                                        $rootScope.$emit("ShowLoading");
-                                        var createDispatchPrompt = true;
-
-                                        const droppedLabel = ui.draggable
-                                        const targetCell = $(this);
-
-                                        var ticket = targetCell.data('ticket');
-                                        $scope.ticket = ticket;
-                                        var ticketDetails = $scope.TicketDetailsList.find(x => x.Ticket_No == ticket);
-
-                                        var dragType = targetCell.data('type');
-
-                                        if (dragType == "workres") {
-                                            if (ticketDetails.Number_of_part_time != null && ticketDetails.Number_of_part_time != "") {
-                                                if (parseInt(ticketDetails.Number_of_part_time) <= ticketDetails.part_time_users_list.length) {
-                                                    notifierService.notifyMessage("error", "Limit Reached", "Can't add more than " + ticketDetails.Number_of_part_time + " workers.")
-                                                    createDispatchPrompt = false;
-                                                }
-                                            }
-                                        }
-
-                                        var dragAlreadyExist = false;
-                                        if (dragType == "operator" || dragType == "workres") {
-                                            if (dragType == "operator") {
-                                                if (ticketDetails.part_time_users_Id_list.length > 0) {
-                                                    if (ticketDetails.part_time_users_Id_list.find(x => x == droppedLabel.data('id')) != null) {
-                                                        createDispatchPrompt = false;
-                                                        dragAlreadyExist = true;
-                                                    } else {
-                                                        if (ticketDetails.WorkersPendingDispatch != null) {
-                                                            if (ticketDetails.WorkersPendingDispatch.find(x => x.Type_Id == droppedLabel.data('id')) != null) {
-                                                                createDispatchPrompt = false;
-                                                                dragAlreadyExist = true;
-                                                            }
-                                                        }
-                                                        
-                                                    }
-                                                }
-                                                
-                                            }
-
-                                            if (dragType == "workres") {
-                                                if (ticketDetails.OP_Id == droppedLabel.data('id')) {
-                                                    createDispatchPrompt = false;
-                                                    dragAlreadyExist = true;
-                                                } else {
-                                                    if (ticketDetails.OperatorPendingDispatch != null) {
-                                                        if (ticketDetails.OperatorPendingDispatch.find(x => x.Type_Id == droppedLabel.data('id')) != null) {
-                                                            createDispatchPrompt = false;
-                                                            dragAlreadyExist = true;
-                                                        }
-                                                    }
-                                                    
-                                                }
-                                            }
-                                        }
-
-
-
-                                        if (createDispatchPrompt) {
-
-                                            var previous_data_id = "";
-                                            if (dragType == "pump-machine") {
-
-                                                if (ticketDetails.Pump_Number_Id == droppedLabel.data('id')) {
-                                                    createDispatchPrompt = false;
-                                                } else {
-                                                    previous_data_id = ticketDetails.Pump_Number_Id
-                                                }
-
-                                            } else if (dragType == "operator") {
-
-                                                if (ticketDetails.OP_Id == droppedLabel.data('id')) {
-                                                    createDispatchPrompt = false;
-                                                } else {
-                                                    previous_data_id = ticketDetails.OP_Id
-                                                }
-
-                                            } else if (dragType == "trailer") {
-
-                                                if (ticketDetails.TD_Id == droppedLabel.data('id')) {
-                                                    createDispatchPrompt = false;
-                                                } else {
-                                                    previous_data_id = ticketDetails.TD_Id
-                                                }
-
-                                            } else if (dragType == "workres") {
-
-                                                if (ticketDetails.Part_time_pipe_fixer_name != null) {
-                                                    if (ticketDetails.Part_time_pipe_fixer_name.includes(',')) {
-
-                                                        var partTimeSplit = ticketDetails.Part_time_pipe_fixer_name.split(',');
-                                                        if (partTimeSplit.find(x => x == droppedLabel.data('id'))) {
-                                                            createDispatchPrompt = false;
-                                                        } else {
-                                                            previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
-                                                        }
-
-                                                    } else {
-                                                        if (ticketDetails.Part_time_pipe_fixer_name == droppedLabel.data('id')) {
-                                                            createDispatchPrompt = false;
-                                                        } else {
-                                                            previous_data_id = ticketDetails.Part_time_pipe_fixer_name;
-                                                        }
-                                                    }
-                                                }
-
-                                            }
-
-                                            if (createDispatchPrompt)
-                                                $scope.CreateDispatchLog(ticketDetails.Id, dragType, droppedLabel.data('id'), previous_data_id, ((dragType == 'pump-machine') ? $(droppedLabel.children()[0]).text() : droppedLabel.text()));
-                                            else
-                                                alert(dragType + " " + $scope.translation.already_exist);
-                                            $rootScope.$emit("HideLoading");
-                                        } else {
-                                            if (dragAlreadyExist) {
-                                                alert(((dragType == 'operator') ? "Staff" : dragType) + " " + $scope.already_exist_in + " " + ((dragType == 'operator') ? "workers" : "operator"));
-                                                $rootScope.$emit("HideLoading");
-                                            }
-                                        }
-
-
-
-
-                                        //myModal = new bootstrap.Modal(document.getElementById('dispacthModal'), {
-                                        //    keyboard: false
-                                        //});
-                                        //myModal.toggle();
-
-                                        //// Get the dropped label
-                                        //const droppedLabel = ui.draggable;
-
-                                        //$scope.droppedId = droppedLabel.data('id');
-                                        //var droppedtext = droppedLabel.text();
-
-                                        //$scope.dragText = droppedtext;
-
-
-                                        //droppedLabel.css({ 'left': '10px', 'top': '0px' });
-                                        //// Get the target cell where it was dropped
-                                        //const targetCell = $(this);
-
-                                        //var ticket = targetCell.data('ticket');
-                                        //$scope.ticket = ticket;
-                                        //var ticketDetails = $scope.TicketDetailsList.find(x => x.Ticket_No == ticket);
-
-                                        //$scope.Sitename = ticketDetails.Site_Name;
-                                        //var dragType = targetCell.data('type');
-
-                                        //$scope.dragType = dragType;
-                                        //// Move the label from its original cell to the target cell
-                                        ////droppedLabel.appendTo(targetCell);
-
-
-                                        $rootScope.safeApply();
-                                        $rootScope.$emit("HideLoading");
-                                    },
-                                });
-
-                            });
-                            $('[data-toggle="tooltip"]').tooltip({ placement: "top" });
-                        }, 500);
                         $scope.ChangeMaster();
 
                     }, function (err) {
@@ -483,7 +688,7 @@
             $('#' + calendarId).fullCalendar(calendarOptions);
         }
 
-        
+
 
         // Actions require udpate permission
         $scope.CreateDispatchLog = function (TicketId, Type, TypeId, PreviousId, displayText) {
@@ -515,7 +720,7 @@
                 return;
             }
 
-            if (confirm($scope.translation.are_you_sure_you_want_to_dispatch + " " + ((ticketId == null) ? ($scope.translation.selected_date + "?") : ($scope.translation.this_row + "") ))) {
+            if (confirm($scope.translation.are_you_sure_you_want_to_dispatch + " " + ((ticketId == null) ? ($scope.translation.selected_date + "?") : ($scope.translation.this_row + "")))) {
                 if (ticketId == null) {
                     // for dispatch all
                     adminService.postAsync("Admin/DispatchAll", { startDate: $scope.DispatchAllDate }).then(function (response) {
@@ -763,7 +968,7 @@
 
         }
 
-        
+
 
 
         function perMachineView(start, end, timezone, callback) {
@@ -938,10 +1143,10 @@
             }
         }
 
-        
+
 
         $scope.ConfigDraggable = function () {
-            
+
             var classlist = ["pump-machine", "operator", "workres", "trailer"];
 
             classlist.forEach(x => {
@@ -1021,7 +1226,7 @@
         }
 
         $scope.applyFilter = function () {
-            
+
             if ($scope.MasterForm && $scope.MasterForm != '') {
 
                 if ($scope.MasterForm == '208494') {
@@ -1042,7 +1247,7 @@
                 if ($scope.MasterForm == '208484') {
                     if ($scope.searchText) {
                         $scope.filteredlabelList = $scope.labelList.filter(function (item) {
-                            return item.English_Name.toLowerCase().includes($scope.searchText.toLowerCase()) ||
+                            return item.Chinese_Name.toLowerCase().includes($scope.searchText.toLowerCase()) ||
                                 item.District_Name.toLowerCase().includes($scope.searchText.toLowerCase());
                         });
                     } else {
@@ -1055,7 +1260,7 @@
                 $rootScope.safeApply();
             }
 
-            
+
         };
 
     }).filter('chunk', function () {

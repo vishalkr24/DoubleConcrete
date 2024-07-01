@@ -104,6 +104,11 @@ function IsJsonString(str) {
 function removeColumns(formid, columns) {
     removeActionButtion(formid);
 
+    if (formid == 208495) {
+        var removeColumnName = ['Contract_No', 'Site_Address', 'Latitude', 'Longitude', 'Whole_Day'];
+        columns = columns.filter(x => !removeColumnName.find(y => x.field == y));
+    }
+
     var removeColumnsFormid = [2240, 2242, 2267, 208491, 208495, 208501, 208500];
     var removeColumnName = ['Edit'];
     var excludeColumAllTable = ['Move Row'];
@@ -111,8 +116,7 @@ function removeColumns(formid, columns) {
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
-
-
+    
 
 
     return columns;
@@ -167,10 +171,18 @@ function addNewColumns(formid, columns) {
             columns = columns.filter(x => x.field != "Edit");
 
             columns.unshift({
+                title: getStringFromMultiligualText("Actual pump category|實際泵機類型", langId), formatter: function (cell, formatter) {
+                    return cell.getRow().getData().Actual_Pump_Category
+                }, download: false, width: 100, field: "Edit", headerSort: true
+            });
+
+            columns.unshift({
                 title: getStringFromMultiligualText("Edit|編輯|编辑", langId), formatter: function (cell, formatter) {
                     return `<a href='#/ticket/edit/${formid}/${cell.getRow().getData().formGroupKey}/${cell.getRow().getData().Id}'><img src="fg-assets/images/settings.png" width="20"></a>`
                 }, download: false, width: 100, field: "Edit", headerSort: false
             });
+
+           
         }
             break;
     }
@@ -346,6 +358,92 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             });
 
         });
+        
+        $("#pills-home-1-2").empty();
+        
+        $("#pills-home-1-2").append(`<iframe style="width: 100%; height: 800px;" src="/Template/Index2#/dcp/order-details/pipe-details/${scope.$resolve.$stateParams.Id}"></iframe>`);
+
+        setTimeout(function () {
+            if ($("input[name=Need_Pump_Machine]:checked").val() == "No" && $("input[name=Need_Operator]:checked").val() == "No" && $("input[name=Need_Trailer]:checked").val() == "No") {
+                var usernameField = $("#Pump_category_contract");
+                usernameField.removeAttr('required');
+
+                $('#customFormNew').formValidation('updateStatus', usernameField, 'NOT_VALIDATED')
+                    .formValidation('updateOption', usernameField, 'notEmpty', 'enabled', false);
+            } else {
+
+                var usernameField = $("#Pump_category_contract")
+
+                $("#Pump_category_contract").attr("required", true)
+
+                $('#customFormNew').formValidation('updateStatus', usernameField, 'NOT_VALIDATED')
+                    .formValidation('updateOption', usernameField, 'notEmpty', 'enabled', true);
+
+            }
+
+            
+
+        }, 1000)
+
+        $(document).on("change", "input[name=Need_Pump_Machine]", function () {
+
+            if ($("input[name=Need_Pump_Machine]:checked").val() == "No" && $("input[name=Need_Operator]:checked").val() == "No" && $("input[name=Need_Trailer]:checked").val() == "No") {
+                $("#Pump_category_contract").attr("required", false);
+                var formV = $('#customFormNew').data('formValidation');
+                formV.enableFieldValidators('Pump_category_contract', false).revalidateField('Pump_category_contract');
+            } else {
+                $("#Pump_category_contract").attr("required", true);
+                var formV = $('#customFormNew').data('formValidation');
+                formV.addField("Pump_category_contract");
+                formV.enableFieldValidators('Pump_category_contract', true).revalidateField('Pump_category_contract');
+            }
+                        
+        })
+
+        $(document).on("change", "input[name=Need_Operator]", function () {
+
+            if ($("input[name=Need_Pump_Machine]:checked").val() == "No" && $("input[name=Need_Operator]:checked").val() == "No" && $("input[name=Need_Trailer]:checked").val() == "No") {
+                var usernameField = $("#Pump_category_contract")
+                usernameField.removeAttr('required');
+
+                $('#customFormNew').formValidation('updateStatus', usernameField, 'NOT_VALIDATED')
+                    .formValidation('updateOption', usernameField, 'notEmpty', 'enabled', false);
+
+            } else {
+                $("#Pump_category_contract").attr("required", true);
+                var formV = $('#customFormNew').data('formValidation');
+                formV.addField("Pump_category_contract");
+                formV.enableFieldValidators('Pump_category_contract', true).revalidateField('Pump_category_contract');
+            }
+
+        })
+
+        $(document).on("change", "input[name=Need_Trailer]", function () {
+
+            if ($("input[name=Need_Pump_Machine]:checked").val() == "No" && $("input[name=Need_Operator]:checked").val() == "No" && $("input[name=Need_Trailer]:checked").val() == "No") {
+                var usernameField = $("#Pump_category_contract")
+                usernameField.removeAttr('required');
+
+                $('#customFormNew').formValidation('updateStatus', usernameField, 'NOT_VALIDATED')
+                    .formValidation('updateOption', usernameField, 'notEmpty', 'enabled', false);
+            } else {
+                $("#Pump_category_contract").attr("required", true);
+                var formV = $('#customFormNew').data('formValidation');
+                formV.addField("Pump_category_contract");
+                formV.enableFieldValidators('Pump_category_contract', true).revalidateField('Pump_category_contract');
+            }
+
+        })
+
+        if ($("input[name=Need_Pump_Machine]:checked").val() == "No") {
+            $(".border-Pump_category").hide()
+            $(".border-Pump_number").hide()
+        } else {
+            $(".border-Pump_category").show()
+            $(".border-Pump_number").show()
+        }
+
+
     }
     if (formid == 208484) {
 
@@ -660,8 +758,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         $('#button_SiteContactPerson').attr("data-bs-toggle", "modal").attr("data-bs-target", "#tblSiteContactPerson");
     }
 
-
-
+    
 
 
     if (formid == 208491) {
@@ -1131,7 +1228,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
                 $('#Pump_category_contract').empty();
                 $('#Pump_category_contract').append(`<option value=''></option>`);
                 result.forEach(x => {
-                    $('#Pump_category_contract').append(`<option value="${x.Id}">${x.Item_number}</option>`);
+                    $('#Pump_category_contract').append(`<option value="${x.Id}">${x.Item_Type} (${x.Item_number})</option>`);
                 });
             });
 
@@ -1727,9 +1824,9 @@ function EditDataModify(formid, tempEditData, isEdit) {
             var result = response.Data;
 
             $('#Pump_category_contract').empty();
-
+            $('#Pump_category_contract').append(`<option value=''></option>`);
             result.forEach(x => {
-                $('#Pump_category_contract').append(`<option value="${x.Id}">${x.Item_number}</option>`);
+                $('#Pump_category_contract').append(`<option value="${x.Id}">${x.Item_Type} (${x.Item_number})</option>`);
             });
             $('#Pump_category_contract').val(Pump_category_contract);
 

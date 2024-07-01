@@ -25,10 +25,11 @@ namespace DCP.DTO.Contract
     }
 
 
-    public class AddItemMasterTotemplateModel {
+    public class AddItemMasterTotemplateModel
+    {
         public string RequestData { get; set; }
         public int TemplateId { get; set; }
-        
+
     }
 
     public class AddPipeDetailsModel
@@ -36,6 +37,14 @@ namespace DCP.DTO.Contract
         public string RequestData { get; set; }
         public int Order_Details_Id { get; set; }
         public string formGroupKey { get; set; }
+    }
+
+    public class PipeDetailsViewModel
+    {
+        public string Id { get; set; }
+        public string Item_number { get; set; }
+        public string Quantity { get; set; }
+        public string From_Pipe_Details { get; set; }
     }
 
 

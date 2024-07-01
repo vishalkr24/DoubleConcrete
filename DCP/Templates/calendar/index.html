@@ -500,46 +500,21 @@
 
                             <div class="tab-pane fade show active" id="nav-operator-filter" role="tabpanel" aria-labelledby="nav-operator-filter-tab">
 
-                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id.includes('4')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id.includes('4')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.Chinese_Name}} ({{item.District_Name}})</label>
 
                             </div>
                             <div class="tab-pane fade" id="nav-worker-filter" role="tabpanel" aria-labelledby="nav-worker-filter-tab">
 
 
-                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id.includes('5')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id.includes('5')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.Chinese_Name}} ({{item.District_Name}})</label>
 
                             </div>
                             <div class="tab-pane fade" id="nav-trailer-filter" role="tabpanel" aria-labelledby="nav-trailer-filter-tab">
 
-                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' &&  item.Role_Id.includes('7')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
+                                <label class="badge me-1 draggable draggable-staff {{item.class}}" ng-if="MasterForm=='208484' &&  item.Role_Id.includes('7')" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.Chinese_Name}} ({{item.District_Name}})</label>
                             </div>
                         </div>
                     </div>
-
-
-                    <!--<div style="margin-top:0.6rem;">
-                            <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
-                                Operators
-                            </div>
-                            <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '4'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
-                        </div>
-
-                        <div style="margin-top:0.6rem;">
-                            <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
-                                Workers
-                            </div>
-                            <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '5'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
-                        </div>
-
-                        <div style="margin-top:0.6rem;">
-                            <div style="font-size:smaller; color:grey;" ng-if="MasterForm=='208484'">
-                                Trailers
-                            </div>
-                            <label class="badge me-1 draggable {{item.class}}" ng-if="MasterForm=='208484' && item.Role_Id == '7'" data-toggle="tooltip" data-id="{{item.Id}}" ng-style="{'background-color':item.colorCode}" ng-repeat="item in filteredlabelList" title="{{ (item.Role_Id.includes(4))? item.Speciality: ''}}">{{item.English_Name}} ({{item.District_Name}})</label>
-                        </div>
-                    </div>-->
-
-
                 </div>
             </div>
         </div>

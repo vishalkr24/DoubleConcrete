@@ -179,8 +179,7 @@
 
                 var result = response.data;
                 $scope.InvoiceItem = null;
-
-
+                
                 if (result.Status) {
 
                     if (result.Data.Invoice_Item_Type == 'Ticket') {

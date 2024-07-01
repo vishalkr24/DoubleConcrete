@@ -122,7 +122,40 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GetFormRecordList(GenerateDynamicFormData data)
         {
-            return Json((await formAPIRepository.GetFormRecordList(data)).Data);
+            var result = (await formAPIRepository.GetFormRecordList(data)).Data;
+
+            
+
+            if (data.formId == 208495)
+            {
+                data.formId = 208506;
+                data.topicId = 1941;
+                var OrderDetailsData = (await formAPIRepository.GetFormRecordList(data)).Data;
+
+                if (result.data != null && result.data.Count > 0)
+                {
+                    foreach (var item in result.data)
+                    {
+                        if (OrderDetailsData.data != null && OrderDetailsData.data.Count > 0)
+                        {
+                            if (OrderDetailsData.data.Any(x=> x["Ticket_Id_Id"]?.ToString() == item["Id"]?.ToString()))
+                            {
+                                item.Add("Actual_Pump_Category", OrderDetailsData.data.FirstOrDefault(x => x["Ticket_Id_Id"]?.ToString() == item["Id"]?.ToString())["Pump_category"]?.ToString());
+                            }else
+                            {
+                                item.Add("Actual_Pump_Category", "");
+                            }
+                        }
+                        else
+                        {
+                            item.Add("Actual_Pump_Category", "");
+                        }
+                    }
+                }
+
+            }
+
+            return Json(result);
         }
 
 

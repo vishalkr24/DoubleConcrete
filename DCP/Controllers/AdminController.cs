@@ -57,6 +57,8 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        
+
         [HttpPost]
         public async Task<ActionResult> UpdateQuotationTemplate(string QuoteId, string Id, string group)
         {
@@ -97,6 +99,20 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetSingleContract(string ContractId)
         {
             var result = await adminService.GetSingleContract(ContractId);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GetPipeDetailsByOrderDetailsId(string OrderDetailsId)
+        {
+            var result = await adminService.GetPipeDetailsByOrderDetailsId(OrderDetailsId);
+            return Json(result);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> SavePipeDetailsData(List<PipeDetailsViewModel> pipeDetails, string OrderDetailsId)
+        {
+            var result = await adminService.SavePipeDetailsData(pipeDetails, OrderDetailsId);
             return Json(result);
         }
 
