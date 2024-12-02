@@ -409,8 +409,28 @@ namespace DCP.Service.Repository
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
-                sqlQuery = $@"select endo.*, pipe.Item_name from Client_Endorse_Pipe_Details_Master_1985 endo
-                                join Pipe_details_1942 pipe on pipe.Id = endo.Pipe_Detail_Id
+                sqlQuery = $@"select endo.[Id]
+                              ,endo.[formGroupKey]
+                              ,endo.[formID]
+                              ,endo.[userID]
+                              ,endo.[Current_Status]
+                              ,endo.[cycle]
+                              ,endo.[MasterFormID]
+                              ,endo.[MasterFormRow]
+                              ,endo.[formRecordOrder]
+                              ,endo.[formRecordStatus]
+                              ,endo.[ApprovalStatus]
+                              ,endo.[text_1709114949140]
+                              ,endo.[created_at]
+                              ,endo.[updated_at]
+                              ,endo.[created_by]
+                              ,endo.[updated_by]
+                              ,[Client_Endorse_Id]
+                              ,case when [Pipe_Detail_Id] is null then 0 else endo.Pipe_Detail_Id end as Pipe_Detail_Id
+                              ,[Fixed_Pipe_Quantity]
+                              ,[Loose_Pipe_Quantity]
+                              , case when endo.Item_name is null then pipe.Item_name else endo.item_name end as Item_name from Client_Endorse_Pipe_Details_Master_1985 endo
+                                left join Pipe_details_1942 pipe on pipe.Id = endo.Pipe_Detail_Id
                                 where Client_Endorse_Id = '{Id}'";
 
                 var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -514,7 +534,7 @@ namespace DCP.Service.Repository
                                     from Ticket_Master_1926 Ticket
                                     inner join Contract_1922 Cont on  Ticket.Contract_No=cont.Id 
                                     inner join Ticket_Order_Details_1941 Tio on tio.Ticket_Id=Ticket.Id
-                                    join Client_Master_1924 client on client.Id = Ticket.Customer_Company
+                                    left join Client_Master_1924 client on client.Id = Ticket.Customer_Company
                                     where Ticket.Id={Id}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -836,7 +856,7 @@ namespace DCP.Service.Repository
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
                                       select cont.Contract_Ref, client.Customer_Name, f.* from Ticket_Master_1926 f
                                     join Contract_1922 cont on cont.Id = f.Contract_No
-                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                     join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
                                     where (ord.Operator_Name = '{user.GetUserId()}' OR EXISTS (SELECT 1
                                         FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',') AS part_time
@@ -865,7 +885,7 @@ namespace DCP.Service.Repository
 
                 string strSql = $@"select cont.Contract_Ref, client.Customer_Name, ticket.* from Ticket_Master_1926 ticket
                                     join Contract_1922 cont on cont.Id = ticket.Contract_No
-                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                     join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
                                     where ord.Operator_Name = '{user.GetUserId()}' OR EXISTS (SELECT 1
                                         FROM dbo.SplitString(ord.Part_time_pipe_fixer_name, ',') AS part_time
@@ -988,7 +1008,7 @@ namespace DCP.Service.Repository
 ";
 
                     });
-                    var result7 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                    var result7 = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                     // Add Items to Invoice Master
 
                     List<InvoiceMaster> invoiceList = new List<InvoiceMaster>();

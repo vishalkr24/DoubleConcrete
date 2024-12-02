@@ -142,19 +142,19 @@
                                                 <div class="col-md-3">
                                                     <label class="operator-label">From</label>
                                                     <div class="operator-detail">
-                                                        <input type="date" class="form-control"/>
+                                                        <input type="date" class="form-control" id="materials-start-date-filter-1"/>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label class="operator-label">To</label>
                                                     <div class="operator-detail">
-                                                        <input type="date" class="form-control"/>
+                                                        <input type="date" class="form-control" id="materials-end-date-filter-1"/>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label class="operator-label" style="height:28px;"></label>
                                                     <div class="operator-detail">
-                                                        <button type="button" class="btn btn-primary">Go</button>
+                                                        <button type="button" class="btn btn-primary" onclick="angular.element(this).scope().bindMaterialsTable1()">Go</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -218,19 +218,19 @@
                                                 <div class="col-md-3">
                                                     <label class="operator-label">From</label>
                                                     <div class="operator-detail">
-                                                        <input type="date" class="form-control"/>
+                                                        <input type="date" class="form-control" id="materials-start-date-filter-2"/>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label class="operator-label">To</label>
                                                     <div class="operator-detail">
-                                                        <input type="date" class="form-control"/>
+                                                        <input type="date" class="form-control" id="materials-end-date-filter-2"/>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-3">
                                                     <label class="operator-label" style="height:28px;"></label>
                                                     <div class="operator-detail">
-                                                        <button type="button" class="btn btn-primary">Go</button>
+                                                        <button type="button" class="btn btn-primary" onclick="angular.element(this).scope().bindMaterialsTable2()">Go</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -288,7 +288,17 @@
 
 `);
 
-            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: false }).then(function (response) {
+            $scope.bindMaterialsTable1();
+            $scope.bindMaterialsTable2();
+
+        }
+
+        $scope.bindMaterialsTable1 = function () {
+
+            let startDate = $("#materials-start-date-filter-1").val();
+            let endDate = $("#materials-end-date-filter-1").val();
+
+            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: false, StartDate: startDate, EndDate: endDate }).then(function (response) {
                 console.log(response.data.Data)
                 var data = response.data.Data;
 
@@ -329,8 +339,12 @@
                                                                 </tr>`);
                 }
             });
+        }
+        $scope.bindMaterialsTable2 = function () {
+            let startDate = $("#materials-start-date-filter-2").val();
+            let endDate = $("#materials-end-date-filter-2").val();
 
-            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true }).then(function (response) {
+            adminService.postAsync('Admin/GetContractMaterials/', { ContractId: $stateParams.Id, filterByContactPerson: true, StartDate: startDate, EndDate: endDate }).then(function (response) {
                 console.log(response.data.Data)
                 var data = response.data.Data;
 
@@ -374,8 +388,6 @@
                                                                 </tr>`);
                 }
             });
-
-
         }
 
         //setTimeout(function () {
@@ -423,7 +435,7 @@
         };
 
         $scope.AddQuotationtemp = function (id) {
-            
+
             var data = { TemplateId: id, ContractId: $scope.rowId };
             $rootScope.$emit("ShowLoading");
             adminService.postAsync("Admin/AddContractQuotatationItems", data).then(function (response) {
@@ -595,7 +607,7 @@
             //});
         };
 
-        
+
 
         $scope.BindItemMasterList = function () {
 
@@ -822,7 +834,7 @@
         };
 
         $scope.bindTabulator = function (id) {
-            
+
             var columns = [
                 {
                     title: $scope.translation.ITEM_NUMBER, field: 'Item_number', headerFilter: "input"
@@ -955,8 +967,7 @@
 
     });
 
-    FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService)
-    {
+    FormGeneratorApp.controller('TicketEntryCtrl', function ($scope, $sce, $compile, $rootScope, $ngBootbox, $http, $location, $window, mainService, $state, $stateParams, DataService, adminService, $timeout, notifierService, CookiesPersistenceService, translationService) {
 
         $scope.CurrentIFrame = "";
         if ($stateParams.Id != undefined) {
@@ -1625,7 +1636,7 @@
 
                 $scope.clientEndorseDetails = result.clientEndorseDetails;
                 $scope.clientEndorseFormDetails = result.clientEndorseFormDetails;
-                debugger;   
+                debugger;
                 $scope.pipeDetails = result.pipeDetails;
                 $scope.ClientEndorsePipeDetails = result.ClientEndorsePipeDetails;
 
@@ -2091,8 +2102,8 @@
             var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#CE_Client_remarks").val(), Password: $("#CE_Password").val(), Signature: Signature };
 
             $scope.ClientEndorsePipeDetails.forEach(x => {
-                x.Fixed_Pipe_Quantity= $("#fixed-pipe-quantity_" + x.Id).val();
-                x.Loose_Pipe_Quantity= $("#loose-pipe-quantity_" + x.Id).val();
+                x.Fixed_Pipe_Quantity = $("#fixed-pipe-quantity_" + x.Id).val();
+                x.Loose_Pipe_Quantity = $("#loose-pipe-quantity_" + x.Id).val();
             })
 
             var pipeDetailsData = $scope.ClientEndorsePipeDetails;

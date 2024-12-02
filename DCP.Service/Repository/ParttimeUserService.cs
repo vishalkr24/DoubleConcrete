@@ -159,7 +159,7 @@ namespace DCP.Service.Repository
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
                                       select cont.Contract_Ref, client.Customer_Name, ticket.* from Ticket_Master_1926 ticket
                                         join Contract_1922 cont on cont.Id = ticket.Contract_No
-                                        join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                        left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                         join Ticket_Order_Details_1941 ord on ord.Ticket_Id = ticket.Id
                                         where 
                                         EXISTS (SELECT 1

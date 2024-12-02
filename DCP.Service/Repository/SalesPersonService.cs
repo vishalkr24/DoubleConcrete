@@ -68,7 +68,7 @@ namespace DCP.Service.Repository
                 UserIdentity user = new UserIdentity();
 
                 //string sqlQuery = $@"select * from Contract_1922 where Sales_Person = '{user.GetUserId()}' order by Id desc ";
-                string sqlQuery = $@"select client.Customer_Name, f.* from Contract_1922 f join Client_Master_1924 client on client.Id = f.Customer_Company order by Id desc ";
+                string sqlQuery = $@"select client.Customer_Name, f.* from Contract_1922 f left join Client_Master_1924 client on client.Id = f.Customer_Company order by Id desc ";
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                 if (result.Count() > 0)
                 {

@@ -163,9 +163,9 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> GetContractMaterials(string ContractId, bool filterByContactPerson = false)
+        public async Task<ActionResult> GetContractMaterials(string ContractId, bool filterByContactPerson = false, DateTime? StartDate = null, DateTime? EndDate = null)
         {
-            var result = await adminService.GetContractMaterials(ContractId, filterByContactPerson);
+            var result = await adminService.GetContractMaterials(ContractId, StartDate, EndDate, filterByContactPerson);
             return Json(result);
         }
 

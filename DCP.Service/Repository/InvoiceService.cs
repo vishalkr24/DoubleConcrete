@@ -72,7 +72,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 									, case when (@tickets is not null and @tickets <> '') then (select stuff((select ',' + Purchase_Order_Number from Ticket_Master_1926 where Purchase_Order_Number is not null and Purchase_Order_Number <> '' and Id in (select cast(Item as Integer) from dbo.SplitString(@tickets,',')) for xml path('')), 1,1, '')) else '' end as 'Purchase_Order'
                                     , f.Payment_Term
 									from Contract_1922 f
-                                    join Client_Master_1924 customer on customer.Id = f.Customer_Company
+                                    left join Client_Master_1924 customer on customer.Id = f.Customer_Company
                                     left join UsersMaster_1938 user_m on user_m.Id = f.Sales_Person
 									where f.Id = {model.invoice.Contract_Id}";
 
@@ -333,7 +333,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                 
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                    select ticket.formGroupKey as 'formGroupKey', f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId',
+                                    select ticket.formGroupKey as 'formGroupKey', f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, isnull(client.Id, '') as 'Customer_Id', isnull(client.Customer_Name, '') as 'Customer_Name', cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId',
                                     case when (it.Item_Type is null) then (select itm.Item_Type from Contract_Quotation_1931 temp join Item_type_master_1956 itm on itm.Id = temp.Item_type where temp.Id = f.Item) else it.Item_Type end as 'Item_Type', ticket.created_at as 'TicketDate', ticket.Ticket_No, 
                                     pipe.Id,
 									case when (pipe.Item_name is null) then (select temp.Item_number from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_name end as 'Item_name',
@@ -352,17 +352,17 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 									left join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     left join Item_type_master_1956 it on it.Id = pipe.Item_category
                                     join Contract_1922 cont on cont.Id = Ticket.Contract_No
-                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    left join Client_Master_1924 client on client.Id = cont.Customer_Company
 									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     union all
-                                    select null as 'formGroupKey', f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
+                                    select null as 'formGroupKey', f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, isnull(client.Id, '') as 'Customer_Id', isnull(client.Customer_Name, '') as 'Customer_Name', cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
                                     pipe.Id, pipe.Item_number as 'Item_name', f.Invoice_Item_Description as Item_description, pipe.Item_type as 'Item_category', case when f.Invoice_Item_Rate_By = 'Day' then pipe.Item_Day_Rate else pipe.Item_Month_Rate end as 'Item_Price', f.Invoice_Item_Quantity as 'Quantity', pipe.Item_Unit as 'UM', cont.Discount as 'Discount', f.created_at, f.updated_at, f.created_by, f.updated_by, null as 'Order_Details_Id'
                                     from Invoice_master_1979 f
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_type
                                     join Contract_1922 cont on cont.Id = pipe.Contract_Id
-                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                         {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',*, ((Item_Price*Quantity)-Discount) as 'Total' from formdata {(!string.IsNullOrEmpty(DateFilter) ? " where " + DateFilter : "")} ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
@@ -461,7 +461,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                                     select f.*, um.English_Name, contract.Contract_Ref, client.Customer_Name, contract.Site_Name from Invoice_PDF_Master_1980 f
                                     join UsersMaster_1938 um on um.User_Name = f.Created_By_User_Id
                                     join Contract_1922 contract on contract.Id = f.Contract_Id
-                                    join Client_Master_1924 client on client.Id = contract.Customer_Company 
+                                    left join Client_Master_1924 client on client.Id = contract.Customer_Company 
                                     {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
                                     )
                                     Select COUNT(*) OVER() total_records,@PageSize size, @PageNumber as 'page',* from formdata ORDER BY {column} {dir} OFFSET @PageSize * (@PageNumber - 1) ROWS   FETCH NEXT @PageSize ROWS ONLY OPTION(RECOMPILE);";
@@ -502,7 +502,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 									left join Pipe_details_1942 pipe on pipe.Id = f.Item
                                     left join Item_type_master_1956 it on it.Id = pipe.Item_category
                                     join Contract_1922 cont on cont.Id = Ticket.Contract_No
-                                    join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                    left join Client_Master_1924 client on client.Id = cont.Customer_Company
 									left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                     union all
                                     select f.Invoice_Item_Type, null as 'Pump_Number', cont.Site_Name, f.Id as 'InvoiceId', f.Status, client.Id as 'Customer_Id', client.Customer_Name, cont.Contract_Ref, cont.Id as 'Contract_Id', null as 'TicketId', it.Item_Type, null as 'TicketDate', null as 'Ticket_No' , 
@@ -512,7 +512,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
                                     join Contract_Quotation_1931 pipe on pipe.Id = f.Quotation_Item_Id
                                     join Item_type_master_1956 it on it.Id = pipe.Item_type
                                     join Contract_1922 cont on cont.Id = pipe.Contract_Id
-                                    join Client_Master_1924 client on client.Id = cont.Customer_Company)
+                                    left join Client_Master_1924 client on client.Id = cont.Customer_Company)
 									select * from formdata
                                     where InvoiceId = {id}";
 

@@ -99,7 +99,7 @@
 
         .invoice-header-table .td {
             border: none !important;
-            font-size: 12px;
+            font-size: 15px;
         }
 
         .invoice-header-table .tr {
@@ -319,10 +319,12 @@
                                                     @item.Item_name
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control text-center" style="width: 100%; border: none;" disabled value="@item.Fixed_Pipe_Quantity" />
+                                                    @item.Fixed_Pipe_Quantity
+                                                    @*<input type="number" class="form-control text-center" style="width: 100%; border: none;" disabled value="@item.Fixed_Pipe_Quantity" />*@
                                                 </td>
                                                 <td>
-                                                    <input type="number" class="form-control text-center" style="width: 100%; border: none;" disabled value="@item.Loose_Pipe_Quantity" />
+                                                    @item.Loose_Pipe_Quantity
+                                                    @*<input type="number" class="form-control text-center" style="width: 100%; border: none;" disabled value="@item.Loose_Pipe_Quantity" />*@
                                                 </td>
                                             </tr>
                                         }

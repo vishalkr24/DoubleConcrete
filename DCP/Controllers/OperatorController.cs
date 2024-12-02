@@ -183,7 +183,7 @@ namespace DCP.Controllers
         {
             //string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
 
-            string footer = "--page-width 80mm --page-height 150mm --dpi 300";
+            string footer = "--page-width 80mm --page-height 245mm --dpi 300";
 
             var InvoiceClientEndorseDataRaw = (await OperatorService.GetSingleClientEndorseDetails(Id, IsDeliveryReturn)).Data as Dictionary<string, List<IDictionary<string, object>>>;
             var InvoiceClientEndorseData = InvoiceClientEndorseDataRaw["Endorse"].FirstOrDefault();

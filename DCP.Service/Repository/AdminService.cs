@@ -228,8 +228,8 @@ namespace DCP.Service.Repository
                 int PageNumber = data.page > 0 ? data.page : 1;
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
-                                    select f.Id, f.formGroupKey, client.Customer_Name, f.Contract_Ref, f.Site_Name, f.Contract_Start_Date, f.Contract_End_Date, user_m.English_Name as 'Sales_Person', f.Contract_Status, f.created_at, f.created_by, user_m_2.English_Name as 'updated_by'  from Contract_1922 f
-                                    join Client_Master_1924 client on client.Id = f.Customer_Company
+                                    select f.Id, f.formGroupKey, isnull(client.Customer_Name, '') as 'Customer_Name', f.Contract_Ref, f.Site_Name, f.Contract_Start_Date, f.Contract_End_Date, user_m.English_Name as 'Sales_Person', f.Contract_Status, f.created_at, f.created_by, user_m_2.English_Name as 'updated_by'  from Contract_1922 f
+                                    left join Client_Master_1924 client on client.Id = f.Customer_Company
                                     left join UsersMaster_1938 user_m on user_m.Id = f.Sales_Person
                                     left join UsersMaster_1938 user_m_2 on user_m_2.Id = f.Updated_User_Id
                                     {(!string.IsNullOrEmpty(applyFilterQuery) ? " where " + applyFilterQuery : "")}
@@ -258,7 +258,7 @@ namespace DCP.Service.Repository
             try
             {
                 string strSql = $@"select client.Customer_Name, f.Contract_Ref, f.Site_Name, f.Contract_Start_Date, f.Contract_End_Date, user_m.English_Name as 'Sales_Person', f.Contract_Status, f.created_at, user_m_2.English_Name as 'updated_by'  from Contract_1922 f
-                                    join Client_Master_1924 client on client.Id = f.Customer_Company
+                                    left join Client_Master_1924 client on client.Id = f.Customer_Company
                                     left join UsersMaster_1938 user_m on user_m.Id = f.Sales_Person
                                     left join UsersMaster_1938 user_m_2 on user_m_2.Id = f.Updated_User_Id
                                     order by f.created_at desc";
@@ -435,7 +435,7 @@ namespace DCP.Service.Repository
             try
             {
                 string sqlQuery = $@"select f.*, usr.Customer_Name from Contract_1922 f
-                                        join Client_Master_1924 usr on usr.Id = f.Customer_Company
+                                        left join Client_Master_1924 usr on usr.Id = f.Customer_Company
                                         where f.Id = {ContractId}";
 
                 var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
@@ -1506,11 +1506,11 @@ namespace DCP.Service.Repository
 
                         var updateResult = await sqlFunction.ExecuteSqlCommandQuery(query);
                     }
-                    
+
 
                     if (tempList.Where(x => x.From_Pipe_Details == "N").Count() > 0)
                     {
-                        query = $@"select * from Item_master_1955 where Id in ({string.Join("," ,tempList.Where(x => x.From_Pipe_Details == "N").Select(d=> d.Id?.ToString()))})";
+                        query = $@"select * from Item_master_1955 where Id in ({string.Join(",", tempList.Where(x => x.From_Pipe_Details == "N").Select(d => d.Id?.ToString()))})";
 
                         var ItemsList = await sqlFunction.ExecuteSqlQuery(query);
 
@@ -1531,7 +1531,7 @@ namespace DCP.Service.Repository
                             RequestData = JsonConvert.SerializeObject(ItemsList)
                         });
                     }
-                    
+
 
                 }
 
@@ -1541,15 +1541,15 @@ namespace DCP.Service.Repository
                 {
                     string query = "";
 
-                    if(tempList.Where(x => x.From_Pipe_Details == "Y").Count() > 0)
+                    if (tempList.Where(x => x.From_Pipe_Details == "Y").Count() > 0)
                     {
-                        query += $@"delete from Pipe_details_1942 where Id in ({string.Join(",", tempList.Where(x => x.From_Pipe_Details == "Y").Select(d=> d.Id?.ToString()))});
+                        query += $@"delete from Pipe_details_1942 where Id in ({string.Join(",", tempList.Where(x => x.From_Pipe_Details == "Y").Select(d => d.Id?.ToString()))});
                                     ";
 
                         var updateResult = await sqlFunction.ExecuteSqlCommandQuery(query);
                     }
 
-                    
+
                 }
 
                 return new AddUpdateDelete() { Status = true, Message = "Pipe details updated sucessfully!" };
@@ -1845,8 +1845,23 @@ namespace DCP.Service.Repository
             return new { header }.ToDictionary();
         }
 
-        public async Task<IDictionary<string, object>> GetContractMaterials(string ContractId, bool filterByContactPerson = false)
+        public async Task<IDictionary<string, object>> GetContractMaterials(string ContractId, DateTime? StartDate = null, DateTime? EndDate = null, bool filterByContactPerson = false)
         {
+            string DateFilter = $@"";
+
+            if (StartDate != null && EndDate != null)
+            {
+                DateFilter = $@" ('{StartDate?.ToString("yyyy-MM-dd")}' <= cast(pipe_del2.Date as date) and cast(pipe_del2.Date as date) <= '{EndDate?.ToString("yyyy-MM-dd")}')";
+            }
+            else if (EndDate == null)
+            {
+                DateFilter = $@" ('{StartDate?.ToString("yyyy-MM-dd")}' <= cast(pipe_del2.Date as date))";
+            }
+            else if (StartDate == null)
+            {
+                DateFilter = $@" (cast(pipe_del2.Date as date) <= '{EndDate?.ToString("yyyy-MM-dd")}')";
+            }
+
 
             string sqlString = $@"select pipe_det.Item_name, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM, sum(pipe_det.Quantity) as 'Quantity', sum(case when pipe_del.Type ='Delivery' then pipe_del.Quantity else 0 end) 'TotalDelivery'
                                     , sum(case when pipe_del.Type ='Return' then pipe_del.Quantity else 0 end) 'TotalReturn'
@@ -1856,7 +1871,7 @@ namespace DCP.Service.Repository
                                     join Ticket_Order_Details_1941 ord on ord.Id = pipe_det.Order_Details_Id
                                     join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
                                     join Contract_1922 contract_m on contract_m.Id = ticket.Contract_No
-                                    left join Pipe_delivery_1974 pipe_del on pipe_del.OrderItem_Id = pipe_det.Id
+                                    left join (select * from Pipe_delivery_1974 pipe_del2 where {DateFilter}) pipe_del on pipe_del.OrderItem_Id = pipe_det.Id
                                     where contract_m.Id = {ContractId}
                                     group by  pipe_det.Item_name, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM";
 
@@ -1870,7 +1885,7 @@ namespace DCP.Service.Repository
                                 join Ticket_Order_Details_1941 ord on ord.Id = pipe_det.Order_Details_Id
                                 join Ticket_Master_1926 ticket on ticket.Id = ord.Ticket_Id
                                 join Contract_1922 contract_m on contract_m.Id = ticket.Contract_No
-                                left join Pipe_delivery_1974 pipe_del on pipe_del.OrderItem_Id = pipe_det.Id
+                                left join  (select * from Pipe_delivery_1974 pipe_del2 where {DateFilter}) pipe_del on pipe_del.OrderItem_Id = pipe_det.Id
                                 where contract_m.Id = {ContractId}
                                 group by  pipe_det.Item_name, ticket.Site_Contact_Person, pipe_det.Day_rate, pipe_det.Month_rate, pipe_det.UM";
             }
@@ -2738,7 +2753,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
                                         join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
 										join UsersMaster_1938 user_m2 on user_m2.Id = {userIdentity.GetUserId()}
                                         join Contract_1922 cont on cont.Id = f.Contract_No
-                                        join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                        left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                         left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                         left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
                                       where f.Id in = {data.ticket}";
@@ -2908,7 +2923,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
                                         join Ticket_Order_Details_1941 ord on ord.Ticket_Id = f.Id
 										join UsersMaster_1938 user_m2 on user_m2.Id = {userIdentity.GetUserId()}
                                         join Contract_1922 cont on cont.Id = f.Contract_No
-                                        join Client_Master_1924 client on client.Id = cont.Customer_Company
+                                        left join Client_Master_1924 client on client.Id = cont.Customer_Company
                                         left join Machine_master_1925 machine on machine.Id = ord.Pump_number
                                         left join UsersMaster_1938 user_m on user_m.Id = ord.Operator_Name
                                       where f.Id in ({model.ticket})";
