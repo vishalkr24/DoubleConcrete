@@ -99,7 +99,7 @@
 
         .invoice-header-table .td {
             border: none !important;
-            font-size: 15px;
+            font-size: 10px;
         }
 
         .invoice-header-table .tr {
@@ -110,25 +110,25 @@
             border: none !important;
         }
 
-        .invoice-header {
+        /*.invoice-header {
             margin-bottom: 1rem !important;
-        }
+        }*/
 
         .invoice-header-table {
             border-top: 1px solid black !important;
         }
 
             .invoice-header-table .td {
-                padding-top: 10px !important;
+                /*padding-top: 10px !important;
                 display: block;
-                width: 100%;
+                width: 100%;*/
             }
 
 
         .items-header {
-            font-size: 14px !important;
+            font-size: 10px !important;
             text-align: center !important;
-            padding: 4px !important;
+            padding: 2px !important;
             border-top: 2px solid black !important;
             font-weight: bold;
         }
@@ -140,11 +140,11 @@
             border-bottom: 1px solid black !important;
             /* padding-top: 10px;
             padding-bottom: 10px;*/
-            font-size: 12px;
+            font-size: 10px;
         }
 
         .item-table tbody td {
-            font-size: 12px;
+            font-size: 10px;
             /* padding: 4px 6px;*/
         }
 
@@ -156,19 +156,26 @@
             padding-bottom: 8px !important;
         }
 
-        .table-bordered td{
+        .table-bordered td {
             border: 1px solid black;
         }
 
-        .text-center{
-            text-align:center;
+        .text-center {
+            text-align: center;
+        }
+
+        .td-33 {
+            width: 33% !important;
+            /*white-space: nowrap;*/
+            /*  overflow: hidden;
+            text-overflow: ellipsis;*/
         }
     </style>
     <div class="container" style="background:white;">
         <div class="row">
             <div class="col-12">
                 <div class="invoice-header">
-                    <div class="invoice-image" style="text-align: center; margin-top: 20px; margin-bottom: 10px;">
+                    <div class="invoice-image" style="text-align: center;">
                         <img src="~/Content/assets/images/logo-landscape.png" style="width:250px;" />
                     </div>
 
@@ -180,26 +187,21 @@
 
                     <table width="100%" class="invoice-header-table">
                         <tr>
-                            <td class="td">
+                            <td class="td td-33">
                                 <b>@Resource.Pump_machine_and_number: </b>
                                 <div>
                                     @Model.Pump_Number (@Model.Pump_Type)
                                 </div>
                             </td>
-
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Operator_name: </b>
-                                <div>
+                                <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 90px">
                                     @Model.Operator_Name
                                 </div>
 
                             </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Operation_Start: </b>
                                 <div>
@@ -209,8 +211,9 @@
 
                             </td>
                         </tr>
+
                         <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
 
                                 <b>@Resource.Operation_End: </b>
@@ -218,18 +221,14 @@
                                     @Model.Operation_End_Time
                                 </div>
                             </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Number_of_part_time: </b>
                                 <div>
                                     @Model.Number_Of_Part_Time
                                 </div>
                             </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Pipe_fixer_name: </b>
                                 <div>
@@ -238,27 +237,22 @@
                             </td>
                         </tr>
 
-
                         <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Pump_category_from_contract: </b>
                                 <div>
                                     @Model.Pump_category_contract
                                 </div>
                             </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Actual_pump_category: </b>
                                 <div>
                                     @Model.Pump_Type
                                 </div>
                             </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Pump_Number: </b>
                                 <div>
@@ -267,45 +261,42 @@
                             </td>
                         </tr>
 
-
                         <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Part_time_start: </b>
                                 <div>
                                     @Model.Part_Time_Start
                                 </div>
                             </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
                                 <b>@Resource.Part_time_end: </b>
                                 <div>
                                     @Model.Part_Time_End
                                 </div>
                             </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
+                            <td class="td td-33">
 
-                                <b>@Resource.Stone_Quantity (M3): </b>
+                                @*<b>@Resource.Stone_Quantity (M3): </b>*@
+                                <b>@Resource.Stone_Quantity (M³)</b>
                                 <div>
                                     @Model.Stone_Quantity
                                 </div>
                             </td>
                         </tr>
-
+                    </table>
+                    <table width="100%" class="invoice-header-table" style="border-top: none!important;">
                         <tr>
-                            <td class="td">
-                                <table width="100%" class="custom-table table-bordered text-center">
+                            <td class="td" colspan="3">
+                                <table class="custom-table table-bordered text-center" style="width: 100%">
 
                                     <tr>
-                                        <td width="40%"></td>
-                                        <td width="30%">
+                                        <td width="33%"></td>
+                                        <td width="33%">
                                             散喉
                                         </td>
-                                        <td width="30%">
+                                        <td width="33%">
                                             固定喉
                                         </td>
                                     </tr>
@@ -341,26 +332,10 @@
                                 </table>
                             </td>
                         </tr>
+                    </table>
+                    <table class="invoice-header-table" style="border-top: none!important; width: 100%;">
                         <tr>
-                            <td class="td">
 
-                                <b>@Resource.Ticket #:</b>
-                                <div>
-                                    @Model.Ticket_No
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="td">
-
-                                <b>@Resource.Client_remark: </b>
-                                <div>
-                                    @Model.Client_Remarks
-                                </div>
-
-                            </td>
-                        </tr>
-                        <tr>
                             <td class="td">
                                 @if (!string.IsNullOrEmpty(Model.Client_Signature))
                                 {
@@ -368,16 +343,49 @@
                                     <b>@Resource.Client_Signature: </b>
                                     <div>
 
-                                        <img src="@Model.Client_Signature" style="width:200px; height:auto" />
+                                        <img src="@Model.Client_Signature" style="width:100%; height:30px" />
                                     </div>
                                 }
                             </td>
+
+                            <td class="td" style="width: 30%!important; vertical-align: top;">
+                                <div>
+                                    <b>@Resource.Ticket #:</b>
+                                    <div>
+                                        @Model.Ticket_No
+                                    </div>
+                                </div>
+
+                            </td>
+
+
+
+                            <td class="td" style="width: 30%!important; vertical-align: top;">
+                                <div>
+                                    <b>@Resource.Client_remark: </b>
+                                    <div>
+                                        @Model.Client_Remarks
+                                    </div>
+                                </div>
+                            </td>
+
                         </tr>
+                        @*<tr>
+                                <td class="td" colspan="3">
+
+                                    <b>@Resource.Client_remark: </b>
+                                    <div>
+                                        @Model.Client_Remarks
+                                    </div>
+
+                                </td>
+                            </tr>*@
+
                     </table>
                 </div>
-                <div style="text-align: center;border-top:1px solid;font-size:10px">
-                    <p>Double Concrete Pump Company Limited</p>
-                </div>
+                @*<div style="text-align: center;border-top:1px solid;font-size:10px">
+                        <p>Double Concrete Pump Company Limited</p>
+                    </div>*@
             </div>
         </div>
     </div>

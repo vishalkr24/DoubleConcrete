@@ -343,10 +343,10 @@
     <value>Profile</value>
   </data>
   <data name="Pump category from contract" xml:space="preserve">
-    <value>Pump category from contract</value>
+    <value>Pump Category - Contract</value>
   </data>
   <data name="Pump machine and number" xml:space="preserve">
-    <value>Pump machine and number</value>
+    <value>Pump &amp; Number</value>
   </data>
   <data name="Pump Number" xml:space="preserve">
     <value>Pump Number</value>
@@ -388,7 +388,7 @@
     <value>Start Time</value>
   </data>
   <data name="Stone Quantity" xml:space="preserve">
-    <value>Stone quantity</value>
+    <value>Stone Qty</value>
   </data>
   <data name="Submitted successfully" xml:space="preserve">
     <value>Submitted successfully</value>

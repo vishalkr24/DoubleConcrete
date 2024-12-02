@@ -183,7 +183,7 @@ namespace DCP.Controllers
         {
             //string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
 
-            string footer = "--page-width 80mm --page-height 245mm --dpi 300";
+            string footer = "--page-width 50mm --page-height 76mm --dpi 300";
 
             var InvoiceClientEndorseDataRaw = (await OperatorService.GetSingleClientEndorseDetails(Id, IsDeliveryReturn)).Data as Dictionary<string, List<IDictionary<string, object>>>;
             var InvoiceClientEndorseData = InvoiceClientEndorseDataRaw["Endorse"].FirstOrDefault();
@@ -218,7 +218,7 @@ namespace DCP.Controllers
                     {
                         CustomSwitches = footer,
                         FileName = "ClientEndorse-" + clientModel.Id + ".pdf",
-                        PageMargins = new Rotativa.Options.Margins(5, 5, 0, 5)
+                        PageMargins = new Rotativa.Options.Margins(1, 1, 0, 1)
                     };
 
 

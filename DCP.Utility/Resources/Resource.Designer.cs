@@ -736,7 +736,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pump category from contract.
+        ///   Looks up a localized string similar to Pump Category - Contract.
         /// </summary>
         public static string Pump_category_from_contract {
             get {
@@ -745,7 +745,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pump machine and number.
+        ///   Looks up a localized string similar to Pump &amp; Number.
         /// </summary>
         public static string Pump_machine_and_number {
             get {
@@ -871,7 +871,7 @@ namespace DCP.Utility.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stone quantity.
+        ///   Looks up a localized string similar to Stone Qty.
         /// </summary>
         public static string Stone_Quantity {
             get {
