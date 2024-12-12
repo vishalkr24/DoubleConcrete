@@ -364,6 +364,13 @@ namespace DCP.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> DeleteContactPerson(string Id)
+        {
+            var result = await adminService.DeleteContactPerson(Id);
+            return Json(result);
+        }
+
 
         [HttpPost]
         public async Task<ActionResult> GetCalendarPerStaffView(CalendarPerMachineRequestModal data)

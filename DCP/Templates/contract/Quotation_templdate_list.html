@@ -162,6 +162,8 @@
                             <tr ng-repeat="item in ContactPersonList">
                                 <td>
                                     <button type="button" class="btn btn-primary" ng-click="AddContactPerson(item)">{{translation.Select}}</button>
+                                    <button type="button" class="btn btn-primary" ng-click="EditContactPerson(item)"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                    <button type="button" class="btn btn-danger" ng-click="DeleteContactPerson(item)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
                                 </td>
                                 <td>
                                     {{item.Contact_Person_Name}}

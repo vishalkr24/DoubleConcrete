@@ -34,6 +34,7 @@ namespace DCP.Service.IRepository
         Task<AddUpdateDelete> GetAllContractList();
         Task<AddUpdateDelete> GetAllTicketList();
         Task<AddUpdateDelete> DeleteContractMasterItems(string Ids);
+        Task<AddUpdateDelete> DeleteContactPerson(string Id);
         Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id);
         Task<AddUpdateDelete> SubmitAccessibilityData(List<IDictionary<string, object>> data);
         Task<AddUpdateDelete> updateContractref(string contractRef, int id);

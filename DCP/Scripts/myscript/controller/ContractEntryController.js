@@ -757,6 +757,37 @@
             }, 500);
         }
 
+        $scope.EditContactPerson = function (item) {
+            var customer = $('#Customer_Company').val();
+            var params = windowParams();
+            $scope.newWindow = window.open(BASE_URL + `/Home/EditIndex#/form/editEntry/208525/${item.formGroupKey}/${item.Id}?popup=2`, 'example', params, true);
+
+            $scope.newWindow.focus();
+
+            var timer2 = setInterval(function () {
+                if ($scope.newWindow.closed) {
+                    clearInterval(timer2);
+                    $scope.BindContactPerson(customer);
+                }
+            }, 500);
+        }
+
+        $scope.DeleteContactPerson = function (item) {
+            if (confirm("Are you sure to delete this contact person?")) {
+                var customer = $('#Customer_Company').val();
+                $.ajax({
+                    url: "/Admin/DeleteContactPerson",
+                    method: "POST",
+                    data: {
+                        Id: item.Id
+                    },
+                    success: function (response) {
+                        $scope.BindContactPerson(customer);
+                    }
+                })
+            }
+        }
+
         $scope.OpenContactPersons = function () {
 
             var customer = $('#Customer_Company').val();
@@ -800,6 +831,7 @@
             tblContactPersonModal.hide();
 
         }
+
 
         if ($stateParams.Id != undefined && $stateParams.Id != null && $stateParams.Id != "null") {
             $scope.BindPhotoPdf($stateParams.Id);
@@ -972,8 +1004,9 @@
         $scope.CurrentIFrame = "";
         if ($stateParams.Id != undefined) {
             adminService.postAsync('Operator/GetTicketDetails/' + $stateParams.Id, {}).then(function (response) {
+                debugger;
                 $scope.TicketDetails = response.data.Data[0];
-                $("#TicketStatusSelector").val($scope.TicketDetails.Status);
+                $("#TicketStatusSelector").val((($scope.TicketDetails.Status == null || $scope.TicketDetails.Status == "") ? "Draft" : $scope.TicketDetails.Status));
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
                 $rootScope.$emit("HideLoading");
