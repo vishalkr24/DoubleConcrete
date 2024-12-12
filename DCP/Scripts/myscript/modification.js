@@ -116,7 +116,7 @@ function removeColumns(formid, columns) {
     if (removeColumnsFormid.find(x => x == formid)) {
         return columns.filter(x => !removeColumnName.find(y => x.field == y))
     }
-    
+
 
 
     return columns;
@@ -171,8 +171,10 @@ function addNewColumns(formid, columns) {
             columns = columns.filter(x => x.field != "Edit");
 
             columns.unshift({
-                title: getStringFromMultiligualText("Actual pump category|實際泵機類型", langId), formatter: function (cell, formatter) {
-                    return cell.getRow().getData().Actual_Pump_Category
+                title: getStringFromMultiligualText("Pump category contract|報價單泵機類型", langId), formatter: function (cell, formatter) {
+                    debugger;
+                    let a = cell.getRow().getData();
+                    return cell.getRow().getData().Pump_Category_Contract
                 }, download: false, width: 100, field: "Edit", headerSort: true
             });
 
@@ -182,7 +184,7 @@ function addNewColumns(formid, columns) {
                 }, download: false, width: 100, field: "Edit", headerSort: false
             });
 
-           
+
         }
             break;
     }
@@ -358,9 +360,9 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             });
 
         });
-        
+
         $("#pills-home-1-2").empty();
-        
+
         $("#pills-home-1-2").append(`<iframe style="width: 100%; height: 800px;" src="/Template/Index2#/dcp/order-details/pipe-details/${scope.$resolve.$stateParams.Id}"></iframe>`);
 
         setTimeout(function () {
@@ -381,7 +383,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
             }
 
-            
+
 
         }, 1000)
 
@@ -397,7 +399,16 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
                 formV.addField("Pump_category_contract");
                 formV.enableFieldValidators('Pump_category_contract', true).revalidateField('Pump_category_contract');
             }
-                        
+
+            if ($("input[name=Need_Pump_Machine]:checked").val() == "No") {
+                $(".border-Pump_category").hide()
+                $(".border-Pump_number").hide()
+                $("#Pump_category_contract").val("")
+            } else {
+                $(".border-Pump_category").show()
+                $(".border-Pump_number").show()
+            }
+
         })
 
         $(document).on("change", "input[name=Need_Operator]", function () {
@@ -758,11 +769,11 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         $('#button_SiteContactPerson').attr("data-bs-toggle", "modal").attr("data-bs-target", "#tblSiteContactPerson");
     }
 
-    
+
 
 
     if (formid == 208491) {
-        
+
         $("#Customer_Company").select2({
             width: '100%'
         });
@@ -770,7 +781,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         setTimeout(function () {
             $('#Customer_Company').trigger('change');
         }, 1000);
-        
+
 
         var elem = $("#Latitude");
         var elem2 = $("#Longitude");
@@ -866,7 +877,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
                                 $("#Site_Address").val(addr);
                             }
                         }
-                        
+
                     },
                     error: function (err) {
 
@@ -936,6 +947,10 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         $("#" + newTabContent.id).append(clone_term_el);
         $("#" + newTabContent3.id).append(compile(`<div style="width: 100%"><ng-include src="'Templates/contract/Contract_Photo_Pdf.html?v=6'"></ng-include></div>`)(scope));
 
+        if (!isEdit) {
+            $('#Start_Time').val(moment("08:00", "HH:mm").format("HH:mm"));
+            $('#End_Time').val(moment("18:00", "HH:mm").format("HH:mm"));
+        }
 
         var s = document.createElement('script');
         s.type = 'text/javascript';
@@ -961,7 +976,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         if (!isEdit) {
             setTimeout(function () {
                 ReferenceDropDown.GetAllSalesPerson().then(function (response) {
-                    
+
                     var result = response.Data;
                     SalesPersonList = result;
                     $('#Sales_Person').empty();
@@ -973,7 +988,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
                 }, function (err) {
 
                 });
-            }, 500);
+            }, 700);
 
             $('#Sales_Person').change(function () {
 
@@ -1035,13 +1050,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
 
         $(document).on("change", "input[name=Need_Pump_Machine]", function () {
-            if ($("input[name=Need_Pump_Machine]:checked").val() == "No") {
-                $(".border-Pump_category").hide()
-                $(".border-Pump_number").hide()
-            } else {
-                $(".border-Pump_category").show()
-                $(".border-Pump_number").show()
-            }
+            
         })
 
         $($('ul#pills-tab1 li')[0]).find("a").html(getStringFromMultiligualText("Ticket order details|基本資料", langId));
@@ -1249,20 +1258,20 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             let value = $('#Pump_category_contract option:selected').val();
             if (value != '' && value != null && value != undefined && value != "null") {
                 $("input[name=Need_Operator][value=Yes]").prop("checked", true);
-                
+
                 $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
-                
+
             }
         }, 1000);
 
         $('#Pump_category_contract').on("change", function () {
             let value = this.value;
-            
+
             if (value != '' && value != null && value != undefined && value != "null") {
                 $("input[name=Need_Operator][value=Yes]").prop("checked", true);
-                
+
                 $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
-                
+
             }
 
         });
@@ -1734,7 +1743,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
         var SalesPersonList = [];
         setTimeout(function () {
             ReferenceDropDown.GetAllSalesPerson().then(function (response) {
-                
+
                 var result = response.Data;
                 SalesPersonList = result;
                 $('#Sales_Person').empty();
@@ -1751,7 +1760,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
             }, function (err) {
 
             });
-        }, 500);
+        }, 800);
 
 
         $('#Sales_Person').change(function () {
@@ -1819,7 +1828,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
 
         });
-
+        
         ReferenceDropDown.PumpCategoryFromContract(Ticket_Id).then(function (response) {
             var result = response.Data;
 
@@ -2098,7 +2107,7 @@ function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
     }
 
     if (tabularId == "formGeneratorTabulatorTabulator_Contract_Quotation") {
-        
+
         columns.unshift(
             {
                 title: '<input type="checkbox" class="select-all-row" aria-label="select all rows" />',

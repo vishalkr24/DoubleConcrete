@@ -745,6 +745,29 @@ namespace DCP.Service.Repository
             }
         }
 
+        public async Task<AddUpdateDelete> DeleteContactPerson(string Id)
+        {
+            try
+            {
+                string sqlQuery = $@"delete from Contact_Person_Master_1960 where Id = {Id}";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
+                if (result > 0)
+                {
+                    return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result };
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = ex.Message };
+            }
+        }
+
         public async Task<AddUpdateDelete> GetPermissionsViewData(string Role_Id)
         {
             try
@@ -1955,7 +1978,7 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
  t_order.Number_of_part_time, t_order.Pump_category Pump_Cat_Id,case when (t_order.Pump_number = '' or t_order.Pump_number is null) then null else t_order.Pump_number end as Pump_Number_Id, 
                                     operator.English_Name OP_Name_En, operator.Chinese_Name OP_Name_Chi,operator.Address_District OP_Dist_Id,operator_dist.District_Name OP_Dist_Name,
                                     trailer_d.English_Name TD_Name_En, trailer_d.Chinese_Name TD_Name_Chi,trailer_d.Address_District TD_Dist_Id,trailer_d_dist.District_Name TD_Dist_Name,
-                                    LEFT(p_type.Pump_Type, 3) as 'Pump_Type',machine_master.Pump_Number,
+                                    isnull(quot.Item_number, '') as 'Pump_Type',machine_master.Pump_Number,
                                     STUFF(
                                         (
                                             SELECT ', ' + u.English_Name+' ('+d.District_Name+')'
@@ -1974,6 +1997,8 @@ case when (t_order.Part_time_pipe_fixer_name is null) then '' else t_order.Part_
 									, t_order.Trailer_driver
                                     from Ticket_Master_1926 ticket
                                     join Ticket_Order_Details_1941 t_order on ticket.Id=t_order.Ticket_Id
+									left join Contract_1922 cont on cont.Id = ticket.Contract_No
+									left join Contract_Quotation_1931 quot on quot.Contract_Id = cont.Id and quot.Id = t_order.Pump_category_contract
                                     left join UsersMaster_1938 operator on t_order.Operator_Name=operator.Id
                                     left join District_Master_1966 operator_dist on operator.Address_District=operator_dist.Id
                                     left join UsersMaster_1938 trailer_d on t_order.Trailer_driver=trailer_d.Id

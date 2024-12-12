@@ -33,7 +33,7 @@ namespace DCP.Controllers
         private readonly ISqlFunction sqlFunction;
 
         // GET: FormAPI
-        public FormAPIController(IFormAPIRepository formAPIRepository,IAdminService adminService, ISqlFunction sqlFunction)
+        public FormAPIController(IFormAPIRepository formAPIRepository, IAdminService adminService, ISqlFunction sqlFunction)
         {
             this.formAPIRepository = formAPIRepository;
             this.adminService = adminService;
@@ -41,18 +41,19 @@ namespace DCP.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> ManageLanguages(Languages data) {
-            return Json( (await formAPIRepository.ManageLanguages(data)).Data);
+        public async Task<ActionResult> ManageLanguages(Languages data)
+        {
+            return Json((await formAPIRepository.ManageLanguages(data)).Data);
         }
 
         [HttpPost]
         public async Task<ActionResult> ManageForm(FormTable data)
         {
             UserIdentity userIdentity = new UserIdentity();
-            var UserRole= userIdentity.GetRole();
-            if (data.formId == 208484 && !UserRole.Contains("Admin") )
+            var UserRole = userIdentity.GetRole();
+            if (data.formId == 208484 && !UserRole.Contains("Admin"))
             {
-                
+
                 var UserId = userIdentity.GetUserId();
 
                 if (UserId != data.Id)
@@ -61,7 +62,7 @@ namespace DCP.Controllers
                     return Json(new { Status = false, Data = new List<FormTable>(), Message = "Invalied request !" });
                 }
             }
-            
+
 
             return Json((await formAPIRepository.ManageForm(data)).Data);
         }
@@ -73,12 +74,13 @@ namespace DCP.Controllers
             {
                 data.MasterformId = (int)FormSetting.ClientMasterForm;
                 var clientMaster = await adminService.GetClientByContactPersonId(data.Id);
-                if (clientMaster != null) {
+                if (clientMaster != null)
+                {
                     string formGroupKey = clientMaster["formGroupKey"]?.ToString();
                     data.formGroupKey = formGroupKey;
                     if (data.OneToManyFormReferrenceList != null)
                     {
-                        data.OneToManyFormReferrenceList.ForEach(x => { x.MasterformId = (int)FormSetting.ClientMasterForm;x.formGroupKey = formGroupKey; });
+                        data.OneToManyFormReferrenceList.ForEach(x => { x.MasterformId = (int)FormSetting.ClientMasterForm; x.formGroupKey = formGroupKey; });
                     }
                 }
             }
@@ -124,7 +126,7 @@ namespace DCP.Controllers
         {
             var result = (await formAPIRepository.GetFormRecordList(data)).Data;
 
-            
+
 
             if (data.formId == 208495)
             {
@@ -132,23 +134,32 @@ namespace DCP.Controllers
                 data.topicId = 1941;
                 var OrderDetailsData = (await formAPIRepository.GetFormRecordList(data)).Data;
 
+                string query = $"select * from Contract_Quotation_1931";
+                var quotationData = await sqlFunction.ExecuteSqlQuery(query);
+
                 if (result.data != null && result.data.Count > 0)
                 {
                     foreach (var item in result.data)
                     {
                         if (OrderDetailsData.data != null && OrderDetailsData.data.Count > 0)
                         {
-                            if (OrderDetailsData.data.Any(x=> x["Ticket_Id_Id"]?.ToString() == item["Id"]?.ToString()))
+                            if (OrderDetailsData.data.Any(x => x["Ticket_Id_Id"]?.ToString() == item["Id"]?.ToString()))
                             {
-                                item.Add("Actual_Pump_Category", OrderDetailsData.data.FirstOrDefault(x => x["Ticket_Id_Id"]?.ToString() == item["Id"]?.ToString())["Pump_category"]?.ToString());
-                            }else
+                                var order = OrderDetailsData.data.FirstOrDefault(x => x["Ticket_Id_Id"]?.ToString() == item["Id"]?.ToString());
+                                var pump_category_contract = order["Pump_category_contract"]?.ToString();
+                                if (string.IsNullOrEmpty(pump_category_contract))
+                                    item.Add("Pump_Category_Contract", "");
+                                else
+                                    item.Add("Pump_Category_Contract", quotationData.FirstOrDefault(x => x["Id"]?.ToString() == pump_category_contract)?["Item_number"]);
+                            }
+                            else
                             {
-                                item.Add("Actual_Pump_Category", "");
+                                item.Add("Pump_Category_Contract", "");
                             }
                         }
                         else
                         {
-                            item.Add("Actual_Pump_Category", "");
+                            item.Add("Pump_Category_Contract", "");
                         }
                     }
                 }
@@ -163,23 +174,23 @@ namespace DCP.Controllers
         public async Task<ActionResult> GeneratedFormData(Form_DataTable data)
         {
             // for user master
-            if (data.formId== 208484 && (data.action==1 || data.action==2))
+            if (data.formId == 208484 && (data.action == 1 || data.action == 2))
             {
 
                 UserIdentity userIdentity = new UserIdentity();
                 var UserId = userIdentity.GetUserId();
 
-                if(UserId != data.Id && userIdentity.Role != "Admin")
+                if (UserId != data.Id && userIdentity.Role != "Admin")
                 {
                     return Json(new { Status = false, Message = "Invalid request" });
                 }
 
                 var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
 
-                foreach(var item in formFieldsDataFrom)
+                foreach (var item in formFieldsDataFrom)
                 {
-                    var name=item.name;
-                    if(name== "Password_Hash")
+                    var name = item.name;
+                    if (name == "Password_Hash")
                     {
                         item.value = Aes256CbcEncrypter.Encrypt(item.value);
                     }
@@ -187,23 +198,27 @@ namespace DCP.Controllers
 
                 var ObjData = JsonConvert.SerializeObject(formFieldsDataFrom);
 
-                data.formfieldDataListTemp=ObjData;
+                data.formfieldDataListTemp = ObjData;
 
             }
 
             // for item master
             if (data.formId == 208520 && (data.action == 1 || data.action == 2))
             {
-                var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
-
-                string sqlString = $@"select * from Item_master_1955 where Item_number like '%{formFieldsDataFrom.FirstOrDefault(x=> x.name == "Item_number").value}%'";
-
-                var checkResult = await sqlFunction.ExecuteSqlQuery(sqlString);
-
-                if (checkResult.Count > 0)
+                if (data.action == 1)
                 {
-                    return Json(new AddUpdateDelete() { Status = false, Message = "Item already exist with same item number" });
+                    var formFieldsDataFrom = JsonConvert.DeserializeObject<IEnumerable<FormFieldList>>(data.formfieldDataListTemp);
+
+                    string sqlString = $@"select * from Item_master_1955 where Item_number like '%{formFieldsDataFrom.FirstOrDefault(x => x.name == "Item_number").value}%'";
+
+                    var checkResult = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+                    if (checkResult.Count > 0)
+                    {
+                        return Json(new AddUpdateDelete() { Status = false, Message = "Item already exist with same item number" });
+                    }
                 }
+
 
             }
 
@@ -270,7 +285,7 @@ namespace DCP.Controllers
                     var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
 
                     var result = (await formAPIRepository.GeneratedFormData(data)).Data;
-                    
+
                     if (result.res == 1)
                     {
                         UserIdentity userIdentity = new UserIdentity();
@@ -323,7 +338,8 @@ namespace DCP.Controllers
                     var result = (await formAPIRepository.GeneratedFormData(data)).Data;
                     string orderno = "";
                     int orderId = 0;
-                    if (result.res == 1) {
+                    if (result.res == 1)
+                    {
                         orderId = result.Id;
                         orderno = "Q" + DateTime.Now.ToString("yyyyMM") + orderId.ToString().PadLeft(3, '0');
                         var updateOrderNoResult = await adminService.updateContractref(orderno, result.Id);
@@ -380,7 +396,7 @@ namespace DCP.Controllers
                             string numericContract = new string(x["Contract"].ToString().Where(char.IsDigit).ToArray());
                             if (Convert.ToInt32(numericCols) < Convert.ToInt32(numericContract))
                             {
-                                possibleContract = AvailableContracts[i-1]["Cols"]?.ToString() + ", "  + AvailableContracts[i]["Cols"]?.ToString();
+                                possibleContract = AvailableContracts[i - 1]["Cols"]?.ToString() + ", " + AvailableContracts[i]["Cols"]?.ToString();
                                 break;
                             }
                         };
@@ -392,7 +408,7 @@ namespace DCP.Controllers
 
                     if (postDataPairList.FirstOrDefault(x => x.name == "Updated_User_Id") == null)
                     {
-                        postDataPairList.Add(new NameValuePairClass() { name = "Updated_User_Id", value = user.GetUserId().ToString()});
+                        postDataPairList.Add(new NameValuePairClass() { name = "Updated_User_Id", value = user.GetUserId().ToString() });
                     }
                     else
                     {
@@ -417,6 +433,9 @@ namespace DCP.Controllers
                 {
                     data.formGroupKey = Guid.NewGuid().ToString();
                     var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
+
+                    postDataPairList.Add(new NameValuePairClass() { name = "Status", value = "Draft" });
+                    data.formfieldDataListTemp = JsonConvert.SerializeObject(postDataPairList);
 
                     var result = (await formAPIRepository.GeneratedFormData(data)).Data;
                     string orderno = "";
@@ -490,11 +509,11 @@ namespace DCP.Controllers
                     var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
 
                     var result = (await formAPIRepository.GeneratedFormData(data)).Data;
-                    
+
                     if (result.res == 1)
                     {
-                        
-                        var updateOrderNoResult = await adminService.updateOperatorReport( result.Id);
+
+                        var updateOrderNoResult = await adminService.updateOperatorReport(result.Id);
 
                         if (updateOrderNoResult.Status)
                         {
@@ -537,14 +556,14 @@ namespace DCP.Controllers
                     data.formGroupKey = Guid.NewGuid().ToString();
                     var postDataPairList = JsonConvert.DeserializeObject<List<NameValuePairClass>>(data.formfieldDataListTemp);
 
-                     result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
-                    
+                    result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
+
                 }
                 if (data.action == (int)FormAction.Update)
                 {
 
 
-                     result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
+                    result = (await formAPIRepository.ClientEndorseFormData(data)).Data;
                     return Json(result);
                 }
             }
@@ -635,10 +654,11 @@ namespace DCP.Controllers
         [HttpPost]
         public async Task<ActionResult> GeneratedClientContactPerson(Form_DataTable data)
         {
-            var result= (await formAPIRepository.GeneratedFormData(data)).Data;
+            var result = (await formAPIRepository.GeneratedFormData(data)).Data;
 
-            if (result.res == 1) { 
-            
+            if (result.res == 1)
+            {
+
             }
             return Json(result);
         }

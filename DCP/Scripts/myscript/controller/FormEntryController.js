@@ -1032,9 +1032,9 @@
         function loadFormHtml() {
             var formGroupKey = $stateParams.formGroupKey;
             var formId = $stateParams.formId;
-            if (formId == 208484) {
-                $("#tabs").hide();
-            }
+            //if (formId == 208484) {
+            //    $("#tabs").hide();
+            //}
             $scope.rowId = $stateParams.Id;
             $rootScope.$emit("ShowLoading");
             $timeout(function () {
@@ -2220,6 +2220,7 @@
 
 
             var tempDataForEdit = {};
+            debugger;
             if (!DataService.isEmpty($scope.formDataList) && $scope.formDataList.length > 0)
                 if ($scope.formDataList.length >= 1) {
                     tempDataForEdit = $scope.formDataList[0];
@@ -5537,20 +5538,20 @@
                     var removeColumnName = ['Contract_Id', 'Discount', 'Description_2', 'Price', 'Item_Photo', 'Is_Pump_Machine', 'Item_Unit', 'Item_Unit_Rate', 'Item_Size', 'Item_Brand', 'Item_Standard', 'Item_Remarks'];
                     finalArray = finalArray.filter(x => !removeColumnName.find(y => x.field && x.field == y));
                     
-                    debugger;
-                    var tempArray = [];
-                    tempArray.push(finalArray[7])
-                    tempArray.push(finalArray[8])
+                    //debugger;
+                    //var tempArray = [];
+                    //tempArray.push(finalArray[7])
+                    //tempArray.push(finalArray[8])
 
-                    for (var i = 7, j = 0; i < finalArray.length; i++) {
-                        if (i >= finalArray.length - 2) {
-                            finalArray[i] = tempArray[j];
-                            j++;
-                        } else {
-                            finalArray[i] = finalArray[i + 2]
-                        }
+                    //for (var i = 7, j = 0; i < finalArray.length; i++) {
+                    //    if (i >= finalArray.length - 2) {
+                    //        finalArray[i] = tempArray[j];
+                    //        j++;
+                    //    } else {
+                    //        finalArray[i] = finalArray[i + 2]
+                    //    }
 
-                    }
+                    //}
                     finalArray.push(Is_Pump_Element);
                 }
 

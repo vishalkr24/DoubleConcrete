@@ -990,7 +990,7 @@ function populateFields($this, ajaxUrl) {
 // Set calculated value into corresponding form field
 function setTabulatorCalc(tabulatorId) {
     setTimeout(function () {      
-        var columns = [];      
+        var columns = [];
         if (tabulators[tabulatorId] != undefined) {    
             columns = getTabulatorColDefs(tabulators[tabulatorId], 1);
             columns.forEach(function (column) {
