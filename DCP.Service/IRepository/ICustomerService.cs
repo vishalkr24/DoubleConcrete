@@ -12,9 +12,11 @@ namespace DCP.Service.IRepository
     public interface ICustomerService
     {
         
-        Task<AddUpdateDelete> GetOperatorNotification();
+        Task<AddUpdateDelete> GetCustomerNotification(int Id);
         Task<AddUpdateDelete> GetTicketDetails(int Id);
         Task<AddUpdateDelete> ClaimTicket(int Id);
+
+        Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetCustomerTicketMaster(GenerateDynamicFormData data, int UserId);
 
         Task<AddUpdateDelete> ClaimTicketParttime(int Id);
 

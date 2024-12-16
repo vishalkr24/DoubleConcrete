@@ -1976,7 +1976,8 @@
                     parent: ''
                 }
 
-            }).state('ViewTicket', {
+            })
+            .state('ViewTicket', {
                 url: '/ticket/View/:formId/:formGroupKey/:Id?popup&check&cname&value',
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
@@ -2430,15 +2431,15 @@
 
 
             // Customer
-            .state('CustomerDasboard', {
-                url: '/CustomerDasboard',
+            .state('CustomerDashboard', {
+                url: '/CustomerDashboard',
                 onEnter: function ($window) { $window.document.title = "Dasboard"; },
                 abstract: false,
 
                 views: {
                     'content': {
-                        templateUrl: 'Templates/TrailerDriver/dashboard.html?token=' + uuid,
-                        controller: 'OperatorDashboardController'
+                        templateUrl: 'Templates/Customer/dashboard.html?token=' + uuid,
+                        controller: 'CustomerDashboardController'
                     }
                 },
                 ncyBreadcrumb: {
@@ -2451,13 +2452,28 @@
                 onEnter: function ($window) { $window.document.title = "Ticket details"; },
                 views: {
                     'content': {
-                        templateUrl: 'Templates/TrailerDriver/ViewTicket.html?token=' + uuid,
+                        templateUrl: 'Templates/Customer/ViewTicket.html?token=' + uuid,
                         controller: 'FormEntryController'
                     }
                 },
                 ncyBreadcrumb: {
                     label: 'Contract',
                     parent: 'home'
+                }
+            }).state('CustomerTicketMaster', {
+                url: '/Customer/TicketMaster',
+                onEnter: function ($window) { $window.document.title = "Ticket Master"; },
+                cache: false,
+                views: {
+                    'content': {
+                        templateUrl: 'Templates/Customer/TicketMaster.html?token=' + uuid,
+                        controller: 'CustomerTicketMasterController'
+                    }
+                },
+                ncyBreadcrumb: {
+                    label: 'Records',
+                    parent: 'forms'
+
                 }
             })
             .state('CustomerWorkHistory', {

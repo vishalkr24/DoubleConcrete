@@ -25,9 +25,11 @@
             //var data = MapService.get();
             //console.log(data, "data");
 
-           
-            initMap();
-            setTimeout(initMap(), 300);
+            if (typeof initMap() != "undefined") {
+                initMap();
+            }
+            
+            setTimeout(initMap(), 600);
         };
 
         var map;

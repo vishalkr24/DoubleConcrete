@@ -3154,6 +3154,13 @@
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryLogDetailsTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseDeliveryTemplate.html" />
     <Content Include="Templates\DeliveryDriver\ClientEndorseTemplate.html" />
+    <Content Include="Templates\Customer\ClaimFormReport.html" />
+    <Content Include="Templates\Customer\ClientEndorseQR.html" />
+    <Content Include="Templates\Customer\ClientEndorseTemplate.html" />
+    <Content Include="Templates\Customer\dashboard.html" />
+    <Content Include="Templates\Customer\formEntryPage.html" />
+    <Content Include="Templates\Customer\TicketMaster.html" />
+    <Content Include="Templates\Customer\ViewTicket.html" />
     <Content Include="Templates\Superadmin\Index.html" />
     <Content Include="Templates\InvoiceMaster\InvoicePdfMaster.html" />
     <Content Include="Templates\InvoiceMaster\NewInvoice.html" />

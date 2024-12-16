@@ -68,7 +68,7 @@
     <link href="~/fg-assets/sweetalert2/sweetalert2.css" rel="stylesheet" />
     <link href="~/fg-assets/jquery-ui-signature/css/jquery.signature.css" rel="stylesheet" />
     <link href="~/fg-assets/select2/select2.css" rel="stylesheet" />
-    
+
     <title>DCP</title>
 
     <script>
@@ -731,6 +731,22 @@
                     </li>
                 }
 
+                @if (currentRole.Contains("Customer"))
+                {
+                    <li class="" id="CustomerDashboard">
+                        <a href="/#/CustomerDashboard">
+                            <div class="parent-icon">
+                                <i class="bi bi-pie-chart"></i>
+                            </div>
+
+
+                            <div class="menu-title">@Resource.Dashboard</div>
+
+                        </a>
+
+                    </li>
+                }
+
                 @if (currentRole.Contains("Delivery driver"))
                 {
                     <li class="" id="DeliveryDriverDasboard">
@@ -865,6 +881,18 @@
                             <div class="menu-title">@Resource.Ticket_Master</div>
                         </a>
                     </li>
+                }
+                else if (currentRole.Contains("Customer"))
+                {
+                    <li id="CustomerTicketMaster">
+                        <a ui-sref="CustomerTicketMaster()">
+                            <div class="parent-icon">
+                                <i class="bi bi-file-earmark-break-fill"></i>
+                            </div>
+                            <div class="menu-title">@Resource.Ticket_Master</div>
+                        </a>
+                    </li>
+
                 }
                 @*else if (currentRole.Contains("Part-time"))
                     {

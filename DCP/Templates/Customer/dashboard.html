@@ -1,0 +1,52 @@
+﻿<link href="../../pwa/css/mediaquery.css" rel="stylesheet" />
+<link href="../../pwa/css/style.css" rel="stylesheet" />
+<script src="../../pwa/js/main.js"></script>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="heading">
+                <h3>Hi {{UserInfo.English_Name}}</h3>
+            </div>
+            <!--<div class="ticketday">
+                <p><a href="ticket.html">{{dashboardInfo.length}} {{translation.tickets_you_need_to_claim_your_expense}} <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
+            </div>-->
+            <div class="maintanance" ng-repeat="m in dashboardInfo">
+                <div class="da-de">
+                    <p>{{m.Start_Date}}</p>
+                    <div class="det-tab">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td class="mdb" style="width:40%">{{translation.Contract}} #</td>
+                                    <td  style="width:50%">{{m.Contract_Ref}}</td>
+                                    <td rowspan="3" style="width:10%"><a href="#/Customer/View/208495/049a8e3d-c33e-4982-9ecd-200e7d7a27a1/{{m.Id}}"> <img src="../../pwa/image/right_angle.png"></a></td>
+                                </tr>
+
+
+                                
+                                <tr>
+                                    <td class="mdb">Ticket No</td>
+                                    <td>{{m.Ticket_No}}</td>
+                                </tr>
+                                <tr>
+                                    <td class="mdb">{{translation.Site_name}}</td>
+                                    <td>{{m.Site_Name}}</td>
+                                </tr>
+                                <tr>
+                                    <td class="mdb">{{translation.Status}}</td>
+                                    <td>{{translation[m.Status]}}</td>
+                                </tr>
+                                <tr>
+                                    <td class="mdb">{{translation.Claim_Status}}</td>
+                                    <td>N/A</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

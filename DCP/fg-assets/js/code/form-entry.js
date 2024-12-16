@@ -72,10 +72,10 @@ function initMap() {
         else {
             uluru = { lat: parseFloat(mapinput.split(',')[0]), lng: parseFloat(mapinput.split(',')[1]) };
         }
-       // console.log(mapDivId, uluru, 'uluru')
+        // console.log(mapDivId, uluru, 'uluru')
 
         maps[mapDivId] = new google.maps.Map(document.getElementById(mapDivId), {
-            zoom:12,
+            zoom: 12,
             /*center: uluru*/
             center: { lat: 22.302711, lng: 114.177216 },
             mapTypeId: google.maps.MapTypeId.roadmap
@@ -109,7 +109,7 @@ function initMap() {
         markers[mapDivId].setMap(maps[mapDivId]);
 
     })
-   // localStorage.removeItem("maploaded");
+    // localStorage.removeItem("maploaded");
 }
 
 $(document).ready(function () {
@@ -117,20 +117,23 @@ $(document).ready(function () {
     $('[data-toggle="popover"]').popover();
 
     hide_for_navigation();
-  
+
     testmapDiv = $(".map-control").attr("id");
-    
+
     if (testmapDiv != undefined) {
         var interval_id = setInterval(function () {
 
             if (testmapDiv.length) {
                 clearInterval(interval_id);
-                initMap();
+                if (typeof initMap() != 'undefined')
+                    initMap();
+
+
             }
-        }, 200);
+        }, 500);
 
     }
-    
+
 
     var mapLatitude = '';
     var mapLongitude = '';
@@ -139,20 +142,20 @@ $(document).ready(function () {
     var maploaded = localStorage.getItem("maploaded");
     $(".map-control").each(function () {
         mapDiv = $(this).attr("id");
-        console.log(mapDiv,'mydiv ids')
+        console.log(mapDiv, 'mydiv ids')
         //mapDiv = $("body").find('.map-control').attr('id');
         if (mapDiv != null && mapDiv != '' && maploaded == "1") {
             mapinput = $("input[name='" + mapDiv + "']").val();
-            
+
 
             var interval_id = setInterval(function () {
                 if (maploaded == "1" || (mapinput != null && mapinput != ',')) {
-                    
+
                     clearInterval(interval_id);
                     mapinput = $("input[name='" + mapDiv + "']").val();
 
                 }
-                 mapLatLng = mapinput;//$('#map_' + mapDiv).val();
+                mapLatLng = mapinput;//$('#map_' + mapDiv).val();
 
                 console.log(mapLatLng, 'mapLatLng-mapDiv');
                 setTimeout(function () {
@@ -233,9 +236,9 @@ $(document).ready(function () {
         }
     })
     localStorage.removeItem("maploaded");
-    
-    
-    
+
+
+
     // Next button function
     //$(document).on('click', 'button.btn.next', function(){
     //    var $this = $(this);
@@ -314,18 +317,18 @@ $(document).ready(function () {
         }
     });
 
-     //Set default datetime with time duration added (Calendar Control)
-        $('body').on('change', 'input[name="start"]', function(){
-            var $timeDurationField = $('input[name="defaultTimedEventDuration"]');
-            if($timeDurationField.length){
-                var startTime = Date.parse($(this).val());
-                var defaultDuration = moment.duration($timeDurationField.val());
-                var endTime = startTime.add(defaultDuration);
-                alert(startTime);
-                alert(defaultDuration);
-                alert(endTime);
-            }
-        });
+    //Set default datetime with time duration added (Calendar Control)
+    $('body').on('change', 'input[name="start"]', function () {
+        var $timeDurationField = $('input[name="defaultTimedEventDuration"]');
+        if ($timeDurationField.length) {
+            var startTime = Date.parse($(this).val());
+            var defaultDuration = moment.duration($timeDurationField.val());
+            var endTime = startTime.add(defaultDuration);
+            alert(startTime);
+            alert(defaultDuration);
+            alert(endTime);
+        }
+    });
     $(document).on('click', '.img-wrapclose', function () {
         try {
 
@@ -570,7 +573,7 @@ $(document).ready(function () {
                 var cols = getTabulatorColDefs(tabulators[newTabulator], 1);
                 //console.log(cols);
                 var $scope = angular.element(this).scope();
-                var tabulatorRef = _.findWhere($scope.formDetailsDataTemp, { name: tabulatorId});
+                var tabulatorRef = _.findWhere($scope.formDetailsDataTemp, { name: tabulatorId });
                 var recordArr = [];
                 selectedData.forEach(function (data) {
                     var record = {};
@@ -597,9 +600,9 @@ $(document).ready(function () {
 
                     //record['id'] = makeid(16);   
                     ///record['Id'] = data.Id;
-                    record['MasterFormRow'] = data.Id; 
+                    record['MasterFormRow'] = data.Id;
                     record['formGroupKey'] = create_UUID();
-                    record['formId'] = tabulatorRef != undefined ? tabulatorRef.reference_form:data.formID;
+                    record['formId'] = tabulatorRef != undefined ? tabulatorRef.reference_form : data.formID;
                     record['userID'] = data.userID;
                     record['AutoId'] = data.AutoID;
                     record['created_at'] = formatTime();
@@ -624,7 +627,7 @@ $(document).ready(function () {
                 }
                 param.formfieldDataListTemp = JSON.stringify(recordArr);
                 param.action = 1;
- 
+
                 param.tabularId = newTabulator;
                 param.fieldName = tabulatorId;
                 param.isAutoCompleteSubmission = true;
@@ -693,8 +696,8 @@ $(document).ready(function () {
                             if (recordArr.Id.data != null) {
                                 var ids = recordArr.Id.data.join();
                                 $('#customFormNew').append($("<input>", { 'type': 'hidden', 'id': 'RowID_Multiple', 'value': ids }));
-                      }
-                    }                        
+                            }
+                    }
                 }
                 //selectedRecordOneToMany
                 //console.log(records);
@@ -704,7 +707,7 @@ $(document).ready(function () {
                     //}
                     $("input[data-derived='" + i + "']").val(value).change();
                     $("input[data-referral-form-field-name='" + i + "']").val(value);
-                    if ($("input[name='" + i + "_hidden']").length>0)
+                    if ($("input[name='" + i + "_hidden']").length > 0)
                         $("input[name='" + i + "_hidden']").val(param.selectedId);
                     $('#customFormNew').formValidation('revalidateField', $("input[data-derived='" + i + "']").attr('name'));
                     $('#customFormNew').formValidation('revalidateField', $("input[data-referral-form-field-name='" + i + "']").attr('name'));
@@ -744,17 +747,17 @@ $(document).ready(function () {
         var firstTD = $table.find('tbody').find('tr').last().find('td').eq(0);
         if (cloneSelect.length > 0) {
             firstTD.empty();
-            firstTD.append(cloneSelect); 
+            firstTD.append(cloneSelect);
             //firstTD.find('select').selectpicker({
             //                liveSearch: true,
             //                container: 'body'
             //            });
         }
- 
+
 
         //$table.find('tbody').append($table.find("tbody tr:last").clone());
-       
-    
+
+
 
         var rowIndex = $table.find('tbody tr:last').index();
         rowIndex += 1;
@@ -784,7 +787,7 @@ $(document).ready(function () {
                 $inputElm.attr('name', tableID + '[column-' + tdIndex + '][row-' + rowIndex + ']');
                 $inputElm.attr('id', tableID + '[column-' + tdIndex + '][row-' + rowIndex + ']');
                 $inputElm.val('');
-                if ($(this).find('select').length) {                    
+                if ($(this).find('select').length) {
                     //setTimeout(function () {            
                     //    $('.customClass').selectpicker({
                     //        liveSearch: true,
@@ -807,23 +810,23 @@ $(document).ready(function () {
                     onchangeValue = onchangeValue.replace(tableID + '[column-' + tdIndex + '][row-' + (rowIndex - 1) + ']', tableID + '[column-' + tdIndex + '][row-' + rowIndex + ']');
                     $inputElm.attr('onchange', onchangeValue);
                 }
-                    var dataClass = $inputElm.attr('class');
-                    var className = "";
-                    if (dataClass !== undefined) {
-                        var dataClassVal = dataClass.replace(/[^\d.]/g, '');
-                        var indexOfClass = dataClass.indexOf(dataClassVal);
-                        className = (indexOfClass == 0) ? dataClass : dataClass.substr(0, indexOfClass) + (parseInt(dataClassVal) + 1);
-                        if (dataClass.contains('form-control'))
-                            className += ' form-control ';
-                        if (dataClass.contains('inputClass'))
-                            className += ' inputClass ';
-                        if (dataClass.contains('disabledOutput'))
-                            className += ' disabledOutput ';
+                var dataClass = $inputElm.attr('class');
+                var className = "";
+                if (dataClass !== undefined) {
+                    var dataClassVal = dataClass.replace(/[^\d.]/g, '');
+                    var indexOfClass = dataClass.indexOf(dataClassVal);
+                    className = (indexOfClass == 0) ? dataClass : dataClass.substr(0, indexOfClass) + (parseInt(dataClassVal) + 1);
+                    if (dataClass.contains('form-control'))
+                        className += ' form-control ';
+                    if (dataClass.contains('inputClass'))
+                        className += ' inputClass ';
+                    if (dataClass.contains('disabledOutput'))
+                        className += ' disabledOutput ';
 
-                    }
+                }
 
-                    $inputElm.attr('class', className);
-                
+                $inputElm.attr('class', className);
+
             }
             $('#customFormNew').formValidation('addField', tableID + '[column-' + tdIndex + '][row-' + rowIndex + ']');
         });
@@ -831,11 +834,11 @@ $(document).ready(function () {
             originalRadios.forEach(function (original) {
                 original.prop('checked', true);
             });
-        }       
+        }
         autoCalcSetup();
         event.preventDefault();
         event.stopPropagation();
-    });       
+    });
     // Delete row from table
     $(document).on('click', 'a.drow', function () {
         var $table = $(this).parent().find('table');
@@ -989,23 +992,24 @@ function populateFields($this, ajaxUrl) {
 
 // Set calculated value into corresponding form field
 function setTabulatorCalc(tabulatorId) {
-    setTimeout(function () {      
+    setTimeout(function () {
         var columns = [];
-        if (tabulators[tabulatorId] != undefined) {    
-            columns = getTabulatorColDefs(tabulators[tabulatorId], 1);
-            columns.forEach(function (column) {
-                if ($("input[data-derived='" + column + "']").length) {
-                    var total = $("#" + tabulatorId).find(".tabulator-footer .tabulator-calcs-holder .tabulator-calcs .tabulator-cell[tabulator-field='" + column + "']").attr('title');
-                    $("input[data-derived='" + column + "']").val(total).change();
-                    $('#customFormNew').formValidation('revalidateField', $("input[data-derived='" + column + "']").attr('name'));
-                }
-                else if ($("input[data-referral-form-field-name='" + column + "']").length) {
-                    var total = $("#" + tabulatorId).find(".tabulator-footer .tabulator-calcs-holder .tabulator-calcs .tabulator-cell[tabulator-field='" + column + "']").text();
-                    $("input[data-referral-form-field-name='" + column + "']").val(total).change();
-                    $('#customFormNew').formValidation('revalidateField', $("input[data-referral-form-field-name='" + column + "']").attr('name'));
-                }
-            });
-        }
+        if (typeof tabulators != 'undefined')
+            if (tabulators[tabulatorId] != undefined) {
+                columns = getTabulatorColDefs(tabulators[tabulatorId], 1);
+                columns.forEach(function (column) {
+                    if ($("input[data-derived='" + column + "']").length) {
+                        var total = $("#" + tabulatorId).find(".tabulator-footer .tabulator-calcs-holder .tabulator-calcs .tabulator-cell[tabulator-field='" + column + "']").attr('title');
+                        $("input[data-derived='" + column + "']").val(total).change();
+                        $('#customFormNew').formValidation('revalidateField', $("input[data-derived='" + column + "']").attr('name'));
+                    }
+                    else if ($("input[data-referral-form-field-name='" + column + "']").length) {
+                        var total = $("#" + tabulatorId).find(".tabulator-footer .tabulator-calcs-holder .tabulator-calcs .tabulator-cell[tabulator-field='" + column + "']").text();
+                        $("input[data-referral-form-field-name='" + column + "']").val(total).change();
+                        $('#customFormNew').formValidation('revalidateField', $("input[data-referral-form-field-name='" + column + "']").attr('name'));
+                    }
+                });
+            }
     }, 250);
 
 }
@@ -1269,13 +1273,13 @@ function activate_radio_other_option(element) {
 
 function activate_Select_other_option(element) {
     element = element.trim();
-    
-    var selectValue=$("#" + element).val();
+
+    var selectValue = $("#" + element).val();
     if (selectValue == "on") {
         $("#" + element + "-other-value").removeClass("other-val-hide").addClass("other-val-show inputClass form-control");
         $("#" + element + "-OtherBox").removeClass("hide").addClass("show");
-        
-        
+
+
     }
     else {
         $("#" + element + "-other-value").removeClass("other-val-show").addClass("other-val-hide inputClass form-control");
@@ -1300,7 +1304,7 @@ function activate_Select_other_option(element) {
 
 
 function validateNumber(e) {
-    const pattern = /^[0-9]*(\.[0-9]{0,2})?$/;    
+    const pattern = /^[0-9]*(\.[0-9]{0,2})?$/;
     return pattern.test(e.key)
 }
 
