@@ -172,7 +172,6 @@ function addNewColumns(formid, columns) {
 
             columns.unshift({
                 title: getStringFromMultiligualText("Pump category contract|報價單泵機類型", langId), formatter: function (cell, formatter) {
-                    debugger;
                     let a = cell.getRow().getData();
                     return cell.getRow().getData().Pump_Category_Contract
                 }, download: false, width: 100, field: "Edit", headerSort: true
@@ -214,7 +213,6 @@ $(document).on("change", "#ContractStatusSelector", function () {
 })
 
 function onChangeOperator(textbox) {
-    debugger;
     var textvalue = $("#Part_time_pipe_fixer_name").val();
     if (textvalue != null) {
         if (textvalue.find(x => x == textbox.value)) {
@@ -305,7 +303,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
     }
 
     if (formid == 208512) {
-        debugger;
         var value = $("#Status").val();
         if (value == "" || value == null || value == "null" || value == undefined) {
             $("#Status").val("In request");
@@ -321,7 +318,6 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
     }
 
     if (formid == 208506) {
-        debugger;
         $("#Operator_Name").attr("onfocus", "this.oldvalue = this.value;");
 
         $("#Operator_Name").attr("onchange", "onChangeOperator(this);this.oldvalue = this.value;");
@@ -481,7 +477,27 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             })
         }
 
+        //Client_Id
+        $('form#customFormNew select#Role_Id').change(function () {
 
+            var value = $(this).val();
+
+            if (Array.isArray(value)) {
+
+                if (value.includes('3')) {
+                    $('.border-Client_Id').removeClass("hide");
+                } else {
+                    $('.border-Client_Id').addClass("hide");
+                }
+            } else {
+                if (value == '3') {
+                    $('.border-Client_Id').removeClass("hide");
+                } else {
+                    $('.border-Client_Id').addClass("hide");
+                }
+            }
+        });
+        
 
         //var UserRole = $("#txtCurrentRole").val();
         //console.log(UserRole, "UserRole");
@@ -1930,6 +1946,28 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
     }
 
+    if (formid == 208484) {
+        if (isEdit && $('form#customFormNew select#Role_Id').length > 0) {
+            var value = $('form#customFormNew select#Role_Id').val();
+
+            if (Array.isArray(value)) {
+
+                if (value.includes('3')) {
+                    $('.border-Client_Id').removeClass("hide");
+                } else {
+                    $('.border-Client_Id').addClass("hide");
+                }
+            } else {
+                if (value == '3') {
+                    $('.border-Client_Id').removeClass("hide");
+                } else {
+                    $('.border-Client_Id').addClass("hide");
+                }
+            }
+
+        }
+    }
+
 }
 
 $(document).ready(function () {
@@ -2195,7 +2233,6 @@ function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
         var index = columns.findIndex(x => x.field == "Template_Id");
         var col = columns[index];
         col.formatter = function (cell, formatter) {
-            debugger;
             if (cell.getData().Template_Id == null || cell.getData().Template_Id == "null" || cell.getData().Template_Id == "-1") {
                 var temp_options = "<option value='-1'>Select template</option>";
                 var raw_options = [];
@@ -2237,7 +2274,6 @@ function OnetoManyTabulatorHeader($scope, formid, columns, tabularId) {
 }
 
 function FormRecordsCustomCellFormatter($scope, formid, columns) {
-    debugger;
     if (columns.find(x => x.field == "Status")) {
 
         var index = columns.findIndex(x => x.field == "Status");
