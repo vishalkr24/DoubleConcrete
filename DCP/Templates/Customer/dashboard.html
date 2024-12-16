@@ -10,7 +10,7 @@
             <!--<div class="ticketday">
                 <p><a href="ticket.html">{{dashboardInfo.length}} {{translation.tickets_you_need_to_claim_your_expense}} <span><i class="fa fa-angle-right" aria-hidden="true"></i></span></a></p>
             </div>-->
-            <div class="maintanance" ng-repeat="m in dashboardInfo">
+            <div class="maintanance" ng-repeat="m in dashboardInfo" ng-if="dashboardInfo.length > 0">
                 <div class="da-de">
                     <p>{{m.Start_Date}}</p>
                     <div class="det-tab">
@@ -46,6 +46,12 @@
                 </div>
 
 
+            </div>
+
+            <div ng-if="dashboardInfo.length == 0">
+                <div class="d-flex align-items-center justify-content-center w-100 pt-4" style="border-top: 1px solid lightgrey;">
+                    No tickets assigned to you.
+                </div>
             </div>
         </div>
     </div>
