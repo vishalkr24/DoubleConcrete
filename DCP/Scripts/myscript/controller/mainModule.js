@@ -432,12 +432,17 @@ FormGeneratorApp.controller('DashboardController', function ($scope, $http, $tim
         $state.go("DeliveryDriverDasboard");
     }
 
+    if ($("#txtCurrentRole").val()?.includes("Customer")) {
+        $state.go("CustomerDashboard");
+    }
+
 });
 
-FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
-    $("#OperatorDashboard").addClass("mm-active");
+FormGeneratorApp.controller('CustomerDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $("#CustomerDashboard").addClass("mm-active");
     $rootScope.$emit("ShowLoading");
-    adminService.postAsync('Operator/GetOperatorDashboardInfo/', {}).then(function (res) {
+    
+    adminService.postAsync('Customer/GetCustomerDashboardInfo/', {}).then(function (res) {
         $scope.dashboardInfo = res.data;
         $scope.dashboardNotificationCount = res.data.count;
         console.log($scope.dashboardInfo);
@@ -456,6 +461,30 @@ FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $ht
         $rootScope.$emit("HideLoading");
     });
     
+});
+
+FormGeneratorApp.controller('OperatorDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {
+    $("#OperatorDashboard").addClass("mm-active");
+    $rootScope.$emit("ShowLoading");
+    adminService.postAsync('Operator/GetOperatorDashboardInfo/', {}).then(function (res) {
+        $scope.dashboardInfo = res.data;
+        $scope.dashboardNotificationCount = res.data.count;
+        console.log($scope.dashboardInfo);
+        console.log($scope.dashboardNotificationCount);
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
+
+    adminService.postAsync('Operator/GetUserDetails/', {}).then(function (res) {
+        $scope.UserInfo = res.data[0];
+
+        $rootScope.$emit("HideLoading");
+    }, function (err) {
+        $rootScope.$emit("HideLoading");
+    });
+
 });
 
 FormGeneratorApp.controller('GasStationDashboardController', function ($scope, $http, $timeout, $state, DataService, $ngBootbox, $location, $window, $rootScope, mainService, adminService, CookiesPersistenceService, notifierService, translationService) {

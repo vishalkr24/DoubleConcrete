@@ -1,0 +1,134 @@
+﻿<style>
+    .new-row-button-area{
+        text-align:right;
+    }
+
+    .new-line-button{
+        background:dodgerblue;
+        border-radius:30px;
+        margin-top:8px;
+        padding:6px 12px;
+    }
+
+    .remove-btn {
+        position: absolute;
+        background: black;
+        color: white;
+        padding: 4px 10px;
+        margin-left: -16px;
+        margin-top: -69px;
+        border-top-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        cursor: pointer;
+    }
+
+    .claim-status {
+        font-size: small;
+        border: 1px dashed black;
+        position: relative;
+        top: -3px;
+        color: black;
+        border-radius: 3px;
+        padding: 4px;
+    }
+</style>
+
+<form name="myForm1" id="myForm1" class="ng-pristine ng-invalid ng-invalid-required" ng-if="1==0">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="formDate">From Date</label>
+                <input type="text" class="js-flatpickr form-control flatpickr-custom flatpickr-input ng-pristine ng-empty ng-invalid ng-invalid-required ng-touched active" id="formdate" required="" ng-model="fromdate" name="formdate" placeholder="Select dates" data-hs-flatpickr-options="{&quot;dateFormat&quot;: &quot;d/m/Y&quot;}" style="width: 0px;" readonly="readonly">
+                <!--<input type="text" required class="form-control datepicker" id="formdate" ng-model="fromdate" name="formdate" />-->
+                <div ng-messages="myForm.formdate.$error" ng-show="myForm.formdate.$error.required &amp;&amp; invalid" style="color:red" role="alert" class="">
+                    <div ng-message="required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="toDate">To Date</label>
+                <input type="text" class="js-flatpickr form-control flatpickr-custom flatpickr-input ng-pristine ng-untouched ng-valid ng-empty" id="todate" ng-model="todate" name="todate" placeholder="Select dates" data-hs-flatpickr-options="{&quot;dateFormat&quot;: &quot;d/m/Y&quot;}" style="width: 0px;" readonly="readonly">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group mt-4">
+                <label></label>
+                <button type="button" ng-click="filterDate(myForm)" class="btn btn-primary">FILTER</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<div class="row" style="margin: auto 15px; min-height:300px;" ng-controller="OperatorClaimFormController">
+
+    <div class="col-lg-12" style="padding-bottom: 20px;">
+        <form name="myForm" id="myForm">
+
+            <div class="mt-4" style="margin-left:8px; border: 1px solid lightgrey; border-radius:6px; padding:16px; padding-top: 32px;" ng-repeat="item in ClaimList track by $index">
+                <div style="width:100%; padding-bottom:4px;">
+                    <h4>Claim {{$index+1}} <span class="claim-status">{{translation[item.Claim_Status]}} | {{item.English_Name}}</span></h4>
+                    
+                    <span class="remove-btn" ng-if="item.isRemovable" ng-click="removeRow($index)">x</span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="operator-label">Start point <span style="color:red">*</span></label>
+                        <div class="operator-detail">
+                            <input class="form-control" type="text" name="Start_point_{{$index}}" required ng-model="item.Start_point" value="{{item.Start_point}}" />
+                            <div ng-messages="myForm.Start_point_{{$index}}.$error" ng-show="myForm.Start_point_{{$index}}.$error.required && invalid" style="color:red" role="alert" class="">
+                                <div ng-message="required">Field is required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="operator-label">End point <span style="color:red">*</span></label>
+                        <div class="operator-detail">
+                            <input class="form-control" type="text" name="End_point_{{$index}}" required ng-model="item.End_point" value="{{item.End_point}}" />
+                            <div ng-messages="myForm.End_point_{{$index}}.$error" ng-show="myForm.End_point_{{$index}}.$error.required && invalid" style="color:red" role="alert" class="">
+                                <div ng-message="required">Field is required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="operator-label">Claim amount <span style="color:red">*</span></label>
+                        <div class="operator-detail">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <input class="form-control" type="text" name="Amount_{{$index}}" required ng-model="item.Amount" value="{{item.Amount}}" />
+                                        <div ng-messages="myForm.Amount_{{$index}}.$error" ng-show="myForm.Amount_{{$index}}.$error.required && invalid" style="color:red" role="alert" class="">
+                                            <div ng-message="required">Field is required</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <input class="form-control" name="Amount_recipt_{{$index}}" ng-model="item.Amount_recipt" type="file" value="Uplaod receipt" />
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table width="100%">
+                <tr>
+                    <td width="50%" style="padding-left:8px;">
+                        <button type="button" class="btn btn-primary" ng-click="SubmitClaims(myForm)" style="margin-top: 8px;">Submit Claims</button>
+                    </td>
+                    <td width="50%">
+                        <div class="new-row-button-area">
+                            <button type="button" class="btn btn-primary new-line-button" ng-click="addNewLine()" ng-disabled="ClaimList.length >= 4">+ New line</button>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+        </form>
+        
+        
+        
+    </div>
+</div>
