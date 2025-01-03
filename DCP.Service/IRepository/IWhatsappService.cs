@@ -15,5 +15,7 @@ namespace DCP.Service.IRepository
     public interface IWhatsappService
     {
         Task<AddUpdateDelete> SendDispatchNotification(List<DispatchDTO> model);
+
+        Task<AddUpdateDelete> SendEndorsePDF(string pdfPath, string SiteContactNo, string ticketNo);
     }
 }

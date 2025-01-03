@@ -19,6 +19,7 @@ using DCP.DTO.Operator;
 using DCP.DTO.Invoice;
 using DCP.Utility.Resources;
 using System.Configuration;
+using System.IO;
 
 namespace DCP.Service.Repository
 {
@@ -526,7 +527,7 @@ namespace DCP.Service.Repository
         {
             try
             {
-                string sqlQuery = $@"select client.Customer_Name, Ticket.Operator_start_recorded, Ticket.Operator_end_recorded, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref,
+                string sqlQuery = $@"select client.Customer_Name, Ticket.Operator_start_recorded, Ticket.Operator_end_recorded, Ticket.Start_Date,Ticket.Status,Ticket.Id,cont.Contract_Ref, Ticket.Site_Contact_Phone,
                                     Ticket.Ticket_No,Ticket.Site_Contact_person,Cont.Contract_Ref, Tio.Operator_Name, Tio.Part_time_pipe_fixer_name,
                                     Cont.Site_Name,Ticket.Start_Time,Ticket.End_Time,Ticket.Operation_Start_Time,Ticket.Operation_End_Time ,Tio.Number_of_part_time,
                                     (SELECT STUFF ( (   select ','+ English_Name +'('+ text_1688926847710+')' from UsersMaster_1938  us left join District_Master_1966 Dis on us.Address_District=Dis.Id where us.Id in (SELECT CAST(Item AS INTEGER) FROM dbo.SplitString(Tio.Part_time_pipe_fixer_name, ',')) FOR XML PATH('') ),1,1,'') )as Part_time_pipe_fixer_name 
@@ -1613,8 +1614,6 @@ namespace DCP.Service.Repository
                                 });
                             }
                         }
-
-
                     }
 
                     List<string> requestList = new List<string>();
@@ -1633,7 +1632,7 @@ namespace DCP.Service.Repository
                     request.formGroupKeyListTemp = formGroupKeyListTemp.ToArray();
                     var formResult = (await formAPIRepository.BulkGeneratedFormData(request)).Data;
 
-                    return new AddUpdateDelete() { Status = true, Message = Resource.Submitted_successfully };
+                    return new AddUpdateDelete() { Status = true, Message = Resource.Submitted_successfully, Data = result.FirstOrDefault()["Id"]?.ToString() };
                 }
                 else
                 {

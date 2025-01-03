@@ -7,11 +7,14 @@ using DCP.DTO.Operator;
 using DCP.Service.IRepository;
 using DCP.Service.Repository;
 using DCP.Utility.Common;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using FormGeneratorDTOs.DTOs;
 using Newtonsoft.Json;
+using NLog;
 using Rotativa;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.IO;
 using System.Linq;
@@ -29,16 +32,17 @@ namespace DCP.Controllers
         private readonly IAuthService authService;
         private readonly IOperatorService OperatorService;
         private readonly IFormAPIRepository formAPIRepository;
-
+        private readonly IWhatsappService whatsappService;
+        private readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
         // GET: Admin
-        public OperatorController(IAuthService authService, IOperatorService OperatorService, IFormAPIRepository formAPIRepository)
+        public OperatorController(IAuthService authService, IOperatorService OperatorService, IFormAPIRepository formAPIRepository, IWhatsappService whatsappService)
         {
 
             this.authService = authService;
             this.OperatorService = OperatorService;
             this.formAPIRepository = formAPIRepository;
-
+            this.whatsappService = whatsappService;
         }
 
 
@@ -161,7 +165,7 @@ namespace DCP.Controllers
             {
                 if (string.IsNullOrEmpty(data.OperationStart) || string.IsNullOrEmpty(data.OperationEnd))
                 {
-                    string timePrefix = (string.IsNullOrEmpty(data.OperationStart) && string.IsNullOrEmpty(data.OperationEnd)) ? "start and end" : (string.IsNullOrEmpty(data.OperationStart))? "start": "end";
+                    string timePrefix = (string.IsNullOrEmpty(data.OperationStart) && string.IsNullOrEmpty(data.OperationEnd)) ? "start and end" : (string.IsNullOrEmpty(data.OperationStart)) ? "start" : "end";
                     return Json(new AddUpdateDelete() { Status = false, Message = $"Please mention the operator {timePrefix} time." });
                 }
             }
@@ -173,13 +177,100 @@ namespace DCP.Controllers
                     return Json(new AddUpdateDelete() { Status = false, Message = $"Please mention the part-time {timePrefix} time." });
                 }
             }
-            
+
             var result = await OperatorService.SaveClienEndorse(data);
+
+            if (result.Status)
+            {
+
+                string footer = "--page-width 50mm --page-height 125mm --dpi 300";
+
+                var InvoiceClientEndorseDataRaw = (await OperatorService.GetSingleClientEndorseDetails(result.Data, false)).Data as Dictionary<string, List<IDictionary<string, object>>>;
+                var InvoiceClientEndorseData = InvoiceClientEndorseDataRaw["Endorse"].FirstOrDefault();
+
+                var ticketDetails = (await OperatorService.GetTicketDetails(data.endorse.TicketId)).Data as List<IDictionary<string, object>>;
+
+                if (InvoiceClientEndorseData != null)
+                {
+                    try
+                    {
+                        if (ticketDetails != null)
+                        {
+                            string contactPhone = ticketData[0]["Site_Contact_Phone"]?.ToString();
+
+                            if (!string.IsNullOrEmpty(contactPhone))
+                            {
+                                InvoiceClientEndorseModel clientModel = new InvoiceClientEndorseModel()
+                                {
+                                    Client_Remarks = InvoiceClientEndorseData["Client_remark"]?.ToString(),
+                                    Client_Signature = InvoiceClientEndorseData["Client_Signature"]?.ToString(),
+                                    Number_Of_Part_Time = InvoiceClientEndorseData["Number_of_part_time"]?.ToString(),
+                                    Operation_Start_Time = (InvoiceClientEndorseData["Operator_start_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData["Operation_Start_Time"]?.ToString() : "",
+                                    Operation_End_Time = (InvoiceClientEndorseData["Operator_end_recorded"]?.ToString() == "Y") ? InvoiceClientEndorseData["Operation_End_Time"]?.ToString() : "",
+                                    Part_Time_Start = InvoiceClientEndorseData["Part_time_start"]?.ToString(),
+                                    Part_Time_End = InvoiceClientEndorseData["Part_time_end"]?.ToString(),
+                                    Pipe_Fixers = InvoiceClientEndorseData["PipeFixerName"]?.ToString(),
+                                    Pump_Number = InvoiceClientEndorseData["Pump_Number"]?.ToString(),
+                                    Pump_Type = InvoiceClientEndorseData["Pump_Type"]?.ToString(),
+                                    Pump_category_contract = InvoiceClientEndorseData["Pump_category_contract"]?.ToString(),
+                                    Operator_Name = InvoiceClientEndorseData["English_Name"]?.ToString(),
+                                    Ticket_No = InvoiceClientEndorseData["Ticket_No"]?.ToString(),
+                                    Endorse_Type = InvoiceClientEndorseData["Endorse_Type"]?.ToString(),
+                                    Endorsed_By = InvoiceClientEndorseData["EndorsedBy"]?.ToString(),
+                                    Stone_Quantity = InvoiceClientEndorseData["Stone_Quantity"]?.ToString(),
+                                    Id = InvoiceClientEndorseData["Id"]?.ToString(),
+                                    PipeDetails = JsonConvert.DeserializeObject<List<OperatorEndorsePipeDetails>>(JsonConvert.SerializeObject(InvoiceClientEndorseDataRaw["PipeDetails"]))
+                                };
+
+                                var ClientEndorsePdf = new ViewAsPdf("../Invoice/ClientEndorsePdf", clientModel)
+                                {
+                                    CustomSwitches = footer,
+                                    FileName = "ClientEndorse-" + clientModel.Id + ".pdf",
+                                    PageMargins = new Rotativa.Options.Margins(1, 1, 0, 1)
+                                };
+
+
+                                byte[] viewData = ClientEndorsePdf.BuildFile(ControllerContext);
+                                string folderPath = Server.MapPath("~/ClientEndorse/CST/" + clientModel.Id + "/");
+
+                                if (!Directory.Exists(folderPath))
+                                {
+                                    Directory.CreateDirectory(folderPath);
+                                }
+                                else
+                                {
+                                    Directory.Delete(folderPath, true);
+                                    Directory.CreateDirectory(folderPath);
+                                }
+
+                                string fullPath = Server.MapPath("~/ClientEndorse/CST/" + clientModel.Id + "/" + ClientEndorsePdf.FileName);
+
+                                var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
+                                fileStream.Write(viewData, 0, viewData.Length);
+                                fileStream.Close();
+
+                                string fileUrl = $"{ConfigurationManager.AppSettings["BaseUrl"]?.ToString()}ClientEndorse/CST/{clientModel.Id}/{ClientEndorsePdf.FileName}";
+
+                                // send file via whatsapp
+                                var whatsappResult = await whatsappService.SendEndorsePDF(fileUrl, contactPhone, clientModel.Ticket_No);
+
+                                Logger.Info("Whatsapp Result: " + JsonConvert.SerializeObject(whatsappResult));
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+
+                    }
+                }
+            }
+
+
             return Json(result);
         }
 
         [HttpPost]
-        public async Task<ActionResult> PrintEndorseForm(string Id, bool IsDeliveryReturn = false)
+        public async Task<ActionResult> PrintEndorseForm(string Id, bool IsDeliveryReturn = false, bool IsCustomer = false)
         {
             //string footer = "--footer-center \"Double Concrete Pump Company Limited\"" + " --footer-line --footer-font-size \"11\" --footer-spacing 2 --footer-font-name \"calibri light\"";
 
@@ -229,11 +320,15 @@ namespace DCP.Controllers
                     {
                         folderPath = Server.MapPath("~/ClientEndorse/OP/" + clientModel.Id + "/");
                     }
+                    else if (IsCustomer)
+                    {
+                        folderPath = Server.MapPath("~/ClientEndorse/CST/" + clientModel.Id + "/");
+                    }
                     else
                     {
                         folderPath = Server.MapPath("~/ClientEndorse/DR/" + clientModel.Id + "/");
                     }
-                    
+
 
                     if (!Directory.Exists(folderPath))
                     {
@@ -247,21 +342,28 @@ namespace DCP.Controllers
 
                     string fullPath = "";
 
+                    string path = "";
+
                     if (!IsDeliveryReturn)
                     {
-                        fullPath = Server.MapPath("~/ClientEndorse/OP/" + clientModel.Id + "/" + ClientEndorsePdf.FileName);
+                        path = "~/ClientEndorse/OP/" + clientModel.Id + "/" + ClientEndorsePdf.FileName;
+                    }
+                    else if (IsCustomer)
+                    {
+                        path = "~/ClientEndorse/CST/" + clientModel.Id + "/" + ClientEndorsePdf.FileName;
                     }
                     else
                     {
-                        fullPath = Server.MapPath("~/ClientEndorse/DR/" + clientModel.Id + "/" + ClientEndorsePdf.FileName);
+                        path = "~/ClientEndorse/DR/" + clientModel.Id + "/" + ClientEndorsePdf.FileName;
                     }
-                    
+
+                    fullPath = Server.MapPath(path);
 
                     var fileStream = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
                     fileStream.Write(viewData, 0, viewData.Length);
                     fileStream.Close();
 
-                    return Json(new AddUpdateDelete() { Status = true, Data = (!IsDeliveryReturn) ? "/ClientEndorse/OP/" + clientModel.Id + "/" + ClientEndorsePdf.FileName : "/ClientEndorse/DR/" + clientModel.Id + "/" + ClientEndorsePdf.FileName }, JsonRequestBehavior.AllowGet);
+                    return Json(new AddUpdateDelete() { Status = true, Data = path.Substring(1) }, JsonRequestBehavior.AllowGet);
                 }
                 catch (Exception ex)
                 {

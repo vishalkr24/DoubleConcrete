@@ -19,6 +19,7 @@ using DCP.DTO.Invoice;
 using Twilio;
 using Twilio.Rest.Api.V2010.Account;
 using DCP.DTO.Whatsapp;
+using Websocket.Client.Logging;
 
 namespace DCP.Service.Repository
 {
@@ -214,6 +215,49 @@ namespace DCP.Service.Repository
             }
 
             return new AddUpdateDelete() { Status = true };
+        }
+
+        public async Task<AddUpdateDelete> SendEndorsePDF(string pdfUrl, string SiteContactNo, string ticketNo)
+        {
+            // Find your Account SID and Auth Token at twilio.com/console
+            // and set the environment variables. See http://twil.io/secure
+            string accountSid = "AC23e850960bf50d6e540da3cf5ada4013";
+            string authToken = "cde2f5a4af9cf2139c4e3a6bbbedf3f4";
+
+            MessageResource message;
+
+            try
+            {
+                TwilioClient.Init(accountSid, authToken);
+
+                string bodyMessage = "";
+
+                bodyMessage = DispatchTemplates.ClientEndorseTemplateString;
+
+                bodyMessage = bodyMessage.Replace("<ticket_no>", ticketNo);
+
+                try
+                {
+                    message = MessageResource.Create(
+                        body: bodyMessage,
+                        mediaUrl: new List<Uri> { new Uri(pdfUrl) },
+                        from: new Twilio.Types.PhoneNumber("whatsapp:+14155238886"),
+                        to: new Twilio.Types.PhoneNumber($"whatsapp:{SiteContactNo}")
+                    );
+
+                    return new AddUpdateDelete() { Status = true, Data = message };
+                }
+                catch (Exception ex)
+                {
+                    return new AddUpdateDelete() { Status = false, Data = ex };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AddUpdateDelete() { Status = false, Data = ex };
+            }
+
+            
         }
 
     }

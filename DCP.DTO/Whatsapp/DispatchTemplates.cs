@@ -8,6 +8,9 @@ namespace DCP.DTO.Whatsapp
 {
     public static class DispatchTemplates
     {
+        public static string ClientEndorseTemplateString =
+            $@"Client endorsed for ticket: <ticket_no>";
+
         public static string OperatorTemplateString = 
             $@"你好, <staff_name>
 日期： <ticket_work_date>

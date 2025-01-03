@@ -2152,8 +2152,11 @@
                 endorse: data,
                 pipeDetails: pipeDetailsData
             };
-
+            debugger;
+            $(".favicon-loader-overlay").addClass("active")
+            $(".favicon-loader-overlay").removeClass("ng-hide");
             adminService.postAsync('Operator/SaveClienEndorse', finalData).then(function (response) {
+                $(".favicon-loader-overlay").removeClass("active")
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', response.data.Message);
                     setTimeout(function () {
@@ -2167,7 +2170,7 @@
                 }
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
+                $(".favicon-loader-overlay").removeClass("active")
             });
         };
 
@@ -3851,7 +3854,10 @@
 
             var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
 
+            $(".favicon-loader-overlay").addClass("active")
+            $(".favicon-loader-overlay").removeClass("ng-hide");
             adminService.postAsync('Operator/SaveClienEndorse', data).then(function (response) {
+                $(".favicon-loader-overlay").removeClass("active")
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
                     setTimeout(function () {
@@ -3867,7 +3873,7 @@
                 }
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
+                $(".favicon-loader-overlay").removeClass("active")
             });
         };
 
@@ -3984,47 +3990,7 @@
             });
         };
 
-
-        $scope.SaveOperatorClientEndorse = function () {
-
-            if ($("#Password").val() == "") {
-                swal("warning!", $scope.translation.please_enter_password, "warning")
-                return false;
-            }
-
-            if (signaturePad.isEmpty()) {
-
-                swal("warning!", $scope.translation.please_provide_signature, "warning")
-                return false;
-            }
-
-            var Signature = signaturePad.toDataURL('image/png');
-
-
-
-
-            var data = { TicketId: $stateParams.Id, Client_endorse_remark: $("#Client_endorse_remark").val(), Password: $("#Password").val(), Signature: Signature };
-            adminService.postAsync('Operator/SaveClienEndorse', data).then(function (response) {
-                if (response.data.Status == true) {
-                    notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
-                    setTimeout(function () {
-                        window.close();
-                    }, 2000);
-
-                }
-
-                else {
-                    notifierService.notifyMessage('error', 'error', response.data.Message);
-                }
-            }, function (err) {
-                notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
-            });
-        };
-
-
-
-
+        
 
     });
 
@@ -4216,7 +4182,10 @@
                 endorse: data
             };
 
+            $(".favicon-loader-overlay").addClass("active")
+            $(".favicon-loader-overlay").removeClass("ng-hide");
             adminService.postAsync('Operator/SaveClienEndorse', finalData).then(function (response) {
+                $(".favicon-loader-overlay").removeClass("active")
                 if (response.data.Status == true) {
                     notifierService.notifyMessage('success', 'success', 'Submitted successfully !');
                     setTimeout(function () {
@@ -4230,7 +4199,7 @@
                 }
             }, function (err) {
                 notifierService.notifyMessage('error', 'failed', 'Some Internal Error');
-                $rootScope.$emit("HideLoading");
+                $(".favicon-loader-overlay").removeClass("active")
             });
         };
 
