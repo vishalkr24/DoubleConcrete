@@ -403,8 +403,11 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetCalendarStaffList(string startDate = null)
         {
             var operatorList = await authService.GetAllUser(FormRole.Operator);
+            operatorList.Data = operatorList.Data.Where(x => x["Status"]?.ToString() == "Active").ToList();
             var partTimeUsersList = await authService.GetAllUser(FormRole.Part_time);
+            partTimeUsersList.Data = partTimeUsersList.Data.Where(x => x["Status"]?.ToString() == "Active").ToList();
             var trailerDriverList = await authService.GetAllUser(FormRole.Trailer_driver);
+            trailerDriverList.Data = trailerDriverList.Data.Where(x => x["Status"]?.ToString() == "Active").ToList();
 
             operatorList.Data.ForEach(x =>
             {
@@ -460,6 +463,7 @@ namespace DCP.Controllers
         public async Task<ActionResult> GetStaffCalendarResourceList()
         {
             var users = await authService.GetAllUser(FormRole.Operator, FormRole.Part_time, FormRole.Trailer_driver);
+            users.Data = users.Data.Where(x => x["Status"]?.ToString() == "Active").ToList();
             return Json(new AddUpdateDelete() { Status = true, Data = users.Data });
         }
 

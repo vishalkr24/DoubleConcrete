@@ -559,17 +559,16 @@ namespace DCP.Service.Repository
 
                 contractPdfModel.BasicInfo = basicInfo;
 
+                string sqlQuery = $@"
+								select quoation.*, template.Template_Name from Contract_Quotation_1931 quoation
+								join Quotation_Item_templates_1932 template on quoation.Template_Id = template.Id
+								where Contract_Id = {ContractId}";
 
-                GenerateDynamicFormData reqRecord2 = new GenerateDynamicFormData()
+                var ItemsResult = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+
+                if (!(ItemsResult == null || ItemsResult.Count() == 0))
                 {
-                    action = 32,
-                    formId = (int)FormSetting.ContractQuotationForm,
-                    filter = new FilterDTO() { field = "Contract_Id", type = "=", value = ContractId.ToString() }
-                };
-                var ItemsResult = (await formAPIRepository.GetFormRecordList(reqRecord2)).Data;
-                if (!(ItemsResult.data == null || ItemsResult.data.Count() == 0))
-                {
-                    var Items = ItemsResult.data;
+                    var Items = ItemsResult;
 
                     List<ContractQuotationItems> AllItems = new List<ContractQuotationItems>();
 
@@ -585,13 +584,13 @@ namespace DCP.Service.Repository
                                     {
                                         sequence = Convert.ToInt32(QuotationItems.FirstOrDefault(x => x.Id == template["Id"]?.ToString()).Item_Number),
                                         Id = template["Id"]?.ToString(),
-                                        Item_Number = template["Item_Number"]?.ToString(),
+                                        Item_Number = template["Item_number"]?.ToString(),
                                         Item_Description = template["Item_Description"]?.ToString(),
                                         Work_item_Group = "",
                                         Discount = Convert.ToInt32(template["Discount"]?.ToString()).ToString(),
                                         Item_Day_Rate = Convert.ToDouble(template["Item_Day_Rate"]?.ToString()).ToString("N2"),
                                         Item_Month_Rate = Convert.ToDouble(template["Item_Month_Rate"]?.ToString()).ToString("N2"),
-                                        Template = template["Template_Id"]?.ToString()
+                                        Template = template["Template_Name"]?.ToString()
                                     });
                                 }
                             });

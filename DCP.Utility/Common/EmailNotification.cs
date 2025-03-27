@@ -92,7 +92,6 @@ namespace DCP.Utility.Common
 
                 using (var smtp = new SmtpClient())
                 {
-
                     // Settings.  
                     var credential = new NetworkCredential
                     {

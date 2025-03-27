@@ -12,7 +12,10 @@ namespace DCP.Service.IRepository
     public interface IAuthService
     {
         Task<AddUpdateDelete<IDictionary<string, object>>> GetUser(string email, string password, bool isToken=false);
-
+        Task<AddUpdateDelete<IDictionary<string, object>>> GetUser(string userName);
+        Task<AddUpdateDelete> SendresetpasswordLink(string UserName, string Email);
+        Task<AddUpdateDelete> GetToken(string token);
+        Task<AddUpdateDelete> ResetPassword(string token, string userName, string newPassword);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllUser(FormRole formRole);
         Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllUser(params FormRole[] formRoles);
     }

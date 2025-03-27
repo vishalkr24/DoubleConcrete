@@ -18,6 +18,8 @@ using DCP.Utility.Common;
 using DocumentFormat.OpenXml.Bibliography;
 using DCP.Service.Repository;
 using DCP.Security;
+using DCP.DTO.AuthViewModel;
+using DCP.Utility.Resources;
 
 namespace DCP.Controllers
 {
@@ -45,76 +47,162 @@ namespace DCP.Controllers
 
         [AllowAnonymous]
         [HttpGet]
-        public async Task<ActionResult> SuperadminLogin()
+        public async Task<ActionResult> ForgotPassword()
         {
-            UserIdentity user = new UserIdentity();
             if (User.Identity.IsAuthenticated)
             {
-                if (user.GetUserType() == "Super")
-                {
-                    return RedirectToAction("Index", "Superadmin");
-                }
+                return RedirectToAction("Index", "Home");
             }
-            
             return View();
         }
 
-        [AllowAnonymous]
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<ActionResult> SuperadminLogin(Authenticate model)
+        public async Task<ActionResult> ForgotPassword(ForgotPasswordViewModel model)
         {
-            if (!ModelState.IsValid)
+            var userData = await authService.GetUser(model.User_Name);
+
+            if (userData.Status)
             {
-                return View();
-            }
+                if (User.Identity.IsAuthenticated)
+                {
+                    if (string.IsNullOrEmpty(userData.Data["Email_Id"]?.ToString()))
+                    {
+                        ViewBag.ErrorMessage = "Email Id not registered to send link.";
+                        return View(model);
+                    }
+                }
 
-            bool loginresult = false;
+                var linkResult = await authService.SendresetpasswordLink(model.User_Name, userData.Data["Email_Id"]?.ToString());//USER_EMAILUSER_ID
 
-            if (model.Email == "Superadmin@augursinnovation.com" && model.Password == "123456")
-            {
-                loginresult = true;
-            }
-
-            if (loginresult)
-            {
-                var claims = new ClaimsIdentity(new[] {
-                                                    new Claim(ClaimTypes.NameIdentifier,"Superadmin123456"),
-                                                    new Claim(ClaimTypes.Name,"Superadmin123456"),
-                                                    new Claim(ClaimTypes.Email, "Superadmin@augursinnovation.com"),
-                                                    new Claim(ClaimTypes.Sid, "-1"),
-                                                    new Claim("PROFILE_PIC", ""),
-                                                    new Claim("English_Name", ""),
-                                                    new Claim("Chinese_Name", ""),
-                                                    new Claim("UserType", "Super"),
-                                                    new Claim(ClaimTypes.Role, "Superadmin"),
-                                                    //new Claim("formGroupKey",user["formGroupKey"]?.ToString()??""),
-                                                    }, CookieAuthenticationDefaults.AuthenticationType);
-
-
-                HttpContext.GetOwinContext().Authentication.SignIn(new AuthenticationProperties { IsPersistent = true }, claims);
-
-                return Redirect("/Superadmin/Index#/");
+                if (linkResult.Status)
+                {
+                    ViewBag.SuccessMessage = $"Reset password link has been sent to your registered email Id.";
+                    ModelState.Clear();
+                    return View();
+                }
+                else
+                {
+                    ViewBag.ErrorMessage = linkResult.Message;
+                }
             }
             else
             {
-                ModelState.AddModelError("", "Invalid Credentials");
+                ViewBag.ErrorMessage = "Enter a valid user id";
             }
 
             return View(model);
         }
 
-        [AllowAnonymous]
         [HttpGet]
-        public async Task<ActionResult> GetCurrentRole()
+        public async Task<ActionResult> resetpassword(string token)
         {
-            if (User.Identity.IsAuthenticated)
+
+
+            ResetPasswordViewModel model = new ResetPasswordViewModel() { token = token };
+            if (string.IsNullOrEmpty(token))
             {
-                UserIdentity user = new UserIdentity();
-                return Json(user.GetRole(), JsonRequestBehavior.AllowGet);
+                TempData["failed"] = "Invalid Request"; //"Invalid Request";
+                //return View(model);
+                return RedirectToAction("InvalidUrl");
             }
-            return Json("No Role", JsonRequestBehavior.AllowGet);
+            var result = await authService.GetToken(token);
+
+            if (result.Status == true)
+            {
+                if (result.Data["IS_ACTIVE"] != "YES")
+                {
+                    TempData["failed"] = "Invalid Request"; //"Invalid Request!";
+                    return RedirectToAction("InvalidUrl");
+                }
+
+                if (result.Status && (result.Data as IDictionary<string, object>)["IS_ACTIVE"]?.ToString() == "YES")
+                {
+                    var tokeData = result.Data as IDictionary<string, object>;
+                    var _createdTime = tokeData["TOKEN_TIME"]?.ToString();
+                    DateTime createdTime;
+                    if (DateTime.TryParse(_createdTime, out createdTime))
+                    {
+                        if (DateTime.Now.Subtract(createdTime).TotalHours > 24)
+                        {
+                            TempData["failed"] = "Invalid Request";
+                            return RedirectToAction("InvalidUrl");
+                        }
+
+                        return View(model);
+                    }
+                    else
+                    {
+                        TempData["failed"] = "Invalid Request";
+                        return RedirectToAction("InvalidUrl");
+                    }
+                }
+                else
+                {
+                    TempData["failed"] = "Invalid Request";
+                    return RedirectToAction("InvalidUrl");
+                }
+            }
+            else
+            {
+                TempData["failed"] = "Invalid Request";
+                return RedirectToAction("InvalidUrl");
+            }
+
+
         }
+
+        [HttpPost]
+        public async Task<ActionResult> resetpassword(ResetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var result = await authService.GetToken(model.token);
+            if (result.Data["IS_ACTIVE"] != "YES")
+            {
+                TempData["failed"] = "Reset password link expired!";
+            }
+
+            if (result.Status && (result.Data as IDictionary<string, object>)["IS_ACTIVE"]?.ToString() == "YES")
+            {
+                var tokeData = result.Data as IDictionary<string, object>;
+                var _createdTime = tokeData["TOKEN_TIME"]?.ToString();
+                DateTime createdTime;
+                if (DateTime.TryParse(_createdTime, out createdTime))
+                {
+
+                    if (DateTime.Now.Subtract(createdTime).TotalHours > 24)
+                    {
+                        TempData["failed"] = "Reset password link expired!";
+                    }
+                    result = await authService.ResetPassword(model.token, result.Data["USER_NAME"].ToString(), model.newpassword);
+                    if (result.Status)
+                    {
+                        ModelState.Clear();
+                        TempData["Resetsuccess"] = "Password updated successfully!";
+                    }
+                    else
+                    {
+                        ModelState.Clear();
+                        ModelState.AddModelError("", result.Message);
+                    }
+                }
+                else
+                {
+                    ModelState.Clear();
+                    TempData["failed"] = "Invalid activation link!";
+                }
+            }
+            else
+            {
+                ModelState.Clear();
+                TempData["failed"] = "Invalid activation link!";
+            }
+            return View(model);
+        }
+
+
 
         [AllowAnonymous]
         [HttpPost]
@@ -211,6 +299,81 @@ namespace DCP.Controllers
 
             return View(model);
         }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<ActionResult> SuperadminLogin()
+        {
+            UserIdentity user = new UserIdentity();
+            if (User.Identity.IsAuthenticated)
+            {
+                if (user.GetUserType() == "Super")
+                {
+                    return RedirectToAction("Index", "Superadmin");
+                }
+            }
+
+            return View();
+        }
+
+        [AllowAnonymous]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> SuperadminLogin(Authenticate model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View();
+            }
+
+            bool loginresult = false;
+
+            if (model.Email == "Superadmin@augursinnovation.com" && model.Password == "123456")
+            {
+                loginresult = true;
+            }
+
+            if (loginresult)
+            {
+                var claims = new ClaimsIdentity(new[] {
+                                                    new Claim(ClaimTypes.NameIdentifier,"Superadmin123456"),
+                                                    new Claim(ClaimTypes.Name,"Superadmin123456"),
+                                                    new Claim(ClaimTypes.Email, "Superadmin@augursinnovation.com"),
+                                                    new Claim(ClaimTypes.Sid, "-1"),
+                                                    new Claim("PROFILE_PIC", ""),
+                                                    new Claim("English_Name", ""),
+                                                    new Claim("Chinese_Name", ""),
+                                                    new Claim("UserType", "Super"),
+                                                    new Claim(ClaimTypes.Role, "Superadmin"),
+                                                    //new Claim("formGroupKey",user["formGroupKey"]?.ToString()??""),
+                                                    }, CookieAuthenticationDefaults.AuthenticationType);
+
+
+                HttpContext.GetOwinContext().Authentication.SignIn(new AuthenticationProperties { IsPersistent = true }, claims);
+
+                return Redirect("/Superadmin/Index#/");
+            }
+            else
+            {
+                ModelState.AddModelError("", "Invalid Credentials");
+            }
+
+            return View(model);
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<ActionResult> GetCurrentRole()
+        {
+            if (User.Identity.IsAuthenticated)
+            {
+                UserIdentity user = new UserIdentity();
+                return Json(user.GetRole(), JsonRequestBehavior.AllowGet);
+            }
+            return Json("No Role", JsonRequestBehavior.AllowGet);
+        }
+
+
 
         [HttpPost]
         public async Task<ActionResult> UpdateRoleClaim()

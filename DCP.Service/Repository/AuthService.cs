@@ -99,16 +99,143 @@ namespace DCP.Service.Repository
 
         }
 
+        public async Task<AddUpdateDelete<IDictionary<string, object>>> GetUser(string userName)
+        {
+            try
+            {
+                string sqlQuery = $@" select u.*,STUFF((SELECT ',' + R.Role_Name FROM RoleMaster_1940 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
+                                        FROM dbo.SplitString(u.Role_Id, ',')) FOR XML PATH('') ) ,1,1,'') as Role_Name  from UsersMaster_1938 u where u.User_Name='{userName}'";
 
-        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllUser(FormRole formRole) {
+                var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
+                if (result.Count() > 0)
+                {
+                    var user = result.FirstOrDefault();
+
+                    if (user["Status"].ToString() == "true" || user["Status"].ToString() == "Active")
+                    {
+                        return new AddUpdateDelete<IDictionary<string, object>>() { Status = true, Message = "Success", Data = user };
+                    }
+                    else
+                    {
+                        return new AddUpdateDelete<IDictionary<string, object>>() { Status = false, Message = "Account is deactive, please contact support team." };
+                    }
+
+                }
+                else
+                {
+                    return new AddUpdateDelete<IDictionary<string, object>>() { Status = false, Message = "Invalid Email" };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete<IDictionary<string, object>>() { Status = false, Message = ex.Message };
+            }
+
+        }
+
+        public async Task<AddUpdateDelete> SendresetpasswordLink(string UserName, string Email)
+        {
+            var userDetails = await GetUser(UserName);
+
+            if (userDetails.Status)
+            {
+                var userToken = new UserToken()
+                {
+                    USER_EMAIL = Email,
+                    USER_NAME = UserName,
+                    TOKEN = Guid.NewGuid().ToString(),
+                    TOKEN_TIME = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                    IS_ACTIVE = "YES"
+                };
+                var userTokeDic = userToken.ToDictionary();
+
+                Form_DataTable request = new Form_DataTable();
+                request.action = (int)FormAction.Save;
+                request.formId = (int)FormSetting.USER_TOKEN;
+                request.formGroupKey = Guid.NewGuid().ToString();
+                request.formfieldDataListTemp = CustomMethods.ConvertDicToNameValuePair(userTokeDic);
+
+                var result = (await formAPIRepository.GeneratedFormData(request)).Data;
+
+                if (result.res == 1)
+                {
+                    var result2 = SendActivationLink.sendlinkForResetPassword(userToken, userDetails.Data as IDictionary<string, object>);
+                    if (result2.Status)
+                    {
+                        return new AddUpdateDelete() { Status = true, Message = "User Activation Link send!" };
+                    }
+                    return new AddUpdateDelete() { Status = false, Message = result2.Message };
+                }
+                return new AddUpdateDelete() { Status = false, Message = "User Activation Link not generate!" };
+            }
+            else
+            {
+                return new AddUpdateDelete() { Status = false, Message = "No user found" };
+            }
+        }
+
+        public async Task<AddUpdateDelete> GetToken(string token)
+        {
+            string sqlString = $@" select * from [dbo].[UserToken_1986] where [TOKEN]='{token}' order by created_at desc";
+            var result = await sqlFunction.ExecuteSqlQuery(sqlString);
+
+            if (result.Count() > 0)
+            {
+                return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = result.FirstOrDefault() };
+            }
+            else
+            {
+                return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+            }
+        }
+
+        public async Task<AddUpdateDelete> ResetPassword(string token, string userName, string newPassword)
+        {
+            try
+            {
+                newPassword = Aes256CbcEncrypter.Encrypt(newPassword);
+
+                string sqlString = $@" update [UserToken_1986] set VERIFICATION_TIME='{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}',[IS_ACTIVE]='NO',updated_at=getdate()  where [TOKEN]='{token}'";
+
+                var result = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                if (result > 0)
+                {
+                    sqlString = $@" update UsersMaster_1938 set Password_Hash='{newPassword}' where [User_Name]=N'{userName}'";
+                    result = await sqlFunction.ExecuteSqlCommandQuery(sqlString);
+                    if (result > 0)
+                    {
+                        return new AddUpdateDelete() { Status = true, Message = AppMessage.Success };
+                    }
+                    else
+                    {
+                        return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                    }
+                }
+                else
+                {
+                    return new AddUpdateDelete() { Status = false, Message = AppMessage.NotFound };
+                }
+            }
+            catch (Exception ex)
+            {
+
+                return new AddUpdateDelete() { Status = false, Message = AppMessage.SomeInternalError };
+            }
+
+        }
+
+
+        public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllUser(FormRole formRole)
+        {
 
             string sqlString = $@"select u.*,STUFF((SELECT ',' + R.Role_Name FROM RoleMaster_1940 AS R WHERE Id in (SELECT CAST(Item AS INTEGER)
                                         FROM dbo.SplitString(u.Role_Id, ',')) FOR XML PATH('') ) ,1,1,'') as Role_Name,d.District_Name  from UsersMaster_1938 u 
                                         left join District_Master_1966 d on u.Address_District=d.Id 
                                         where 
-										CONCAT(',', CAST(u.Role_Id AS VARCHAR(100)), ',') like '%'+CONCAT(',','{(int) formRole}', ',')+'%'";
+										CONCAT(',', CAST(u.Role_Id AS VARCHAR(100)), ',') like '%'+CONCAT(',','{(int)formRole}', ',')+'%'";
             var result = await sqlFunction.ExecuteSqlQuery(sqlString);
-            return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status=true,Message=AppMessage.Success,Data=result};
+            return new AddUpdateDelete<List<IDictionary<string, object>>>() { Status = true, Message = AppMessage.Success, Data = result };
         }
 
         public async Task<AddUpdateDelete<List<IDictionary<string, object>>>> GetAllUser(params FormRole[] formRoles)
