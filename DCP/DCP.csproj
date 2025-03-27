@@ -364,6 +364,12 @@
     <Content Include="Content\NestedListUI\js\jquery.nestable.min.js" />
     <Content Include="Content\NestedListUI\js\ui-nested-lists.js" />
     <Content Include="Content\NestedListUI\nestable.cleanui.css" />
+    <Content Include="EmailTemplates\fac.png" />
+    <Content Include="EmailTemplates\ins.png" />
+    <Content Include="EmailTemplates\link.png" />
+    <Content Include="EmailTemplates\logo-landscape.png" />
+    <Content Include="EmailTemplates\logo.png" />
+    <Content Include="EmailTemplates\ResetPasswordTemplate.html" />
     <Content Include="fg-assets\tinymce\langs\zh_TW.js" />
     <Content Include="fg-newAssets\Loader.png" />
     <Content Include="fg-newAssets\pdf-icon.png" />
@@ -3268,7 +3274,7 @@
     <Content Include="Views\Account\Login.cshtml" />
     <Content Include="Views\Account\AcessDenied.cshtml" />
     <Content Include="Views\Account\verification.cshtml" />
-    <Content Include="Views\Account\resetpassword.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
     <Content Include="Views\Error\NotFound.cshtml" />
     <Content Include="Views\Error\internalerror.cshtml" />
     <Content Include="Views\Admin\PrintInvoice.cshtml" />
@@ -3293,6 +3299,7 @@
     <Content Include="Views\Shared\_LayoutSuperadmin.cshtml" />
     <Content Include="Views\Account\SuperadminLogin.cshtml" />
     <Content Include="Views\Template\Index2.cshtml" />
+    <Content Include="Views\Account\resetpassword.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -16,7 +16,7 @@ namespace DCP.DTO.AuthViewModel
     public class ForgotPasswordViewModel
     {
         [Required]
-        public string Email { get; set; }
+        public string User_Name { get; set; }
     }
 
     public class GuestUserViewModel

@@ -15,5 +15,6 @@ namespace DCP.Models
         public string confirmpassword { get; set; }
         [Required]
         public string newpassword { get; set; }
+
     }
 }

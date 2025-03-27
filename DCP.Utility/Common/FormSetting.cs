@@ -29,6 +29,7 @@ namespace DCP.Utility.Common
         MachineMaster = 208494,
         ItemTypeMaster = 208521,
         ItemMaster = 208520,
+        USER_TOKEN = 208550
 
     }
 

@@ -666,17 +666,28 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         });
 
         if (window.location.href.includes("cname=Contract_No")) {
-
+            showLoader();
             setTimeout(function () {
-                $('#Contract_No').change();
+                debugger;
+                let contractNo = window.location.href.split("=")[2];
+                
                 $.ajax({
                     url: "Admin/GetSingleContract",
                     type: "POST",
                     data: {
-                        ContractId: $('#Contract_No option:selected').val()
+                        ContractId: contractNo
                     },
                     success: function (data) {
                         $("#Customer_Company").val(data.Data.Customer_Company);
+                        $("#Customer_Company").trigger("change");
+                        setTimeout(function () {
+                            $("#Contract_No").val(contractNo);
+                            $("#Contract_No").trigger("change");
+                            hideLoader();
+                        }, 500)
+                    },
+                    error: function () {
+                        hideLoader();
                     }
                 })
             }, 1000)
