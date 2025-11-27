@@ -66,7 +66,7 @@ var browserGeolocationFail = function (mapElement, error) {
 }
 
 var tryAPIGeolocation = function (mapElement) {
-    jQuery.post("https://www.googleapis.com/geolocation/v1/geolocate?key=AIzaSyD0Se9E-JSIw1_QOfwDUuVAmYQSsNfJO98", function (success) {
+    jQuery.post("https://www.googleapis.com/geolocation/v1/geolocate?key=AIzaSyBTbZdxD_WljG9TxPQDiJL3znki9JNmXro", function (success) {
         apiGeolocationSuccess(mapElement, {coords: {latitude: success.location.lat, longitude: success.location.lng}});
     })
             .fail(function (err) {
@@ -195,7 +195,7 @@ var openGeolocationFail = function (map, error) {
 }
 
 var getAPIGeolocation = function (map) {
-    jQuery.post("https://www.googleapis.com/geolocation/v1/geolocate?key=AIzaSyD0Se9E-JSIw1_QOfwDUuVAmYQSsNfJO98", function (success) {
+    jQuery.post("https://www.googleapis.com/geolocation/v1/geolocate?key=AIzaSyBTbZdxD_WljG9TxPQDiJL3znki9JNmXro", function (success) {
         console.log("API geolocation success!\n\nlat = " + success.location.lat + "\nlng = " + success.location.lng);
 
         deleteMarkers();

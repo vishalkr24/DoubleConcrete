@@ -356,7 +356,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             });
 
         });
-
+        debugger;
         $("#pills-home-1-2").empty();
 
         $("#pills-home-1-2").append(`<iframe style="width: 100%; height: 800px;" src="/Template/Index2#/dcp/order-details/pipe-details/${scope.$resolve.$stateParams.Id}"></iframe>`);
@@ -497,7 +497,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
                 }
             }
         });
-        
+
 
         //var UserRole = $("#txtCurrentRole").val();
         //console.log(UserRole, "UserRole");
@@ -670,7 +670,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             setTimeout(function () {
                 debugger;
                 let contractNo = window.location.href.split("=")[2];
-                
+
                 $.ajax({
                     url: "Admin/GetSingleContract",
                     type: "POST",
@@ -1077,7 +1077,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
 
         $(document).on("change", "input[name=Need_Pump_Machine]", function () {
-            
+
         })
 
         $($('ul#pills-tab1 li')[0]).find("a").html(getStringFromMultiligualText("Ticket order details|基本資料", langId));
@@ -1768,11 +1768,15 @@ function EditDataModify(formid, tempEditData, isEdit) {
         var Sales_Person = tempEditData['Sales_Person_Id'];
         console.log(tempEditData);
         var SalesPersonList = [];
+        $('#Sales_Person').empty();
+        $('#Sales_Person').prop("disabled", true);
+        $('#Sales_Person').append(`<option selected value="">Loading sales person...</option>`);
         setTimeout(function () {
             ReferenceDropDown.GetAllSalesPerson().then(function (response) {
 
                 var result = response.Data;
                 SalesPersonList = result;
+                $('#Sales_Person').prop("disabled", false);
                 $('#Sales_Person').empty();
                 $('#Sales_Person').append('<option value="">Select Sales Person</option>');
                 result.forEach(x => {
@@ -1785,7 +1789,6 @@ function EditDataModify(formid, tempEditData, isEdit) {
                 });
 
             }, function (err) {
-
             });
         }, 800);
 
@@ -1855,7 +1858,7 @@ function EditDataModify(formid, tempEditData, isEdit) {
 
 
         });
-        
+
         ReferenceDropDown.PumpCategoryFromContract(Ticket_Id).then(function (response) {
             var result = response.Data;
 

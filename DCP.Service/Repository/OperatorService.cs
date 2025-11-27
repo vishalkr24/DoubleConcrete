@@ -348,7 +348,7 @@ namespace DCP.Service.Repository
                 });
 
             }
-            
+
 
             return new { ClientEndorsePipeDetails, pipeDetails, clientEndorseDetails, clientEndorseFormDetails, ticketMasterDetails, repairFormMasterDetails, orderDetails, operatorDetails, operatorFormDetails, ticketOperatorReportDetails, trailerMasterDetails, returnMasterDetails, partTimeMasterDetails, operatorReportDetails, deliveryMasterDetails, claimFormMasterDetails, ticketRemarksMasterDetails, ticketPhotoMasterDetails, gasRefillFormMasterDetails }.ToDictionary();
         }
@@ -914,7 +914,7 @@ namespace DCP.Service.Repository
             {
                 OperatorEndorse data = dataRaw.endorse;
 
-                string Quer = $@"select Text_password from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
+                string Quer = $@"select Text_password, Password_Option from Contract_1922 where Id=(Select Contract_No from Ticket_Master_1926 where Id={data.TicketId} )";
 
                 var Pass = (await sqlFunction.ExecuteSqlQuery(Quer)).FirstOrDefault();
 
@@ -923,7 +923,7 @@ namespace DCP.Service.Repository
                 UserIdentity user = new UserIdentity();
                 var role = user.GetRole();
 
-                if (password == (data.Password??""))
+                if ((password ?? "") == (data.Password ?? "") || string.IsNullOrEmpty(password) || Pass["Password_Option"]?.ToString() == "No")
                 {
                     //string sqlQuery = $@"update Ticket_Operator_Report_1947 set Stone_quantity = '{dataRaw.StoneQuantity}' where Ticket_Id = {data.TicketId}";
 
@@ -964,7 +964,8 @@ namespace DCP.Service.Repository
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
                     sqlQuery = "";
-                    dataRaw.pipeDetails.ForEach(p => {
+                    dataRaw.pipeDetails.ForEach(p =>
+                    {
 
                         sqlQuery += $@"INSERT INTO [dbo].[Client_Endorse_Pipe_Details_Master_1985]
                                        ([formGroupKey]
@@ -1572,7 +1573,8 @@ namespace DCP.Service.Repository
                                 if (!result2[i]["Item_number"].ToString().Contains("CANCELAF"))
                                 {
                                     AddEntry = false;
-                                }else if (result2[i]["Item_number"].ToString().Contains("CANCELAF"))
+                                }
+                                else if (result2[i]["Item_number"].ToString().Contains("CANCELAF"))
                                 {
                                     AddEntry = true;
                                 }
@@ -1581,7 +1583,8 @@ namespace DCP.Service.Repository
                                     AddEntry = false;
                                 }
 
-                            }else if (result2[i]["Pump_Cancellation"]?.ToString() == "2")
+                            }
+                            else if (result2[i]["Pump_Cancellation"]?.ToString() == "2")
                             {
                                 if (!result2[i]["Item_number"].ToString().Contains("CANCELBE"))
                                 {
