@@ -224,7 +224,7 @@ function onChangeOperator(textbox) {
 }
 
 //function onChangePipeFixer(textbox) {
-//    debugger;
+//    ;
 //    var oldval = textbox.oldvalue;
 //    var textvalue = $(textbox).val();
 //    var texttext = $(textbox).text();
@@ -356,7 +356,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
             });
 
         });
-        debugger;
+        ;
         $("#pills-home-1-2").empty();
 
         $("#pills-home-1-2").append(`<iframe style="width: 100%; height: 800px;" src="/Template/Index2#/dcp/order-details/pipe-details/${scope.$resolve.$stateParams.Id}"></iframe>`);
@@ -668,7 +668,7 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
         if (window.location.href.includes("cname=Contract_No")) {
             showLoader();
             setTimeout(function () {
-                debugger;
+                ;
                 let contractNo = window.location.href.split("=")[2];
 
                 $.ajax({
@@ -1281,15 +1281,15 @@ function NewformEntryfunctionality(formid, isEdit, scope = null, role = null, co
 
         }
 
-        setTimeout(function () {
-            let value = $('#Pump_category_contract option:selected').val();
-            if (value != '' && value != null && value != undefined && value != "null") {
-                $("input[name=Need_Operator][value=Yes]").prop("checked", true);
+        //setTimeout(function () {
+        //    let value = $('#Pump_category_contract option:selected').val();
+        //    if (!(value == '' || value == null || value == undefined || value == "null")) {
+        //        $("input[name=Need_Operator][value=Yes]").prop("checked", true);
 
-                $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
+        //        $("input[name=Need_Trailer][value=Yes]").prop("checked", true);
 
-            }
-        }, 1000);
+        //    }
+        //}, 1000);
 
         $('#Pump_category_contract').on("change", function () {
             let value = this.value;

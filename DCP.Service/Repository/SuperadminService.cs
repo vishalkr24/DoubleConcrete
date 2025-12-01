@@ -486,7 +486,7 @@ namespace DCP.Service.Repository
                                        ,null
                                        ,'0'
                                        ,'{x.Discount}'
-                                       ,'{x.Remarks}'
+                                       ,N'{x.Remarks}'
                                        ,null
                                        ,null
                                        ,'{x.Site_Contact_Fax}'

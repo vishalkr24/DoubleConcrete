@@ -59,7 +59,7 @@ namespace DCP.Service.Repository
                 //string sqlQuery = $@"update Operator_1943 set Stone_quantity = '{data.Stone_quantity}', Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.Ticket_Id}'
                 //                    update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.Ticket_Id}'";
 
-                string sqlQuery = $@"update Operator_1943 set Part_time_remarks = '{data.Part_time_remarks}' where Ticket_Id = '{data.Ticket_Id}'
+                string sqlQuery = $@"update Operator_1943 set Part_time_remarks = N'{data.Part_time_remarks}' where Ticket_Id = '{data.Ticket_Id}'
                                     update Ticket_Master_1926 set Operation_Start_Time = '{data.Part_time_start}', Operation_End_Time = '{data.Part_time_end}' where Id = '{data.Ticket_Id}'";
                 var result = await sqlFunction.ExecuteSqlCommandQuery(sqlQuery);
                 return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = AppMessage.Success };
@@ -959,7 +959,7 @@ namespace DCP.Service.Repository
                     }
 
                     sqlQuery = $@"Insert into  Client_Endorse_1965 (formGroupKey,formID,userID,created_at,updated_at,Client_remark,Client_password,Client_Signature,Ticket_Id,Endorse_Type,Created_User_Id, Stone_Quantity) 
-                                  output inserted.Id      values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),'{data.Client_endorse_remark}','{data.Password}','{data.Signature}',{data.TicketId}, '{role}', '{user.UserName}', '{dataRaw.StoneQuantity}')";
+                                  output inserted.Id      values('5495dd94-5d1f-4d6e-848c-10de9d153739','208530',30314,Getdate(),Getdate(),N'{data.Client_endorse_remark}','{data.Password}','{data.Signature}',{data.TicketId}, '{role}', '{user.UserName}', '{dataRaw.StoneQuantity}')";
 
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -1061,7 +1061,7 @@ namespace DCP.Service.Repository
 
 										when (it.Item_Type_EN = 'Cancel Order')
 											then
-												case when (opr.Pump_Cancellation != 0)
+												case when (opr.Pump_Cancellation > 0 and opr.Pump_Cancellation is not null)
 												then
 													quote.Item_Day_Rate
 												else
@@ -1221,16 +1221,14 @@ namespace DCP.Service.Repository
 										join Contract_Quotation_1931 quote on quote.Contract_Id = cont.Id
 										left join Ticket_Operator_Report_1947 opr on opr.Ticket_Id = ticket.Id
 										join Item_type_master_1956 it on it.Id = quote.Item_type
-										where ticket.Id = @Ticket_Id and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or quote.Item_number = 'PFOVT') and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime', 'Cancel Order')
+										where ticket.Id = @Ticket_Id and (quote.Item_number like '%' + @ItemTypes + '%' or quote.Item_number = 'PF' or it.Item_Type_EN in ('Pipe-fixer overtime')) and it.Item_Type_EN in ('Operator', 'Pump machine', 'Trailer', 'Pipe Fixer', 'Pipe-fixer Overtime', 'Operator Overtime', 'Cancel Order')
 										)
 										select f.* from formdata f
 										where 
 										(
 											f.Item_Type_EN <> 'Pump machine'
 											or (f.Item_Type_EN = 'Pump machine' and f.Is_Pump_Machine = 'YES' and f.Need_Pump_Machine = 'Yes')
-										)
-										Union all
-										select * from formdata where Item_number = 'PFOVT' or Item_Type_EN = 'Operator Overtime'";
+										)";
 
                     var result2 = await sqlFunction.ExecuteSqlQuery(sqlQuery);
 
@@ -1282,11 +1280,11 @@ namespace DCP.Service.Repository
                                 {
                                     tempMinutes = (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalMinutes;
                                     regularOperatorOvertimeHours =
-                                        (tempMinutes >= 30 && tempMinutes < 60)
+                                        Math.Round((tempMinutes >= 30 && tempMinutes < 60)
                                         ? 0.5
                                         : (tempMinutes >= 60)
                                           ? (DateTime.ParseExact(ContractStartTime, "HH:mm", null) - DateTime.ParseExact(dataRaw.OperationStart, "HH:mm", null)).TotalHours
-                                          : 0;
+                                          : 0, 1);
                                 }
                             }
                             else
@@ -1325,12 +1323,12 @@ namespace DCP.Service.Repository
                             else
                             {
                                 tempMinutes = (DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalMinutes;
-                                regularOperatorOvertimeHours +=
+                                regularOperatorOvertimeHours += Math.Round(
                                     (tempMinutes >= 30 && tempMinutes < 60)
                                     ? 0.5
                                     : (tempMinutes >= 60)
                                       ? (DateTime.ParseExact(dataRaw.OperationEnd, "HH:mm", null) - DateTime.ParseExact(ContractEndTime, "HH:mm", null)).TotalHours
-                                      : 0;
+                                      : 0, 1);
                             }
 
                         }
