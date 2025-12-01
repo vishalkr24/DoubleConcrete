@@ -334,7 +334,7 @@ select f.Contract_Ref, f.Contact_Person_Fax, f.Contact_Phone_Number, f.Customer_
 
                 string strSql = $@"declare @PageSize int={PageSize} ,  @PageNumber int={PageNumber} ; with formdata as (
                                     select ticket.formGroupKey as 'formGroupKey', f.Invoice_Item_Type, machine.Pump_Number, cont.Site_Name, f.Id as 'InvoiceId', f.Status, isnull(client.Id, '') as 'Customer_Id', isnull(client.Customer_Name, '') as 'Customer_Name', cont.Contract_Ref, cont.Id as 'Contract_Id', Ticket.Id as 'TicketId',
-                                    case when (it.Item_Type is null) then (select itm.Item_Type from Contract_Quotation_1931 temp join Item_type_master_1956 itm on itm.Id = temp.Item_type where temp.Id = f.Item) else it.Item_Type end as 'Item_Type', ticket.created_at as 'TicketDate', ticket.Ticket_No, 
+                                    case when (it.Item_Type is null) then (select itm.Item_Type from Contract_Quotation_1931 temp join Item_type_master_1956 itm on itm.Id = temp.Item_type where temp.Id = f.Item) else it.Item_Type end as 'Item_Type', ticket.Start_Date as 'TicketDate', ticket.Ticket_No, 
                                     pipe.Id,
 									case when (pipe.Item_name is null) then (select temp.Item_number from Contract_Quotation_1931 temp where temp.Id = f.Item) else pipe.Item_name end as 'Item_name',
 									f.Invoice_Item_Description as Item_description,

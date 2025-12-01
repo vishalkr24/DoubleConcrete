@@ -373,7 +373,7 @@ namespace DCP.Service.Repository
                     string time = DateTime.Now.ToString("hh:mm tt");
                     int Id = int.Parse(ClientEndorse["Id"].ToString());
                     //string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished', Part_time_remarks='{data.Part_time_remarks}', Part_time_end='{data.Part_time_end}', Part_time_start='{data.Part_time_start}' where Id={Id}";
-                    string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished', Part_time_remarks='{data.Part_time_remarks}' where Id={Id}";
+                    string sqlQuery = $@"update  Ticket_part_time_1944 set Status='Finished', Part_time_remarks=N'{data.Part_time_remarks}' where Id={Id}";
                     var result = await sqlFunction.ExecuteSqlQuery(sqlQuery);
                     return new AddUpdateDelete() { Status = true, Message = AppMessage.Success, Data = time };
                 }
